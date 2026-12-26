@@ -264,14 +264,41 @@ public class PmcGroupSpawner : MonoBehaviour
             return;
         }
             
-        TryToSpawnInZoneInner(botZone, data, data.Count, withCheckMinMax, newWave, pointsToSpawn, forcedSpawn);
+        if (TryToSpawnInZoneInner(botZone, data, data.Count, withCheckMinMax, newWave, pointsToSpawn, forcedSpawn))
+            return;
+
+        var delayService = _botSpawner.SpawnDelaysService;
+        var pendingSpawn = new SimpleBotSpawnDelayModel(botZone, data.Count, data, RetrySpawn);
+        delayService.Add(pendingSpawn);
+        if (Plugin.DebugLogging)
+            LogFollowerDelay(data, delayService.DelaysModels.Contains(pendingSpawn) ? "Follower deferred" : "Follower delay rejected");
+
+        void RetrySpawn(SimpleBotSpawnDelayModel delay)
+        {
+            if (Plugin.DebugLogging)
+                LogFollowerDelay(data, "Retrying follower spawn");
+
+            if (TryToSpawnInZoneInner(botZone, data, delay.Count, withCheckMinMax, false, pointsToSpawn, forcedSpawn))
+            {
+                delayService.Remove(delay, SpawnDelaysService.ERemoveDelayReason.NoOneToSpawn);
+            }
+        }
     }
 
-    private static SimpleBotSpawnDelayModel TryToSpawnInZoneInner(BotZone botZone, BotCreationData data, int count, bool withCheckMinMax, bool newWave, List<ISpawnPoint> pointsToSpawn = null, bool forcedSpawn = false)
+    private static void LogFollowerDelay(BotCreationData data, string message)
+    {
+        foreach (var profile in data.Profiles)
+        {
+            if (FollowerToLeader.TryGetValue(profile.ProfileId, out var leaderId))
+                Plugin.LogSource.LogInfo($"{profile.Nickname} | {message} | Follower={profile.ProfileId} | Leader={leaderId}");
+        }
+    }
+
+    private static bool TryToSpawnInZoneInner(BotZone botZone, BotCreationData data, int count, bool withCheckMinMax, bool newWave, List<ISpawnPoint> pointsToSpawn = null, bool forcedSpawn = false)
     {
         if (data.SpawnStopped)
         {
-            return null;
+            return true;
         }
             
         if (DebugBotData.UseDebugData && DebugBotData.Instance.spawnInstantly)
@@ -281,19 +308,19 @@ public class PmcGroupSpawner : MonoBehaviour
             
         if (!_botSpawner._botCreator.StartProfilesLoaded)
         {
-            return new SimpleBotSpawnDelayModel(botZone, count, data, new Action<SimpleBotSpawnDelayModel>(_botSpawner.CheckSpawnOnFreeAfterDelay));
+            return false;
         }
             
         if (DebugBotData.UseDebugData && DebugBotData.Instance.spawnInstantly)
         {
             List<ISpawnPoint> array = _botSpawner._spawnSystem.SelectAISpawnPoints(data, botZone, count, null, ActionIfNotEnoughPoints.DuplicateIfAtLeastOne);
             SpawnBotsInZoneOnPositions(array, botZone, data, null);
-            return new SimpleBotSpawnDelayModel(botZone, 0, data, new Action<SimpleBotSpawnDelayModel>(_botSpawner.CheckSpawnOnFreeAfterDelay));
+            return true;
         }
             
         if (!data.CanAtZoneByType(botZone, _botSpawner.BotGame.BotsController.ZonesLeaveController))
         {
-            return new SimpleBotSpawnDelayModel(botZone, count, data, new Action<SimpleBotSpawnDelayModel>(_botSpawner.CheckSpawnOnFreeAfterDelay));
+            return false;
         }
             
         _botSpawner._bots.GetListByZone(botZone);
@@ -301,7 +328,7 @@ public class PmcGroupSpawner : MonoBehaviour
             
         if (withCheckMinMax && !botZone.HaveFreeSpace(count) && !flag && !forcedSpawn)
         {
-            return new SimpleBotSpawnDelayModel(botZone, count, data, new Action<SimpleBotSpawnDelayModel>(_botSpawner.CheckSpawnOnFreeAfterDelay));
+            return false;
         }
             
         if (newWave)
@@ -327,7 +354,7 @@ public class PmcGroupSpawner : MonoBehaviour
             
         if (num > 0)
         {
-            return new SimpleBotSpawnDelayModel(botZone, num, data, new Action<SimpleBotSpawnDelayModel>(_botSpawner.CheckSpawnOnFreeAfterDelay));
+            return false;
         }
             
         if (num2 > 0)
@@ -350,15 +377,14 @@ public class PmcGroupSpawner : MonoBehaviour
                 {
                     if (!forcedSpawn)
                     {
-                        var num3 = count - list2.Count;
-                        return new SimpleBotSpawnDelayModel(botZone, num3, data, new Action<SimpleBotSpawnDelayModel>(_botSpawner.CheckSpawnOnFreeAfterDelay));
+                        return false;
                     }
                     list2 = _botSpawner._spawnSystem.SelectAISpawnPoints(data, botZone, count, null, ActionIfNotEnoughPoints.ReturnFoundPoints);
                 }
             }
             SpawnBotsInZoneOnPositions(list2, botZone, data, null);
         }
-        return null;
+        return true;
     }
 
     private static void SpawnBot(BotZone zone, BotCreationData data, Action<BotOwner> callback, CancellationToken cancellationToken)
@@ -389,7 +415,42 @@ public class PmcGroupSpawner : MonoBehaviour
             @class.data.SpawnParams.ShallBeGroup.DescreaseCount();
         }
             
-        _botSpawner._botCreator.ActivateBot(@class.data, zone, @class.shallBeGroup, new Func<BotOwner, BotZone, BotsGroup>(GetGroupAndSetEnemies), new Action<BotOwner>(@class.method_0), cancellationToken);
+        _botSpawner._botCreator.ActivateBot(@class.data, zone, @class.shallBeGroup, new Func<BotOwner, BotZone, BotsGroup>(GetGroupAndSetEnemies), owner =>
+        {
+            if (Plugin.DebugLogging && FollowerToLeader.TryGetValue(owner.ProfileId, out var leaderId))
+                LogFollowerWhenActive(owner, leaderId);
+
+            @class.method_0(owner);
+        }, cancellationToken);
+    }
+
+    private static void LogFollowerWhenActive(BotOwner owner, string leaderId)
+    {
+        if (owner.BotState == EBotState.Active)
+        {
+            OnBotStateChange(owner.BotState);
+        }
+        else
+        {
+            owner.OnBotStateChange += OnBotStateChange;
+        }
+
+        void OnBotStateChange(EBotState state)
+        {
+            if (state != EBotState.Active)
+            {
+                return;
+            }
+
+            owner.OnBotStateChange -= OnBotStateChange;
+            if (!Plugin.DebugLogging)
+            {
+                return;
+            }
+
+            var actualLeaderId = owner.BotsGroup?._initialBot?.ProfileId;
+            Plugin.LogSource.LogInfo($"{owner.Profile.Nickname} | Follower reached Active | Follower={owner.ProfileId} | Leader={leaderId} | ActualLeader={actualLeaderId ?? "unknown"} | LeaderMatches={actualLeaderId == leaderId}");
+        }
     }
 
     private static BotsGroup GetGroupAndSetEnemies(BotOwner bot, BotZone zone)
