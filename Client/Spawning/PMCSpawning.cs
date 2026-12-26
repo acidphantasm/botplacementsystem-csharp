@@ -20,7 +20,7 @@ public class PmcGroupSpawner : MonoBehaviour
         
     public static readonly Dictionary<string, HashSet<string>> AllPmcGroups = new();
     private static readonly Dictionary<string, string> FollowerToLeader = new();
-    private static readonly Dictionary<string, BotBossSpawn.CG_Class332> WavePmcGroupClassData = new();
+    private static readonly Dictionary<string, BotsGroup> LeaderGroups = new();
 
     public static bool Initialized;
         
@@ -28,7 +28,7 @@ public class PmcGroupSpawner : MonoBehaviour
     {
         AllPmcGroups.Clear();
         FollowerToLeader.Clear();
-        WavePmcGroupClassData.Clear();
+        LeaderGroups.Clear();
             
         _bossSpawnerClass = bossSpawnerClass;
         _botSpawner = botSpawner;
@@ -55,12 +55,14 @@ public class PmcGroupSpawner : MonoBehaviour
                 {
                     if (Plugin.DebugLogging)
                         Plugin.LogSource.LogInfo($"Caching connected player as PMC: {player.Profile.Info.Nickname}");
+                    
                     Utility.CachedPmcs.Add(player);
                 }
                 else
                 {
                     if (Plugin.DebugLogging)
                         Plugin.LogSource.LogInfo($"Caching connected player as Scav: {player.Profile.Info.Nickname}");
+                    
                     Utility.CachedAssaultBots.Add(player);
                 }
             }
@@ -69,7 +71,7 @@ public class PmcGroupSpawner : MonoBehaviour
         Initialized = true;
     }
         
-    public static async Task StartSpawnPmcGroup(BotCreationData creationData, BossLocationSpawn wave, BotSpawnParams spawnParams, int followersCount, BotZone botZone, List<ISpawnPoint> openedPositions)
+    public static Task StartSpawnPmcGroup(BotCreationData creationData, BossLocationSpawn wave, BotSpawnParams spawnParams, int followersCount, BotZone botZone, List<ISpawnPoint> openedPositions)
     {
         BotBossSpawn.CG_Class332 cgClass = new BotBossSpawn.CG_Class332();
         cgClass.BotBossSpawn = _bossSpawnerClass;
@@ -102,20 +104,33 @@ public class PmcGroupSpawner : MonoBehaviour
             if (Plugin.DebugLogging)
                 Plugin.LogSource.LogInfo($"{creationData.Profiles[0].Nickname} | CanSpawnRole: {canSpawn}");
                 
-            if (canSpawn)
+            if (!canSpawn)
             {
-                SpawnLeader(cgClass.creationData, spawnPoint, cgClass.botZone, cgClass.followersCount, botProfileDataClass, new Action<BotOwner>(cgClass.method_0));
-                await SpawnFollowers(cgClass.creationData, cgClass.botZone, cgClass.followersCount, cgClass.spawnParams, cgClass.wave, cgClass.side, cgClass.openedPositions, true, leaderProfileId);
+                _bossSpawnerClass._spawnProcess.Remove(cgClass.spawnProcessData);
+                return Task.CompletedTask;
             }
         }
-        else
+
+        if (Plugin.DebugLogging)
+            Plugin.LogSource.LogInfo($"{creationData.Profiles[0].Nickname} | Starting leader activation | Leader={leaderProfileId} | Followers={followersCount}");
+
+        SpawnLeader(cgClass.creationData, spawnPoint, cgClass.botZone, cgClass.followersCount, botProfileDataClass, owner =>
         {
-            if (followersCount != 0)
+            cgClass.method_0(owner);
+            if (Plugin.DebugLogging)
+                Plugin.LogSource.LogInfo($"{owner.Profile.Nickname} | Leader activation callback | Leader={leaderProfileId} | State={owner.BotState}");
+            
+            if (cgClass.followersCount > 0)
             {
-                WavePmcGroupClassData[leaderProfileId] = cgClass;
+                LeaderGroups[leaderProfileId] = owner.BotsGroup;
+                if (Plugin.DebugLogging)
+                    Plugin.LogSource.LogInfo($"{owner.Profile.Nickname} | Starting follower spawns | Leader={leaderProfileId} | Followers={cgClass.followersCount}");
+
+                SpawnFollowers(cgClass.creationData, cgClass.botZone, cgClass.followersCount, cgClass.spawnParams, cgClass.wave, cgClass.side, cgClass.openedPositions, true, leaderProfileId).HandleExceptions();
             }
-            SpawnLeader(cgClass.creationData, spawnPoint, cgClass.botZone, cgClass.followersCount, botProfileDataClass, new Action<BotOwner>(cgClass.method_0));
-        }
+        });
+
+        return Task.CompletedTask;
     }
 
     private static void SpawnLeader(BotCreationData creationData, ISpawnPoint point, BotZone ss, int followers, GetProfileDataParams data, Action<BotOwner> callback)
@@ -194,6 +209,8 @@ public class PmcGroupSpawner : MonoBehaviour
         {
             followerSet.Add(profile.ProfileId);
             FollowerToLeader[profile.ProfileId] = leaderProfileId;
+            if (Plugin.DebugLogging)
+                Plugin.LogSource.LogInfo($"{profile.Nickname} | Registered follower | Follower={profile.ProfileId} | Leader={leaderProfileId}");
         }
     }
 
@@ -373,11 +390,6 @@ public class PmcGroupSpawner : MonoBehaviour
         }
             
         _botSpawner._botCreator.ActivateBot(@class.data, zone, @class.shallBeGroup, new Func<BotOwner, BotZone, BotsGroup>(GetGroupAndSetEnemies), new Action<BotOwner>(@class.method_0), cancellationToken);
-
-        var spawnedBotProfileId = data.Profiles[0].ProfileId;
-        if (!WavePmcGroupClassData.TryGetValue(spawnedBotProfileId, out var originalClassData)) return;
-
-        SpawnFollowers(@originalClassData.creationData, @originalClassData.botZone, @originalClassData.followersCount, @originalClassData.spawnParams, @originalClassData.wave, @originalClassData.side, @originalClassData.openedPositions, true, spawnedBotProfileId).HandleExceptions();
     }
 
     private static BotsGroup GetGroupAndSetEnemies(BotOwner bot, BotZone zone)
@@ -418,31 +430,18 @@ public class PmcGroupSpawner : MonoBehaviour
             return botsGroup;
         }
 
-        if (FollowerToLeader.TryGetValue(botProfileId, out var leaderId))
+        if (FollowerToLeader.TryGetValue(botProfileId, out var leaderId) && LeaderGroups.TryGetValue(leaderId, out var leaderGroup))
         {
-            for (var attempt = 0; attempt < 10; attempt++)
-            {
-                foreach (var (botZone, botGroup) in _botSpawner.Groups)
-                {
-                    foreach (var group in botGroup._bossGroup)
-                    {
-                        if (group._initialBot.ProfileId == leaderId)
-                        {
-                            if (Plugin.DebugLogging)
-                                Plugin.LogSource.LogInfo($"{bot.Profile.Nickname} found Leader={leaderId} - Attempts: {attempt}");
-                                
-                            _botSpawner.SetBotAsEnemy(bot);
-                            return group;
-                        }
-                    }
-                }
-                Thread.Sleep(50);
-            }
-                
+            _botSpawner.SetBotAsEnemy(bot);
             if (Plugin.DebugLogging)
-                Plugin.LogSource.LogInfo($"[ABPS] GetGroupAndSetEnemies: {bot.Profile.Nickname} could not find leader group after retries, leaderId={leaderId}");
+                Plugin.LogSource.LogInfo($"{bot.Profile.Nickname} | Assigned leader group | Follower={botProfileId} | Leader={leaderId}");
+
+            return leaderGroup;
         }
 
-        return null;
+        if (Plugin.DebugLogging)
+            Plugin.LogSource.LogWarning($"{bot.Profile.Nickname} | Falling back to EFT group assignment | Profile={botProfileId} | Leader={leaderId ?? "unregistered"}");
+
+        return _botSpawner.GetGroupAndSetEnemies(bot, zone);
     }
 }

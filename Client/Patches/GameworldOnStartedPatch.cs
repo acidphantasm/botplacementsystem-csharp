@@ -21,7 +21,7 @@ internal class GameworldOnStartedPatch : ModulePatch
             return;
         }
 
-        __instance.GetOrAddComponent<BotZoneVisualizer>();
+        //__instance.GetOrAddComponent<BotZoneVisualizer>();
         __instance.GetOrAddComponent<SpawnPointGetter>();
     }
 }
