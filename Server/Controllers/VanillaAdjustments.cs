@@ -141,9 +141,9 @@ public class VanillaAdjustments(
 
     public void FixPmcHostility(LocationBase locationBase)
     {
-        var hostility = locationBase.BotLocationModifier?.AdditionalHostilitySettings.ToList();
-        if (hostility is not null || hostility.Any())
+        if (locationBase.BotLocationModifier?.AdditionalHostilitySettings is { } settings)
         {
+            var hostility = settings.ToList();
             for (var bot = 0; bot < hostility.Count; bot++)
             {
                 if (hostility[bot].BotRole == "pmcUSEC" || hostility[bot].BotRole == "pmcBEAR")
@@ -168,6 +168,7 @@ public class VanillaAdjustments(
                     hostility[bot] = newHostilitySettings;
                 }
             }
+            locationBase.BotLocationModifier.AdditionalHostilitySettings = hostility;
         }
 
         var databaseBots = botTable.Types;
