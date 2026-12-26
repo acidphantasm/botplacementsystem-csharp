@@ -13,26 +13,28 @@ namespace BotPlacementSystemClient.Utils;
 internal class Utility
 {
     public static bool Initialized;
+    private static Task<bool> _humanPlayerWait;
+    private static BotSpawner _waitingSpawner;
         
     // Spawn Points
-    private static List<ISpawnPoint> _allSpawnPoints = new();
-    public static List<ISpawnPoint> PlayerSpawnPoints = new();
-    public static List<ISpawnPoint> BackupPlayerSpawnPoints = new();
-    public static List<ISpawnPoint> CombinedSpawnPoints = new();
-    private static Dictionary<string, List<ISpawnPoint>> _cachedZoneSpawnPoints = new();
+    private static List<ISpawnPoint> _allSpawnPoints = [];
+    public static List<ISpawnPoint> PlayerSpawnPoints = [];
+    public static List<ISpawnPoint> BackupPlayerSpawnPoints = [];
+    public static List<ISpawnPoint> CombinedSpawnPoints = [];
+    private static readonly Dictionary<string, List<ISpawnPoint>> CachedZoneSpawnPoints = new();
         
     // Zones
-    public static List<BotZone> CurrentMapZones = new();
-    public static List<BotZone> CachedNonSnipeZones = new();
+    public static List<BotZone> CurrentMapZones = [];
+    public static List<BotZone> CachedNonSnipeZones = [];
         
     // Bot Trackers
-    public static readonly HashSet<Vector3> ReservedSpawnPositions = new();
-    public static readonly object SpawnPointLock = new object();
-    public static List<Player> CachedPmcs = new();
-    public static List<Player> CachedAssaultBots = new();
-    public static List<Player> CachedBosses = new();
-    public static List<Player> CachedConnectedPlayers = new();
-    public static double BotsSpawnedPerPlayer = 0.0d;
+    public static readonly HashSet<Vector3> ReservedSpawnPositions = [];
+    public static readonly object SpawnPointLock = new();
+    public static readonly List<Player> CachedPmcs = [];
+    public static readonly List<Player> CachedAssaultBots = [];
+    public static readonly List<Player> CachedBosses = [];
+    public static readonly List<Player> CachedConnectedPlayers = [];
+    public static double BotsSpawnedPerPlayer;
 
     public static readonly Dictionary<string, string[]> MapHotSpots = new()
     {
@@ -73,26 +75,32 @@ internal class Utility
         CachedBosses.Clear();
         CachedConnectedPlayers.Clear();
             
-        _cachedZoneSpawnPoints.Clear();
+        CachedZoneSpawnPoints.Clear();
             
         BotsSpawnedPerPlayer = 0.0;
             
         // Recache spawn points now
-        _allSpawnPoints = SpawnPointsCollection.CreateFromScene().ToList();
+        _allSpawnPoints = [.. SpawnPointsCollection.CreateFromScene()];
     
-        PlayerSpawnPoints = _allSpawnPoints
-            .Where(x => x.Categories.ContainPlayerCategory() && x.Infiltration != null)
-            .ToList();
+        PlayerSpawnPoints =
+        [
+            .. _allSpawnPoints
+                .Where(x => x.Categories.ContainPlayerCategory() && x.Infiltration != null)
+        ];
         
-        BackupPlayerSpawnPoints = _allSpawnPoints
-            .Where(x => x.Categories.ContainBotCategory() 
-                        && !x.Categories.ContainBossCategory() 
-                        && !x.IsSnipeZone)
-            .ToList();
+        BackupPlayerSpawnPoints =
+        [
+            .. _allSpawnPoints
+                .Where(x => x.Categories.ContainBotCategory()
+                            && !x.Categories.ContainBossCategory()
+                            && !x.IsSnipeZone)
+        ];
         
-        CombinedSpawnPoints = PlayerSpawnPoints
-            .Concat(BackupPlayerSpawnPoints)
-            .ToList();
+        CombinedSpawnPoints =
+        [
+            .. PlayerSpawnPoints,
+            .. BackupPlayerSpawnPoints
+        ];
             
         foreach (var botZone in allBotZones)
         {
@@ -103,10 +111,10 @@ internal class Utility
                 {
                     continue;
                 }
-                if (!_cachedZoneSpawnPoints.TryGetValue(zoneName, out var list))
+                if (!CachedZoneSpawnPoints.TryGetValue(zoneName, out var list))
                 {
-                    list = new List<ISpawnPoint>();
-                    _cachedZoneSpawnPoints[zoneName] = list;
+                    list = [];
+                    CachedZoneSpawnPoints[zoneName] = list;
                 }
 
                 list.Add(spawnPoint);
@@ -118,7 +126,7 @@ internal class Utility
         
     public static List<ISpawnPoint> GetZoneSpawnPoints(BotZone botZone)
     {
-        return _cachedZoneSpawnPoints.TryGetValue(botZone.NameZone, out var points) ? points : new List<ISpawnPoint>();
+        return CachedZoneSpawnPoints.TryGetValue(botZone.NameZone, out var points) ? points : [];
     }
         
     public static BotZone GetNewValidBotZone()
@@ -137,25 +145,73 @@ internal class Utility
         return player.Profile.Info.MemberCategory == EMemberCategory.UnitTest;
     }
         
-    public static async Task<bool> WaitForHumanPlayer()
+    public static bool RefreshConnectedPlayers()
     {
         var gameWorld = Singleton<GameWorld>.Instance;
-        var timeout = DateTime.UtcNow.AddSeconds(Plugin.ConnectedPlayerTimeout);
-
-        while (!gameWorld.RegisteredPlayers.Any(p => p is Player player && !player.IsAI && !IsPlayerHeadless(player) && player.Profile.Info.Settings.Role != WildSpawnType.marksman))
+        CachedConnectedPlayers.Clear();
+        if (gameWorld == null)
         {
-            if (DateTime.UtcNow > timeout)
-            {
-                Plugin.LogSource.LogError("Timed out waiting for a human player in RegisteredPlayers. Bot's are going to be spawning weird. Fix your shit.");
-                return false;
-            }
-
-            if (Plugin.DebugLogging)
-                Plugin.LogSource.LogInfo("Waiting for human players to appear in RegisteredPlayers...");
-
-            await Task.Delay(Plugin.ConnectedPlayerCheckTimer);
+            return false;
         }
 
-        return true;
+        foreach (var player in gameWorld.AllAlivePlayersList)
+        {
+            if (player == null || player.IsAI || player.Profile?.Info?.Settings == null || IsPlayerHeadless(player) || player.Profile.Info.Settings.Role == WildSpawnType.marksman)
+            {
+                continue;
+            }
+            if (player.HealthController?.IsAlive == true)
+            {
+                CachedConnectedPlayers.Add(player);
+            }
+        }
+
+        return CachedConnectedPlayers.Count > 0;
+    }
+
+    public static async Task RunWhenHumanReady(BotSpawner spawner, BotCreationData data, Action spawn)
+    {
+        var token = spawner._cancellationTokenSource.Token;
+        if (_waitingSpawner != spawner || _humanPlayerWait == null || _humanPlayerWait.IsCompleted)
+        {
+            _waitingSpawner = spawner;
+            _humanPlayerWait = WaitForHumanPlayer(spawner);
+        }
+
+        if (await _humanPlayerWait && _waitingSpawner == spawner && !token.IsCancellationRequested && !spawner._gameEnd && !data.SpawnStopped)
+            spawn();
+    }
+
+    public static void StopWaitingForHumanPlayer()
+    {
+        _waitingSpawner = null;
+        _humanPlayerWait = null;
+    }
+
+    private static async Task<bool> WaitForHumanPlayer(BotSpawner spawner)
+    {
+        var token = spawner._cancellationTokenSource.Token;
+        var warningTime = DateTime.UtcNow.AddSeconds(Plugin.ConnectedPlayerTimeout);
+        var warned = false;
+        while (!spawner._gameEnd && !token.IsCancellationRequested && _waitingSpawner == spawner)
+        {
+            if (RefreshConnectedPlayers())
+            {
+                if (Plugin.DebugLogging)
+                    Plugin.LogSource.LogInfo("Human player ready, resuming pending spawns");
+
+                return true;
+            }
+
+            if (!warned && DateTime.UtcNow >= warningTime)
+            {
+                Plugin.LogSource.LogWarning("Still waiting for a human player. PMC and scav placements will resume when one is ready.");
+                warned = true;
+            }
+
+            await Task.Delay(Plugin.ConnectedPlayerCheckTimer, token);
+        }
+
+        return false;
     }
 }

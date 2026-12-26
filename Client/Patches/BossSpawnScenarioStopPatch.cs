@@ -18,6 +18,7 @@ internal class BossSpawnScenarioStopPatch : ModulePatch
     {
         PmcGroupSpawner.Initialized = false;
         Utility.Initialized = false;
+        Utility.StopWaitingForHumanPlayer();
         BossSpawnTracking.EndRaidMergeData();
     }
 }

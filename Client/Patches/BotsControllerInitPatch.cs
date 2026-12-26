@@ -36,7 +36,7 @@ internal class BotsControllerInitPatch : ModulePatch
             if (Plugin.DebugLogging)
                 Plugin.LogSource.LogInfo($"Resetting PmcGroupSpawner");
                 
-            _ = PmcGroupSpawner.InitializePmcSpawner(__instance.BotSpawner.BossSpawner, __instance.BotSpawner, __instance.BotSpawner._botCreator);
+            PmcGroupSpawner.InitializePmcSpawner(__instance.BotSpawner.BossSpawner, __instance.BotSpawner, __instance.BotSpawner._botCreator);
         }
     }
 }

@@ -19,11 +19,20 @@ internal class TryToSpawnInZonePatch : ModulePatch
     }
 
     [PatchPrefix]
-    private static void PatchPrefix(BotSpawner __instance, BotZone botZone, BotCreationData data, bool withCheckMinMax, bool newWave, ref List<ISpawnPoint> pointsToSpawn, bool forcedSpawn = false)
+    private static bool PatchPrefix(BotSpawner __instance, BotZone botZone, BotCreationData data, bool withCheckMinMax, bool newWave, ref List<ISpawnPoint> pointsToSpawn, bool forcedSpawn = false)
     {
         try
         {
-            if (!data.IsValidSpawnType(WildSpawnType.assault) || pointsToSpawn != null) return;
+            if (!data.IsValidSpawnType(WildSpawnType.assault) || pointsToSpawn != null)
+            {
+                return true;
+            }
+
+            if (!Utility.RefreshConnectedPlayers())
+            {
+                Utility.RunWhenHumanReady(__instance, data, () => __instance.TryToSpawnInZoneAndDelay(botZone, data, withCheckMinMax, newWave, null, forcedSpawn)).HandleExceptions();
+                return false;
+            }
 
             var botType = data.Profiles[0].Info.Settings.Role;
             var mapName = Utility.CurrentLocation;
@@ -39,8 +48,8 @@ internal class TryToSpawnInZonePatch : ModulePatch
             List<Player> scavList;
             lock (Utility.SpawnPointLock)
             {
-                pmcList = Utility.CachedPmcs.ToList();
-                scavList = Utility.CachedAssaultBots.ToList();
+                pmcList = Utility.CachedPmcs.Concat(Utility.CachedConnectedPlayers.Where(p => p.Profile.Side is EPlayerSide.Bear or EPlayerSide.Usec)).ToList();
+                scavList = Utility.CachedAssaultBots.Concat(Utility.CachedConnectedPlayers.Where(p => p.Profile.Side == EPlayerSide.Savage)).ToList();
             }
 
             pointsToSpawn = GetValidSpawnPoints(botZone, mapName, pmcList, pmcDistance, scavList, scavDistance,
@@ -61,7 +70,7 @@ internal class TryToSpawnInZonePatch : ModulePatch
 
                 if (pointsToSpawn.Count != 0)
                 {
-                    return;
+                    return true;
                 }
 
                 var validZones = Utility.CachedNonSnipeZones;
@@ -78,7 +87,7 @@ internal class TryToSpawnInZonePatch : ModulePatch
 
                 if (pointsToSpawn.Count != 0)
                 {
-                    return;
+                    return true;
                 }
 
                 Plugin.LogSource.LogInfo($"{data.Profiles[0].Nickname} - {botZone.NameZone} - Returning null points, no valid points in distance");
@@ -89,6 +98,7 @@ internal class TryToSpawnInZonePatch : ModulePatch
         {
             Plugin.LogSource.LogError($"TryToSpawnInZonePatch EXCEPTION: {ex.GetType().Name}: {ex.Message}\n{ex.StackTrace}");
         }
+        return true;
     }
 
     private static List<ISpawnPoint> GetValidSpawnPoints(BotZone botZone, string location, IReadOnlyCollection<Player> pmcList, float pmcDistance, IReadOnlyCollection<Player> scavList, float scavDistance, WildSpawnType botType)

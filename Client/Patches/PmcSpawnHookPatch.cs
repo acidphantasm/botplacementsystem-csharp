@@ -29,6 +29,13 @@ internal class PmcSpawnHookPatch : ModulePatch
                 return true;
             }
                 
+            if (!Utility.RefreshConnectedPlayers())
+            {
+                Utility.RunWhenHumanReady(__instance._spawner, creationData, () => __instance.Spawn(wave, spawnParams, creationData).HandleExceptions()).HandleExceptions();
+                __result = true;
+                return false;
+            }
+
             var location = Utility.CurrentLocation;
             var leaderName = creationData.Profiles[0].Nickname;
                 
@@ -44,8 +51,8 @@ internal class PmcSpawnHookPatch : ModulePatch
             List<ISpawnPoint> validSpawnLocations;
             lock (Utility.SpawnPointLock)
             {
-                var pmcList = Utility.CachedPmcs.ToList();
-                var scavList = Utility.CachedAssaultBots.Concat(Utility.CachedBosses).ToList();
+                var pmcList = Utility.CachedPmcs.Concat(Utility.CachedConnectedPlayers.Where(p => p.Profile.Side is EPlayerSide.Bear or EPlayerSide.Usec)).ToList();
+                var scavList = Utility.CachedAssaultBots.Concat(Utility.CachedBosses).Concat(Utility.CachedConnectedPlayers.Where(p => p.Profile.Side == EPlayerSide.Savage)).ToList();
 
                 validSpawnLocations = GetValidSpawnPoints(pmcList, scavList, distance, scavDistance, escortPointCount, leaderName);
 
@@ -152,7 +159,7 @@ internal class PmcSpawnHookPatch : ModulePatch
 
             switch (foundInitialPoint)
             {
-                case true when Vector3.Distance(checkPoint.Position, validSpawnPoints[0].Position) <= 20f:
+                case true when Vector3.Distance(checkPoint.Position, validSpawnPoints[0].Position) <= 20f && IsValid(checkPoint, pmcPlayers, distance) && IsValid(checkPoint, scavPlayers, scavDistance):
                     validSpawnPoints.Add(checkPoint);
                     break;
                 case false when IsValid(checkPoint, pmcPlayers, distance):

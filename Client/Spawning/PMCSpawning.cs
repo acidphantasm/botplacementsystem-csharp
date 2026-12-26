@@ -24,7 +24,7 @@ public class PmcGroupSpawner : MonoBehaviour
 
     public static bool Initialized;
         
-    public static async Task InitializePmcSpawner(BotBossSpawn bossSpawnerClass, BotSpawner botSpawner, IBotCreator botCreator)
+    public static void InitializePmcSpawner(BotBossSpawn bossSpawnerClass, BotSpawner botSpawner, IBotCreator botCreator)
     {
         AllPmcGroups.Clear();
         FollowerToLeader.Clear();
@@ -33,40 +33,6 @@ public class PmcGroupSpawner : MonoBehaviour
         _bossSpawnerClass = bossSpawnerClass;
         _botSpawner = botSpawner;
         _iBotCreator = botCreator;
-            
-        var gameWorld = Singleton<GameWorld>.Instance;
-            
-        if (!await Utility.WaitForHumanPlayer())
-        {
-            Initialized = true;
-            return;
-        }
-            
-        foreach (var iPlayer in gameWorld.RegisteredPlayers)
-        {
-            var player = iPlayer as Player;
-            if (player != null && !player.IsAI && !Utility.IsPlayerHeadless(player) && player.Profile.Info.Settings.Role != WildSpawnType.marksman)
-            {
-                if (Plugin.DebugLogging)
-                    Plugin.LogSource.LogInfo($"Caching connected player as human: {player.Profile.Info.Nickname}");
-                    
-                Utility.CachedConnectedPlayers.Add(player);
-                if (player.Profile.Side is EPlayerSide.Bear or EPlayerSide.Usec)
-                {
-                    if (Plugin.DebugLogging)
-                        Plugin.LogSource.LogInfo($"Caching connected player as PMC: {player.Profile.Info.Nickname}");
-                    
-                    Utility.CachedPmcs.Add(player);
-                }
-                else
-                {
-                    if (Plugin.DebugLogging)
-                        Plugin.LogSource.LogInfo($"Caching connected player as Scav: {player.Profile.Info.Nickname}");
-                    
-                    Utility.CachedAssaultBots.Add(player);
-                }
-            }
-        }
             
         Initialized = true;
     }

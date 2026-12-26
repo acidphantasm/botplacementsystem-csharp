@@ -93,6 +93,11 @@ internal class NonWavesSpawnSystemPatch : ModulePatch
             return false;
         }
 
+        if (!Utility.RefreshConnectedPlayers())
+        {
+            return false;
+        }
+
         var mapName = Utility.CurrentLocation;
         if (Utility.CurrentMapZones.Count == 0)
         {

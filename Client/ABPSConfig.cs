@@ -578,7 +578,7 @@ internal static class AbpsConfig
             DebugConfig,
             "Connected Player Timeout",
             3.0,
-            new ConfigDescription("Timeout for waiting on connected players for ABPS to use their position data.\nIf this value times out, then bots won't get the players added to their enemy list nor will they spawn correctly distanced.",
+            new ConfigDescription("Seconds before ABPS logs a warning while waiting for a human player. Pending placements keep waiting.",
                 new AcceptableValueRange<double>(0.5, 10.0),
                 new ConfigurationManagerAttributes { IsAdvanced = true, Order = _loadOrder-- }));
         Plugin.ConnectedPlayerTimeout = _connectedPlayerTimeout.Value;
@@ -588,7 +588,7 @@ internal static class AbpsConfig
             DebugConfig,
             "Connected Player Check Timer",
             250,
-            new ConfigDescription("How often it checks for connected players on raid load in milliseconds. This will only count up to the timeout value.\nMake this higher if players aren't loading before spawns start.\nYou will only know this if you enable debug logging and read the logs.",
+            new ConfigDescription("Milliseconds between checks while a placement is waiting for a human player.",
                 new AcceptableValueRange<int>(100, 3000),
                 new ConfigurationManagerAttributes { IsAdvanced = true, Order = _loadOrder-- }));
         Plugin.ConnectedPlayerCheckTimer = _connectedPlayerCheckTimer.Value;
