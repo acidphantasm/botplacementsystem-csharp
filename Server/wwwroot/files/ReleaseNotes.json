@@ -1,8 +1,21 @@
 ﻿[
   {
+    "Version": "2.1.1",
+    "ReleaseDate": "December 26, 2026",
+    "IsLatest": true,
+    "NewFeatures": [],
+    "Changes": [
+      "Improved follower - leader assignments and checks",
+      "Improved hostility handling for Pmcs, I still can't replicate issues with this anyway",
+      "Improved waiting for players with Fika probably - I can't test this cause I never ran into it"
+    ],
+    "BugFixes": [],
+    "KnownIssues": []
+  },
+  {
     "Version": "2.1.0",
     "ReleaseDate": "August 10, 2026",
-    "IsLatest": true,
+    "IsLatest": false,
     "NewFeatures": [
       "4.1 Update"
     ],
