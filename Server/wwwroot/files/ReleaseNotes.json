@@ -3,9 +3,12 @@
     "Version": "2.1.1",
     "ReleaseDate": "December 26, 2026",
     "IsLatest": true,
-    "NewFeatures": [],
+    "NewFeatures": [
+      "Added new max wave limit to all waves - this is to stop people from generating infinite waves with a mod that gives infinite raid time"
+    ],
     "Changes": [
       "Improved follower - leader assignments and checks",
+      "Improved scav raid spawn behaviour",
       "Improved hostility handling for Pmcs, I still can't replicate issues with this anyway",
       "Improved waiting for players with Fika probably - I can't test this cause I never ran into it"
     ],

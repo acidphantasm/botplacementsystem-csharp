@@ -2,7 +2,6 @@
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.Helpers;
 using SPTarkov.Server.Core.Models.Eft.Common;
-using SPTarkov.Server.Core.Models.Utils;
 using SPTarkov.Server.Core.Utils;
 using SPTarkov.Server.Core.Utils.Cloners;
 
@@ -17,6 +16,8 @@ public class PmcSpawns(
     WeightedRandomHelper weightedRandomHelper,
     RandomUtil randomUtil)
 {
+    internal const double OpeningSpawnTime = 1.5d;
+
     public List<BossLocationSpawn> GetCustomMapData(string location, double escapeTimeLimit)
     {
         return GetConfigValueForLocation(location, escapeTimeLimit);
@@ -164,7 +165,7 @@ public class PmcSpawns(
             bossDefaultData[0].BossEscortDifficulty = weightedRandomHelper.GetWeightedValue(difficultyWeights);
             bossDefaultData[0].BossZone = "";
             bossDefaultData[0].IgnoreMaxBots = ignoreMaxBotCaps;
-            bossDefaultData[0].Time = 1;
+            bossDefaultData[0].Time = OpeningSpawnTime;
             currentPmcCount += groupSize + 1;
             startingPmcWaveInfo.Add(bossDefaultData[0]);
         }
@@ -183,67 +184,5 @@ public class PmcSpawns(
                 logger.Error($"[ABPS] PMC not found in config {boss}");
                 return null;
         }
-    }
-    
-    public List<BossLocationSpawn> GenerateScavRaidRemainingPmcs(string location, double remainingRaidTime)
-    {
-        location = location.ToLowerInvariant();
-        
-        var startingPmcWaveInfo = new List<BossLocationSpawn>();
-        var ignoreMaxBotCaps = ModConfig.Config.PmcConfig.StartingPMCs.IgnoreMaxBotCaps;
-        var mapMinMax = ModConfig.Config.PmcConfig.StartingPMCs.MapLimits[location];
-        var minPmcCount = mapMinMax.Min;
-        var maxPmcCount = mapMinMax.Max;
-        var generatedPmcCount = randomUtil.GetInt(minPmcCount, maxPmcCount);
-        var groupChance = ModConfig.Config.PmcConfig.StartingPMCs.GroupChance;
-        var groupLimit = ModConfig.Config.PmcConfig.StartingPMCs.MaxGroupCount;
-        var groupMaxSize = ModConfig.Config.PmcConfig.StartingPMCs.MaxGroupSize;
-        var difficultyWeights = ModConfig.Config.PmcDifficulty;
-
-        var currentPmcCount = 0;
-        var groupCount = 0;
-        var spawnTime = 1d;
-
-        
-        generatedPmcCount = remainingRaidTime switch
-        {
-            >= 3000 => randomUtil.GetInt(7, 10),
-            >= 2400 => randomUtil.GetInt(6, 9),
-            >= 1800 => randomUtil.GetInt(5, 8),
-            >= 1200 => randomUtil.GetInt(4, 6),
-            >= 600  => randomUtil.GetInt(2, 4),
-            _       => randomUtil.GetInt(1, 2)
-        };
-        
-        if ((location.Contains("factory") || location.Contains("labyrinth") || location.Contains("laboratory")) && generatedPmcCount >= 8) generatedPmcCount -= 2;
-
-        while (currentPmcCount < generatedPmcCount)
-        {
-            var canBeAGroup = groupCount < groupLimit;
-            var groupSize = 0;
-            var remainingSpots = generatedPmcCount - currentPmcCount;
-            var isAGroup = remainingSpots > 1 && randomUtil.GetChance100(groupChance);
-            if (isAGroup && canBeAGroup) 
-            {
-                groupSize = Math.Min(remainingSpots - 1, randomUtil.GetInt(1, groupMaxSize));
-                groupCount++;
-            }
-
-            var pmcType = randomUtil.GetChance100(ModConfig.Config.PmcType.UsecChance) ? "pmcUSEC" : "pmcBEAR";
-            var bossDefaultData = cloner.Clone(GetDefaultValuesForBoss(pmcType));
-
-            if (bossDefaultData is null) continue;
-            
-            bossDefaultData[0].BossEscortAmount = groupSize.ToString();
-            bossDefaultData[0].Time = spawnTime;
-            bossDefaultData[0].BossDifficulty = weightedRandomHelper.GetWeightedValue(difficultyWeights);
-            bossDefaultData[0].BossEscortDifficulty = weightedRandomHelper.GetWeightedValue(difficultyWeights);
-            bossDefaultData[0].BossZone = "";
-            bossDefaultData[0].IgnoreMaxBots = ignoreMaxBotCaps;
-            currentPmcCount += groupSize + 1;
-            startingPmcWaveInfo.Add(bossDefaultData[0]);
-        }
-        
-        return startingPmcWaveInfo;
     }
 }
