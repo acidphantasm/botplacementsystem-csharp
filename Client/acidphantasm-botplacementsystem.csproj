@@ -14,6 +14,7 @@
 
     <!-- Build Settings -->
     <Deterministic>true</Deterministic>
+    <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
   </PropertyGroup>
 
@@ -24,6 +25,10 @@
     <TarkovManagedDir>$(TarkovDir)EscapeFromTarkov_Data\Managed\</TarkovManagedDir>
     <TarkovBepInExCoreDir>$(TarkovDir)BepInEx\core\</TarkovBepInExCoreDir>
   </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Server\acidphantasm-botplacementsystem.csproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" Private="false" />
+  </ItemGroup>
 
   <!-- References -->
   <ItemGroup>
@@ -100,9 +105,9 @@
     <ItemGroup>
       <OutputDLL Include="$(TargetPath)" />
       <License Include="$(ProjectDir)LICENSE" Condition="Exists('$(ProjectDir)LICENSE')" />
-        <ServerComponents Include="$(ProjectDir)../Server/bin/Release/$(ProjectName)/*.*" />
-        <Defaults Include="$(ProjectDir)../Server/bin/Release/$(ProjectName)/Defaults/*.*" />
-        <WebAssets Include="$(ProjectDir)../Server/bin/Release/$(ProjectName)/wwwroot/**/*.*" />
+        <ServerComponents Include="$(ProjectDir)../Server/bin/$(Configuration)/$(ProjectName)/*.*" />
+        <Defaults Include="$(ProjectDir)../Server/bin/$(Configuration)/$(ProjectName)/Defaults/*.*" />
+        <WebAssets Include="$(ProjectDir)../Server/bin/$(Configuration)/$(ProjectName)/wwwroot/**/*.*" />
     </ItemGroup>
 
     <!-- Copy to Tarkov plugin directory -->
