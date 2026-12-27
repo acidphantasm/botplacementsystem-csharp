@@ -31,7 +31,7 @@ internal class IsPlayerEnemyPatch : ModulePatch
                 }
             }
             
-            if (__instance._initialBot.BotsGroup.Contains(player.AIData.BotOwner))
+            if (thisBotId == leaderId || __instance.Contains(player.AIData.BotOwner))
             {
                 __result = false;
                 return false;
