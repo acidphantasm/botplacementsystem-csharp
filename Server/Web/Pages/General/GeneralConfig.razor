@@ -1,5 +1,6 @@
 ﻿@page "/botplacementsystem/generalconfig"
 @layout MainLayout
+@attribute [Authorize(Policy = "Administrator")]
 @using BotPlacementSystemServer.Models
 
 <MudMainContent>

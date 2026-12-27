@@ -1,5 +1,6 @@
 ﻿@page "/botplacementsystem/pmcconfig"
 @layout MainLayout
+@attribute [Authorize(Policy = "Administrator")]
 
 <style>
     .mud-divider {

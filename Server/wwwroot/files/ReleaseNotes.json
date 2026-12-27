@@ -9,8 +9,9 @@
     "Changes": [
       "Improved follower - leader assignments and checks",
       "Improved scav raid spawn behaviour",
-      "Improved hostility handling for Pmcs, I still can't replicate issues with this anyway",
-      "Improved waiting for players with Fika probably - I can't test this cause I never ran into it"
+      "Improved hostility handling",
+      "Improved waiting for players with Fika probably - I can't test this cause I never ran into it",
+      "Removed legacy auth code stuff in favour of using the SPT authorize view policies"
     ],
     "BugFixes": [],
     "KnownIssues": []
