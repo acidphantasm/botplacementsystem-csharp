@@ -16,7 +16,8 @@ internal class IsPlayerEnemyPatch : ModulePatch
     [PatchPrefix]
     private static bool PatchPrefix(BotsGroup __instance, IPlayer player, ref bool __result)
     {
-        if (player.IsAI && player.Profile.Info.Settings.Role is WildSpawnType.pmcBEAR or WildSpawnType.pmcUSEC)
+        if (__instance.InitialBotType is WildSpawnType.pmcBEAR or WildSpawnType.pmcUSEC ||
+            player.IsAI && player.Profile.Info.Settings.Role is WildSpawnType.pmcBEAR or WildSpawnType.pmcUSEC)
         {
             var leaderId = __instance._initialBot.Profile.ProfileId;
             var thisBotId = player.Profile.ProfileId;
@@ -31,16 +32,23 @@ internal class IsPlayerEnemyPatch : ModulePatch
                 }
             }
             
-            if (thisBotId == leaderId || __instance.Contains(player.AIData.BotOwner))
+            if (thisBotId == leaderId || player.IsAI && __instance.Contains(player.AIData.BotOwner))
             {
                 __result = false;
                 return false;
             }
 
-            __result = true;
+            __result = !IsProtectedPmcTarget(__instance, player);
             return false;
         }
 
         return true;
+    }
+
+    internal static bool IsProtectedPmcTarget(BotsGroup group, IPlayer player)
+    {
+        return group.InitialBotType is WildSpawnType.pmcBEAR or WildSpawnType.pmcUSEC && player.IsAI &&
+               player.Profile.Info.Settings.Role is not (WildSpawnType.pmcBEAR or WildSpawnType.pmcUSEC) &&
+               group._initialBot.Settings.GetAlwaysFriendlyBotTypes().Contains(player.Profile.Info.Settings.Role);
     }
 }

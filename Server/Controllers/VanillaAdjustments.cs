@@ -153,61 +153,43 @@ public class VanillaAdjustments(
                     newHostilitySettings.BotRole = hostility[bot].BotRole;
                     hostility[bot] = newHostilitySettings;
                 }
-
-                // Fix scav hostility settings for every map
-                if (hostility[bot].BotRole == "assault" || hostility[bot].BotRole == "marksman")
-                {
-                    var newHostilitySettings = cloner.Clone(ModConfig.HostilityDefaults);
-                    newHostilitySettings.BotRole = hostility[bot].BotRole;
-                    foreach (var botType in newHostilitySettings.AlwaysEnemies)
-                    {
-                        if (botType == "pmcBEAR" || botType == "pmcUSEC") continue;
-                        
-                        newHostilitySettings.AlwaysFriends.Add(botType);
-                        newHostilitySettings.AlwaysEnemies.Remove(botType);
-                    }
-                    hostility[bot] = newHostilitySettings;
-                }
             }
             locationBase.BotLocationModifier.AdditionalHostilitySettings = hostility;
         }
 
-        var databaseBots = botTable.Types;
-        foreach (var (bot, data) in databaseBots)
+        foreach (var (bot, data) in botTable.Types)
         {
-            if (bot.Contains("assault") || bot.Contains("marksman"))
+            if (bot == "assault" || bot == "marksman")
             {
-                foreach (var (difficulty, dataSet) in databaseBots[bot].BotDifficulty)
+                foreach (var dataSet in data.BotDifficulty.Values)
                 {
-                    if (databaseBots[bot].BotDifficulty[difficulty].Mind.EnemyBotTypes is null)
+                    var enemyBotTypes = dataSet.Mind.EnemyBotTypes ??= new List<WildSpawnType>();
+                    if (!enemyBotTypes.Contains(WildSpawnType.pmcUSEC))
                     {
-                        databaseBots[bot].BotDifficulty[difficulty].Mind.EnemyBotTypes = new List<WildSpawnType>();
+                        enemyBotTypes.Add(WildSpawnType.pmcUSEC);
                     }
-                    databaseBots[bot].BotDifficulty[difficulty].Mind.EnemyBotTypes.Add(WildSpawnType.pmcUSEC);
-                    databaseBots[bot].BotDifficulty[difficulty].Mind.EnemyBotTypes.Add(WildSpawnType.pmcBEAR);
+
+                    if (!enemyBotTypes.Contains(WildSpawnType.pmcBEAR))
+                    {
+                        enemyBotTypes.Add(WildSpawnType.pmcBEAR);
+                    }
                 }
             }
         }
 
         foreach (var (bot, data) in pmcConfig.HostilitySettings)
         {
-            if (pmcConfig.HostilitySettings[bot].AdditionalEnemyTypes is not null)
+            if (!bot.Equals("pmcUSEC", StringComparison.OrdinalIgnoreCase) && !bot.Equals("pmcBEAR", StringComparison.OrdinalIgnoreCase))
             {
-                if (!pmcConfig.HostilitySettings[bot].AdditionalEnemyTypes.Contains("assault")) 
-                    pmcConfig.HostilitySettings[bot].AdditionalEnemyTypes.Add("assault");
-                
-                if (!pmcConfig.HostilitySettings[bot].AdditionalEnemyTypes.Contains("pmcBEAR")) 
-                    pmcConfig.HostilitySettings[bot].AdditionalEnemyTypes.Add("pmcBEAR");
-                
-                if (!pmcConfig.HostilitySettings[bot].AdditionalEnemyTypes.Contains("pmcUSEC")) 
-                    pmcConfig.HostilitySettings[bot].AdditionalEnemyTypes.Add("pmcUSEC");
+                continue;
             }
-            pmcConfig.HostilitySettings[bot].SavageEnemyChance = 100;
-            pmcConfig.HostilitySettings[bot].BearEnemyChance = 100;
-            pmcConfig.HostilitySettings[bot].UsecEnemyChance = 100;
-            pmcConfig.HostilitySettings[bot].SavagePlayerBehaviour = "AlwaysEnemies";
 
-            foreach (var chancedEnemy in pmcConfig.HostilitySettings[bot].ChancedEnemies)
+            data.SavageEnemyChance = 100;
+            data.BearEnemyChance = 100;
+            data.UsecEnemyChance = 100;
+            data.SavagePlayerBehaviour = "AlwaysEnemies";
+
+            foreach (var chancedEnemy in data.ChancedEnemies)
             {
                 chancedEnemy.EnemyChance = 100;
             }

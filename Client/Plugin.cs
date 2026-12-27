@@ -94,6 +94,7 @@ public class Plugin : BaseUnityPlugin
         new NonWavesSpawnSystemPatch().Enable();
         new TryToSpawnInZonePatch().Enable();
         new IsPlayerEnemyPatch().Enable();
+        new PmcAddEnemyPatch().Enable();
         new PmcGroupMemberAddedPatch().Enable();
         new BotsControllerInitPatch().Enable();
             
