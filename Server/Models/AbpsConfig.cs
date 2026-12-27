@@ -6,6 +6,13 @@ namespace BotPlacementSystemServer.Models;
 
 public record AbpsConfig
 {
+    public const int MaxTimedWavesLimit = 128;
+    private int _maxTimedWaves = 32;
+    [JsonPropertyName("maxTimedWaves")] public int MaxTimedWaves
+    {
+        get => _maxTimedWaves;
+        set => _maxTimedWaves = Math.Clamp(value, 1, MaxTimedWavesLimit);
+    }
     // export type DifficultyConfig = "easy" | "normal" | "hard" | "impossible";
     [JsonPropertyName("pmcDifficulty")] public Dictionary<string, double> PmcDifficulty { get; set; } = new()
     {

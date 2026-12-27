@@ -56,8 +56,14 @@ public class PmcSpawns(
         var endWavesAtRemainingTime = ModConfig.Config.PmcConfig.Waves.StopWavesBeforeEndOfRaidLimit;
         var spawnStaggerMin = 5;
         var spawnStaggerMax = 15;
-        var waveCount = Math.Floor((double) (((escapeTimeLimit * 60) - endWavesAtRemainingTime) - firstWaveTimer) / waveTimer);
-        var currentWaveTime = firstWaveTimer;
+        if (waveTimer <= 0)
+        {
+            logger.Warning($"[ABPS] Skipping timed PMC waves on {location}: secondsBetweenWaves must be at least 1.");
+            return pmcWaveSpawnInfo;
+        }
+
+        var waveCount = Math.Min(MapSpawns.MaxTimedWaves, Math.Floor((((escapeTimeLimit * 60) - endWavesAtRemainingTime) - firstWaveTimer) / waveTimer));
+        var currentWaveTime = (double)firstWaveTimer;
         
         for (var i = 1; i <= waveCount; i++)
         {
@@ -70,7 +76,7 @@ public class PmcSpawns(
                 var canBeAGroup = groupCount < waveGroupLimit;
                 var groupSize = 0;
                 var remainingSpots = waveMaxPmcCount - currentPmcCount;
-                var isAGroup = remainingSpots > 1 && randomUtil.GetChance100(waveGroupChance);
+                var isAGroup = waveGroupSize > 0 && remainingSpots > 1 && randomUtil.GetChance100(waveGroupChance);
                 if (isAGroup && canBeAGroup) 
                 {
                     groupSize = Math.Min(remainingSpots - 1, randomUtil.GetInt(1, waveGroupSize));
@@ -80,7 +86,10 @@ public class PmcSpawns(
                 var pmcType = randomUtil.GetChance100(ModConfig.Config.PmcType.UsecChance) ? "pmcUSEC" : "pmcBEAR";
                 var bossDefaultData = cloner.Clone(GetDefaultValuesForBoss(pmcType));
 
-                if (bossDefaultData is null) continue;
+                if (bossDefaultData is null)
+                {
+                    return pmcWaveSpawnInfo;
+                }
                 
                 var spawnTime = currentWaveTime + currentSpawnOffset;
                 bossDefaultData[0].BossEscortAmount = groupSize.ToString();
@@ -137,7 +146,7 @@ public class PmcSpawns(
             var groupSize = 0;
             var remainingSpots = generatedPmcCount - currentPmcCount;
 
-            var isAGroup = remainingSpots > 1 && randomUtil.GetChance100(groupChance);
+            var isAGroup = groupMaxSize > 0 && remainingSpots > 1 && randomUtil.GetChance100(groupChance);
             if (isAGroup && canBeAGroup) 
             {
                 groupSize = Math.Min(remainingSpots - 1, randomUtil.GetInt(1, groupMaxSize));

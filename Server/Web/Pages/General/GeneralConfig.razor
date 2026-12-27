@@ -1,0 +1,56 @@
+﻿@page "/botplacementsystem/generalconfig"
+@layout MainLayout
+@using BotPlacementSystemServer.Models
+
+<MudMainContent>
+    <MudContainer Class="mb-20">
+        <MudExpansionPanels MultiExpansion="true">
+
+            <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Text="General Settings" Expanded=true>
+                <MudGrid>
+
+                    <MudItem xs="1" />
+                    <MudItem xs="4">
+                        <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                            <MudTooltip Text="Maximum timed waves per map, counted separately for PMCs and extra raiders. The default of 32 covers a 3-hour raid at the default wave intervals. At the default 6-minute PMC interval, 128 waves cover about 13 hours." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
+                                <MudText>Maximum Timed Waves</MudText>
+                            </MudTooltip>
+                        </MudPaper>
+                    </MudItem>
+                    <MudItem xs="1">
+                        <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_maxTimedWaves</MudButton>
+                    </MudItem>
+                    <MudItem xs="5">
+                        <MudSlider @bind-Value="_maxTimedWaves" ValueLabel="true" Min="1" Max="@AbpsConfig.MaxTimedWavesLimit" Color="Color.Info" Size="Size.Medium" />
+                    </MudItem>
+                    <MudItem xs="1">
+                        @if (MainLayout._appUndoButtonToggle &&
+                        MainLayout.pendingChanges.Contains("_maxTimedWaves"))
+                        {
+                            <MudButton @onclick="undo_MaxTimedWaves" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                        }
+                        else if (MainLayout._appDefaultButtonToggle &&
+                        _maxTimedWaves != 32)
+                        {
+                            <MudButton @onclick="default_MaxTimedWaves" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
+                        }
+                    </MudItem>
+                </MudGrid>
+            </MudExpansionPanel>
+        </MudExpansionPanels>
+    </MudContainer>
+</MudMainContent>
+
+@code {
+    private int _maxTimedWaves
+    {
+        get => ModConfig.Config.MaxTimedWaves;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.MaxTimedWaves);
+            ModConfig.Config.MaxTimedWaves = value;
+        }
+    }
+    private void undo_MaxTimedWaves() => _maxTimedWaves = ModConfig.OriginalConfig.MaxTimedWaves;
+    private void default_MaxTimedWaves() => _maxTimedWaves = 32;
+}

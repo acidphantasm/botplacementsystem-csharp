@@ -42,42 +42,7 @@ public class ScavSpawns(
         return scavSpawnInfo;
     }
     
-    public List<Wave> GetLateStartMapData(string location, double remainingRaidTime)
-    {
-        var scavSpawnInfo = new List<Wave>();
-        
-        if (!ModConfig.Config.ScavConfig.StartingScavs.MaxBotSpawns.TryGetValue(location, out var maxStartingSpawns))
-        {
-            logger.Error($"unable to find location MaxBotSpawns: {location}");
-            return scavSpawnInfo;
-        }
-        var lateStartCap = remainingRaidTime switch
-        {
-            >= 1800 => randomUtil.GetInt(maxStartingSpawns, maxStartingSpawns),
-            >= 1200 => randomUtil.GetInt(5, 8),
-            >= 600  => randomUtil.GetInt(3, 5),
-            _       => randomUtil.GetInt(2, 3)
-        };
-        
-        if (ModConfig.Config.ScavConfig.StartingScavs.StartingMarksman)
-        {
-            var marksmanSpawn = GenerateStartingScavs(location, "marksman");
-            if (marksmanSpawn.Any())
-                scavSpawnInfo.AddRange(marksmanSpawn);
-        }
-
-        if (ModConfig.Config.ScavConfig.StartingScavs.Enable)
-        {
-            // Pass lateStartCap as the max, scavSpawnInfo.Count as current so marksman count against the cap
-            var assaultSpawn = GenerateStartingScavs(location, "assault", scavSpawnInfo.Count, lateStartCap);
-            if (assaultSpawn.Any())
-                scavSpawnInfo.AddRange(assaultSpawn);
-        }
-
-        return scavSpawnInfo;
-    }
-
-    private List<Wave> GenerateStartingScavs(string location, string? botRole = "assault", int currentCount = 0, int? capOverride = null)
+    private List<Wave> GenerateStartingScavs(string location, string? botRole = "assault", int currentCount = 0)
     {
         var scavWaveSpawnInfo = new List<Wave>();
 
@@ -94,18 +59,14 @@ public class ScavSpawns(
             return scavWaveSpawnInfo;
         }
         
-        var hardCap = capOverride ?? maxStartingSpawns;
-        var scavCap = capOverride ?? maxStartingSpawns;
-
         var availableSpawnZones = botRole == "assault"
             ? new ExhaustableArray<string>(GetNonMarksmanSpawnZones(location), randomUtil, cloner)
             : new ExhaustableArray<string>(GetMarksmanSpawnZones(location), randomUtil, cloner);
 
         var marksmanCount = 0;
 
-        while (currentCount < scavCap)
+        while (currentCount < maxStartingSpawns)
         {
-            if (currentCount >= hardCap) break;
             var scavDefaultData = cloner.Clone(ModConfig.ScavDefaults);
             var selectedSpawnZone =
                 location.Contains("factory") || (botRole == "assault" && location.Contains("sandbox")) || location.Contains("labyrinth") || !availableSpawnZones.HasValues()

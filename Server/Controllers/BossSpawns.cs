@@ -120,7 +120,7 @@ public class BossSpawns(
         var waveGroupChance = 100;
         var waveTimer = 450;
         var endWavesAtRemainingTime = 600;
-        var waveCount = Math.Floor((((escapeTimeLimit * 60) - endWavesAtRemainingTime)) / waveTimer);
+        var waveCount = Math.Min(MapSpawns.MaxTimedWaves, Math.Floor(((escapeTimeLimit * 60) - endWavesAtRemainingTime) / waveTimer));
         var currentWaveTime = waveTimer;
         var bossConfigData = ModConfig.Config.BossConfig["pmcBot"];
 
@@ -143,7 +143,10 @@ public class BossSpawns(
 
                 var bossDefaultData = cloner.Clone(GetDefaultValuesForBoss("pmcBot", ""));
 
-                if (bossDefaultData is null) continue;
+                if (bossDefaultData is null)
+                {
+                    return pmcWaveSpawnInfo;
+                }
                 
                 bossDefaultData[0].BossChance = bossConfigData.SpawnChance[location];
                 bossDefaultData[0].BossZone = bossConfigData.BossZone[location];

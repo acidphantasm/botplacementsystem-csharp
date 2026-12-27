@@ -76,11 +76,12 @@ public class VanillaAdjustments(
             (locationBase.Id.Equals("labyrinth", StringComparison.InvariantCultureIgnoreCase) && !ModConfig.Config.ScavConfig.Waves.AllowScavsOnLabyrinth)) 
             return;
 
+        var stopTime = (int)Math.Clamp(Math.Truncate(locationBase.EscapeTimeLimit.GetValueOrDefault()) * 60 - ModConfig.Config.ScavConfig.Waves.StopSpawns, 0, int.MaxValue);
         if (ModConfig.Config.ScavConfig.Waves.EnableCustomTimers && (locationBase.Id.Contains("factory") || locationBase.Id.Contains("labyrinth") || locationBase.Id.Contains("laboratory")))
         {
             // Start-Stop Time for spawns
             locationBase.BotStart = ModConfig.Config.ScavConfig.Waves.StartSpawns;
-            locationBase.BotStop = (int)locationBase.EscapeTimeLimit * 60 - ModConfig.Config.ScavConfig.Waves.StopSpawns;
+            locationBase.BotStop = stopTime;
 
             // Start-Stop wave times for active spawning
             locationBase.BotSpawnTimeOnMin = 45;
@@ -100,7 +101,7 @@ public class VanillaAdjustments(
         {
             // Start-Stop Time for spawns
             locationBase.BotStart = ModConfig.Config.ScavConfig.Waves.StartSpawns;
-            locationBase.BotStop = (int)locationBase.EscapeTimeLimit * 60 - ModConfig.Config.ScavConfig.Waves.StopSpawns;
+            locationBase.BotStop = stopTime;
 
             // Start-Stop wave times for active spawning
             locationBase.BotSpawnTimeOnMin = ModConfig.Config.ScavConfig.Waves.ActiveTimeMin;

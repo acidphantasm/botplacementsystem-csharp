@@ -22,6 +22,11 @@ public class MapSpawns(
     RaidLifecycleService raidLifecycleService)
     : IOnLoad
 {
+    public static int MaxTimedWaves
+    {
+        get => ModConfig.Config.MaxTimedWaves;
+    }
+
     private readonly List<string> _validMaps =
     [
         "bigmap",
@@ -167,8 +172,8 @@ public class MapSpawns(
         foreach (var map in _validMaps)
         {
             var actualKey = locationTable.GetMappedKey(map);
-            _locationData[actualKey].Base.BossLocationSpawn = cloner.Clone(_botMapCache[map]);
-            _locationData[actualKey].Base.Waves = cloner.Clone(_scavMapCache[map]);
+            _locationData[actualKey].Base.BossLocationSpawn = cloner.Clone(_botMapCache[map])!;
+            _locationData[actualKey].Base.Waves = cloner.Clone(_scavMapCache[map])!;
         }
     }
 
