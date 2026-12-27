@@ -6,8 +6,9 @@ using BotPlacementSystemClient.Utils;
 using EFT;
 using EFT.Game.Spawning;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using UnityEngine;
+using SPTushonka.Reflection.Il2Cpp;
 
 namespace BotPlacementSystemClient.Patches;
 
@@ -19,10 +20,15 @@ internal class TryToSpawnInZonePatch : ModulePatch
     }
 
     [PatchPrefix]
-    private static bool PatchPrefix(BotSpawner __instance, ref BotZone botZone, BotCreationData data, bool withCheckMinMax, bool newWave, ref List<ISpawnPoint> pointsToSpawn, bool forcedSpawn = false)
+    private static bool PatchPrefix(BotSpawner __instance, ref BotZone botZone, BotCreationData data, bool withCheckMinMax, bool newWave, ref Il2CppSystem.Collections.Generic.List<ISpawnPoint> pointsToSpawn, bool forcedSpawn = false)
     {
         try
         {
+            if (__instance == null || __instance == Utility.StoppedSpawner || __instance._gameEnd || __instance._cancellationTokenSource?.IsCancellationRequested == true)
+            {
+                return false;
+            }
+
             if (!data.IsValidSpawnType(WildSpawnType.assault) || pointsToSpawn != null)
             {
                 return true;
@@ -54,7 +60,7 @@ internal class TryToSpawnInZonePatch : ModulePatch
             }
 
             pointsToSpawn = GetValidSpawnPoints(botZone, mapName, pmcList, pmcDistance, scavList, scavDistance,
-                botType);
+                botType).ToIl2CppList();
 
             if (!isSmallMap)
             {
@@ -70,7 +76,7 @@ internal class TryToSpawnInZonePatch : ModulePatch
                         return true;
                     }
                     var newBotZone = Utility.GetNewValidBotZone();
-                    pointsToSpawn = GetNewSpawnPoints(mapName, newBotZone, mapHasHotzone, pmcList, pmcDistance, scavList, botType);
+                    pointsToSpawn = GetNewSpawnPoints(mapName, newBotZone, mapHasHotzone, pmcList, pmcDistance, scavList, botType).ToIl2CppList();
                     if (pointsToSpawn.Count > 0)
                     {
                         botZone = newBotZone;
@@ -89,7 +95,7 @@ internal class TryToSpawnInZonePatch : ModulePatch
                 {
                     var newBotZone = validZones[i];
                     pointsToSpawn = GetNewSpawnPoints(mapName, newBotZone, mapHasHotzone, pmcList,
-                        pmcDistance, scavList, botType);
+                        pmcDistance, scavList, botType).ToIl2CppList();
                     if (pointsToSpawn.Count > 0)
                     {
                         botZone = newBotZone;

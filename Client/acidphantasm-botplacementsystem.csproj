@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>netstandard2.1</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <OutputType>Library</OutputType>
     <RootNamespace>BotPlacementSystemClient</RootNamespace>
     <AssemblyName>acidphantasm-botplacementsystem</AssemblyName>
@@ -21,9 +21,9 @@
 
   <!-- Directories -->
   <PropertyGroup>
-    <TarkovDir Condition=" '$(TarkovDir)' == '' ">D:\SPT 4.1\</TarkovDir>
-    <TarkovPluginsSPTDir>$(TarkovDir)BepInEx\plugins\spt\</TarkovPluginsSPTDir>
-    <TarkovManagedDir>$(TarkovDir)EscapeFromTarkov_Data\Managed\</TarkovManagedDir>
+    <TarkovDir Condition=" '$(TarkovDir)' == '' ">D:\SPT 5.0\</TarkovDir>
+    <TarkovPluginsSPTDir>$(TarkovDir)BepInEx\plugins\sptushonka\</TarkovPluginsSPTDir>
+    <TarkovManagedDir>$(TarkovDir)BepInEx\interop\</TarkovManagedDir>
     <TarkovBepInExCoreDir>$(TarkovDir)BepInEx\core\</TarkovBepInExCoreDir>
   </PropertyGroup>
 
@@ -33,72 +33,14 @@
 
   <!-- References -->
   <ItemGroup>
-    <Reference Include="0Harmony">
-      <HintPath>$(TarkovBepInExCoreDir)0Harmony.dll</HintPath>
-    </Reference>
-    <Reference Include="Spt.Common">
-      <HintPath>$(TarkovPluginsSPTDir)spt-common.dll</HintPath>
-    </Reference>
-    <Reference Include="Spt.Reflection">
-      <HintPath>$(TarkovPluginsSPTDir)spt-reflection.dll</HintPath>
-    </Reference>
-    <Reference Include="Assembly-CSharp">
-      <HintPath>$(TarkovManagedDir)Assembly-CSharp.dll</HintPath>
-    </Reference>
-    <Reference Include="BepInEx">
-      <HintPath>$(TarkovBepInExCoreDir)BepInEx.dll</HintPath>
-    </Reference>
-    <Reference Include="Comfort">
-      <HintPath>$(TarkovManagedDir)Comfort.dll</HintPath>
-    </Reference>
-    <Reference Include="Comfort.Unity">
-      <HintPath>$(TarkovManagedDir)Comfort.Unity.dll</HintPath>
-    </Reference>
-    <Reference Include="Newtonsoft.Json">
-      <HintPath>$(TarkovManagedDir)Newtonsoft.Json.dll</HintPath>
-    </Reference>
-    <Reference Include="Sirenix.Serialization">
-      <HintPath>$(TarkovManagedDir)Sirenix.Serialization.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine">
-      <HintPath>$(TarkovManagedDir)UnityEngine.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.CoreModule">
-      <HintPath>$(TarkovManagedDir)UnityEngine.CoreModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.IMGUIModule">
-      <HintPath>$(TarkovManagedDir)UnityEngine.IMGUIModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.PhysicsModule">
-      <HintPath>$(TarkovManagedDir)UnityEngine.PhysicsModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.TextRenderingModule">
-      <HintPath>$(TarkovManagedDir)UnityEngine.TextRenderingModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.UI">
-      <HintPath>$(TarkovManagedDir)UnityEngine.UI.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.InputLegacyModule">
-      <HintPath>$(TarkovManagedDir)UnityEngine.InputLegacyModule.dll</HintPath>
-    </Reference>
-    <Reference Include="DOTween">
-      <HintPath>$(TarkovManagedDir)DOTween.dll</HintPath>
-    </Reference>
-    <Reference Include="DOTween.Modules">
-      <HintPath>$(TarkovManagedDir)DOTween.Modules.dll</HintPath>
-    </Reference>
-    <Reference Include="DissonanceVoip">
-      <HintPath>$(TarkovManagedDir)DissonanceVoip.dll</HintPath>
-    </Reference>
-    <Reference Include="CommonExtensions">
-      <HintPath>$(TarkovManagedDir)CommonExtensions.dll</HintPath>
-    </Reference>
-	<Reference Include="Unity.TextMeshPro">
-		<HintPath>$(TarkovManagedDir)Unity.TextMeshPro.dll</HintPath>
-	</Reference>
-	<Reference Include="Unity.Postprocessing.Runtime">
-		<HintPath>$(TarkovManagedDir)Unity.Postprocessing.Runtime.dll</HintPath>
-	</Reference>
+    <Reference Include="$(TarkovBepInExCoreDir)0Harmony.dll" Private="false" />
+    <Reference Include="$(TarkovBepInExCoreDir)BepInEx.Core.dll" Private="false" />
+    <Reference Include="$(TarkovBepInExCoreDir)BepInEx.Unity.Common.dll" Private="false" />
+    <Reference Include="$(TarkovBepInExCoreDir)BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="$(TarkovBepInExCoreDir)Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(TarkovBepInExCoreDir)Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(TarkovPluginsSPTDir)SPTushonka.*.dll" Private="false" />
+    <Reference Include="$(TarkovManagedDir)*.dll" Private="false" Exclude="$(TarkovManagedDir)__Generated.dll" />
   </ItemGroup>
 
   <!-- Post-Build Actions -->

@@ -5,9 +5,9 @@ using BotPlacementSystemClient.Utils;
 using Comfort.Common;
 using EFT;
 using HarmonyLib;
-using SPT.Reflection.Patching;
-using Systems.Effects;
+using SPTushonka.Reflection.Patching;
 using UnityEngine;
+using Il2CppSystems.Effects;
 
 namespace BotPlacementSystemClient.Patches;
 
@@ -15,6 +15,9 @@ using JsonType;
 
 internal class NonWavesSpawnSystemPatch : ModulePatch
 {
+    private static NonWavesSpawnScenario _currentScenario;
+    private static float? _nextWindowTime;
+    private static float _nextSpawnLogTime;
     private static float _nextDespawnCheckTime = 0f;
         
     protected override MethodBase GetTargetMethod()
@@ -23,93 +26,91 @@ internal class NonWavesSpawnSystemPatch : ModulePatch
     }
 
     [PatchPrefix]
-    private static bool PatchPrefix(
-        NonWavesSpawnScenario __instance,
-        ref BotsController ____botsController,
-        ref AbstractGame ____game,
-        ref LocationSettings.Location ____location,
-        ref WDictionary<BotDifficulty> ____botDifficultiesWights,
-        ref WDictionary<WildSpawnType> ____wildTypesWeights,
-        ref NonWaveGroupScenario ____groupScenario,
-        ref bool ____maxWasReached,
-        ref bool ____started,
-        ref bool ____isSpawnTime,
-        ref float ____botSpawnTime,
-        ref float ____botSpawnPeriodCheck,
-        ref float ____lastCheckTime)
+    private static bool PatchPrefix(NonWavesSpawnScenario __instance)
     {
-        ref var isActive = ref ____started;
-        ref var isAtBotCap = ref ____maxWasReached;
-        ref var isInSpawnWindow = ref ____isSpawnTime;
-        ref var nextWindowToggleTime = ref ____botSpawnTime;
-        ref var spawnAttemptInterval = ref ____botSpawnPeriodCheck;
-        ref var lastSpawnAttemptTime = ref ____lastCheckTime;
-        ref var difficultyWeights = ref ____botDifficultiesWights;
-
-        if (__instance == null || !isActive) return true;
-
-        if (____game.PastTime < (float)____location.BotStart || ____game.PastTime > (float)____location.BotStop)
-            return false;
-
-        if (nextWindowToggleTime.Equals(null) || nextWindowToggleTime <= ____game.PastTime)
+        if (__instance == null) return true;
+        if (_currentScenario != __instance || !__instance._started)
         {
-            isInSpawnWindow = !isInSpawnWindow;
-            nextWindowToggleTime = ____game.PastTime + (isInSpawnWindow
-                ? MyExtensions.Random((float)____location.BotSpawnTimeOnMin, (float)____location.BotSpawnTimeOnMax)
-                : MyExtensions.Random((float)____location.BotSpawnTimeOffMin, (float)____location.BotSpawnTimeOffMax));
+            _currentScenario = __instance;
+            _nextWindowTime = null;
         }
 
-        if (!isInSpawnWindow)
+        if (Plugin.DebugLogging && Time.realtimeSinceStartup >= _nextSpawnLogTime)
+        {
+            _nextSpawnLogTime = Time.realtimeSinceStartup + 30f;
+            Plugin.LogSource.LogInfo($"Scav wave update | Started={__instance._started} | Elapsed={__instance._game?.PastTime} | Window={__instance._location?.BotStart}-{__instance._location?.BotStop}s | Active={__instance._isSpawnTime} | Next switch={_nextWindowTime?.ToString("F1") ?? "pending"} | Spawned per player={Utility.BotsSpawnedPerPlayer}");
+        }
+        if (!__instance._started) return true;
+
+        if (__instance._game.PastTime < (float)__instance._location.BotStart || __instance._game.PastTime > (float)__instance._location.BotStop)
+            return false;
+
+        var elapsed = __instance._game.PastTime;
+        if (!_nextWindowTime.HasValue || elapsed >= _nextWindowTime.Value)
+        {
+            __instance._isSpawnTime = !_nextWindowTime.HasValue || !__instance._isSpawnTime;
+            var duration = __instance._isSpawnTime
+                ? MyExtensions.Random((float)__instance._location.BotSpawnTimeOnMin, (float)__instance._location.BotSpawnTimeOnMax)
+                : MyExtensions.Random((float)__instance._location.BotSpawnTimeOffMin, (float)__instance._location.BotSpawnTimeOffMax);
+            _nextWindowTime = elapsed + duration;
+
+            if (Plugin.DebugLogging)
+                Plugin.LogSource.LogInfo($"Scav wave window | Active={__instance._isSpawnTime} | Elapsed={elapsed:F1}s | Duration={duration:F1}s | Next switch={_nextWindowTime.Value:F1}s");
+        }
+
+        if (!__instance._isSpawnTime)
         {
             return false;
         }
 
-        if (____game.PastTime - lastSpawnAttemptTime < spawnAttemptInterval)
+        if (__instance._game.PastTime - __instance._lastCheckTime < __instance._botSpawnPeriodCheck)
         {
             return false;
         }
-        lastSpawnAttemptTime = ____game.PastTime;
+        __instance._lastCheckTime = __instance._game.PastTime;
 
-        var freeSlots = (____botsController._maxCount - Plugin.SoftCap) - ____botsController.AliveLoadingDelayedBotsCount;
+        var freeSlots = (__instance._botsController._maxCount - Plugin.SoftCap) - __instance._botsController.AliveLoadingDelayedBotsCount;
 
-        if (isAtBotCap)
+        if (__instance._maxWasReached)
         {
-            if (freeSlots < ____location.BotSpawnCountStep)
+            if (freeSlots < __instance._location.BotSpawnCountStep)
             {
                 return false;
             }
-            spawnAttemptInterval = 15f;
-            isAtBotCap = false;
+            __instance._botSpawnPeriodCheck = 15f;
+            __instance._maxWasReached = false;
         }
         else if (freeSlots <= 0)
         {
-            spawnAttemptInterval = Math.Max((float)____location.BotSpawnPeriodCheck, 15f);
-            isAtBotCap = ____botsController._maxCount - ____botsController.AliveAndLoadingBotsCount <= 0;
+            __instance._botSpawnPeriodCheck = Math.Max((float)__instance._location.BotSpawnPeriodCheck, 15f);
+            __instance._maxWasReached = __instance._botsController._maxCount - __instance._botsController.AliveAndLoadingBotsCount <= 0;
             return false;
         }
             
-        if (Utility.BotsSpawnedPerPlayer >= ____botsController.BotLocationModifier.NonWaveSpawnBotsLimitPerPlayerPvE)
+        if (Utility.BotsSpawnedPerPlayer >= __instance._botsController.BotLocationModifier.NonWaveSpawnBotsLimitPerPlayerPvE)
         {
             return false;
         }
 
         if (!Utility.RefreshConnectedPlayers())
         {
+            if (Plugin.DebugLogging)
+                Plugin.LogSource.LogInfo("Scav spawn waiting for a living human player");
             return false;
         }
 
         var mapName = Utility.CurrentLocation;
         if (Utility.CurrentMapZones.Count == 0)
         {
-            Utility.CurrentMapZones = ____botsController.BotSpawner._allBotZones.ToList();
+            Utility.CurrentMapZones = __instance._botsController.BotSpawner._allBotZones.ToList();
         }
 
-        var botZone = GetValidBotZone(WildSpawnType.assault, 1, ____botsController.BotSpawner._allBotZones, mapName, ____botsController);
-        ____botsController.ActivateBotsByWave(new SpawnWave
+        var botZone = GetValidBotZone(WildSpawnType.assault, 1, __instance._botsController.BotSpawner._allBotZones, mapName, __instance._botsController);
+        __instance._botsController.ActivateBotsByWave(new SpawnWave
         {
             BotsCount = 1,
             Time = Time.time,
-            Difficulty = difficultyWeights.Random(),
+            Difficulty = __instance._botDifficultiesWights.Random(),
             IsPlayers = MyExtensions.IsTrue100(Plugin.PScavChance),
             Side = EPlayerSide.Savage,
             WildSpawnType = WildSpawnType.assault,
@@ -126,7 +127,7 @@ internal class NonWavesSpawnSystemPatch : ModulePatch
             
         _nextDespawnCheckTime = Time.time + Plugin.DespawnTimer;
         var center = GetPlayerCountAndCenter();
-        DespawnFurthestBots(____botsController, center);
+        DespawnFurthestBots(__instance._botsController, center);
 
         return false;
     }
@@ -202,7 +203,7 @@ internal class NonWavesSpawnSystemPatch : ModulePatch
 
         if (Plugin.EnableHotzones && MyExtensions.IsTrue100(Plugin.HotzoneScavChance) && Utility.MapHotSpots.TryGetValue(location, out var spot))
         {
-            var hotSpotZone = spot.RandomElement();
+            var hotSpotZone = spot[UnityEngine.Random.Range(0, spot.Length)];
             return hotSpotZone;
         }
         foreach (var currentZone in botZones)

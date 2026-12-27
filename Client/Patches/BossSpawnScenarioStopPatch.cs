@@ -2,7 +2,7 @@
 using BotPlacementSystemClient.Spawning;
 using BotPlacementSystemClient.Utils;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 
 namespace BotPlacementSystemClient.Patches;
 
@@ -16,6 +16,7 @@ internal class BossSpawnScenarioStopPatch : ModulePatch
     [PatchPostfix]
     private static void PatchPostfix()
     {
+        Utility.StoppedSpawner = Plugin.BotSpawnerInstance;
         PmcGroupSpawner.Initialized = false;
         Utility.Initialized = false;
         Utility.StopWaitingForHumanPlayer();

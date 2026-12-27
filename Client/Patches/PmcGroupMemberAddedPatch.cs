@@ -2,7 +2,7 @@
 using BotPlacementSystemClient.Spawning;
 using EFT;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 
 namespace BotPlacementSystemClient.Patches;
 
@@ -31,7 +31,7 @@ internal class PmcGroupMemberAddedPatch : ModulePatch
 
                 for (var i = 0; i < group.MembersCount; i++)
                 {
-                    var other = group.Member(i);
+                    var other = group.Member(i)?.TryCast<BotOwner>();
                     if (other == null || other.BotState != EBotState.Active || other.BotsGroup != group || !other.HealthController.IsAlive)
                     {
                         continue;
@@ -48,11 +48,11 @@ internal class PmcGroupMemberAddedPatch : ModulePatch
     {
         if (group.Enemies.ContainsKey(member))
         {
-            group.RemoveEnemy(member);
+            group.BotGroupHostility.RemoveEnemyAction(member);
         }
         if (group.Enemies.ContainsKey(member.GetPlayer))
         {
-            group.RemoveEnemy(member.GetPlayer);
+            group.BotGroupHostility.RemoveEnemyAction(member.GetPlayer);
         }
     }
 
@@ -67,7 +67,7 @@ internal class PmcGroupMemberAddedPatch : ModulePatch
             return;
         }
 
-        group.AddEnemy(enemy, EBotEnemyCause.initial);
+        group.BotGroupHostility.UpdatePlayerHostilityCollection(enemy, new HostilityEvaluationResult(BotHostilityStatus.Enemy, "ABPS"));
         if (Plugin.DebugLogging)
         {
             Plugin.LogSource.LogInfo($"PMC hostility check | Leader={group._initialBot.ProfileId} | Enemy={enemy.ProfileId} | Added={group.Enemies.ContainsKey(enemy) || group.Enemies.ContainsKey(enemy.GetPlayer)}");

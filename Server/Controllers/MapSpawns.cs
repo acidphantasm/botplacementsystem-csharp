@@ -1,14 +1,14 @@
-﻿using BotPlacementSystemServer.Globals;
+﻿using System.Collections.Concurrent;
+using SPTarkov.Common.Models.Logging;
+using BotPlacementSystemServer.Globals;
 using BotPlacementSystemServer.Service;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
 using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Utils.Cloners;
+using SPTarkov.Server.Core.Models.Spt.Tables;
 
 namespace BotPlacementSystemServer.Controllers;
-
-using SPTarkov.Common.Models.Logging;
-using SPTarkov.Server.Core.Models.Spt.Tables;
 
 [Injectable(InjectionType = InjectionType.Singleton, TypePriority = OnLoadOrder.PostLoad + 69420)]
 public class MapSpawns(
@@ -46,6 +46,7 @@ public class MapSpawns(
 
     private readonly Dictionary<string, List<BossLocationSpawn>> _botMapCache = new();
     private readonly Dictionary<string, List<Wave>> _scavMapCache = new();
+    private readonly ConcurrentDictionary<string, (List<BossLocationSpawn> Bots, List<Wave> Scavs)> _raidWaves = new(StringComparer.OrdinalIgnoreCase);
     private Dictionary<string, Location> _locationData = new();
     
     public Task OnLoadAsync(CancellationToken token)
@@ -91,7 +92,6 @@ public class MapSpawns(
 
         vanillaAdjustments.CheckAndAddScavBrainTypes();
         vanillaAdjustments.DisableVanillaSettings();
-        vanillaAdjustments.RemoveCustomPmcWaves();
         BuildInitialCache();
     }
 
@@ -110,7 +110,7 @@ public class MapSpawns(
             var actualKey = locationTable.GetMappedKey(map);
             
             var mapData =
-                bossSpawns.GetCustomMapData(map, _locationData[actualKey].Base.EscapeTimeLimit.GetValueOrDefault());
+                bossSpawns.GetCustomMapData(map, _locationData[actualKey].Base.EscapeTimeLimit);
 
             if (mapData.Count == 0)
             {
@@ -131,7 +131,7 @@ public class MapSpawns(
             var actualKey = locationTable.GetMappedKey(map);
             
             var mapData = pmcSpawns.GetCustomMapData(map,
-                _locationData[actualKey].Base.EscapeTimeLimit.GetValueOrDefault()
+                _locationData[actualKey].Base.EscapeTimeLimit
             );
 
             if (mapData.Count == 0)
@@ -171,9 +171,7 @@ public class MapSpawns(
     {
         foreach (var map in _validMaps)
         {
-            var actualKey = locationTable.GetMappedKey(map);
-            _locationData[actualKey].Base.BossLocationSpawn = cloner.Clone(_botMapCache[map])!;
-            _locationData[actualKey].Base.Waves = cloner.Clone(_scavMapCache[map])!;
+            ReplaceOriginalLocationForMap(map);
         }
     }
 
@@ -193,7 +191,7 @@ public class MapSpawns(
     private void BuildBossWavesForMap(string location)
     {
         var actualKey = locationTable.GetMappedKey(location);
-        var mapData = bossSpawns.GetCustomMapData(location, _locationData[actualKey].Base.EscapeTimeLimit.GetValueOrDefault());
+        var mapData = bossSpawns.GetCustomMapData(location, _locationData[actualKey].Base.EscapeTimeLimit);
         foreach (var spawn in mapData)
         {
             _botMapCache[location].Add(spawn);
@@ -203,7 +201,7 @@ public class MapSpawns(
     private void BuildPmcWavesForMap(string location)
     {
         var actualKey = locationTable.GetMappedKey(location);
-        var mapData = pmcSpawns.GetCustomMapData(location, _locationData[actualKey].Base.EscapeTimeLimit.GetValueOrDefault());
+        var mapData = pmcSpawns.GetCustomMapData(location, _locationData[actualKey].Base.EscapeTimeLimit);
         foreach (var spawn in mapData)
         {
             _botMapCache[location].Add(spawn);
@@ -225,7 +223,23 @@ public class MapSpawns(
     private void ReplaceOriginalLocationForMap(string location)
     {
         var actualKey = locationTable.GetMappedKey(location);
-        _locationData[actualKey].Base.BossLocationSpawn = cloner.Clone(_botMapCache[location]);
-        _locationData[actualKey].Base.Waves = cloner.Clone(_scavMapCache[location]);
+        _raidWaves[location] = (_botMapCache[location], _scavMapCache[location]);
+        ApplyRaidWaves(location, _locationData[actualKey].Base, false);
+    }
+
+    public bool ApplyRaidWaves(string location, LocationBase locationBase, bool logRaid = true)
+    {
+        if (!_raidWaves.TryGetValue(location, out var waves))
+        {
+            return false;
+        }
+
+        locationBase.BossLocationSpawn = cloner.Clone(waves.Bots)!;
+        locationBase.Waves = cloner.Clone(waves.Scavs)!;
+        if (logRaid)
+        {
+            logger.Info($"[ABPS] {location} raid | Starting scav waves={locationBase.Waves.Count} | Old spawn={locationBase.OldSpawn}/{locationBase.OfflineOldSpawn} | New spawn={locationBase.NewSpawn}/{locationBase.OfflineNewSpawn} | Spawn window={locationBase.BotStart}-{locationBase.BotStop}s");
+        }
+        return true;
     }
 }

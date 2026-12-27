@@ -2,7 +2,7 @@
 using BotPlacementSystemClient.Utils;
 using EFT;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 
 namespace BotPlacementSystemClient.Patches;
 

@@ -3,7 +3,7 @@ using BotPlacementSystemClient.Spawning;
 using BotPlacementSystemClient.Utils;
 using EFT;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 
 namespace BotPlacementSystemClient.Patches;
 
@@ -15,10 +15,13 @@ internal class BotsControllerInitPatch : ModulePatch
     }
 
     [PatchPostfix]
-    private static void PatchPostfix(BotsController __instance)
+    private static void PatchPostfix(BotsController __instance, bool botEnable, bool enableWaveControl)
     {
         if (__instance == null)
             return;
+
+        if (Plugin.DebugLogging)
+            Plugin.LogSource.LogInfo($"Scav controller initialized | Bots enabled={botEnable} | Wave control={enableWaveControl}");
 
         if (!Utility.Initialized)
         {

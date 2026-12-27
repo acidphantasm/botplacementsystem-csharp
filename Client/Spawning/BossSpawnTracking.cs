@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using BotPlacementSystemClient.Utils;
 using EFT;
-using Newtonsoft.Json;
-using SPT.Common.Http;
+using System.Text.Json;
+using SPTushonka.Common.Http;
 
 namespace BotPlacementSystemClient.Spawning;
 
@@ -70,8 +70,8 @@ public class BossSpawnTracking
         {
             var profile = Utility.GetPlayerProfile().ProfileId;
                 
-            var jsonString = JsonConvert.SerializeObject(
-                new RequestData() { Data = BossInfoOutOfRaid, ProfileId = profile }, Formatting.None, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
+            var jsonString = JsonSerializer.Serialize(
+                new RequestData() { Data = BossInfoOutOfRaid, ProfileId = profile }, new JsonSerializerOptions { IncludeFields = true });
                 
             RequestHandler.PutJsonAsync("/botplacementsystem/save", jsonString);
             BossInfoForProfile.Clear();
@@ -91,7 +91,7 @@ public class BossSpawnTracking
                 
             var payload = await RequestHandler.GetJsonAsync("/botplacementsystem/load");
             var retrievedData =
-                JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, CustomizedObject>>>(payload);
+                JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, CustomizedObject>>>(payload, new JsonSerializerOptions { IncludeFields = true, PropertyNameCaseInsensitive = true });
 
             BossInfoForProfile = retrievedData.TryGetValue(profile, out var value) ? value : new Dictionary<string, CustomizedObject>();
         }

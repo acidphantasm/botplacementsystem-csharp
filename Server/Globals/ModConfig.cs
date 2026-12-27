@@ -100,6 +100,7 @@ public class ModConfig : IOnLoad
         }
         catch (Exception ex)
         {
+            _logger.Error(ex.ToString());
             return ConfigOperationResult.Failure;
         }
         finally
@@ -132,6 +133,7 @@ public class ModConfig : IOnLoad
         }
         catch (Exception ex)
         {
+            _logger.Error(ex.ToString());
             return ConfigOperationResult.Failure;
         }
         finally

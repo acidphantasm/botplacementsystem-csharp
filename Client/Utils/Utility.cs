@@ -5,14 +5,15 @@ using System.Threading.Tasks;
 using Comfort.Common;
 using EFT;
 using EFT.Game.Spawning;
-using SPT.Reflection.Utils;
+using SPTushonka.Reflection.Utils;
 using UnityEngine;
 
 namespace BotPlacementSystemClient.Utils;
 
-internal class Utility
+internal static class Utility
 {
     public static bool Initialized;
+    public static BotSpawner StoppedSpawner;
     private static Task<bool> _humanPlayerWait;
     private static BotSpawner _waitingSpawner;
         
@@ -156,7 +157,7 @@ internal class Utility
 
         foreach (var player in gameWorld.AllAlivePlayersList)
         {
-            if (player == null || player.IsAI || player.Profile?.Info?.Settings == null || IsPlayerHeadless(player) || player.Profile.Info.Settings.Role == WildSpawnType.marksman)
+            if (player == null || player.IsAI || player.Profile?.Info == null || IsPlayerHeadless(player) || (!player.IsYourPlayer && player.Profile.Info.Settings?.Role == WildSpawnType.marksman))
             {
                 continue;
             }
@@ -180,6 +181,18 @@ internal class Utility
 
         if (await _humanPlayerWait && _waitingSpawner == spawner && !token.IsCancellationRequested && !spawner._gameEnd && !data.SpawnStopped)
             spawn();
+    }
+
+    public static async void HandleExceptions(this Task task)
+    {
+        try
+        {
+            await task;
+        }
+        catch (Exception e)
+        {
+            Plugin.LogSource.LogError(e);
+        }
     }
 
     public static void StopWaitingForHumanPlayer()
@@ -209,7 +222,7 @@ internal class Utility
                 warned = true;
             }
 
-            await Task.Delay(Plugin.ConnectedPlayerCheckTimer, token);
+            await Task.Delay(Plugin.ConnectedPlayerCheckTimer);
         }
 
         return false;

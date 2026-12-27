@@ -4,7 +4,7 @@ using System.Threading;
 using BotPlacementSystemClient.Spawning;
 using EFT;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 
 namespace BotPlacementSystemClient.Patches;
 
@@ -12,11 +12,11 @@ internal class BossProgressiveRegressivePatch : ModulePatch
 {
     protected override MethodBase GetTargetMethod()
     {
-        return AccessTools.Method(typeof(BotSpawner), nameof(BotSpawner.method_10));
+        return AccessTools.Method(typeof(BotSpawner), nameof(BotSpawner.ActivateBotFromPool));
     }
 
     [PatchPostfix]
-    private static void PatchPostfix(BotZone zone, BotCreationData data, Action<BotOwner> callback, CancellationToken cancellationToken)
+    private static void PatchPostfix(BotCreationData data)
     {
         if (!data.Profiles[0].Info.Settings.Role.IsBoss())
         {

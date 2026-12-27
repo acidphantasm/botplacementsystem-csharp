@@ -1,5 +1,6 @@
 ﻿using BepInEx;
 using BepInEx.Logging;
+using BepInEx.Unity.IL2CPP;
 using BotPlacementSystemClient.Patches;
 using EFT;
 
@@ -8,7 +9,7 @@ namespace BotPlacementSystemClient;
 [BepInPlugin("com.acidphantasm.botplacementsystem", "acidphantasm-botplacementsystem", "3.0.0")]
 [BepInDependency("com.fika.headless", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("com.fika.core", BepInDependency.DependencyFlags.SoftDependency)]
-public class Plugin : BaseUnityPlugin
+public class Plugin : BasePlugin
 {
     public static ManualLogSource LogSource;
 
@@ -74,9 +75,9 @@ public class Plugin : BaseUnityPlugin
     public static BotSpawner BotSpawnerInstance;
 
 
-    internal void Awake()
+    public override void Load()
     {
-        LogSource = Logger;
+        LogSource = Log;
 
         /*
          * This patch is only for development purposes in specific scenarios (or it would be in IFDEBUG)
@@ -87,6 +88,8 @@ public class Plugin : BaseUnityPlugin
         new BotOwnerCreationPatch().Enable();
         new PlayerOnDeadPatch().Enable();
         new MenuLoadPatch().Enable();
+        new LocalGameMatchingPatch().Enable();
+        new LocalRaidStartedPatch().Enable();
         new SetMaxBotCountPatch().Enable();
         new BossSpawnScenarioSpawnProgressPatch().Enable();
         new BossProgressiveRegressivePatch().Enable();

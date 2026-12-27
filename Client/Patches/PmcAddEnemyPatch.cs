@@ -1,7 +1,8 @@
 ﻿using System.Reflection;
 using EFT;
+using BotPlacementSystemClient.Spawning;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 
 namespace BotPlacementSystemClient.Patches;
 
@@ -9,18 +10,20 @@ internal class PmcAddEnemyPatch : ModulePatch
 {
     protected override MethodBase GetTargetMethod()
     {
-        return AccessTools.Method(typeof(BotsGroup), nameof(BotsGroup.AddEnemy));
+        return AccessTools.Method(typeof(BotGroupHostility), nameof(BotGroupHostility.UpdatePlayerHostilityCollection));
     }
 
     [PatchPrefix]
-    private static bool PatchPrefix(BotsGroup __instance, IPlayer person, ref bool __result)
+    private static void PatchPrefix(BotGroupHostility __instance, IPlayer player, ref HostilityEvaluationResult status)
     {
-        if (IsPlayerEnemyPatch.IsProtectedPmcTarget(__instance, person))
-        {
-            __result = false;
-            return false;
-        }
+        var group = __instance.OwnedGroup;
+        if (status.Hostility == BotHostilityStatus.DeadTarget) return;
 
-        return true;
+        if (IsPlayerEnemyPatch.IsProtectedPmcTarget(group, player) ||
+            PmcGroupSpawner.AllPmcGroups.TryGetValue(group._initialBot.ProfileId, out var followers) &&
+            (player.Profile.ProfileId == group._initialBot.ProfileId || followers.Contains(player.Profile.ProfileId)))
+        {
+            status = new HostilityEvaluationResult(BotHostilityStatus.Ally, "ABPS");
+        }
     }
 }

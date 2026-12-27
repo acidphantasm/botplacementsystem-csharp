@@ -5,6 +5,10 @@ namespace BotPlacementSystemClient.Utils;
 
 public class BoundsVisualizer : MonoBehaviour
 {
+    public BoundsVisualizer(System.IntPtr pointer) : base(pointer)
+    {
+    }
+
     public Material lineMaterial;
     public float lineWidth = 0.3f;
 

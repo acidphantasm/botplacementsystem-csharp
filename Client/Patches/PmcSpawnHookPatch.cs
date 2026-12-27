@@ -7,7 +7,7 @@ using BotPlacementSystemClient.Utils;
 using EFT;
 using EFT.Game.Spawning;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using UnityEngine;
 
 namespace BotPlacementSystemClient.Patches;
@@ -24,6 +24,12 @@ internal class PmcSpawnHookPatch : ModulePatch
     {
         try
         {
+            if (__instance._spawner == null || __instance._spawner == Utility.StoppedSpawner || __instance._spawner._gameEnd || __instance._spawner._cancellationTokenSource?.IsCancellationRequested == true)
+            {
+                __result = false;
+                return false;
+            }
+
             if (wave.BossType != WildSpawnType.pmcBEAR && wave.BossType != WildSpawnType.pmcUSEC)
             {
                 return true;

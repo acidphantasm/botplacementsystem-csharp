@@ -2,7 +2,7 @@
 using BotPlacementSystemClient.Spawning;
 using EFT;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 
 namespace BotPlacementSystemClient.Patches;
 
@@ -10,12 +10,13 @@ internal class IsPlayerEnemyPatch : ModulePatch
 {
     protected override MethodBase GetTargetMethod()
     {
-        return AccessTools.Method(typeof(BotsGroup), nameof(BotsGroup.IsPlayerEnemy));
+        return AccessTools.Method(typeof(BotsGroup), nameof(BotsGroup.IsEnemy));
     }
 
     [PatchPrefix]
-    private static bool PatchPrefix(BotsGroup __instance, IPlayer player, ref bool __result)
+    private static bool PatchPrefix(BotsGroup __instance, IPlayer __0, ref bool __result)
     {
+        var player = __0;
         if (__instance.InitialBotType is WildSpawnType.pmcBEAR or WildSpawnType.pmcUSEC ||
             player.IsAI && player.Profile.Info.Settings.Role is WildSpawnType.pmcBEAR or WildSpawnType.pmcUSEC)
         {

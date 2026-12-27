@@ -6,6 +6,10 @@ namespace BotPlacementSystemClient.Utils;
 
 public class BotZoneVisualizer : MonoBehaviour
 {
+    public BotZoneVisualizer(System.IntPtr pointer) : base(pointer)
+    {
+    }
+
     
     private List<BotZone> _botZones = [];
     

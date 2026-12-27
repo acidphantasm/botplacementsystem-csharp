@@ -2,7 +2,8 @@
 using System.Reflection;
 using BotPlacementSystemClient.Spawning;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using Il2CppInterop.Runtime.InteropTypes.Arrays;
+using SPTushonka.Reflection.Patching;
 using static BotPlacementSystemClient.Spawning.BossSpawnTracking;
 
 namespace BotPlacementSystemClient.Patches;
@@ -15,7 +16,7 @@ internal class BossSpawnScenarioSpawnProgressPatch : ModulePatch
     }
 
     [PatchPrefix]
-    private static void PatchPrefix(BossLocationSpawn[] bossWaves, Action<BossLocationSpawn> spawnBossAction)
+    private static void PatchPrefix(Il2CppReferenceArray<BossLocationSpawn> bossWaves)
     {
         if (!Plugin.ProgressiveChances && !Plugin.RegressiveChances) return;
             

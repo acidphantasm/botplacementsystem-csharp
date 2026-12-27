@@ -3,7 +3,7 @@ using BotPlacementSystemServer.Controllers;
 using HarmonyLib;
 using SPTarkov.Reflection.Patching;
 using SPTarkov.Server.Core.Models.Eft.Common;
-using SPTarkov.Server.Core.Models.Spt.Location;
+using SPTarkov.Server.Core.Models.Spt.Tables;
 using SPTarkov.Server.Core.Utils;
 
 namespace BotPlacementSystemServer.Patches;
@@ -16,26 +16,35 @@ public class AdjustWavesPatch : AbstractPatch
 {
     private static RandomUtil _randomUtil = null!;
 
-    public AdjustWavesPatch(RandomUtil randomUtil)
+    private static LocationTable _locationTable = null!;
+
+    public AdjustWavesPatch(RandomUtil randomUtil, LocationTable locationTable)
     {
         _randomUtil = randomUtil;
+        _locationTable = locationTable;
     }
     
     protected override MethodBase GetTargetMethod()
     {
-        return AccessTools.Method(typeof(RaidTimeAdjustmentService),"AdjustWaves");
+        return AccessTools.Method(typeof(LocationLifecycleService),"AdjustExtracts");
     }
 
-    [PatchPrefix]
-    public static bool Prefix(LocationBase mapBase, RaidChanges raidAdjustments)
+    [PatchPostfix]
+    public static void Postfix(string playerSide, string location, LocationBase locationData)
     {
-        var simulatedStart = raidAdjustments.SimulatedRaidStartSeconds ?? 0d;
-        if (simulatedStart <= 0 || raidAdjustments.RaidTimeMinutes is null)
+        if (!string.Equals(playerSide, "savage", StringComparison.OrdinalIgnoreCase))
         {
-            return false;
+            return;
         }
 
-        var remainingSeconds = Math.Max(0d, raidAdjustments.RaidTimeMinutes.Value * 60);
+        var mapBase = locationData;
+        var simulatedStart = (_locationTable.GetLocation(location).Base.EscapeTimeLimit - mapBase.EscapeTimeLimit) * 60d;
+        if (simulatedStart <= 0)
+        {
+            return;
+        }
+
+        var remainingSeconds = Math.Max(0d, mapBase.EscapeTimeLimit * 60);
         var openingCount = mapBase.BossLocationSpawn.Where(spawn => spawn.Time == PmcSpawns.OpeningSpawnTime && IsPmc(spawn)).Sum(GetPmcCount);
         var expectedPmcs = GetExpectedOpeningPmcCount(openingCount, simulatedStart, remainingSeconds);
         var openingPmcSlots = (int)expectedPmcs;
@@ -85,7 +94,6 @@ public class AdjustWavesPatch : AbstractPatch
         }
 
         mapBase.BossLocationSpawn = remainingSpawns;
-        return false;
     }
 
     private static double GetExpectedOpeningPmcCount(int openingCount, double elapsedSeconds, double remainingSeconds)
