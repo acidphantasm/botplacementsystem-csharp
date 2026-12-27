@@ -2,14 +2,12 @@
 @inherits LayoutComponentBase
 @inject ISnackbar Snackbar
 @inject IDialogService DialogService
-@inject IJSRuntime JS
+@inject IJSRuntime Js
 
 <HeadContent>
-    <link href="@Assets["_content/MudBlazor/MudBlazor.min.css"]" rel="stylesheet" />
     <link href="/acidphantasm-botplacementsystem/css/app.css" rel="stylesheet" />
     <meta name="robots" content="noindex, nofollow">
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;family=Roboto:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
-    <script src="@Assets["_content/MudBlazor/MudBlazor.min.js"]"></script>
 </HeadContent>
 
 <MudThemeProvider Theme="@_abpsThemeAdjustments" IsDarkMode/>
@@ -230,7 +228,7 @@ else
         {
             _isAuthenticated = true;
 
-            await JS.InvokeVoidAsync("sessionStorage.setItem", "modAuth", "true");
+            await Js.InvokeVoidAsync("sessionStorage.setItem", "modAuth", "true");
             StateHasChanged();
         }
         else
@@ -243,7 +241,7 @@ else
     {
         if (firstRender)
         {
-            var stored = await JS.InvokeAsync<string>("sessionStorage.getItem", "modAuth");
+            var stored = await Js.InvokeAsync<string>("sessionStorage.getItem", "modAuth");
             _isAuthenticated = stored == "true";
 
             StateHasChanged();
