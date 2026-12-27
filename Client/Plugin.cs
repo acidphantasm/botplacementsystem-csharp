@@ -5,8 +5,9 @@ using EFT;
 
 namespace BotPlacementSystemClient;
 
-[BepInPlugin("com.acidphantasm.botplacementsystem", "acidphantasm-botplacementsystem", "2.1.1")]
+[BepInPlugin("com.acidphantasm.botplacementsystem", "acidphantasm-botplacementsystem", "3.0.0")]
 [BepInDependency("com.fika.headless", BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency("com.fika.core", BepInDependency.DependencyFlags.SoftDependency)]
 public class Plugin : BaseUnityPlugin
 {
     public static ManualLogSource LogSource;
