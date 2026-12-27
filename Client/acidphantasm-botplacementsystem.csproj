@@ -15,6 +15,7 @@
     <!-- Build Settings -->
     <Deterministic>true</Deterministic>
     <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
+    <NonExistentFile Condition="'$(DesignTimeBuild)' != 'true'">__NonExistentSubDir__\__NonExistentFile__</NonExistentFile>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
   </PropertyGroup>
 

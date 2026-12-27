@@ -5,6 +5,8 @@
     <RootNamespace>BotPlacementSystemServer</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
+    <NonExistentFile Condition="'$(DesignTimeBuild)' != 'true'">__NonExistentSubDir__\__NonExistentFile__</NonExistentFile>
     <OutputType>Library</OutputType>
     <Version>2.1.0</Version>
     <!-- The two lines below will set the output path for the binaries -->
