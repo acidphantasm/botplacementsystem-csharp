@@ -19,7 +19,7 @@ internal class TryToSpawnInZonePatch : ModulePatch
     }
 
     [PatchPrefix]
-    private static bool PatchPrefix(BotSpawner __instance, BotZone botZone, BotCreationData data, bool withCheckMinMax, bool newWave, ref List<ISpawnPoint> pointsToSpawn, bool forcedSpawn = false)
+    private static bool PatchPrefix(BotSpawner __instance, ref BotZone botZone, BotCreationData data, bool withCheckMinMax, bool newWave, ref List<ISpawnPoint> pointsToSpawn, bool forcedSpawn = false)
     {
         try
         {
@@ -30,7 +30,8 @@ internal class TryToSpawnInZonePatch : ModulePatch
 
             if (!Utility.RefreshConnectedPlayers())
             {
-                Utility.RunWhenHumanReady(__instance, data, () => __instance.TryToSpawnInZoneAndDelay(botZone, data, withCheckMinMax, newWave, null, forcedSpawn)).HandleExceptions();
+                var requestedZone = botZone;
+                Utility.RunWhenHumanReady(__instance, data, () => __instance.TryToSpawnInZoneAndDelay(requestedZone, data, withCheckMinMax, newWave, null, forcedSpawn)).HandleExceptions();
                 return false;
             }
 
@@ -63,9 +64,18 @@ internal class TryToSpawnInZonePatch : ModulePatch
                 if (scavsInZone >= Plugin.ZoneScavCap && (mapHasHotzone && !hotZoneSelected || !mapHasHotzone) ||
                     scavsInZone >= Plugin.HotzoneScavCap && mapHasHotzone && hotZoneSelected)
                 {
+                    if (Utility.CachedNonSnipeZones.Count == 0)
+                    {
+                        pointsToSpawn = null;
+                        return true;
+                    }
                     var newBotZone = Utility.GetNewValidBotZone();
-                    pointsToSpawn = GetNewSpawnPoints(mapName, botZone, newBotZone, mapHasHotzone, pmcList, pmcDistance, scavList, scavDistance, botType);
-                    botZone = newBotZone;
+                    pointsToSpawn = GetNewSpawnPoints(mapName, newBotZone, mapHasHotzone, pmcList, pmcDistance, scavList, botType);
+                    if (pointsToSpawn.Count > 0)
+                    {
+                        botZone = newBotZone;
+                        return true;
+                    }
                 }
 
                 if (pointsToSpawn.Count != 0)
@@ -78,16 +88,13 @@ internal class TryToSpawnInZonePatch : ModulePatch
                 for (var i = 0; i < Math.Min(5, validZones.Count); i++)
                 {
                     var newBotZone = validZones[i];
-                    pointsToSpawn = GetNewSpawnPoints(mapName, botZone, newBotZone, mapHasHotzone, pmcList,
-                        pmcDistance, scavList, scavDistance, botType);
-                    botZone = newBotZone;
+                    pointsToSpawn = GetNewSpawnPoints(mapName, newBotZone, mapHasHotzone, pmcList,
+                        pmcDistance, scavList, botType);
                     if (pointsToSpawn.Count > 0)
-                        break;
-                }
-
-                if (pointsToSpawn.Count != 0)
-                {
-                    return true;
+                    {
+                        botZone = newBotZone;
+                        return true;
+                    }
                 }
 
                 Plugin.LogSource.LogInfo($"{data.Profiles[0].Nickname} - {botZone.NameZone} - Returning null points, no valid points in distance");
@@ -202,10 +209,10 @@ internal class TryToSpawnInZonePatch : ModulePatch
     {
         return Utility.MapHotSpots[mapName].Contains(botZone);
     }
-    private static List<ISpawnPoint> GetNewSpawnPoints(string mapName, BotZone oldBotZone, BotZone newBotZone, bool mapHasHotzone, IReadOnlyCollection<Player> pmcList, float pmcDistance, IReadOnlyCollection<Player> scavList, float scavDistance, WildSpawnType botType)
+    private static List<ISpawnPoint> GetNewSpawnPoints(string mapName, BotZone newBotZone, bool mapHasHotzone, IReadOnlyCollection<Player> pmcList, float pmcDistance, IReadOnlyCollection<Player> scavList, WildSpawnType botType)
     {
         var hotZoneSelected = mapHasHotzone && IsZoneHotzone(mapName, newBotZone.NameZone);
-        if (mapHasHotzone && hotZoneSelected) scavDistance = 10f;
+        var scavDistance = hotZoneSelected ? 10f : 40f;
 
         var newPoints = GetValidSpawnPoints(newBotZone, mapName, pmcList, pmcDistance, scavList, scavDistance, botType);
         return newPoints;
