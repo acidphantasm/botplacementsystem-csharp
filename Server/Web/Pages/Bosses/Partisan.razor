@@ -1,104 +1,98 @@
 ﻿@page "/botplacementsystem/bossconfig/partisan"
-@layout MainLayout
+@layout BossLayout
 @attribute [Authorize(Policy = "Administrator")]
 
-<style>
-    .mud-divider {
-    border-width: 2.5px;
-    }
-</style>
-
+<h1 class="abps-page-title">Partisan</h1>
 <MudMainContent>
-    <MudContainer Class="mb-20">
-        <MudExpansionPanels MultiExpansion="true">
-            <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Text="Enable/Disable" Expanded=true>
+    <MudContainer>
+        <MudTabs Class="abps-tabs abps-section-tabs" TabHeaderClass="abps-section-tab-header" MinimumTabWidth="auto" KeepPanelsAlive="true" LazyLoadPanels="true">
+            <MudTabPanel Text="Enable/Disable" PanelClass="abps-section-panel">
+                <MudPaper Class="abps-panel" Elevation="0">
                 <MudGrid>
-                    <MudItem xs="1" />
-                    <MudItem xs="4">
-                        <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                            <MudTooltip Text="Allows Partisan to spawn if enabled, they will never spawn if disabled." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                <MudText>Enable Partisan</MudText>
-                            </MudTooltip>
-                        </MudPaper>
-                    </MudItem>
-                    <MudItem xs="6">
-                        <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                            <MudSwitch T="bool" @bind-Value="_partisan_Enabled" Color="Color.Success" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@_partisan_Enabled</MudSwitch>
-                        </MudPaper>
-                    </MudItem>
-                    <MudItem xs="1">
-                        @if (MainLayout._appUndoButtonToggle &&
-                        MainLayout.pendingChanges.Contains("_partisan_Enabled"))
-                        {
-                            <MudButton @onclick="undo_Partisan_Enable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                        }
-                        else if (MainLayout._appDefaultButtonToggle &&
-                        _partisan_Enabled != true)
-                        {
-                            <MudButton @onclick="default_Partisan_Enable" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                        }
-                    </MudItem>
-                </MudGrid>
-            </MudExpansionPanel>
-            @if (_partisan_Enabled)
-            {
-                <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Text="General" Expanded=true>
-                    <MudGrid>
-                        <MudItem xs="1" />
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Disables the bosses followers (if any). They will spawn alone." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Disable Followers</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="6">
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Enable Partisan</div>
+                            <div class="abps-setting-description">Allows Partisan to spawn if enabled, they will never spawn if disabled.</div>
+                        </div>
+                        <div class="abps-setting-control">
                             <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                                <MudSwitch T="bool" @bind-Value="_partisan_DisableFollowers" Color="Color.Success" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@_partisan_DisableFollowers</MudSwitch>
+                                <MudSwitch T="bool" @bind-Value="PartisanEnabled" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@PartisanEnabled</MudSwitch>
                             </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_partisan_DisableFollowers"))
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle &&
+                            MainLayout.PendingChanges.Contains(nameof(PartisanEnabled)))
                             {
-                                <MudButton @onclick="undo_Partisan_DisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                <MudButton @onclick="UndoPartisanEnable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _partisan_DisableFollowers != false)
+                            else if (MainLayout.AppDefaultButtonToggle &&
+                            PartisanEnabled != true)
                             {
-                                <MudButton @onclick="default_Partisan_DisableFollowers" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
+                                <MudButton @onclick="DefaultPartisanEnable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
-                        </MudItem>
+                        </div>
+                    </div>
+                </MudGrid>
+                </MudPaper>
+            </MudTabPanel>
+            @if (PartisanEnabled)
+            {
+                <MudTabPanel Text="General" PanelClass="abps-section-panel">
+                    <MudPaper Class="abps-panel" Elevation="0">
+                    <MudGrid>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Disable Followers</div>
+                                <div class="abps-setting-description">Disables the bosses followers (if any). They will spawn alone.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
+                                    <MudSwitch T="bool" @bind-Value="PartisanDisableFollowers" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@PartisanDisableFollowers</MudSwitch>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(PartisanDisableFollowers)))
+                                {
+                                    <MudButton @onclick="UndoPartisanDisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         PartisanDisableFollowers != false)
+                                {
+                                    <MudButton @onclick="DefaultPartisanDisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How much time must pass before the spawn is triggered, in seconds. -1 is immediate." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Timer</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_partisan_Time</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_partisan_Time" ValueLabel="true" Min="-1" Max="3600" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_partisan_Time"))
-                            {
-                                <MudButton @onclick="undo_Partisan_Time" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _partisan_Time != -1)
-                            {
-                                <MudButton @onclick="default_Partisan_Time" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Timer</div>
+                                <div class="abps-setting-description">How much time must pass before the spawn is triggered, in seconds. -1 is immediate.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@PartisanTime</span>
+
+
+                                <MudSlider @bind-Value="PartisanTime" ValueLabel="true" Min="-1" Max="3600" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(PartisanTime)))
+                                {
+                                    <MudButton @onclick="UndoPartisanTime" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         PartisanTime != -1)
+                                {
+                                    <MudButton @onclick="DefaultPartisanTime" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
                     </MudGrid>
-                </MudExpansionPanel>
-                <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Style="padding-bottom:25px" Text="Spawn Chances & Zones" Expanded=true>
+                    </MudPaper>
+                </MudTabPanel>
+                <MudTabPanel Text="Spawn Chances & Zones" PanelClass="abps-section-panel">
+                    <MudPaper Class="abps-panel" Elevation="0">
                     <MudGrid>
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -106,69 +100,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_partisan_Customs_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_partisan_Customs_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_partisan_Customs_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Partisan_Customs_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _partisan_Customs_SpawnChance != 30)
-                            {
-                                <MudButton @onclick="default_Partisan_Customs_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_partisan_Customs_SpawnZones"
-                                           SelectedValuesChanged="On_Partisan_Customs_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_partisan_Customs_SpawnChance == 0">
-                                    @foreach (var name in CustomsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_partisan_Customs_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Partisan_Customs_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_partisan_Customs_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Partisan_Customs_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@PartisanCustomsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="PartisanCustomsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(PartisanCustomsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoPartisanCustomsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         PartisanCustomsSpawnChance != 30)
+                                {
+                                    <MudButton @onclick="DefaultPartisanCustomsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="PartisanCustomsSpawnZones"
+                                               SelectedValuesChanged="OnPartisanCustomsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="PartisanCustomsSpawnChance == 0">
+                                        @foreach (var name in _customsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(PartisanCustomsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoPartisanCustomsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !PartisanCustomsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultPartisanCustomsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -176,70 +165,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_partisan_FactoryDay_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_partisan_FactoryDay_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_partisan_FactoryDay_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Partisan_FactoryDay_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _partisan_FactoryDay_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Partisan_FactoryDay_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_partisan_FactoryDay_SpawnZones"
-                                           SelectedValuesChanged="On_Partisan_FactoryDay_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_partisan_FactoryDay_SpawnChance == 0">
-                                    @foreach (var name in FactorySpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_partisan_FactoryDay_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Partisan_FactoryDay_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_partisan_FactoryDay_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Partisan_FactoryDay_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@PartisanFactoryDaySpawnChance</span>
+
+
+                                <MudSlider @bind-Value="PartisanFactoryDaySpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(PartisanFactoryDaySpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoPartisanFactoryDaySpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         PartisanFactoryDaySpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultPartisanFactoryDaySpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="PartisanFactoryDaySpawnZones"
+                                               SelectedValuesChanged="OnPartisanFactoryDaySpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="PartisanFactoryDaySpawnChance == 0">
+                                        @foreach (var name in _factorySpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(PartisanFactoryDaySpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoPartisanFactoryDaySpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !PartisanFactoryDaySpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultPartisanFactoryDaySpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -247,70 +231,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_partisan_FactoryNight_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_partisan_FactoryNight_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_partisan_FactoryNight_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Partisan_FactoryNight_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _partisan_FactoryNight_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Partisan_FactoryNight_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_partisan_FactoryNight_SpawnZones"
-                                           SelectedValuesChanged="On_Partisan_FactoryNight_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_partisan_FactoryNight_SpawnChance == 0">
-                                    @foreach (var name in FactorySpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_partisan_FactoryNight_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Partisan_FactoryNight_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_partisan_FactoryNight_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Partisan_FactoryNight_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@PartisanFactoryNightSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="PartisanFactoryNightSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(PartisanFactoryNightSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoPartisanFactoryNightSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         PartisanFactoryNightSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultPartisanFactoryNightSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="PartisanFactoryNightSpawnZones"
+                                               SelectedValuesChanged="OnPartisanFactoryNightSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="PartisanFactoryNightSpawnChance == 0">
+                                        @foreach (var name in _factorySpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(PartisanFactoryNightSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoPartisanFactoryNightSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !PartisanFactoryNightSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultPartisanFactoryNightSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -318,71 +297,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_partisan_Interchange_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_partisan_Interchange_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_partisan_Interchange_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Partisan_Interchange_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _partisan_Interchange_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Partisan_Interchange_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_partisan_Interchange_SpawnZones"
-                                           SelectedValuesChanged="On_Partisan_Interchange_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_partisan_Interchange_SpawnChance == 0">
-                                    @foreach (var name in InterchangeSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_partisan_Interchange_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Partisan_Interchange_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _partisan_Interchange_SpawnZones.Count != 1 ||
-                                     !_partisan_Interchange_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Partisan_Interchange_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@PartisanInterchangeSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="PartisanInterchangeSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(PartisanInterchangeSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoPartisanInterchangeSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         PartisanInterchangeSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultPartisanInterchangeSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="PartisanInterchangeSpawnZones"
+                                               SelectedValuesChanged="OnPartisanInterchangeSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="PartisanInterchangeSpawnChance == 0">
+                                        @foreach (var name in _interchangeSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(PartisanInterchangeSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoPartisanInterchangeSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         PartisanInterchangeSpawnZones.Count != 1 ||
+                                         !PartisanInterchangeSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultPartisanInterchangeSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -390,70 +364,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_partisan_Labs_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_partisan_Labs_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_partisan_Labs_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Partisan_Labs_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _partisan_Labs_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Partisan_Labs_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_partisan_Labs_SpawnZones"
-                                           SelectedValuesChanged="On_Partisan_Labs_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_partisan_Labs_SpawnChance == 0">
-                                    @foreach (var name in LabsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_partisan_Labs_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Partisan_Labs_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_partisan_Labs_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Partisan_Labs_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@PartisanLabsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="PartisanLabsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(PartisanLabsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoPartisanLabsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         PartisanLabsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultPartisanLabsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="PartisanLabsSpawnZones"
+                                               SelectedValuesChanged="OnPartisanLabsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="PartisanLabsSpawnChance == 0">
+                                        @foreach (var name in _labsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(PartisanLabsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoPartisanLabsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !PartisanLabsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultPartisanLabsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -461,69 +430,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_partisan_Lighthouse_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_partisan_Lighthouse_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_partisan_Lighthouse_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Partisan_Lighthouse_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _partisan_Lighthouse_SpawnChance != 30)
-                            {
-                                <MudButton @onclick="default_Partisan_Lighthouse_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_partisan_Lighthouse_SpawnZones"
-                                           SelectedValuesChanged="On_Partisan_Lighthouse_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_partisan_Lighthouse_SpawnChance == 0">
-                                    @foreach (var name in LighthouseSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_partisan_Lighthouse_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Partisan_Lighthouse_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_partisan_Lighthouse_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Partisan_Lighthouse_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@PartisanLighthouseSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="PartisanLighthouseSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(PartisanLighthouseSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoPartisanLighthouseSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         PartisanLighthouseSpawnChance != 30)
+                                {
+                                    <MudButton @onclick="DefaultPartisanLighthouseSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="PartisanLighthouseSpawnZones"
+                                               SelectedValuesChanged="OnPartisanLighthouseSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="PartisanLighthouseSpawnChance == 0">
+                                        @foreach (var name in _lighthouseSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(PartisanLighthouseSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoPartisanLighthouseSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !PartisanLighthouseSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultPartisanLighthouseSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -531,71 +495,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_partisan_Reserve_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_partisan_Reserve_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_partisan_Reserve_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Partisan_Reserve_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _partisan_Reserve_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Partisan_Reserve_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_partisan_Reserve_SpawnZones"
-                                           SelectedValuesChanged="On_Partisan_Reserve_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_partisan_Reserve_SpawnChance == 0">
-                                    @foreach (var name in ReserveSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_partisan_Reserve_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Partisan_Reserve_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _partisan_Reserve_SpawnZones.Count != 1 ||
-                                     !_partisan_Reserve_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Partisan_Reserve_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@PartisanReserveSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="PartisanReserveSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(PartisanReserveSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoPartisanReserveSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         PartisanReserveSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultPartisanReserveSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="PartisanReserveSpawnZones"
+                                               SelectedValuesChanged="OnPartisanReserveSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="PartisanReserveSpawnChance == 0">
+                                        @foreach (var name in _reserveSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(PartisanReserveSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoPartisanReserveSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         PartisanReserveSpawnZones.Count != 1 ||
+                                         !PartisanReserveSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultPartisanReserveSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -603,71 +562,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_partisan_GroundZero_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_partisan_GroundZero_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_partisan_GroundZero_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Partisan_GroundZero_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _partisan_GroundZero_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Partisan_GroundZero_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_partisan_GroundZero_SpawnZones"
-                                           SelectedValuesChanged="On_Partisan_GroundZero_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_partisan_GroundZero_SpawnChance == 0">
-                                    @foreach (var name in GroundZeroSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_partisan_GroundZero_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Partisan_GroundZero_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _partisan_GroundZero_SpawnZones.Count != 1 ||
-                                     !_partisan_GroundZero_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Partisan_GroundZero_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@PartisanGroundZeroSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="PartisanGroundZeroSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(PartisanGroundZeroSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoPartisanGroundZeroSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         PartisanGroundZeroSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultPartisanGroundZeroSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="PartisanGroundZeroSpawnZones"
+                                               SelectedValuesChanged="OnPartisanGroundZeroSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="PartisanGroundZeroSpawnChance == 0">
+                                        @foreach (var name in _groundZeroSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(PartisanGroundZeroSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoPartisanGroundZeroSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         PartisanGroundZeroSpawnZones.Count != 1 ||
+                                         !PartisanGroundZeroSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultPartisanGroundZeroSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -675,71 +629,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_partisan_GroundZeroHigh_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_partisan_GroundZeroHigh_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_partisan_GroundZeroHigh_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Partisan_GroundZeroHigh_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _partisan_GroundZeroHigh_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Partisan_GroundZeroHigh_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_partisan_GroundZeroHigh_SpawnZones"
-                                           SelectedValuesChanged="On_Partisan_GroundZeroHigh_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_partisan_GroundZeroHigh_SpawnChance == 0">
-                                    @foreach (var name in GroundZeroSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_partisan_GroundZeroHigh_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Partisan_GroundZeroHigh_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _partisan_GroundZeroHigh_SpawnZones.Count != 1 ||
-                                     !_partisan_GroundZeroHigh_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Partisan_GroundZeroHigh_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@PartisanGroundZeroHighSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="PartisanGroundZeroHighSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(PartisanGroundZeroHighSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoPartisanGroundZeroHighSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         PartisanGroundZeroHighSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultPartisanGroundZeroHighSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="PartisanGroundZeroHighSpawnZones"
+                                               SelectedValuesChanged="OnPartisanGroundZeroHighSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="PartisanGroundZeroHighSpawnChance == 0">
+                                        @foreach (var name in _groundZeroSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(PartisanGroundZeroHighSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoPartisanGroundZeroHighSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         PartisanGroundZeroHighSpawnZones.Count != 1 ||
+                                         !PartisanGroundZeroHighSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultPartisanGroundZeroHighSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -747,69 +696,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_partisan_Shoreline_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_partisan_Shoreline_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_partisan_Shoreline_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Partisan_Shoreline_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _partisan_Shoreline_SpawnChance != 30)
-                            {
-                                <MudButton @onclick="default_Partisan_Shoreline_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_partisan_Shoreline_SpawnZones"
-                                           SelectedValuesChanged="On_Partisan_Shoreline_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_partisan_Shoreline_SpawnChance == 0">
-                                    @foreach (var name in ShorelineSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_partisan_Shoreline_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Partisan_Shoreline_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_partisan_Shoreline_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Partisan_Shoreline_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@PartisanShorelineSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="PartisanShorelineSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(PartisanShorelineSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoPartisanShorelineSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         PartisanShorelineSpawnChance != 30)
+                                {
+                                    <MudButton @onclick="DefaultPartisanShorelineSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="PartisanShorelineSpawnZones"
+                                               SelectedValuesChanged="OnPartisanShorelineSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="PartisanShorelineSpawnChance == 0">
+                                        @foreach (var name in _shorelineSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(PartisanShorelineSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoPartisanShorelineSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !PartisanShorelineSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultPartisanShorelineSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -817,71 +761,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_partisan_Streets_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_partisan_Streets_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_partisan_Streets_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Partisan_Streets_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _partisan_Streets_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Partisan_Streets_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_partisan_Streets_SpawnZones"
-                                           SelectedValuesChanged="On_Partisan_Streets_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_partisan_Streets_SpawnChance == 0">
-                                    @foreach (var name in StreetsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_partisan_Streets_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Partisan_Streets_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _partisan_Streets_SpawnZones.Count != 1 ||
-                                     !_partisan_Streets_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Partisan_Streets_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@PartisanStreetsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="PartisanStreetsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(PartisanStreetsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoPartisanStreetsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         PartisanStreetsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultPartisanStreetsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="PartisanStreetsSpawnZones"
+                                               SelectedValuesChanged="OnPartisanStreetsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="PartisanStreetsSpawnChance == 0">
+                                        @foreach (var name in _streetsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(PartisanStreetsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoPartisanStreetsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         PartisanStreetsSpawnZones.Count != 1 ||
+                                         !PartisanStreetsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultPartisanStreetsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -889,69 +828,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_partisan_Woods_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_partisan_Woods_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_partisan_Woods_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Partisan_Woods_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _partisan_Woods_SpawnChance != 30)
-                            {
-                                <MudButton @onclick="default_Partisan_Woods_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_partisan_Woods_SpawnZones"
-                                           SelectedValuesChanged="On_Partisan_Woods_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_partisan_Woods_SpawnChance == 0">
-                                    @foreach (var name in WoodsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_partisan_Woods_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Partisan_Woods_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_partisan_Woods_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Partisan_Woods_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@PartisanWoodsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="PartisanWoodsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(PartisanWoodsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoPartisanWoodsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         PartisanWoodsSpawnChance != 30)
+                                {
+                                    <MudButton @onclick="DefaultPartisanWoodsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="PartisanWoodsSpawnZones"
+                                               SelectedValuesChanged="OnPartisanWoodsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="PartisanWoodsSpawnChance == 0">
+                                        @foreach (var name in _woodsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(PartisanWoodsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoPartisanWoodsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !PartisanWoodsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultPartisanWoodsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -959,195 +893,191 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_partisan_Labyrinth_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_partisan_Labyrinth_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_partisan_Labyrinth_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Partisan_Labyrinth_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _partisan_Labyrinth_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Partisan_Labyrinth_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_partisan_Labyrinth_SpawnZones"
-                                           SelectedValuesChanged="On_Partisan_Labyrinth_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_partisan_Labyrinth_SpawnChance == 0">
-                                    @foreach (var name in LabyrinthSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_partisan_Labyrinth_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Partisan_Labyrinth_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_partisan_Labyrinth_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Partisan_Labyrinth_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@PartisanLabyrinthSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="PartisanLabyrinthSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(PartisanLabyrinthSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoPartisanLabyrinthSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         PartisanLabyrinthSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultPartisanLabyrinthSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="PartisanLabyrinthSpawnZones"
+                                               SelectedValuesChanged="OnPartisanLabyrinthSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="PartisanLabyrinthSpawnChance == 0">
+                                        @foreach (var name in _labyrinthSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(PartisanLabyrinthSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoPartisanLabyrinthSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !PartisanLabyrinthSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultPartisanLabyrinthSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
                     </MudGrid>
-                </MudExpansionPanel>
+                    </MudPaper>
+                </MudTabPanel>
             }
-        </MudExpansionPanels>
+        </MudTabs>
     </MudContainer>
 </MudMainContent>
 
 @code {
     #region LocationZones
-    private string[] CustomsSpawnZones =
-    {
+    private readonly string[] _customsSpawnZones =
+    [
         "ZoneBrige","ZoneCrossRoad","ZoneDormitory","ZoneGasStation","ZoneFactoryCenter","ZoneFactorySide","ZoneOldAZS","ZoneBlockPost","ZoneTankSquare","ZoneWade","ZoneCustoms","ZoneScavBase"
-    };
-    private string[] FactorySpawnZones =
-    {
+    ];
+    private readonly string[] _factorySpawnZones =
+    [
         "BotZone"
-    };
-    private string[] InterchangeSpawnZones =
-    {
+    ];
+    private readonly string[] _interchangeSpawnZones =
+    [
         "ZoneCenterBot","ZoneIDEA","ZoneCenter","ZoneIDEAPark",
         "ZoneTrucks","ZoneRoad","ZoneOLI","ZoneGoshan",
         "ZoneOLIPark","ZonePowerStation"
-    };
-    private string[] LabsSpawnZones =
-    {
+    ];
+    private readonly string[] _labsSpawnZones =
+    [
         "BotZoneBasement","BotZoneFloor1","BotZoneFloor2","BotZoneGate1",
         "BotZoneGate2"
-    };
-    private string[] LighthouseSpawnZones =
-    {
+    ];
+    private readonly string[] _lighthouseSpawnZones =
+    [
         "Zone_Containers","Zone_Rocks","Zone_Chalet","Zone_Village",
         "Zone_Bridge","Zone_OldHouse","Zone_LongRoad","Zone_RoofBeach",
         "Zone_DestroyedHouse","Zone_RoofContainers","Zone_Blockpost","Zone_RoofRocks",
         "Zone_TreatmentRocks","Zone_TreatmentContainers","Zone_TreatmentBeach","Zone_Hellicopter",
         "Zone_SniperPeak","Zone_Island"
-    };
-    private string[] ReserveSpawnZones =
-    {
+    ];
+    private readonly string[] _reserveSpawnZones =
+    [
         "ZoneRailStrorage","ZonePTOR1","ZonePTOR2","ZoneBarrack",
         "ZoneBunkerStorage","ZoneSubStorage","ZoneSubCommand"
-    };
-    private string[] GroundZeroSpawnZones =
-    {
+    ];
+    private readonly string[] _groundZeroSpawnZones =
+    [
         "ZoneSandbox"
-    };
-    private string[] ShorelineSpawnZones =
-    {
+    ];
+    private readonly string[] _shorelineSpawnZones =
+    [
         "ZoneGreenHouses","ZoneIsland","ZoneForestGasStation","ZoneGasStation",
         "ZonePowerStation","ZoneBunker","ZoneBusStation","ZonePort",
         "ZoneForestTruck","ZoneForestSpawn","ZoneSanatorium1","ZoneSanatorium2",
         "ZoneStartVillage","ZoneMeteoStation","ZoneRailWays","ZoneSmuglers",
         "ZonePassClose","ZoneTunnel"
-    };
-    private string[] StreetsSpawnZones =
-    {
+    ];
+    private readonly string[] _streetsSpawnZones =
+    [
         "ZoneSW01","ZoneConstruction","ZoneCarShowroom","ZoneCinema",
         "ZoneFactory","ZoneHotel_1","ZoneHotel_2","ZoneConcordia_1",
         "ZoneConcordiaParking","ZoneColumn","ZoneSW00","ZoneStilo",
         "ZoneCard1","ZoneMvd","ZoneClimova"
-    };
-    private string[] WoodsSpawnZones =
-    {
+    ];
+    private readonly string[] _woodsSpawnZones =
+    [
         "ZoneWoodCutter","ZoneHouse","ZoneBigRocks","ZoneRoad",
         "ZoneHighRocks","ZoneMiniHouse","ZoneRedHouse","ZoneScavBase2",
         "ZoneClearVill","ZoneBrokenVill","ZoneUsecBase","ZoneStoneBunker",
         "ZoneDepo"
-    };
-    private string[] LabyrinthSpawnZones =
-    {
+    ];
+    private readonly string[] _labyrinthSpawnZones =
+    [
         ""
-    };
+    ];
     #endregion
 
     #region PartisanGlobalConfig
-    private bool _partisan_Enabled
+    private bool PartisanEnabled
     {
         get => ModConfig.Config.BossConfig.BossPartisan.Enable;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.Enable);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.Enable, nameof(PartisanEnabled));
             ModConfig.Config.BossConfig.BossPartisan.Enable = value;
         }
     }
-    private void undo_Partisan_Enable() => _partisan_Enabled = ModConfig.OriginalConfig.BossConfig.BossPartisan.Enable;
-    private void default_Partisan_Enable() => _partisan_Enabled = true;
-    private bool _partisan_DisableFollowers
+    private void UndoPartisanEnable() => PartisanEnabled = ModConfig.OriginalConfig.BossConfig.BossPartisan.Enable;
+    private void DefaultPartisanEnable() => PartisanEnabled = true;
+    private bool PartisanDisableFollowers
     {
         get => ModConfig.Config.BossConfig.BossPartisan.DisableFollowers;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.DisableFollowers);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.DisableFollowers, nameof(PartisanDisableFollowers));
             ModConfig.Config.BossConfig.BossPartisan.DisableFollowers = value;
         }
     }
-    private void undo_Partisan_DisableFollowers() => _partisan_DisableFollowers = ModConfig.OriginalConfig.BossConfig.BossPartisan.DisableFollowers;
-    private void default_Partisan_DisableFollowers() => _partisan_DisableFollowers = false;
-    private long _partisan_Time
+    private void UndoPartisanDisableFollowers() => PartisanDisableFollowers = ModConfig.OriginalConfig.BossConfig.BossPartisan.DisableFollowers;
+    private void DefaultPartisanDisableFollowers() => PartisanDisableFollowers = false;
+    private long PartisanTime
     {
         get => ModConfig.Config.BossConfig.BossPartisan.Time;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.Time);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.Time, nameof(PartisanTime));
             ModConfig.Config.BossConfig.BossPartisan.Time = value;
         }
     }
-    private void undo_Partisan_Time() => _partisan_Time = ModConfig.OriginalConfig.BossConfig.BossPartisan.Time;
-    private void default_Partisan_Time() => _partisan_Time = -1;
+    private void UndoPartisanTime() => PartisanTime = ModConfig.OriginalConfig.BossConfig.BossPartisan.Time;
+    private void DefaultPartisanTime() => PartisanTime = -1;
     #endregion
     #region PartisanSpawnConfig
     #region PartisanCustoms
-    private int _partisan_Customs_SpawnChance
+    private int PartisanCustomsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossPartisan.SpawnChance.Customs;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Customs);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Customs, nameof(PartisanCustomsSpawnChance));
             ModConfig.Config.BossConfig.BossPartisan.SpawnChance.Customs = value;
         }
     }
-    private void undo_Partisan_Customs_SpawnChance() => _partisan_Customs_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Customs;
-    private void default_Partisan_Customs_SpawnChance() => _partisan_Customs_SpawnChance = 0;
-    private List<string> _partisan_Customs_SpawnZones
+    private void UndoPartisanCustomsSpawnChance() => PartisanCustomsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Customs;
+    private void DefaultPartisanCustomsSpawnChance() => PartisanCustomsSpawnChance = 0;
+    private List<string> PartisanCustomsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossPartisan.BossZone.Customs.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossPartisan.BossZone.Customs.Split(',')];
             return listValues;
         }
         set 
@@ -1155,41 +1085,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossPartisan.BossZone.Customs = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Customs);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Customs, nameof(PartisanCustomsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossPartisan.BossZone.Customs = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Customs);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Customs, nameof(PartisanCustomsSpawnZones));
             }
         }
     }
-    private void On_Partisan_Customs_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnPartisanCustomsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _partisan_Customs_SpawnZones = selected.ToList();
+        PartisanCustomsSpawnZones = [.. selected];
     }
-    private void undo_Partisan_Customs_SpawnZones() => _partisan_Customs_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Customs };
-    private void default_Partisan_Customs_SpawnZones() => _partisan_Customs_SpawnZones = new List<string>();
+    private void UndoPartisanCustomsSpawnZones() => PartisanCustomsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Customs];
+    private void DefaultPartisanCustomsSpawnZones() => PartisanCustomsSpawnZones = [];
     #endregion
     #region PartisanFactory
-    private int _partisan_FactoryDay_SpawnChance
+    private int PartisanFactoryDaySpawnChance
     {
         get => ModConfig.Config.BossConfig.BossPartisan.SpawnChance.Factory4Day;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Factory4Day);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Factory4Day, nameof(PartisanFactoryDaySpawnChance));
             ModConfig.Config.BossConfig.BossPartisan.SpawnChance.Factory4Day = value;
         }
     }
-    private void undo_Partisan_FactoryDay_SpawnChance() => _partisan_FactoryDay_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Factory4Day;
-    private void default_Partisan_FactoryDay_SpawnChance() => _partisan_FactoryDay_SpawnChance = 0;
-    private List<string> _partisan_FactoryDay_SpawnZones
+    private void UndoPartisanFactoryDaySpawnChance() => PartisanFactoryDaySpawnChance = ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Factory4Day;
+    private void DefaultPartisanFactoryDaySpawnChance() => PartisanFactoryDaySpawnChance = 0;
+    private List<string> PartisanFactoryDaySpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossPartisan.BossZone.Factory4Day.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossPartisan.BossZone.Factory4Day.Split(',')];
             return listValues;
         }
         set
@@ -1197,39 +1127,39 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossPartisan.BossZone.Factory4Day = string.Empty;
-                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Factory4Day);
+                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Factory4Day, nameof(PartisanFactoryDaySpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossPartisan.BossZone.Factory4Day = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Factory4Day);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Factory4Day, nameof(PartisanFactoryDaySpawnZones));
             }
         }
     }
-    private void On_Partisan_FactoryDay_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnPartisanFactoryDaySpawnZonesChanged(IEnumerable<string> selected)
     {
-        _partisan_FactoryDay_SpawnZones = selected.ToList();
+        PartisanFactoryDaySpawnZones = [.. selected];
     }
-    private void undo_Partisan_FactoryDay_SpawnZones() => _partisan_FactoryDay_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Factory4Day };
-    private void default_Partisan_FactoryDay_SpawnZones() => _partisan_FactoryDay_SpawnZones = new List<string>();
-    private int _partisan_FactoryNight_SpawnChance
+    private void UndoPartisanFactoryDaySpawnZones() => PartisanFactoryDaySpawnZones = [ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Factory4Day];
+    private void DefaultPartisanFactoryDaySpawnZones() => PartisanFactoryDaySpawnZones = [];
+    private int PartisanFactoryNightSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossPartisan.SpawnChance.Factory4Night;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Factory4Night);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Factory4Night, nameof(PartisanFactoryNightSpawnChance));
             ModConfig.Config.BossConfig.BossPartisan.SpawnChance.Factory4Night = value;
         }
     }
-    private void undo_Partisan_FactoryNight_SpawnChance() => _partisan_FactoryNight_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Factory4Night;
-    private void default_Partisan_FactoryNight_SpawnChance() => _partisan_FactoryNight_SpawnChance = 0;
-    private List<string> _partisan_FactoryNight_SpawnZones
+    private void UndoPartisanFactoryNightSpawnChance() => PartisanFactoryNightSpawnChance = ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Factory4Night;
+    private void DefaultPartisanFactoryNightSpawnChance() => PartisanFactoryNightSpawnChance = 0;
+    private List<string> PartisanFactoryNightSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossPartisan.BossZone.Factory4Night.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossPartisan.BossZone.Factory4Night.Split(',')];
             return listValues;
         }
         set
@@ -1237,41 +1167,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossPartisan.BossZone.Factory4Night = string.Empty;
-                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Factory4Night);
+                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Factory4Night, nameof(PartisanFactoryNightSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossPartisan.BossZone.Factory4Night = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Factory4Night);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Factory4Night, nameof(PartisanFactoryNightSpawnZones));
             }
         }
     }
-    private void On_Partisan_FactoryNight_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnPartisanFactoryNightSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _partisan_FactoryNight_SpawnZones = selected.ToList();
+        PartisanFactoryNightSpawnZones = [.. selected];
     }
-    private void undo_Partisan_FactoryNight_SpawnZones() => _partisan_FactoryNight_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Factory4Night };
-    private void default_Partisan_FactoryNight_SpawnZones() => _partisan_FactoryNight_SpawnZones = new List<string>();
+    private void UndoPartisanFactoryNightSpawnZones() => PartisanFactoryNightSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Factory4Night];
+    private void DefaultPartisanFactoryNightSpawnZones() => PartisanFactoryNightSpawnZones = [];
     #endregion
     #region PartisanInterchange
-    private int _partisan_Interchange_SpawnChance
+    private int PartisanInterchangeSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossPartisan.SpawnChance.Interchange;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Interchange);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Interchange, nameof(PartisanInterchangeSpawnChance));
             ModConfig.Config.BossConfig.BossPartisan.SpawnChance.Interchange = value;
         }
     }
-    private void undo_Partisan_Interchange_SpawnChance() => _partisan_Interchange_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Interchange;
-    private void default_Partisan_Interchange_SpawnChance() => _partisan_Interchange_SpawnChance = 0;
-    private List<string> _partisan_Interchange_SpawnZones
+    private void UndoPartisanInterchangeSpawnChance() => PartisanInterchangeSpawnChance = ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Interchange;
+    private void DefaultPartisanInterchangeSpawnChance() => PartisanInterchangeSpawnChance = 0;
+    private List<string> PartisanInterchangeSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossPartisan.BossZone.Interchange.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossPartisan.BossZone.Interchange.Split(',')];
             return listValues;
         }
         set
@@ -1279,41 +1209,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossPartisan.BossZone.Interchange = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Interchange);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Interchange, nameof(PartisanInterchangeSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossPartisan.BossZone.Interchange = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Interchange);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Interchange, nameof(PartisanInterchangeSpawnZones));
             }
         }
     }
-    private void On_Partisan_Interchange_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnPartisanInterchangeSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _partisan_Interchange_SpawnZones = selected.ToList();
+        PartisanInterchangeSpawnZones = [.. selected];
     }
-    private void undo_Partisan_Interchange_SpawnZones() => _partisan_Interchange_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Interchange };
-    private void default_Partisan_Interchange_SpawnZones() => _partisan_Interchange_SpawnZones = new List<string>();
+    private void UndoPartisanInterchangeSpawnZones() => PartisanInterchangeSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Interchange];
+    private void DefaultPartisanInterchangeSpawnZones() => PartisanInterchangeSpawnZones = [];
     #endregion
     #region PartisanLabs
-    private int _partisan_Labs_SpawnChance
+    private int PartisanLabsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossPartisan.SpawnChance.Laboratory;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Laboratory);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Laboratory, nameof(PartisanLabsSpawnChance));
             ModConfig.Config.BossConfig.BossPartisan.SpawnChance.Laboratory = value;
         }
     }
-    private void undo_Partisan_Labs_SpawnChance() => _partisan_Labs_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Laboratory;
-    private void default_Partisan_Labs_SpawnChance() => _partisan_Labs_SpawnChance = 0;
-    private List<string> _partisan_Labs_SpawnZones
+    private void UndoPartisanLabsSpawnChance() => PartisanLabsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Laboratory;
+    private void DefaultPartisanLabsSpawnChance() => PartisanLabsSpawnChance = 0;
+    private List<string> PartisanLabsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossPartisan.BossZone.Laboratory.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossPartisan.BossZone.Laboratory.Split(',')];
             return listValues;
         }
         set
@@ -1321,41 +1251,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossPartisan.BossZone.Laboratory = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Laboratory);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Laboratory, nameof(PartisanLabsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossPartisan.BossZone.Laboratory = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Laboratory);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Laboratory, nameof(PartisanLabsSpawnZones));
             }
         }
     }
-    private void On_Partisan_Labs_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnPartisanLabsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _partisan_Labs_SpawnZones = selected.ToList();
+        PartisanLabsSpawnZones = [.. selected];
     }
-    private void undo_Partisan_Labs_SpawnZones() => _partisan_Labs_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Laboratory };
-    private void default_Partisan_Labs_SpawnZones() => _partisan_Labs_SpawnZones = new List<string>();
+    private void UndoPartisanLabsSpawnZones() => PartisanLabsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Laboratory];
+    private void DefaultPartisanLabsSpawnZones() => PartisanLabsSpawnZones = [];
     #endregion
     #region PartisanLighthouse
-    private int _partisan_Lighthouse_SpawnChance
+    private int PartisanLighthouseSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossPartisan.SpawnChance.Lighthouse;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Lighthouse);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Lighthouse, nameof(PartisanLighthouseSpawnChance));
             ModConfig.Config.BossConfig.BossPartisan.SpawnChance.Lighthouse = value;
         }
     }
-    private void undo_Partisan_Lighthouse_SpawnChance() => _partisan_Lighthouse_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Lighthouse;
-    private void default_Partisan_Lighthouse_SpawnChance() => _partisan_Lighthouse_SpawnChance = 0;
-    private List<string> _partisan_Lighthouse_SpawnZones
+    private void UndoPartisanLighthouseSpawnChance() => PartisanLighthouseSpawnChance = ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Lighthouse;
+    private void DefaultPartisanLighthouseSpawnChance() => PartisanLighthouseSpawnChance = 0;
+    private List<string> PartisanLighthouseSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossPartisan.BossZone.Lighthouse.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossPartisan.BossZone.Lighthouse.Split(',')];
             return listValues;
         }
         set
@@ -1363,41 +1293,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossPartisan.BossZone.Lighthouse = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Lighthouse);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Lighthouse, nameof(PartisanLighthouseSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossPartisan.BossZone.Lighthouse = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Lighthouse);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Lighthouse, nameof(PartisanLighthouseSpawnZones));
             }
         }
     }
-    private void On_Partisan_Lighthouse_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnPartisanLighthouseSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _partisan_Lighthouse_SpawnZones = selected.ToList();
+        PartisanLighthouseSpawnZones = [.. selected];
     }
-    private void undo_Partisan_Lighthouse_SpawnZones() => _partisan_Lighthouse_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Lighthouse };
-    private void default_Partisan_Lighthouse_SpawnZones() => _partisan_Lighthouse_SpawnZones = new List<string>();
+    private void UndoPartisanLighthouseSpawnZones() => PartisanLighthouseSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Lighthouse];
+    private void DefaultPartisanLighthouseSpawnZones() => PartisanLighthouseSpawnZones = [];
     #endregion
     #region PartisanReserve
-    private int _partisan_Reserve_SpawnChance
+    private int PartisanReserveSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossPartisan.SpawnChance.Reserve;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Reserve);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Reserve, nameof(PartisanReserveSpawnChance));
             ModConfig.Config.BossConfig.BossPartisan.SpawnChance.Reserve = value;
         }
     }
-    private void undo_Partisan_Reserve_SpawnChance() => _partisan_Reserve_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Reserve;
-    private void default_Partisan_Reserve_SpawnChance() => _partisan_Reserve_SpawnChance = 0;
-    private List<string> _partisan_Reserve_SpawnZones
+    private void UndoPartisanReserveSpawnChance() => PartisanReserveSpawnChance = ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Reserve;
+    private void DefaultPartisanReserveSpawnChance() => PartisanReserveSpawnChance = 0;
+    private List<string> PartisanReserveSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossPartisan.BossZone.Reserve.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossPartisan.BossZone.Reserve.Split(',')];
             return listValues;
         }
         set
@@ -1405,41 +1335,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossPartisan.BossZone.Reserve = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Reserve);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Reserve, nameof(PartisanReserveSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossPartisan.BossZone.Reserve = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Reserve);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Reserve, nameof(PartisanReserveSpawnZones));
             }
         }
     }
-    private void On_Partisan_Reserve_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnPartisanReserveSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _partisan_Reserve_SpawnZones = selected.ToList();
+        PartisanReserveSpawnZones = [.. selected];
     }
-    private void undo_Partisan_Reserve_SpawnZones() => _partisan_Reserve_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Reserve };
-    private void default_Partisan_Reserve_SpawnZones() => _partisan_Reserve_SpawnZones = new List<string>();
+    private void UndoPartisanReserveSpawnZones() => PartisanReserveSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Reserve];
+    private void DefaultPartisanReserveSpawnZones() => PartisanReserveSpawnZones = [];
     #endregion
     #region PartisanGroundZero
-    private int _partisan_GroundZero_SpawnChance
+    private int PartisanGroundZeroSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossPartisan.SpawnChance.GroundZero;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.GroundZero);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.GroundZero, nameof(PartisanGroundZeroSpawnChance));
             ModConfig.Config.BossConfig.BossPartisan.SpawnChance.GroundZero = value;
         }
     }
-    private void undo_Partisan_GroundZero_SpawnChance() => _partisan_GroundZero_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.GroundZero;
-    private void default_Partisan_GroundZero_SpawnChance() => _partisan_GroundZero_SpawnChance = 0;
-    private List<string> _partisan_GroundZero_SpawnZones
+    private void UndoPartisanGroundZeroSpawnChance() => PartisanGroundZeroSpawnChance = ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.GroundZero;
+    private void DefaultPartisanGroundZeroSpawnChance() => PartisanGroundZeroSpawnChance = 0;
+    private List<string> PartisanGroundZeroSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossPartisan.BossZone.GroundZero.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossPartisan.BossZone.GroundZero.Split(',')];
             return listValues;
         }
         set
@@ -1447,39 +1377,39 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossPartisan.BossZone.GroundZero = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.GroundZero);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.GroundZero, nameof(PartisanGroundZeroSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossPartisan.BossZone.GroundZero = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.GroundZero);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.GroundZero, nameof(PartisanGroundZeroSpawnZones));
             }
         }
     }
-    private void On_Partisan_GroundZero_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnPartisanGroundZeroSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _partisan_GroundZero_SpawnZones = selected.ToList();
+        PartisanGroundZeroSpawnZones = [.. selected];
     }
-    private void undo_Partisan_GroundZero_SpawnZones() => _partisan_GroundZero_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.GroundZero };
-    private void default_Partisan_GroundZero_SpawnZones() => _partisan_GroundZero_SpawnZones = new List<string>();
-    private int _partisan_GroundZeroHigh_SpawnChance
+    private void UndoPartisanGroundZeroSpawnZones() => PartisanGroundZeroSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.GroundZero];
+    private void DefaultPartisanGroundZeroSpawnZones() => PartisanGroundZeroSpawnZones = [];
+    private int PartisanGroundZeroHighSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossPartisan.SpawnChance.GroundZeroHigh;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.GroundZeroHigh);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.GroundZeroHigh, nameof(PartisanGroundZeroHighSpawnChance));
             ModConfig.Config.BossConfig.BossPartisan.SpawnChance.GroundZeroHigh = value;
         }
     }
-    private void undo_Partisan_GroundZeroHigh_SpawnChance() => _partisan_GroundZeroHigh_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.GroundZeroHigh;
-    private void default_Partisan_GroundZeroHigh_SpawnChance() => _partisan_GroundZeroHigh_SpawnChance = 0;
-    private List<string> _partisan_GroundZeroHigh_SpawnZones
+    private void UndoPartisanGroundZeroHighSpawnChance() => PartisanGroundZeroHighSpawnChance = ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.GroundZeroHigh;
+    private void DefaultPartisanGroundZeroHighSpawnChance() => PartisanGroundZeroHighSpawnChance = 0;
+    private List<string> PartisanGroundZeroHighSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossPartisan.BossZone.GroundZeroHigh.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossPartisan.BossZone.GroundZeroHigh.Split(',')];
             return listValues;
         }
         set
@@ -1487,41 +1417,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossPartisan.BossZone.GroundZeroHigh = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.GroundZeroHigh);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.GroundZeroHigh, nameof(PartisanGroundZeroHighSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossPartisan.BossZone.GroundZeroHigh = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.GroundZeroHigh);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.GroundZeroHigh, nameof(PartisanGroundZeroHighSpawnZones));
             }
         }
     }
-    private void On_Partisan_GroundZeroHigh_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnPartisanGroundZeroHighSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _partisan_GroundZeroHigh_SpawnZones = selected.ToList();
+        PartisanGroundZeroHighSpawnZones = [.. selected];
     }
-    private void undo_Partisan_GroundZeroHigh_SpawnZones() => _partisan_GroundZeroHigh_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.GroundZeroHigh };
-    private void default_Partisan_GroundZeroHigh_SpawnZones() => _partisan_GroundZeroHigh_SpawnZones = new List<string>();
+    private void UndoPartisanGroundZeroHighSpawnZones() => PartisanGroundZeroHighSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.GroundZeroHigh];
+    private void DefaultPartisanGroundZeroHighSpawnZones() => PartisanGroundZeroHighSpawnZones = [];
     #endregion
     #region PartisanShoreline
-    private int _partisan_Shoreline_SpawnChance
+    private int PartisanShorelineSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossPartisan.SpawnChance.Shoreline;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Shoreline);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Shoreline, nameof(PartisanShorelineSpawnChance));
             ModConfig.Config.BossConfig.BossPartisan.SpawnChance.Shoreline = value;
         }
     }
-    private void undo_Partisan_Shoreline_SpawnChance() => _partisan_Shoreline_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Shoreline;
-    private void default_Partisan_Shoreline_SpawnChance() => _partisan_Shoreline_SpawnChance = 0;
-    private List<string> _partisan_Shoreline_SpawnZones
+    private void UndoPartisanShorelineSpawnChance() => PartisanShorelineSpawnChance = ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Shoreline;
+    private void DefaultPartisanShorelineSpawnChance() => PartisanShorelineSpawnChance = 0;
+    private List<string> PartisanShorelineSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossPartisan.BossZone.Shoreline.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossPartisan.BossZone.Shoreline.Split(',')];
             return listValues;
         }
         set
@@ -1529,41 +1459,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossPartisan.BossZone.Shoreline = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Shoreline);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Shoreline, nameof(PartisanShorelineSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossPartisan.BossZone.Shoreline = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Shoreline);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Shoreline, nameof(PartisanShorelineSpawnZones));
             }
         }
     }
-    private void On_Partisan_Shoreline_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnPartisanShorelineSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _partisan_Shoreline_SpawnZones = selected.ToList();
+        PartisanShorelineSpawnZones = [.. selected];
     }
-    private void undo_Partisan_Shoreline_SpawnZones() => _partisan_Shoreline_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Shoreline };
-    private void default_Partisan_Shoreline_SpawnZones() => _partisan_Shoreline_SpawnZones = new List<string>();
+    private void UndoPartisanShorelineSpawnZones() => PartisanShorelineSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Shoreline];
+    private void DefaultPartisanShorelineSpawnZones() => PartisanShorelineSpawnZones = [];
     #endregion
     #region PartisanStreets
-    private int _partisan_Streets_SpawnChance
+    private int PartisanStreetsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossPartisan.SpawnChance.TarkovStreets;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.TarkovStreets);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.TarkovStreets, nameof(PartisanStreetsSpawnChance));
             ModConfig.Config.BossConfig.BossPartisan.SpawnChance.TarkovStreets = value;
         }
     }
-    private void undo_Partisan_Streets_SpawnChance() => _partisan_Streets_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.TarkovStreets;
-    private void default_Partisan_Streets_SpawnChance() => _partisan_Streets_SpawnChance = 0;
-    private List<string> _partisan_Streets_SpawnZones
+    private void UndoPartisanStreetsSpawnChance() => PartisanStreetsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.TarkovStreets;
+    private void DefaultPartisanStreetsSpawnChance() => PartisanStreetsSpawnChance = 0;
+    private List<string> PartisanStreetsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossPartisan.BossZone.TarkovStreets.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossPartisan.BossZone.TarkovStreets.Split(',')];
             return listValues;
         }
         set
@@ -1571,41 +1501,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossPartisan.BossZone.TarkovStreets = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.TarkovStreets);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.TarkovStreets, nameof(PartisanStreetsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossPartisan.BossZone.TarkovStreets = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.TarkovStreets);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.TarkovStreets, nameof(PartisanStreetsSpawnZones));
             }
         }
     }
-    private void On_Partisan_Streets_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnPartisanStreetsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _partisan_Streets_SpawnZones = selected.ToList();
+        PartisanStreetsSpawnZones = [.. selected];
     }
-    private void undo_Partisan_Streets_SpawnZones() => _partisan_Streets_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.TarkovStreets };
-    private void default_Partisan_Streets_SpawnZones() => _partisan_Streets_SpawnZones = new List<string>();
+    private void UndoPartisanStreetsSpawnZones() => PartisanStreetsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.TarkovStreets];
+    private void DefaultPartisanStreetsSpawnZones() => PartisanStreetsSpawnZones = [];
     #endregion
     #region PartisanWoods
-    private int _partisan_Woods_SpawnChance
+    private int PartisanWoodsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossPartisan.SpawnChance.Woods;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Woods);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Woods, nameof(PartisanWoodsSpawnChance));
             ModConfig.Config.BossConfig.BossPartisan.SpawnChance.Woods = value;
         }
     }
-    private void undo_Partisan_Woods_SpawnChance() => _partisan_Woods_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Woods;
-    private void default_Partisan_Woods_SpawnChance() => _partisan_Woods_SpawnChance = 0;
-    private List<string> _partisan_Woods_SpawnZones
+    private void UndoPartisanWoodsSpawnChance() => PartisanWoodsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Woods;
+    private void DefaultPartisanWoodsSpawnChance() => PartisanWoodsSpawnChance = 0;
+    private List<string> PartisanWoodsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossPartisan.BossZone.Woods.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossPartisan.BossZone.Woods.Split(',')];
             return listValues;
         }
         set
@@ -1613,41 +1543,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossPartisan.BossZone.Woods = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Woods);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Woods, nameof(PartisanWoodsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossPartisan.BossZone.Woods = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Woods);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Woods, nameof(PartisanWoodsSpawnZones));
             }
         }
     }
-    private void On_Partisan_Woods_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnPartisanWoodsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _partisan_Woods_SpawnZones = selected.ToList();
+        PartisanWoodsSpawnZones = [.. selected];
     }
-    private void undo_Partisan_Woods_SpawnZones() => _partisan_Woods_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Woods };
-    private void default_Partisan_Woods_SpawnZones() => _partisan_Woods_SpawnZones = new List<string>();
+    private void UndoPartisanWoodsSpawnZones() => PartisanWoodsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Woods];
+    private void DefaultPartisanWoodsSpawnZones() => PartisanWoodsSpawnZones = [];
     #endregion
     #region PartisanLabyrinth
-    private int _partisan_Labyrinth_SpawnChance
+    private int PartisanLabyrinthSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossPartisan.SpawnChance.Labyrinth;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Labyrinth);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Labyrinth, nameof(PartisanLabyrinthSpawnChance));
             ModConfig.Config.BossConfig.BossPartisan.SpawnChance.Labyrinth = value;
         }
     }
-    private void undo_Partisan_Labyrinth_SpawnChance() => _partisan_Labyrinth_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Labyrinth;
-    private void default_Partisan_Labyrinth_SpawnChance() => _partisan_Labyrinth_SpawnChance = 0;
-    private List<string> _partisan_Labyrinth_SpawnZones
+    private void UndoPartisanLabyrinthSpawnChance() => PartisanLabyrinthSpawnChance = ModConfig.OriginalConfig.BossConfig.BossPartisan.SpawnChance.Labyrinth;
+    private void DefaultPartisanLabyrinthSpawnChance() => PartisanLabyrinthSpawnChance = 0;
+    private List<string> PartisanLabyrinthSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossPartisan.BossZone.Labyrinth.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossPartisan.BossZone.Labyrinth.Split(',')];
             return listValues;
         }
         set
@@ -1655,23 +1585,23 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossPartisan.BossZone.Labyrinth = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Labyrinth);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Labyrinth, nameof(PartisanLabyrinthSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossPartisan.BossZone.Labyrinth = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Labyrinth);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Labyrinth, nameof(PartisanLabyrinthSpawnZones));
             }
         }
     }
-    private void On_Partisan_Labyrinth_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnPartisanLabyrinthSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _partisan_Labyrinth_SpawnZones = selected.ToList();
+        PartisanLabyrinthSpawnZones = [.. selected];
     }
-    private void undo_Partisan_Labyrinth_SpawnZones() => _partisan_Labyrinth_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Labyrinth };
-    private void default_Partisan_Labyrinth_SpawnZones() => _partisan_Labyrinth_SpawnZones = new List<string>();
+    private void UndoPartisanLabyrinthSpawnZones() => PartisanLabyrinthSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossPartisan.BossZone.Labyrinth];
+    private void DefaultPartisanLabyrinthSpawnZones() => PartisanLabyrinthSpawnZones = [];
     #endregion
     #endregion
 

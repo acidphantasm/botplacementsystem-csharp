@@ -1,5 +1,4 @@
-﻿using System.Runtime.CompilerServices;
-using BotPlacementSystemServer.Web.Shared;
+﻿using BotPlacementSystemServer.Web.Shared;
 
 namespace BotPlacementSystemServer.Web.Core
 {
@@ -67,173 +66,52 @@ namespace BotPlacementSystemServer.Web.Core
                 MainLayout.EnableUnsavedChangesButton();
             }
         }
-        public static void UpdateView(bool holder, bool originalConfigValue, [CallerMemberName] string caller = "")
+        private static void UpdatePendingState(bool changed, string caller)
         {
-            switch (MainLayout.pendingChanges.Contains(caller))
+            if (changed)
             {
-                case true:
-                    if (holder != originalConfigValue) return;
-                    if (holder == originalConfigValue)
-                    {
-                        MainLayout.pendingChanges.Remove(caller);
-                    }
-                    break;
-                case false:
-                    if (holder != originalConfigValue)
-                    {
-                        MainLayout.pendingChanges.Add(caller);
-                    }
-                    if (holder == originalConfigValue)
-                    {
-                        MainLayout.pendingChanges.Remove(caller);
-                    }
-                    break;
+                MainLayout.PendingChanges.Add(caller);
+            }
+            else
+            {
+                MainLayout.PendingChanges.Remove(caller);
             }
 
             MainLayout.TriggerUIRefresh();
         }
-        public static void UpdateView(bool? holder, bool? originalConfigValue, [CallerMemberName] string caller = "")
+        public static void UpdateView(bool holder, bool originalConfigValue, string caller)
         {
-            switch (MainLayout.pendingChanges.Contains(caller))
-            {
-                case true:
-                    if (holder != originalConfigValue) return;
-                    if (holder == originalConfigValue)
-                    {
-                        MainLayout.pendingChanges.Remove(caller);
-                    }
-                    break;
-                case false:
-                    if (holder != originalConfigValue)
-                    {
-                        MainLayout.pendingChanges.Add(caller);
-                    }
-                    if (holder == originalConfigValue)
-                    {
-                        MainLayout.pendingChanges.Remove(caller);
-                    }
-                    break;
-            }
-
-            MainLayout.TriggerUIRefresh();
+            UpdatePendingState(holder != originalConfigValue, caller);
         }
-        public static void UpdateView(int holder, int originalConfigValue, [CallerMemberName] string caller = "")
-        {
-            switch (MainLayout.pendingChanges.Contains(caller))
-            {
-                case true:
-                    if (holder != originalConfigValue) return;
-                    if (holder == originalConfigValue)
-                    {
-                        MainLayout.pendingChanges.Remove(caller);
-                    }
-                    break;
-                case false:
-                    if (holder != originalConfigValue)
-                    {
-                        MainLayout.pendingChanges.Add(caller);
-                    }
-                    if (holder == originalConfigValue)
-                    {
-                        MainLayout.pendingChanges.Remove(caller);
-                    }
-                    break;
-            }
 
-            MainLayout.TriggerUIRefresh();
+        public static void UpdateView(bool? holder, bool? originalConfigValue, string caller)
+        {
+            UpdatePendingState(holder != originalConfigValue, caller);
         }
-        
-        public static void UpdateView(double holder, double originalConfigValue, [CallerMemberName] string caller = "")
-        {
-            switch (MainLayout.pendingChanges.Contains(caller))
-            {
-                case true:
-                    if (holder != originalConfigValue) return;
-                    if (holder == originalConfigValue)
-                    {
-                        MainLayout.pendingChanges.Remove(caller);
-                    }
-                    break;
-                case false:
-                    if (holder != originalConfigValue)
-                    {
-                        MainLayout.pendingChanges.Add(caller);
-                    }
-                    if (holder == originalConfigValue)
-                    {
-                        MainLayout.pendingChanges.Remove(caller);
-                    }
-                    break;
-            }
 
-            MainLayout.TriggerUIRefresh();
+        public static void UpdateView(int holder, int originalConfigValue, string caller)
+        {
+            UpdatePendingState(holder != originalConfigValue, caller);
         }
-        public static void UpdateView(List<string> holder, List<string> originalConfigValue, [CallerMemberName] string caller = "")
-        {
-            switch (MainLayout.pendingChanges.Contains(caller))
-            {
-                case true:
-                    if (!holder.SequenceEqual(originalConfigValue)) return;
-                    if (holder.SequenceEqual(originalConfigValue))
-                    {
-                        MainLayout.pendingChanges.Remove(caller);
-                    }
-                    break;
-                case false:
-                    if (!holder.SequenceEqual(originalConfigValue))
-                    {
-                        MainLayout.pendingChanges.Add(caller);
-                    }
-                    break;
-            }
 
-            MainLayout.TriggerUIRefresh();
+        public static void UpdateView(double holder, double originalConfigValue, string caller)
+        {
+            UpdatePendingState(Math.Abs(holder - originalConfigValue) > 0.0001d, caller);
         }
-        public static void UpdateView(List<int> holder, List<int> originalConfigValue, [CallerMemberName] string caller = "")
-        {
-            switch (MainLayout.pendingChanges.Contains(caller))
-            {
-                case true:
-                    if (!holder.SequenceEqual(originalConfigValue)) return;
-                    if (holder.SequenceEqual(originalConfigValue))
-                    {
-                        MainLayout.pendingChanges.Remove(caller);
-                    }
-                    break;
-                case false:
-                    if (!holder.SequenceEqual(originalConfigValue))
-                    {
-                        MainLayout.pendingChanges.Add(caller);
-                    }
-                    break;
-            }
 
-            MainLayout.TriggerUIRefresh();
+        public static void UpdateView(List<string> holder, List<string> originalConfigValue, string caller)
+        {
+            UpdatePendingState(!holder.SequenceEqual(originalConfigValue), caller);
         }
-        public static void UpdateView(string holder, string originalConfigValue, [CallerMemberName] string caller = "")
-        {
-            switch (MainLayout.pendingChanges.Contains(caller))
-            {
-                case true:
-                    if (holder != originalConfigValue) return;
-                    if (holder == originalConfigValue)
-                    {
-                        MainLayout.pendingChanges.Remove(caller);
-                    }
-                    break;
-                case false:
-                    if (holder != originalConfigValue)
-                    {
-                        MainLayout.pendingChanges.Add(caller);
-                    }
-                    if (holder == originalConfigValue)
-                    {
-                        MainLayout.pendingChanges.Remove(caller);
-                    }
-                    break;
-            }
 
-            MainLayout.TriggerUIRefresh();
+        public static void UpdateView(List<int> holder, List<int> originalConfigValue, string caller)
+        {
+            UpdatePendingState(!holder.SequenceEqual(originalConfigValue), caller);
+        }
+
+        public static void UpdateView(string holder, string originalConfigValue, string caller)
+        {
+            UpdatePendingState(holder != originalConfigValue, caller);
         }
     }
 }

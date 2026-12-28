@@ -1,0 +1,49 @@
+@layout MainLayout
+@inherits LayoutComponentBase
+@inject NavigationManager Navigation
+
+<div class="abps-boss-layout">
+    <nav class="abps-boss-list" aria-label="Boss settings">
+        <NavLink href="@BasePath" Match="NavLinkMatch.All">General Boss Settings</NavLink>
+        <div class="abps-boss-list-scroll">
+            @foreach (var boss in Bosses)
+            {
+                <NavLink href="@($"{BasePath}/{boss.Route}")" Match="NavLinkMatch.All">@boss.Name</NavLink>
+            }
+        </div>
+    </nav>
+    <select class="abps-boss-select" aria-label="Boss settings" value="@SelectedPath" @onchange="SelectBoss">
+        <option value="@BasePath">General Boss Settings</option>
+        @foreach (var boss in Bosses)
+        {
+            <option value="@($"{BasePath}/{boss.Route}")">@boss.Name</option>
+        }
+    </select>
+    <section class="abps-boss-editor" aria-label="Selected boss settings" @key="SelectedPath">
+        @Body
+    </section>
+</div>
+
+@code {
+    private const string BasePath = "/botplacementsystem/bossconfig";
+    private static readonly (string Name, string Route)[] Bosses =
+    [
+        ("Cultists", "sectantPriest"), ("Glukhar", "glukhar"), ("Goons", "goons"),
+        ("Kaban", "kaban"), ("Killa", "killa"), ("KillaAgro", "killaagro"),
+        ("Kolontay", "kolontay"), ("Partisan", "partisan"), ("Raiders", "raider"),
+        ("Reshala", "reshala"), ("Rogues", "rogue"), ("Sanitar", "sanitar"),
+        ("Santa", "santa"), ("Shturman", "shturman"), ("Smugglers", "arenaFighterEvent"),
+        ("Tagilla", "tagilla"), ("TagillaAgro", "tagillaagro"), ("TagillaHelperAgro", "tagillahelperagro"),
+        ("Zryachiy", "zryachiy")
+    ];
+
+    private string SelectedPath => Navigation.ToAbsoluteUri(Navigation.Uri).AbsolutePath.TrimEnd('/');
+
+    private void SelectBoss(ChangeEventArgs args)
+    {
+        if (args.Value is string path)
+        {
+            Navigation.NavigateTo(path);
+        }
+    }
+}

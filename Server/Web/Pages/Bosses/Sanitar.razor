@@ -1,104 +1,98 @@
 ﻿@page "/botplacementsystem/bossconfig/sanitar"
-@layout MainLayout
+@layout BossLayout
 @attribute [Authorize(Policy = "Administrator")]
 
-<style>
-    .mud-divider {
-    border-width: 2.5px;
-    }
-</style>
-
+<h1 class="abps-page-title">Sanitar</h1>
 <MudMainContent>
-    <MudContainer Class="mb-20">
-        <MudExpansionPanels MultiExpansion="true">
-            <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Text="Enable/Disable" Expanded=true>
+    <MudContainer>
+        <MudTabs Class="abps-tabs abps-section-tabs" TabHeaderClass="abps-section-tab-header" MinimumTabWidth="auto" KeepPanelsAlive="true" LazyLoadPanels="true">
+            <MudTabPanel Text="Enable/Disable" PanelClass="abps-section-panel">
+                <MudPaper Class="abps-panel" Elevation="0">
                 <MudGrid>
-                    <MudItem xs="1" />
-                    <MudItem xs="4">
-                        <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                            <MudTooltip Text="Allows Sanitar to spawn if enabled, they will never spawn if disabled." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                <MudText>Enable Sanitar</MudText>
-                            </MudTooltip>
-                        </MudPaper>
-                    </MudItem>
-                    <MudItem xs="6">
-                        <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                            <MudSwitch T="bool" @bind-Value="_sanitar_Enabled" Color="Color.Success" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@_sanitar_Enabled</MudSwitch>
-                        </MudPaper>
-                    </MudItem>
-                    <MudItem xs="1">
-                        @if (MainLayout._appUndoButtonToggle &&
-                        MainLayout.pendingChanges.Contains("_sanitar_Enabled"))
-                        {
-                            <MudButton @onclick="undo_Sanitar_Enable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                        }
-                        else if (MainLayout._appDefaultButtonToggle &&
-                        _sanitar_Enabled != true)
-                        {
-                            <MudButton @onclick="default_Sanitar_Enable" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                        }
-                    </MudItem>
-                </MudGrid>
-            </MudExpansionPanel>
-            @if (_sanitar_Enabled)
-            {
-                <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Text="General" Expanded=true>
-                    <MudGrid>
-                        <MudItem xs="1" />
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Disables the bosses followers (if any). They will spawn alone." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Disable Followers</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="6">
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Enable Sanitar</div>
+                            <div class="abps-setting-description">Allows Sanitar to spawn if enabled, they will never spawn if disabled.</div>
+                        </div>
+                        <div class="abps-setting-control">
                             <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                                <MudSwitch T="bool" @bind-Value="_sanitar_DisableFollowers" Color="Color.Success" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@_sanitar_DisableFollowers</MudSwitch>
+                                <MudSwitch T="bool" @bind-Value="SanitarEnabled" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@SanitarEnabled</MudSwitch>
                             </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sanitar_DisableFollowers"))
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle &&
+                            MainLayout.PendingChanges.Contains(nameof(SanitarEnabled)))
                             {
-                                <MudButton @onclick="undo_Sanitar_DisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                <MudButton @onclick="UndoSanitarEnable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sanitar_DisableFollowers != false)
+                            else if (MainLayout.AppDefaultButtonToggle &&
+                            SanitarEnabled != true)
                             {
-                                <MudButton @onclick="default_Sanitar_DisableFollowers" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
+                                <MudButton @onclick="DefaultSanitarEnable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
-                        </MudItem>
+                        </div>
+                    </div>
+                </MudGrid>
+                </MudPaper>
+            </MudTabPanel>
+            @if (SanitarEnabled)
+            {
+                <MudTabPanel Text="General" PanelClass="abps-section-panel">
+                    <MudPaper Class="abps-panel" Elevation="0">
+                    <MudGrid>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Disable Followers</div>
+                                <div class="abps-setting-description">Disables the bosses followers (if any). They will spawn alone.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
+                                    <MudSwitch T="bool" @bind-Value="SanitarDisableFollowers" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@SanitarDisableFollowers</MudSwitch>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SanitarDisableFollowers)))
+                                {
+                                    <MudButton @onclick="UndoSanitarDisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SanitarDisableFollowers != false)
+                                {
+                                    <MudButton @onclick="DefaultSanitarDisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How much time must pass before the spawn is triggered, in seconds. -1 is immediate." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Timer</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_sanitar_Time</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_sanitar_Time" ValueLabel="true" Min="-1" Max="3600" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sanitar_Time"))
-                            {
-                                <MudButton @onclick="undo_Sanitar_Time" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sanitar_Time != -1)
-                            {
-                                <MudButton @onclick="default_Sanitar_Time" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Timer</div>
+                                <div class="abps-setting-description">How much time must pass before the spawn is triggered, in seconds. -1 is immediate.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SanitarTime</span>
+
+
+                                <MudSlider @bind-Value="SanitarTime" ValueLabel="true" Min="-1" Max="3600" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SanitarTime)))
+                                {
+                                    <MudButton @onclick="UndoSanitarTime" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SanitarTime != -1)
+                                {
+                                    <MudButton @onclick="DefaultSanitarTime" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
                     </MudGrid>
-                </MudExpansionPanel>
-                <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Style="padding-bottom:25px" Text="Spawn Chances & Zones" Expanded=true>
+                    </MudPaper>
+                </MudTabPanel>
+                <MudTabPanel Text="Spawn Chances & Zones" PanelClass="abps-section-panel">
+                    <MudPaper Class="abps-panel" Elevation="0">
                     <MudGrid>
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -106,69 +100,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_sanitar_Customs_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_sanitar_Customs_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sanitar_Customs_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Sanitar_Customs_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sanitar_Customs_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Sanitar_Customs_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_sanitar_Customs_SpawnZones"
-                                           SelectedValuesChanged="On_Sanitar_Customs_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_sanitar_Customs_SpawnChance == 0">
-                                    @foreach (var name in CustomsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sanitar_Customs_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Sanitar_Customs_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_sanitar_Customs_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Sanitar_Customs_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SanitarCustomsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SanitarCustomsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SanitarCustomsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoSanitarCustomsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SanitarCustomsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultSanitarCustomsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SanitarCustomsSpawnZones"
+                                               SelectedValuesChanged="OnSanitarCustomsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SanitarCustomsSpawnChance == 0">
+                                        @foreach (var name in _customsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SanitarCustomsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoSanitarCustomsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !SanitarCustomsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultSanitarCustomsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -176,70 +165,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_sanitar_FactoryDay_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_sanitar_FactoryDay_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sanitar_FactoryDay_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Sanitar_FactoryDay_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sanitar_FactoryDay_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Sanitar_FactoryDay_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_sanitar_FactoryDay_SpawnZones"
-                                           SelectedValuesChanged="On_Sanitar_FactoryDay_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_sanitar_FactoryDay_SpawnChance == 0">
-                                    @foreach (var name in FactorySpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sanitar_FactoryDay_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Sanitar_FactoryDay_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_sanitar_FactoryDay_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Sanitar_FactoryDay_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SanitarFactoryDaySpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SanitarFactoryDaySpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SanitarFactoryDaySpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoSanitarFactoryDaySpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SanitarFactoryDaySpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultSanitarFactoryDaySpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SanitarFactoryDaySpawnZones"
+                                               SelectedValuesChanged="OnSanitarFactoryDaySpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SanitarFactoryDaySpawnChance == 0">
+                                        @foreach (var name in _factorySpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SanitarFactoryDaySpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoSanitarFactoryDaySpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !SanitarFactoryDaySpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultSanitarFactoryDaySpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -247,70 +231,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_sanitar_FactoryNight_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_sanitar_FactoryNight_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sanitar_FactoryNight_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Sanitar_FactoryNight_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sanitar_FactoryNight_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Sanitar_FactoryNight_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_sanitar_FactoryNight_SpawnZones"
-                                           SelectedValuesChanged="On_Sanitar_FactoryNight_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_sanitar_FactoryNight_SpawnChance == 0">
-                                    @foreach (var name in FactorySpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sanitar_FactoryNight_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Sanitar_FactoryNight_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_sanitar_FactoryNight_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Sanitar_FactoryNight_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SanitarFactoryNightSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SanitarFactoryNightSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SanitarFactoryNightSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoSanitarFactoryNightSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SanitarFactoryNightSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultSanitarFactoryNightSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SanitarFactoryNightSpawnZones"
+                                               SelectedValuesChanged="OnSanitarFactoryNightSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SanitarFactoryNightSpawnChance == 0">
+                                        @foreach (var name in _factorySpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SanitarFactoryNightSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoSanitarFactoryNightSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !SanitarFactoryNightSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultSanitarFactoryNightSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -318,71 +297,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_sanitar_Interchange_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_sanitar_Interchange_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sanitar_Interchange_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Sanitar_Interchange_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sanitar_Interchange_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Sanitar_Interchange_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_sanitar_Interchange_SpawnZones"
-                                           SelectedValuesChanged="On_Sanitar_Interchange_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_sanitar_Interchange_SpawnChance == 0">
-                                    @foreach (var name in InterchangeSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sanitar_Interchange_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Sanitar_Interchange_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sanitar_Interchange_SpawnZones.Count != 1 ||
-                                     !_sanitar_Interchange_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Sanitar_Interchange_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SanitarInterchangeSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SanitarInterchangeSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SanitarInterchangeSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoSanitarInterchangeSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SanitarInterchangeSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultSanitarInterchangeSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SanitarInterchangeSpawnZones"
+                                               SelectedValuesChanged="OnSanitarInterchangeSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SanitarInterchangeSpawnChance == 0">
+                                        @foreach (var name in _interchangeSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SanitarInterchangeSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoSanitarInterchangeSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SanitarInterchangeSpawnZones.Count != 1 ||
+                                         !SanitarInterchangeSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultSanitarInterchangeSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -390,70 +364,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_sanitar_Labs_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_sanitar_Labs_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sanitar_Labs_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Sanitar_Labs_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sanitar_Labs_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Sanitar_Labs_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_sanitar_Labs_SpawnZones"
-                                           SelectedValuesChanged="On_Sanitar_Labs_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_sanitar_Labs_SpawnChance == 0">
-                                    @foreach (var name in LabsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sanitar_Labs_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Sanitar_Labs_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_sanitar_Labs_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Sanitar_Labs_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SanitarLabsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SanitarLabsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SanitarLabsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoSanitarLabsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SanitarLabsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultSanitarLabsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SanitarLabsSpawnZones"
+                                               SelectedValuesChanged="OnSanitarLabsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SanitarLabsSpawnChance == 0">
+                                        @foreach (var name in _labsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SanitarLabsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoSanitarLabsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !SanitarLabsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultSanitarLabsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -461,69 +430,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_sanitar_Lighthouse_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_sanitar_Lighthouse_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sanitar_Lighthouse_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Sanitar_Lighthouse_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sanitar_Lighthouse_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Sanitar_Lighthouse_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_sanitar_Lighthouse_SpawnZones"
-                                           SelectedValuesChanged="On_Sanitar_Lighthouse_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_sanitar_Lighthouse_SpawnChance == 0">
-                                    @foreach (var name in LighthouseSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sanitar_Lighthouse_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Sanitar_Lighthouse_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_sanitar_Lighthouse_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Sanitar_Lighthouse_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SanitarLighthouseSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SanitarLighthouseSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SanitarLighthouseSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoSanitarLighthouseSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SanitarLighthouseSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultSanitarLighthouseSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SanitarLighthouseSpawnZones"
+                                               SelectedValuesChanged="OnSanitarLighthouseSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SanitarLighthouseSpawnChance == 0">
+                                        @foreach (var name in _lighthouseSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SanitarLighthouseSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoSanitarLighthouseSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !SanitarLighthouseSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultSanitarLighthouseSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -531,71 +495,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_sanitar_Reserve_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_sanitar_Reserve_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sanitar_Reserve_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Sanitar_Reserve_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sanitar_Reserve_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Sanitar_Reserve_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_sanitar_Reserve_SpawnZones"
-                                           SelectedValuesChanged="On_Sanitar_Reserve_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_sanitar_Reserve_SpawnChance == 0">
-                                    @foreach (var name in ReserveSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sanitar_Reserve_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Sanitar_Reserve_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sanitar_Reserve_SpawnZones.Count != 1 ||
-                                     !_sanitar_Reserve_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Sanitar_Reserve_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SanitarReserveSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SanitarReserveSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SanitarReserveSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoSanitarReserveSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SanitarReserveSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultSanitarReserveSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SanitarReserveSpawnZones"
+                                               SelectedValuesChanged="OnSanitarReserveSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SanitarReserveSpawnChance == 0">
+                                        @foreach (var name in _reserveSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SanitarReserveSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoSanitarReserveSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SanitarReserveSpawnZones.Count != 1 ||
+                                         !SanitarReserveSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultSanitarReserveSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -603,71 +562,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_sanitar_GroundZero_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_sanitar_GroundZero_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sanitar_GroundZero_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Sanitar_GroundZero_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sanitar_GroundZero_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Sanitar_GroundZero_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_sanitar_GroundZero_SpawnZones"
-                                           SelectedValuesChanged="On_Sanitar_GroundZero_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_sanitar_GroundZero_SpawnChance == 0">
-                                    @foreach (var name in GroundZeroSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sanitar_GroundZero_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Sanitar_GroundZero_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sanitar_GroundZero_SpawnZones.Count != 1 ||
-                                     !_sanitar_GroundZero_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Sanitar_GroundZero_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SanitarGroundZeroSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SanitarGroundZeroSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SanitarGroundZeroSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoSanitarGroundZeroSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SanitarGroundZeroSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultSanitarGroundZeroSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SanitarGroundZeroSpawnZones"
+                                               SelectedValuesChanged="OnSanitarGroundZeroSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SanitarGroundZeroSpawnChance == 0">
+                                        @foreach (var name in _groundZeroSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SanitarGroundZeroSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoSanitarGroundZeroSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SanitarGroundZeroSpawnZones.Count != 1 ||
+                                         !SanitarGroundZeroSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultSanitarGroundZeroSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -675,71 +629,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_sanitar_GroundZeroHigh_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_sanitar_GroundZeroHigh_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sanitar_GroundZeroHigh_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Sanitar_GroundZeroHigh_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sanitar_GroundZeroHigh_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Sanitar_GroundZeroHigh_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_sanitar_GroundZeroHigh_SpawnZones"
-                                           SelectedValuesChanged="On_Sanitar_GroundZeroHigh_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_sanitar_GroundZeroHigh_SpawnChance == 0">
-                                    @foreach (var name in GroundZeroSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sanitar_GroundZeroHigh_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Sanitar_GroundZeroHigh_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sanitar_GroundZeroHigh_SpawnZones.Count != 1 ||
-                                     !_sanitar_GroundZeroHigh_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Sanitar_GroundZeroHigh_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SanitarGroundZeroHighSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SanitarGroundZeroHighSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SanitarGroundZeroHighSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoSanitarGroundZeroHighSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SanitarGroundZeroHighSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultSanitarGroundZeroHighSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SanitarGroundZeroHighSpawnZones"
+                                               SelectedValuesChanged="OnSanitarGroundZeroHighSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SanitarGroundZeroHighSpawnChance == 0">
+                                        @foreach (var name in _groundZeroSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SanitarGroundZeroHighSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoSanitarGroundZeroHighSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SanitarGroundZeroHighSpawnZones.Count != 1 ||
+                                         !SanitarGroundZeroHighSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultSanitarGroundZeroHighSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -747,75 +696,70 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_sanitar_Shoreline_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_sanitar_Shoreline_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sanitar_Shoreline_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Sanitar_Shoreline_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sanitar_Shoreline_SpawnChance != 30)
-                            {
-                                <MudButton @onclick="default_Sanitar_Shoreline_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_sanitar_Shoreline_SpawnZones"
-                                           SelectedValuesChanged="On_Sanitar_Shoreline_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_sanitar_Shoreline_SpawnChance == 0">
-                                    @foreach (var name in ShorelineSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sanitar_Shoreline_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Sanitar_Shoreline_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sanitar_Shoreline_SpawnZones.Count != 4 ||
-                                     !_sanitar_Shoreline_SpawnZones.Contains("ZoneGreenHouses") ||
-                                     !_sanitar_Shoreline_SpawnZones.Contains("ZoneSanatorium1") ||
-                                     !_sanitar_Shoreline_SpawnZones.Contains("ZoneSanatorium2") ||
-                                     !_sanitar_Shoreline_SpawnZones.Contains("ZonePort") ||
-                                     _sanitar_Shoreline_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Sanitar_Shoreline_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SanitarShorelineSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SanitarShorelineSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SanitarShorelineSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoSanitarShorelineSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SanitarShorelineSpawnChance != 30)
+                                {
+                                    <MudButton @onclick="DefaultSanitarShorelineSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SanitarShorelineSpawnZones"
+                                               SelectedValuesChanged="OnSanitarShorelineSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SanitarShorelineSpawnChance == 0">
+                                        @foreach (var name in _shorelineSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SanitarShorelineSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoSanitarShorelineSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SanitarShorelineSpawnZones.Count != 4 ||
+                                         !SanitarShorelineSpawnZones.Contains("ZoneGreenHouses") ||
+                                         !SanitarShorelineSpawnZones.Contains("ZoneSanatorium1") ||
+                                         !SanitarShorelineSpawnZones.Contains("ZoneSanatorium2") ||
+                                         !SanitarShorelineSpawnZones.Contains("ZonePort") ||
+                                         SanitarShorelineSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultSanitarShorelineSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -823,71 +767,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_sanitar_Streets_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_sanitar_Streets_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sanitar_Streets_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Sanitar_Streets_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sanitar_Streets_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Sanitar_Streets_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_sanitar_Streets_SpawnZones"
-                                           SelectedValuesChanged="On_Sanitar_Streets_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_sanitar_Streets_SpawnChance == 0">
-                                    @foreach (var name in StreetsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sanitar_Streets_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Sanitar_Streets_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sanitar_Streets_SpawnZones.Count != 1 ||
-                                     !_sanitar_Streets_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Sanitar_Streets_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SanitarStreetsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SanitarStreetsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SanitarStreetsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoSanitarStreetsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SanitarStreetsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultSanitarStreetsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SanitarStreetsSpawnZones"
+                                               SelectedValuesChanged="OnSanitarStreetsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SanitarStreetsSpawnChance == 0">
+                                        @foreach (var name in _streetsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SanitarStreetsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoSanitarStreetsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SanitarStreetsSpawnZones.Count != 1 ||
+                                         !SanitarStreetsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultSanitarStreetsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -895,69 +834,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_sanitar_Woods_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_sanitar_Woods_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sanitar_Woods_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Sanitar_Woods_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sanitar_Woods_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Sanitar_Woods_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_sanitar_Woods_SpawnZones"
-                                           SelectedValuesChanged="On_Sanitar_Woods_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_sanitar_Woods_SpawnChance == 0">
-                                    @foreach (var name in WoodsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sanitar_Woods_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Sanitar_Woods_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_sanitar_Woods_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Sanitar_Woods_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SanitarWoodsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SanitarWoodsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SanitarWoodsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoSanitarWoodsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SanitarWoodsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultSanitarWoodsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SanitarWoodsSpawnZones"
+                                               SelectedValuesChanged="OnSanitarWoodsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SanitarWoodsSpawnChance == 0">
+                                        @foreach (var name in _woodsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SanitarWoodsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoSanitarWoodsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !SanitarWoodsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultSanitarWoodsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -965,195 +899,191 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_sanitar_Labyrinth_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_sanitar_Labyrinth_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sanitar_Labyrinth_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Sanitar_Labyrinth_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sanitar_Labyrinth_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Sanitar_Labyrinth_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_sanitar_Labyrinth_SpawnZones"
-                                           SelectedValuesChanged="On_Sanitar_Labyrinth_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_sanitar_Labyrinth_SpawnChance == 0">
-                                    @foreach (var name in LabyrinthSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sanitar_Labyrinth_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Sanitar_Labyrinth_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_sanitar_Labyrinth_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Sanitar_Labyrinth_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SanitarLabyrinthSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SanitarLabyrinthSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SanitarLabyrinthSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoSanitarLabyrinthSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SanitarLabyrinthSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultSanitarLabyrinthSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SanitarLabyrinthSpawnZones"
+                                               SelectedValuesChanged="OnSanitarLabyrinthSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SanitarLabyrinthSpawnChance == 0">
+                                        @foreach (var name in _labyrinthSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SanitarLabyrinthSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoSanitarLabyrinthSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !SanitarLabyrinthSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultSanitarLabyrinthSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
                     </MudGrid>
-                </MudExpansionPanel>
+                    </MudPaper>
+                </MudTabPanel>
             }
-        </MudExpansionPanels>
+        </MudTabs>
     </MudContainer>
 </MudMainContent>
 
 @code {
     #region LocationZones
-    private string[] CustomsSpawnZones =
-    {
+    private readonly string[] _customsSpawnZones =
+    [
         "ZoneBrige","ZoneCrossRoad","ZoneDormitory","ZoneGasStation","ZoneFactoryCenter","ZoneFactorySide","ZoneOldAZS","ZoneBlockPost","ZoneTankSquare","ZoneWade","ZoneCustoms","ZoneScavBase"
-    };
-    private string[] FactorySpawnZones =
-    {
+    ];
+    private readonly string[] _factorySpawnZones =
+    [
         "BotZone"
-    };
-    private string[] InterchangeSpawnZones =
-    {
+    ];
+    private readonly string[] _interchangeSpawnZones =
+    [
         "ZoneCenterBot","ZoneIDEA","ZoneCenter","ZoneIDEAPark",
         "ZoneTrucks","ZoneRoad","ZoneOLI","ZoneGoshan",
         "ZoneOLIPark","ZonePowerStation"
-    };
-    private string[] LabsSpawnZones =
-    {
+    ];
+    private readonly string[] _labsSpawnZones =
+    [
         "BotZoneBasement","BotZoneFloor1","BotZoneFloor2","BotZoneGate1",
         "BotZoneGate2"
-    };
-    private string[] LighthouseSpawnZones =
-    {
+    ];
+    private readonly string[] _lighthouseSpawnZones =
+    [
         "Zone_Containers","Zone_Rocks","Zone_Chalet","Zone_Village",
         "Zone_Bridge","Zone_OldHouse","Zone_LongRoad","Zone_RoofBeach",
         "Zone_DestroyedHouse","Zone_RoofContainers","Zone_Blockpost","Zone_RoofRocks",
         "Zone_TreatmentRocks","Zone_TreatmentContainers","Zone_TreatmentBeach","Zone_Hellicopter",
         "Zone_SniperPeak","Zone_Island"
-    };
-    private string[] ReserveSpawnZones =
-    {
+    ];
+    private readonly string[] _reserveSpawnZones =
+    [
         "ZoneRailStrorage","ZonePTOR1","ZonePTOR2","ZoneBarrack",
         "ZoneBunkerStorage","ZoneSubStorage","ZoneSubCommand"
-    };
-    private string[] GroundZeroSpawnZones =
-    {
+    ];
+    private readonly string[] _groundZeroSpawnZones =
+    [
         "ZoneSandbox"
-    };
-    private string[] ShorelineSpawnZones =
-    {
+    ];
+    private readonly string[] _shorelineSpawnZones =
+    [
         "ZoneGreenHouses","ZoneIsland","ZoneForestGasStation","ZoneGasStation",
         "ZonePowerStation","ZoneBunker","ZoneBusStation","ZonePort",
         "ZoneForestTruck","ZoneForestSpawn","ZoneSanatorium1","ZoneSanatorium2",
         "ZoneStartVillage","ZoneMeteoStation","ZoneRailWays","ZoneSmuglers",
         "ZonePassClose","ZoneTunnel"
-    };
-    private string[] StreetsSpawnZones =
-    {
+    ];
+    private readonly string[] _streetsSpawnZones =
+    [
         "ZoneSW01","ZoneConstruction","ZoneCarShowroom","ZoneCinema",
         "ZoneFactory","ZoneHotel_1","ZoneHotel_2","ZoneConcordia_1",
         "ZoneConcordiaParking","ZoneColumn","ZoneSW00","ZoneStilo",
         "ZoneCard1","ZoneMvd","ZoneClimova"
-    };
-    private string[] WoodsSpawnZones =
-    {
+    ];
+    private readonly string[] _woodsSpawnZones =
+    [
         "ZoneWoodCutter","ZoneHouse","ZoneBigRocks","ZoneRoad",
         "ZoneHighRocks","ZoneMiniHouse","ZoneRedHouse","ZoneScavBase2",
         "ZoneClearVill","ZoneBrokenVill","ZoneUsecBase","ZoneStoneBunker",
         "ZoneDepo"
-    };
-    private string[] LabyrinthSpawnZones =
-    {
+    ];
+    private readonly string[] _labyrinthSpawnZones =
+    [
         ""
-    };
+    ];
     #endregion
 
     #region SanitarGlobalConfig
-    private bool _sanitar_Enabled
+    private bool SanitarEnabled
     {
         get => ModConfig.Config.BossConfig.BossSanitar.Enable;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.Enable);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.Enable, nameof(SanitarEnabled));
             ModConfig.Config.BossConfig.BossSanitar.Enable = value;
         }
     }
-    private void undo_Sanitar_Enable() => _sanitar_Enabled = ModConfig.OriginalConfig.BossConfig.BossSanitar.Enable;
-    private void default_Sanitar_Enable() => _sanitar_Enabled = true;
-    private bool _sanitar_DisableFollowers
+    private void UndoSanitarEnable() => SanitarEnabled = ModConfig.OriginalConfig.BossConfig.BossSanitar.Enable;
+    private void DefaultSanitarEnable() => SanitarEnabled = true;
+    private bool SanitarDisableFollowers
     {
         get => ModConfig.Config.BossConfig.BossSanitar.DisableFollowers;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.DisableFollowers);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.DisableFollowers, nameof(SanitarDisableFollowers));
             ModConfig.Config.BossConfig.BossSanitar.DisableFollowers = value;
         }
     }
-    private void undo_Sanitar_DisableFollowers() => _sanitar_DisableFollowers = ModConfig.OriginalConfig.BossConfig.BossSanitar.DisableFollowers;
-    private void default_Sanitar_DisableFollowers() => _sanitar_DisableFollowers = false;
-    private long _sanitar_Time
+    private void UndoSanitarDisableFollowers() => SanitarDisableFollowers = ModConfig.OriginalConfig.BossConfig.BossSanitar.DisableFollowers;
+    private void DefaultSanitarDisableFollowers() => SanitarDisableFollowers = false;
+    private long SanitarTime
     {
         get => ModConfig.Config.BossConfig.BossSanitar.Time;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.Time);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.Time, nameof(SanitarTime));
             ModConfig.Config.BossConfig.BossSanitar.Time = value;
         }
     }
-    private void undo_Sanitar_Time() => _sanitar_Time = ModConfig.OriginalConfig.BossConfig.BossSanitar.Time;
-    private void default_Sanitar_Time() => _sanitar_Time = -1;
+    private void UndoSanitarTime() => SanitarTime = ModConfig.OriginalConfig.BossConfig.BossSanitar.Time;
+    private void DefaultSanitarTime() => SanitarTime = -1;
     #endregion
     #region SanitarSpawnConfig
     #region SanitarCustoms
-    private int _sanitar_Customs_SpawnChance
+    private int SanitarCustomsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossSanitar.SpawnChance.Customs;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Customs);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Customs, nameof(SanitarCustomsSpawnChance));
             ModConfig.Config.BossConfig.BossSanitar.SpawnChance.Customs = value;
         }
     }
-    private void undo_Sanitar_Customs_SpawnChance() => _sanitar_Customs_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Customs;
-    private void default_Sanitar_Customs_SpawnChance() => _sanitar_Customs_SpawnChance = 0;
-    private List<string> _sanitar_Customs_SpawnZones
+    private void UndoSanitarCustomsSpawnChance() => SanitarCustomsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Customs;
+    private void DefaultSanitarCustomsSpawnChance() => SanitarCustomsSpawnChance = 0;
+    private List<string> SanitarCustomsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossSanitar.BossZone.Customs.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossSanitar.BossZone.Customs.Split(',')];
             return listValues;
         }
         set 
@@ -1161,41 +1091,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossSanitar.BossZone.Customs = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Customs);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Customs, nameof(SanitarCustomsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossSanitar.BossZone.Customs = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Customs);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Customs, nameof(SanitarCustomsSpawnZones));
             }
         }
     }
-    private void On_Sanitar_Customs_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnSanitarCustomsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _sanitar_Customs_SpawnZones = selected.ToList();
+        SanitarCustomsSpawnZones = [.. selected];
     }
-    private void undo_Sanitar_Customs_SpawnZones() => _sanitar_Customs_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Customs };
-    private void default_Sanitar_Customs_SpawnZones() => _sanitar_Customs_SpawnZones = new List<string>();
+    private void UndoSanitarCustomsSpawnZones() => SanitarCustomsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Customs];
+    private void DefaultSanitarCustomsSpawnZones() => SanitarCustomsSpawnZones = [];
     #endregion
     #region SanitarFactory
-    private int _sanitar_FactoryDay_SpawnChance
+    private int SanitarFactoryDaySpawnChance
     {
         get => ModConfig.Config.BossConfig.BossSanitar.SpawnChance.Factory4Day;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Factory4Day);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Factory4Day, nameof(SanitarFactoryDaySpawnChance));
             ModConfig.Config.BossConfig.BossSanitar.SpawnChance.Factory4Day = value;
         }
     }
-    private void undo_Sanitar_FactoryDay_SpawnChance() => _sanitar_FactoryDay_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Factory4Day;
-    private void default_Sanitar_FactoryDay_SpawnChance() => _sanitar_FactoryDay_SpawnChance = 0;
-    private List<string> _sanitar_FactoryDay_SpawnZones
+    private void UndoSanitarFactoryDaySpawnChance() => SanitarFactoryDaySpawnChance = ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Factory4Day;
+    private void DefaultSanitarFactoryDaySpawnChance() => SanitarFactoryDaySpawnChance = 0;
+    private List<string> SanitarFactoryDaySpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossSanitar.BossZone.Factory4Day.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossSanitar.BossZone.Factory4Day.Split(',')];
             return listValues;
         }
         set
@@ -1203,39 +1133,39 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossSanitar.BossZone.Factory4Day = string.Empty;
-                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Factory4Day);
+                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Factory4Day, nameof(SanitarFactoryDaySpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossSanitar.BossZone.Factory4Day = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Factory4Day);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Factory4Day, nameof(SanitarFactoryDaySpawnZones));
             }
         }
     }
-    private void On_Sanitar_FactoryDay_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnSanitarFactoryDaySpawnZonesChanged(IEnumerable<string> selected)
     {
-        _sanitar_FactoryDay_SpawnZones = selected.ToList();
+        SanitarFactoryDaySpawnZones = [.. selected];
     }
-    private void undo_Sanitar_FactoryDay_SpawnZones() => _sanitar_FactoryDay_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Factory4Day };
-    private void default_Sanitar_FactoryDay_SpawnZones() => _sanitar_FactoryDay_SpawnZones = new List<string>();
-    private int _sanitar_FactoryNight_SpawnChance
+    private void UndoSanitarFactoryDaySpawnZones() => SanitarFactoryDaySpawnZones = [ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Factory4Day];
+    private void DefaultSanitarFactoryDaySpawnZones() => SanitarFactoryDaySpawnZones = [];
+    private int SanitarFactoryNightSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossSanitar.SpawnChance.Factory4Night;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Factory4Night);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Factory4Night, nameof(SanitarFactoryNightSpawnChance));
             ModConfig.Config.BossConfig.BossSanitar.SpawnChance.Factory4Night = value;
         }
     }
-    private void undo_Sanitar_FactoryNight_SpawnChance() => _sanitar_FactoryNight_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Factory4Night;
-    private void default_Sanitar_FactoryNight_SpawnChance() => _sanitar_FactoryNight_SpawnChance = 0;
-    private List<string> _sanitar_FactoryNight_SpawnZones
+    private void UndoSanitarFactoryNightSpawnChance() => SanitarFactoryNightSpawnChance = ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Factory4Night;
+    private void DefaultSanitarFactoryNightSpawnChance() => SanitarFactoryNightSpawnChance = 0;
+    private List<string> SanitarFactoryNightSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossSanitar.BossZone.Factory4Night.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossSanitar.BossZone.Factory4Night.Split(',')];
             return listValues;
         }
         set
@@ -1243,41 +1173,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossSanitar.BossZone.Factory4Night = string.Empty;
-                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Factory4Night);
+                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Factory4Night, nameof(SanitarFactoryNightSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossSanitar.BossZone.Factory4Night = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Factory4Night);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Factory4Night, nameof(SanitarFactoryNightSpawnZones));
             }
         }
     }
-    private void On_Sanitar_FactoryNight_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnSanitarFactoryNightSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _sanitar_FactoryNight_SpawnZones = selected.ToList();
+        SanitarFactoryNightSpawnZones = [.. selected];
     }
-    private void undo_Sanitar_FactoryNight_SpawnZones() => _sanitar_FactoryNight_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Factory4Night };
-    private void default_Sanitar_FactoryNight_SpawnZones() => _sanitar_FactoryNight_SpawnZones = new List<string>();
+    private void UndoSanitarFactoryNightSpawnZones() => SanitarFactoryNightSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Factory4Night];
+    private void DefaultSanitarFactoryNightSpawnZones() => SanitarFactoryNightSpawnZones = [];
     #endregion
     #region SanitarInterchange
-    private int _sanitar_Interchange_SpawnChance
+    private int SanitarInterchangeSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossSanitar.SpawnChance.Interchange;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Interchange);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Interchange, nameof(SanitarInterchangeSpawnChance));
             ModConfig.Config.BossConfig.BossSanitar.SpawnChance.Interchange = value;
         }
     }
-    private void undo_Sanitar_Interchange_SpawnChance() => _sanitar_Interchange_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Interchange;
-    private void default_Sanitar_Interchange_SpawnChance() => _sanitar_Interchange_SpawnChance = 0;
-    private List<string> _sanitar_Interchange_SpawnZones
+    private void UndoSanitarInterchangeSpawnChance() => SanitarInterchangeSpawnChance = ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Interchange;
+    private void DefaultSanitarInterchangeSpawnChance() => SanitarInterchangeSpawnChance = 0;
+    private List<string> SanitarInterchangeSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossSanitar.BossZone.Interchange.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossSanitar.BossZone.Interchange.Split(',')];
             return listValues;
         }
         set
@@ -1285,41 +1215,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossSanitar.BossZone.Interchange = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Interchange);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Interchange, nameof(SanitarInterchangeSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossSanitar.BossZone.Interchange = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Interchange);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Interchange, nameof(SanitarInterchangeSpawnZones));
             }
         }
     }
-    private void On_Sanitar_Interchange_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnSanitarInterchangeSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _sanitar_Interchange_SpawnZones = selected.ToList();
+        SanitarInterchangeSpawnZones = [.. selected];
     }
-    private void undo_Sanitar_Interchange_SpawnZones() => _sanitar_Interchange_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Interchange };
-    private void default_Sanitar_Interchange_SpawnZones() => _sanitar_Interchange_SpawnZones = new List<string>();
+    private void UndoSanitarInterchangeSpawnZones() => SanitarInterchangeSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Interchange];
+    private void DefaultSanitarInterchangeSpawnZones() => SanitarInterchangeSpawnZones = [];
     #endregion
     #region SanitarLabs
-    private int _sanitar_Labs_SpawnChance
+    private int SanitarLabsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossSanitar.SpawnChance.Laboratory;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Laboratory);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Laboratory, nameof(SanitarLabsSpawnChance));
             ModConfig.Config.BossConfig.BossSanitar.SpawnChance.Laboratory = value;
         }
     }
-    private void undo_Sanitar_Labs_SpawnChance() => _sanitar_Labs_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Laboratory;
-    private void default_Sanitar_Labs_SpawnChance() => _sanitar_Labs_SpawnChance = 0;
-    private List<string> _sanitar_Labs_SpawnZones
+    private void UndoSanitarLabsSpawnChance() => SanitarLabsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Laboratory;
+    private void DefaultSanitarLabsSpawnChance() => SanitarLabsSpawnChance = 0;
+    private List<string> SanitarLabsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossSanitar.BossZone.Laboratory.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossSanitar.BossZone.Laboratory.Split(',')];
             return listValues;
         }
         set
@@ -1327,41 +1257,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossSanitar.BossZone.Laboratory = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Laboratory);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Laboratory, nameof(SanitarLabsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossSanitar.BossZone.Laboratory = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Laboratory);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Laboratory, nameof(SanitarLabsSpawnZones));
             }
         }
     }
-    private void On_Sanitar_Labs_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnSanitarLabsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _sanitar_Labs_SpawnZones = selected.ToList();
+        SanitarLabsSpawnZones = [.. selected];
     }
-    private void undo_Sanitar_Labs_SpawnZones() => _sanitar_Labs_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Laboratory };
-    private void default_Sanitar_Labs_SpawnZones() => _sanitar_Labs_SpawnZones = new List<string>();
+    private void UndoSanitarLabsSpawnZones() => SanitarLabsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Laboratory];
+    private void DefaultSanitarLabsSpawnZones() => SanitarLabsSpawnZones = [];
     #endregion
     #region SanitarLighthouse
-    private int _sanitar_Lighthouse_SpawnChance
+    private int SanitarLighthouseSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossSanitar.SpawnChance.Lighthouse;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Lighthouse);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Lighthouse, nameof(SanitarLighthouseSpawnChance));
             ModConfig.Config.BossConfig.BossSanitar.SpawnChance.Lighthouse = value;
         }
     }
-    private void undo_Sanitar_Lighthouse_SpawnChance() => _sanitar_Lighthouse_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Lighthouse;
-    private void default_Sanitar_Lighthouse_SpawnChance() => _sanitar_Lighthouse_SpawnChance = 0;
-    private List<string> _sanitar_Lighthouse_SpawnZones
+    private void UndoSanitarLighthouseSpawnChance() => SanitarLighthouseSpawnChance = ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Lighthouse;
+    private void DefaultSanitarLighthouseSpawnChance() => SanitarLighthouseSpawnChance = 0;
+    private List<string> SanitarLighthouseSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossSanitar.BossZone.Lighthouse.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossSanitar.BossZone.Lighthouse.Split(',')];
             return listValues;
         }
         set
@@ -1369,41 +1299,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossSanitar.BossZone.Lighthouse = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Lighthouse);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Lighthouse, nameof(SanitarLighthouseSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossSanitar.BossZone.Lighthouse = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Lighthouse);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Lighthouse, nameof(SanitarLighthouseSpawnZones));
             }
         }
     }
-    private void On_Sanitar_Lighthouse_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnSanitarLighthouseSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _sanitar_Lighthouse_SpawnZones = selected.ToList();
+        SanitarLighthouseSpawnZones = [.. selected];
     }
-    private void undo_Sanitar_Lighthouse_SpawnZones() => _sanitar_Lighthouse_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Lighthouse };
-    private void default_Sanitar_Lighthouse_SpawnZones() => _sanitar_Lighthouse_SpawnZones = new List<string>();
+    private void UndoSanitarLighthouseSpawnZones() => SanitarLighthouseSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Lighthouse];
+    private void DefaultSanitarLighthouseSpawnZones() => SanitarLighthouseSpawnZones = [];
     #endregion
     #region SanitarReserve
-    private int _sanitar_Reserve_SpawnChance
+    private int SanitarReserveSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossSanitar.SpawnChance.Reserve;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Reserve);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Reserve, nameof(SanitarReserveSpawnChance));
             ModConfig.Config.BossConfig.BossSanitar.SpawnChance.Reserve = value;
         }
     }
-    private void undo_Sanitar_Reserve_SpawnChance() => _sanitar_Reserve_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Reserve;
-    private void default_Sanitar_Reserve_SpawnChance() => _sanitar_Reserve_SpawnChance = 0;
-    private List<string> _sanitar_Reserve_SpawnZones
+    private void UndoSanitarReserveSpawnChance() => SanitarReserveSpawnChance = ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Reserve;
+    private void DefaultSanitarReserveSpawnChance() => SanitarReserveSpawnChance = 0;
+    private List<string> SanitarReserveSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossSanitar.BossZone.Reserve.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossSanitar.BossZone.Reserve.Split(',')];
             return listValues;
         }
         set
@@ -1411,41 +1341,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossSanitar.BossZone.Reserve = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Reserve);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Reserve, nameof(SanitarReserveSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossSanitar.BossZone.Reserve = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Reserve);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Reserve, nameof(SanitarReserveSpawnZones));
             }
         }
     }
-    private void On_Sanitar_Reserve_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnSanitarReserveSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _sanitar_Reserve_SpawnZones = selected.ToList();
+        SanitarReserveSpawnZones = [.. selected];
     }
-    private void undo_Sanitar_Reserve_SpawnZones() => _sanitar_Reserve_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Reserve };
-    private void default_Sanitar_Reserve_SpawnZones() => _sanitar_Reserve_SpawnZones = new List<string>();
+    private void UndoSanitarReserveSpawnZones() => SanitarReserveSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Reserve];
+    private void DefaultSanitarReserveSpawnZones() => SanitarReserveSpawnZones = [];
     #endregion
     #region SanitarGroundZero
-    private int _sanitar_GroundZero_SpawnChance
+    private int SanitarGroundZeroSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossSanitar.SpawnChance.GroundZero;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.GroundZero);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.GroundZero, nameof(SanitarGroundZeroSpawnChance));
             ModConfig.Config.BossConfig.BossSanitar.SpawnChance.GroundZero = value;
         }
     }
-    private void undo_Sanitar_GroundZero_SpawnChance() => _sanitar_GroundZero_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.GroundZero;
-    private void default_Sanitar_GroundZero_SpawnChance() => _sanitar_GroundZero_SpawnChance = 0;
-    private List<string> _sanitar_GroundZero_SpawnZones
+    private void UndoSanitarGroundZeroSpawnChance() => SanitarGroundZeroSpawnChance = ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.GroundZero;
+    private void DefaultSanitarGroundZeroSpawnChance() => SanitarGroundZeroSpawnChance = 0;
+    private List<string> SanitarGroundZeroSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossSanitar.BossZone.GroundZero.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossSanitar.BossZone.GroundZero.Split(',')];
             return listValues;
         }
         set
@@ -1453,39 +1383,39 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossSanitar.BossZone.GroundZero = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.GroundZero);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.GroundZero, nameof(SanitarGroundZeroSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossSanitar.BossZone.GroundZero = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.GroundZero);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.GroundZero, nameof(SanitarGroundZeroSpawnZones));
             }
         }
     }
-    private void On_Sanitar_GroundZero_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnSanitarGroundZeroSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _sanitar_GroundZero_SpawnZones = selected.ToList();
+        SanitarGroundZeroSpawnZones = [.. selected];
     }
-    private void undo_Sanitar_GroundZero_SpawnZones() => _sanitar_GroundZero_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.GroundZero };
-    private void default_Sanitar_GroundZero_SpawnZones() => _sanitar_GroundZero_SpawnZones = new List<string>();
-    private int _sanitar_GroundZeroHigh_SpawnChance
+    private void UndoSanitarGroundZeroSpawnZones() => SanitarGroundZeroSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.GroundZero];
+    private void DefaultSanitarGroundZeroSpawnZones() => SanitarGroundZeroSpawnZones = [];
+    private int SanitarGroundZeroHighSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossSanitar.SpawnChance.GroundZeroHigh;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.GroundZeroHigh);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.GroundZeroHigh, nameof(SanitarGroundZeroHighSpawnChance));
             ModConfig.Config.BossConfig.BossSanitar.SpawnChance.GroundZeroHigh = value;
         }
     }
-    private void undo_Sanitar_GroundZeroHigh_SpawnChance() => _sanitar_GroundZeroHigh_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.GroundZeroHigh;
-    private void default_Sanitar_GroundZeroHigh_SpawnChance() => _sanitar_GroundZeroHigh_SpawnChance = 0;
-    private List<string> _sanitar_GroundZeroHigh_SpawnZones
+    private void UndoSanitarGroundZeroHighSpawnChance() => SanitarGroundZeroHighSpawnChance = ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.GroundZeroHigh;
+    private void DefaultSanitarGroundZeroHighSpawnChance() => SanitarGroundZeroHighSpawnChance = 0;
+    private List<string> SanitarGroundZeroHighSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossSanitar.BossZone.GroundZeroHigh.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossSanitar.BossZone.GroundZeroHigh.Split(',')];
             return listValues;
         }
         set
@@ -1493,41 +1423,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossSanitar.BossZone.GroundZeroHigh = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.GroundZeroHigh);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.GroundZeroHigh, nameof(SanitarGroundZeroHighSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossSanitar.BossZone.GroundZeroHigh = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.GroundZeroHigh);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.GroundZeroHigh, nameof(SanitarGroundZeroHighSpawnZones));
             }
         }
     }
-    private void On_Sanitar_GroundZeroHigh_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnSanitarGroundZeroHighSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _sanitar_GroundZeroHigh_SpawnZones = selected.ToList();
+        SanitarGroundZeroHighSpawnZones = [.. selected];
     }
-    private void undo_Sanitar_GroundZeroHigh_SpawnZones() => _sanitar_GroundZeroHigh_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.GroundZeroHigh };
-    private void default_Sanitar_GroundZeroHigh_SpawnZones() => _sanitar_GroundZeroHigh_SpawnZones = new List<string>();
+    private void UndoSanitarGroundZeroHighSpawnZones() => SanitarGroundZeroHighSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.GroundZeroHigh];
+    private void DefaultSanitarGroundZeroHighSpawnZones() => SanitarGroundZeroHighSpawnZones = [];
     #endregion
     #region SanitarShoreline
-    private int _sanitar_Shoreline_SpawnChance
+    private int SanitarShorelineSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossSanitar.SpawnChance.Shoreline;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Shoreline);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Shoreline, nameof(SanitarShorelineSpawnChance));
             ModConfig.Config.BossConfig.BossSanitar.SpawnChance.Shoreline = value;
         }
     }
-    private void undo_Sanitar_Shoreline_SpawnChance() => _sanitar_Shoreline_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Shoreline;
-    private void default_Sanitar_Shoreline_SpawnChance() => _sanitar_Shoreline_SpawnChance = 30;
-    private List<string> _sanitar_Shoreline_SpawnZones
+    private void UndoSanitarShorelineSpawnChance() => SanitarShorelineSpawnChance = ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Shoreline;
+    private void DefaultSanitarShorelineSpawnChance() => SanitarShorelineSpawnChance = 30;
+    private List<string> SanitarShorelineSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossSanitar.BossZone.Shoreline.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossSanitar.BossZone.Shoreline.Split(',')];
             return listValues;
         }
         set
@@ -1535,41 +1465,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossSanitar.BossZone.Shoreline = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Shoreline);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Shoreline, nameof(SanitarShorelineSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossSanitar.BossZone.Shoreline = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Shoreline);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Shoreline, nameof(SanitarShorelineSpawnZones));
             }
         }
     }
-    private void On_Sanitar_Shoreline_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnSanitarShorelineSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _sanitar_Shoreline_SpawnZones = selected.ToList();
+        SanitarShorelineSpawnZones = [.. selected];
     }
-    private void undo_Sanitar_Shoreline_SpawnZones() => _sanitar_Shoreline_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Shoreline };
-    private void default_Sanitar_Shoreline_SpawnZones() => _sanitar_Shoreline_SpawnZones = new List<string> { "ZoneGreenHouses,ZoneSanatorium1,ZoneSanatorium2,ZonePort" };
+    private void UndoSanitarShorelineSpawnZones() => SanitarShorelineSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Shoreline];
+    private void DefaultSanitarShorelineSpawnZones() => SanitarShorelineSpawnZones = ["ZoneGreenHouses,ZoneSanatorium1,ZoneSanatorium2,ZonePort"];
     #endregion
     #region SanitarStreets
-    private int _sanitar_Streets_SpawnChance
+    private int SanitarStreetsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossSanitar.SpawnChance.TarkovStreets;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.TarkovStreets);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.TarkovStreets, nameof(SanitarStreetsSpawnChance));
             ModConfig.Config.BossConfig.BossSanitar.SpawnChance.TarkovStreets = value;
         }
     }
-    private void undo_Sanitar_Streets_SpawnChance() => _sanitar_Streets_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.TarkovStreets;
-    private void default_Sanitar_Streets_SpawnChance() => _sanitar_Streets_SpawnChance = 0;
-    private List<string> _sanitar_Streets_SpawnZones
+    private void UndoSanitarStreetsSpawnChance() => SanitarStreetsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.TarkovStreets;
+    private void DefaultSanitarStreetsSpawnChance() => SanitarStreetsSpawnChance = 0;
+    private List<string> SanitarStreetsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossSanitar.BossZone.TarkovStreets.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossSanitar.BossZone.TarkovStreets.Split(',')];
             return listValues;
         }
         set
@@ -1577,41 +1507,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossSanitar.BossZone.TarkovStreets = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.TarkovStreets);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.TarkovStreets, nameof(SanitarStreetsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossSanitar.BossZone.TarkovStreets = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.TarkovStreets);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.TarkovStreets, nameof(SanitarStreetsSpawnZones));
             }
         }
     }
-    private void On_Sanitar_Streets_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnSanitarStreetsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _sanitar_Streets_SpawnZones = selected.ToList();
+        SanitarStreetsSpawnZones = [.. selected];
     }
-    private void undo_Sanitar_Streets_SpawnZones() => _sanitar_Streets_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.TarkovStreets };
-    private void default_Sanitar_Streets_SpawnZones() => _sanitar_Streets_SpawnZones = new List<string>();
+    private void UndoSanitarStreetsSpawnZones() => SanitarStreetsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.TarkovStreets];
+    private void DefaultSanitarStreetsSpawnZones() => SanitarStreetsSpawnZones = [];
     #endregion
     #region SanitarWoods
-    private int _sanitar_Woods_SpawnChance
+    private int SanitarWoodsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossSanitar.SpawnChance.Woods;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Woods);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Woods, nameof(SanitarWoodsSpawnChance));
             ModConfig.Config.BossConfig.BossSanitar.SpawnChance.Woods = value;
         }
     }
-    private void undo_Sanitar_Woods_SpawnChance() => _sanitar_Woods_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Woods;
-    private void default_Sanitar_Woods_SpawnChance() => _sanitar_Woods_SpawnChance = 0;
-    private List<string> _sanitar_Woods_SpawnZones
+    private void UndoSanitarWoodsSpawnChance() => SanitarWoodsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Woods;
+    private void DefaultSanitarWoodsSpawnChance() => SanitarWoodsSpawnChance = 0;
+    private List<string> SanitarWoodsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossSanitar.BossZone.Woods.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossSanitar.BossZone.Woods.Split(',')];
             return listValues;
         }
         set
@@ -1619,41 +1549,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossSanitar.BossZone.Woods = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Woods);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Woods, nameof(SanitarWoodsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossSanitar.BossZone.Woods = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Woods);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Woods, nameof(SanitarWoodsSpawnZones));
             }
         }
     }
-    private void On_Sanitar_Woods_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnSanitarWoodsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _sanitar_Woods_SpawnZones = selected.ToList();
+        SanitarWoodsSpawnZones = [.. selected];
     }
-    private void undo_Sanitar_Woods_SpawnZones() => _sanitar_Woods_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Woods };
-    private void default_Sanitar_Woods_SpawnZones() => _sanitar_Woods_SpawnZones = new List<string>();
+    private void UndoSanitarWoodsSpawnZones() => SanitarWoodsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Woods];
+    private void DefaultSanitarWoodsSpawnZones() => SanitarWoodsSpawnZones = [];
     #endregion
     #region SanitarLabyrinth
-    private int _sanitar_Labyrinth_SpawnChance
+    private int SanitarLabyrinthSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossSanitar.SpawnChance.Labyrinth;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Labyrinth);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Labyrinth, nameof(SanitarLabyrinthSpawnChance));
             ModConfig.Config.BossConfig.BossSanitar.SpawnChance.Labyrinth = value;
         }
     }
-    private void undo_Sanitar_Labyrinth_SpawnChance() => _sanitar_Labyrinth_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Labyrinth;
-    private void default_Sanitar_Labyrinth_SpawnChance() => _sanitar_Labyrinth_SpawnChance = 0;
-    private List<string> _sanitar_Labyrinth_SpawnZones
+    private void UndoSanitarLabyrinthSpawnChance() => SanitarLabyrinthSpawnChance = ModConfig.OriginalConfig.BossConfig.BossSanitar.SpawnChance.Labyrinth;
+    private void DefaultSanitarLabyrinthSpawnChance() => SanitarLabyrinthSpawnChance = 0;
+    private List<string> SanitarLabyrinthSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossSanitar.BossZone.Labyrinth.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossSanitar.BossZone.Labyrinth.Split(',')];
             return listValues;
         }
         set
@@ -1661,23 +1591,23 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossSanitar.BossZone.Labyrinth = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Labyrinth);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Labyrinth, nameof(SanitarLabyrinthSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossSanitar.BossZone.Labyrinth = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Labyrinth);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Labyrinth, nameof(SanitarLabyrinthSpawnZones));
             }
         }
     }
-    private void On_Sanitar_Labyrinth_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnSanitarLabyrinthSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _sanitar_Labyrinth_SpawnZones = selected.ToList();
+        SanitarLabyrinthSpawnZones = [.. selected];
     }
-    private void undo_Sanitar_Labyrinth_SpawnZones() => _sanitar_Labyrinth_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Labyrinth };
-    private void default_Sanitar_Labyrinth_SpawnZones() => _sanitar_Labyrinth_SpawnZones = new List<string>();
+    private void UndoSanitarLabyrinthSpawnZones() => SanitarLabyrinthSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossSanitar.BossZone.Labyrinth];
+    private void DefaultSanitarLabyrinthSpawnZones() => SanitarLabyrinthSpawnZones = [];
     #endregion
     #endregion
 

@@ -1,20 +1,23 @@
-﻿<MudDialog>
+﻿<MudDialog Class="abps-dialog">
     <DialogContent>
-        <MudText>@ContentText</MudText>
-        @if (ChangeList != null)
+        @if (!string.IsNullOrWhiteSpace(ContentText))
         {
-            <MudText> Changes:</MudText>
-            <MudSpacer/>
-            foreach (var item in ChangeList)
-            {
-                <MudText>@item</MudText>
-            }            
+            <p class="abps-dialog-description">@ContentText</p>
+        }
+        @if (ChangeList is { Count: > 0 })
+        {
+            <ul class="abps-change-list">
+                @foreach (var item in ChangeList.OrderBy(item => item, StringComparer.OrdinalIgnoreCase))
+                {
+                    <li>@item</li>
+                }
+            </ul>
         }
     </DialogContent>
     <DialogActions>
-        @if (showCancel) 
+        @if (ShowCancel)
         {
-            <MudButton OnClick="Cancel">Cancel</MudButton>
+            <MudButton Variant="Variant.Outlined" Color="Color.Inherit" OnClick="Cancel">Cancel</MudButton>
         }
         <MudButton Color="@Color" Variant="Variant.Filled" OnClick="Submit">@ButtonText</MudButton>
     </DialogActions>
@@ -34,18 +37,18 @@
     public string? ButtonText { get; set; }
 
     [Parameter]
-    public bool showCancel { get; set; } = true;
+    public bool ShowCancel { get; set; } = true;
 
     [Parameter]
     public Color Color { get; set; }
 
     private void Submit()
     {
-        if (MudDialog != null) MudDialog.Close(DialogResult.Ok(true));
+        MudDialog?.Close(DialogResult.Ok(true));
     }
 
     private void Cancel()
     {
-        if (MudDialog != null) MudDialog.Cancel();
+        MudDialog?.Cancel();
     }
 }

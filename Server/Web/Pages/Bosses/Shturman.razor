@@ -1,104 +1,98 @@
 ﻿@page "/botplacementsystem/bossconfig/shturman"
-@layout MainLayout
+@layout BossLayout
 @attribute [Authorize(Policy = "Administrator")]
 
-<style>
-    .mud-divider {
-    border-width: 2.5px;
-    }
-</style>
-
+<h1 class="abps-page-title">Shturman</h1>
 <MudMainContent>
-    <MudContainer Class="mb-20">
-        <MudExpansionPanels MultiExpansion="true">
-            <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Text="Enable/Disable" Expanded=true>
+    <MudContainer>
+        <MudTabs Class="abps-tabs abps-section-tabs" TabHeaderClass="abps-section-tab-header" MinimumTabWidth="auto" KeepPanelsAlive="true" LazyLoadPanels="true">
+            <MudTabPanel Text="Enable/Disable" PanelClass="abps-section-panel">
+                <MudPaper Class="abps-panel" Elevation="0">
                 <MudGrid>
-                    <MudItem xs="1" />
-                    <MudItem xs="4">
-                        <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                            <MudTooltip Text="Allows Shturman to spawn if enabled, they will never spawn if disabled." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                <MudText>Enable Shturman</MudText>
-                            </MudTooltip>
-                        </MudPaper>
-                    </MudItem>
-                    <MudItem xs="6">
-                        <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                            <MudSwitch T="bool" @bind-Value="_shturman_Enabled" Color="Color.Success" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@_shturman_Enabled</MudSwitch>
-                        </MudPaper>
-                    </MudItem>
-                    <MudItem xs="1">
-                        @if (MainLayout._appUndoButtonToggle &&
-                        MainLayout.pendingChanges.Contains("_shturman_Enabled"))
-                        {
-                            <MudButton @onclick="undo_Shturman_Enable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                        }
-                        else if (MainLayout._appDefaultButtonToggle &&
-                        _shturman_Enabled != true)
-                        {
-                            <MudButton @onclick="default_Shturman_Enable" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                        }
-                    </MudItem>
-                </MudGrid>
-            </MudExpansionPanel>
-            @if (_shturman_Enabled)
-            {
-                <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Text="General" Expanded=true>
-                    <MudGrid>
-                        <MudItem xs="1" />
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Disables the bosses followers (if any). They will spawn alone." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Disable Followers</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="6">
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Enable Shturman</div>
+                            <div class="abps-setting-description">Allows Shturman to spawn if enabled, they will never spawn if disabled.</div>
+                        </div>
+                        <div class="abps-setting-control">
                             <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                                <MudSwitch T="bool" @bind-Value="_shturman_DisableFollowers" Color="Color.Success" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@_shturman_DisableFollowers</MudSwitch>
+                                <MudSwitch T="bool" @bind-Value="ShturmanEnabled" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@ShturmanEnabled</MudSwitch>
                             </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_shturman_DisableFollowers"))
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle &&
+                            MainLayout.PendingChanges.Contains(nameof(ShturmanEnabled)))
                             {
-                                <MudButton @onclick="undo_Shturman_DisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                <MudButton @onclick="UndoShturmanEnable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _shturman_DisableFollowers != false)
+                            else if (MainLayout.AppDefaultButtonToggle &&
+                            ShturmanEnabled != true)
                             {
-                                <MudButton @onclick="default_Shturman_DisableFollowers" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
+                                <MudButton @onclick="DefaultShturmanEnable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
-                        </MudItem>
+                        </div>
+                    </div>
+                </MudGrid>
+                </MudPaper>
+            </MudTabPanel>
+            @if (ShturmanEnabled)
+            {
+                <MudTabPanel Text="General" PanelClass="abps-section-panel">
+                    <MudPaper Class="abps-panel" Elevation="0">
+                    <MudGrid>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Disable Followers</div>
+                                <div class="abps-setting-description">Disables the bosses followers (if any). They will spawn alone.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
+                                    <MudSwitch T="bool" @bind-Value="ShturmanDisableFollowers" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@ShturmanDisableFollowers</MudSwitch>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ShturmanDisableFollowers)))
+                                {
+                                    <MudButton @onclick="UndoShturmanDisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ShturmanDisableFollowers != false)
+                                {
+                                    <MudButton @onclick="DefaultShturmanDisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How much time must pass before the spawn is triggered, in seconds. -1 is immediate." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Timer</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_shturman_Time</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_shturman_Time" ValueLabel="true" Min="-1" Max="3600" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_shturman_Time"))
-                            {
-                                <MudButton @onclick="undo_Shturman_Time" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _shturman_Time != -1)
-                            {
-                                <MudButton @onclick="default_Shturman_Time" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Timer</div>
+                                <div class="abps-setting-description">How much time must pass before the spawn is triggered, in seconds. -1 is immediate.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ShturmanTime</span>
+
+
+                                <MudSlider @bind-Value="ShturmanTime" ValueLabel="true" Min="-1" Max="3600" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ShturmanTime)))
+                                {
+                                    <MudButton @onclick="UndoShturmanTime" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ShturmanTime != -1)
+                                {
+                                    <MudButton @onclick="DefaultShturmanTime" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
                     </MudGrid>
-                </MudExpansionPanel>
-                <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Style="padding-bottom:25px" Text="Spawn Chances & Zones" Expanded=true>
+                    </MudPaper>
+                </MudTabPanel>
+                <MudTabPanel Text="Spawn Chances & Zones" PanelClass="abps-section-panel">
+                    <MudPaper Class="abps-panel" Elevation="0">
                     <MudGrid>
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -106,69 +100,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_shturman_Customs_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_shturman_Customs_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_shturman_Customs_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Shturman_Customs_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _shturman_Customs_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Shturman_Customs_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_shturman_Customs_SpawnZones"
-                                           SelectedValuesChanged="On_Shturman_Customs_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_shturman_Customs_SpawnChance == 0">
-                                    @foreach (var name in CustomsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_shturman_Customs_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Shturman_Customs_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_shturman_Customs_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Shturman_Customs_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ShturmanCustomsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ShturmanCustomsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ShturmanCustomsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoShturmanCustomsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ShturmanCustomsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultShturmanCustomsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ShturmanCustomsSpawnZones"
+                                               SelectedValuesChanged="OnShturmanCustomsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ShturmanCustomsSpawnChance == 0">
+                                        @foreach (var name in _customsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ShturmanCustomsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoShturmanCustomsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !ShturmanCustomsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultShturmanCustomsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -176,70 +165,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_shturman_FactoryDay_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_shturman_FactoryDay_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_shturman_FactoryDay_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Shturman_FactoryDay_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _shturman_FactoryDay_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Shturman_FactoryDay_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_shturman_FactoryDay_SpawnZones"
-                                           SelectedValuesChanged="On_Shturman_FactoryDay_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_shturman_FactoryDay_SpawnChance == 0">
-                                    @foreach (var name in FactorySpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_shturman_FactoryDay_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Shturman_FactoryDay_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_shturman_FactoryDay_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Shturman_FactoryDay_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ShturmanFactoryDaySpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ShturmanFactoryDaySpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ShturmanFactoryDaySpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoShturmanFactoryDaySpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ShturmanFactoryDaySpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultShturmanFactoryDaySpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ShturmanFactoryDaySpawnZones"
+                                               SelectedValuesChanged="OnShturmanFactoryDaySpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ShturmanFactoryDaySpawnChance == 0">
+                                        @foreach (var name in _factorySpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ShturmanFactoryDaySpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoShturmanFactoryDaySpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !ShturmanFactoryDaySpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultShturmanFactoryDaySpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -247,70 +231,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_shturman_FactoryNight_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_shturman_FactoryNight_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_shturman_FactoryNight_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Shturman_FactoryNight_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _shturman_FactoryNight_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Shturman_FactoryNight_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_shturman_FactoryNight_SpawnZones"
-                                           SelectedValuesChanged="On_Shturman_FactoryNight_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_shturman_FactoryNight_SpawnChance == 0">
-                                    @foreach (var name in FactorySpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_shturman_FactoryNight_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Shturman_FactoryNight_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_shturman_FactoryNight_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Shturman_FactoryNight_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ShturmanFactoryNightSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ShturmanFactoryNightSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ShturmanFactoryNightSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoShturmanFactoryNightSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ShturmanFactoryNightSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultShturmanFactoryNightSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ShturmanFactoryNightSpawnZones"
+                                               SelectedValuesChanged="OnShturmanFactoryNightSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ShturmanFactoryNightSpawnChance == 0">
+                                        @foreach (var name in _factorySpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ShturmanFactoryNightSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoShturmanFactoryNightSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !ShturmanFactoryNightSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultShturmanFactoryNightSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -318,71 +297,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_shturman_Interchange_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_shturman_Interchange_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_shturman_Interchange_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Shturman_Interchange_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _shturman_Interchange_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Shturman_Interchange_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_shturman_Interchange_SpawnZones"
-                                           SelectedValuesChanged="On_Shturman_Interchange_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_shturman_Interchange_SpawnChance == 0">
-                                    @foreach (var name in InterchangeSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_shturman_Interchange_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Shturman_Interchange_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _shturman_Interchange_SpawnZones.Count != 1 ||
-                                     !_shturman_Interchange_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Shturman_Interchange_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ShturmanInterchangeSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ShturmanInterchangeSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ShturmanInterchangeSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoShturmanInterchangeSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ShturmanInterchangeSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultShturmanInterchangeSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ShturmanInterchangeSpawnZones"
+                                               SelectedValuesChanged="OnShturmanInterchangeSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ShturmanInterchangeSpawnChance == 0">
+                                        @foreach (var name in _interchangeSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ShturmanInterchangeSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoShturmanInterchangeSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ShturmanInterchangeSpawnZones.Count != 1 ||
+                                         !ShturmanInterchangeSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultShturmanInterchangeSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -390,70 +364,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_shturman_Labs_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_shturman_Labs_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_shturman_Labs_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Shturman_Labs_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _shturman_Labs_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Shturman_Labs_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_shturman_Labs_SpawnZones"
-                                           SelectedValuesChanged="On_Shturman_Labs_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_shturman_Labs_SpawnChance == 0">
-                                    @foreach (var name in LabsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_shturman_Labs_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Shturman_Labs_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_shturman_Labs_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Shturman_Labs_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ShturmanLabsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ShturmanLabsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ShturmanLabsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoShturmanLabsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ShturmanLabsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultShturmanLabsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ShturmanLabsSpawnZones"
+                                               SelectedValuesChanged="OnShturmanLabsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ShturmanLabsSpawnChance == 0">
+                                        @foreach (var name in _labsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ShturmanLabsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoShturmanLabsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !ShturmanLabsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultShturmanLabsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -461,69 +430,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_shturman_Lighthouse_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_shturman_Lighthouse_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_shturman_Lighthouse_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Shturman_Lighthouse_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _shturman_Lighthouse_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Shturman_Lighthouse_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_shturman_Lighthouse_SpawnZones"
-                                           SelectedValuesChanged="On_Shturman_Lighthouse_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_shturman_Lighthouse_SpawnChance == 0">
-                                    @foreach (var name in LighthouseSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_shturman_Lighthouse_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Shturman_Lighthouse_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_shturman_Lighthouse_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Shturman_Lighthouse_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ShturmanLighthouseSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ShturmanLighthouseSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ShturmanLighthouseSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoShturmanLighthouseSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ShturmanLighthouseSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultShturmanLighthouseSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ShturmanLighthouseSpawnZones"
+                                               SelectedValuesChanged="OnShturmanLighthouseSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ShturmanLighthouseSpawnChance == 0">
+                                        @foreach (var name in _lighthouseSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ShturmanLighthouseSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoShturmanLighthouseSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !ShturmanLighthouseSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultShturmanLighthouseSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -531,71 +495,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_shturman_Reserve_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_shturman_Reserve_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_shturman_Reserve_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Shturman_Reserve_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _shturman_Reserve_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Shturman_Reserve_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_shturman_Reserve_SpawnZones"
-                                           SelectedValuesChanged="On_Shturman_Reserve_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_shturman_Reserve_SpawnChance == 0">
-                                    @foreach (var name in ReserveSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_shturman_Reserve_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Shturman_Reserve_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _shturman_Reserve_SpawnZones.Count != 1 ||
-                                     !_shturman_Reserve_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Shturman_Reserve_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ShturmanReserveSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ShturmanReserveSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ShturmanReserveSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoShturmanReserveSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ShturmanReserveSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultShturmanReserveSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ShturmanReserveSpawnZones"
+                                               SelectedValuesChanged="OnShturmanReserveSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ShturmanReserveSpawnChance == 0">
+                                        @foreach (var name in _reserveSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ShturmanReserveSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoShturmanReserveSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ShturmanReserveSpawnZones.Count != 1 ||
+                                         !ShturmanReserveSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultShturmanReserveSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -603,71 +562,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_shturman_GroundZero_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_shturman_GroundZero_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_shturman_GroundZero_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Shturman_GroundZero_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _shturman_GroundZero_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Shturman_GroundZero_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_shturman_GroundZero_SpawnZones"
-                                           SelectedValuesChanged="On_Shturman_GroundZero_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_shturman_GroundZero_SpawnChance == 0">
-                                    @foreach (var name in GroundZeroSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_shturman_GroundZero_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Shturman_GroundZero_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _shturman_GroundZero_SpawnZones.Count != 1 ||
-                                     !_shturman_GroundZero_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Shturman_GroundZero_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ShturmanGroundZeroSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ShturmanGroundZeroSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ShturmanGroundZeroSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoShturmanGroundZeroSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ShturmanGroundZeroSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultShturmanGroundZeroSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ShturmanGroundZeroSpawnZones"
+                                               SelectedValuesChanged="OnShturmanGroundZeroSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ShturmanGroundZeroSpawnChance == 0">
+                                        @foreach (var name in _groundZeroSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ShturmanGroundZeroSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoShturmanGroundZeroSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ShturmanGroundZeroSpawnZones.Count != 1 ||
+                                         !ShturmanGroundZeroSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultShturmanGroundZeroSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -675,71 +629,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_shturman_GroundZeroHigh_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_shturman_GroundZeroHigh_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_shturman_GroundZeroHigh_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Shturman_GroundZeroHigh_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _shturman_GroundZeroHigh_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Shturman_GroundZeroHigh_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_shturman_GroundZeroHigh_SpawnZones"
-                                           SelectedValuesChanged="On_Shturman_GroundZeroHigh_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_shturman_GroundZeroHigh_SpawnChance == 0">
-                                    @foreach (var name in GroundZeroSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_shturman_GroundZeroHigh_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Shturman_GroundZeroHigh_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _shturman_GroundZeroHigh_SpawnZones.Count != 1 ||
-                                     !_shturman_GroundZeroHigh_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Shturman_GroundZeroHigh_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ShturmanGroundZeroHighSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ShturmanGroundZeroHighSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ShturmanGroundZeroHighSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoShturmanGroundZeroHighSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ShturmanGroundZeroHighSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultShturmanGroundZeroHighSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ShturmanGroundZeroHighSpawnZones"
+                                               SelectedValuesChanged="OnShturmanGroundZeroHighSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ShturmanGroundZeroHighSpawnChance == 0">
+                                        @foreach (var name in _groundZeroSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ShturmanGroundZeroHighSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoShturmanGroundZeroHighSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ShturmanGroundZeroHighSpawnZones.Count != 1 ||
+                                         !ShturmanGroundZeroHighSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultShturmanGroundZeroHighSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -747,69 +696,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_shturman_Shoreline_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_shturman_Shoreline_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_shturman_Shoreline_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Shturman_Shoreline_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _shturman_Shoreline_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Shturman_Shoreline_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_shturman_Shoreline_SpawnZones"
-                                           SelectedValuesChanged="On_Shturman_Shoreline_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_shturman_Shoreline_SpawnChance == 0">
-                                    @foreach (var name in ShorelineSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_shturman_Shoreline_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Shturman_Shoreline_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_shturman_Shoreline_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Shturman_Shoreline_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ShturmanShorelineSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ShturmanShorelineSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ShturmanShorelineSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoShturmanShorelineSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ShturmanShorelineSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultShturmanShorelineSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ShturmanShorelineSpawnZones"
+                                               SelectedValuesChanged="OnShturmanShorelineSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ShturmanShorelineSpawnChance == 0">
+                                        @foreach (var name in _shorelineSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ShturmanShorelineSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoShturmanShorelineSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !ShturmanShorelineSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultShturmanShorelineSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -817,69 +761,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_shturman_Streets_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_shturman_Streets_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_shturman_Streets_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Shturman_Streets_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _shturman_Streets_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Shturman_Streets_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_shturman_Streets_SpawnZones"
-                                           SelectedValuesChanged="On_Shturman_Streets_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_shturman_Streets_SpawnChance == 0">
-                                    @foreach (var name in StreetsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_shturman_Streets_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Shturman_Streets_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_shturman_Streets_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Shturman_Streets_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ShturmanStreetsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ShturmanStreetsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ShturmanStreetsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoShturmanStreetsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ShturmanStreetsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultShturmanStreetsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ShturmanStreetsSpawnZones"
+                                               SelectedValuesChanged="OnShturmanStreetsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ShturmanStreetsSpawnChance == 0">
+                                        @foreach (var name in _streetsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ShturmanStreetsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoShturmanStreetsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !ShturmanStreetsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultShturmanStreetsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -887,71 +826,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_shturman_Woods_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_shturman_Woods_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_shturman_Woods_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Shturman_Woods_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _shturman_Woods_SpawnChance != 30)
-                            {
-                                <MudButton @onclick="default_Shturman_Woods_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_shturman_Woods_SpawnZones"
-                                           SelectedValuesChanged="On_Shturman_Woods_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_shturman_Woods_SpawnChance == 0">
-                                    @foreach (var name in WoodsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_shturman_Woods_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Shturman_Woods_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _shturman_Woods_SpawnZones.Count != 1 ||
-                                     !_shturman_Woods_SpawnZones.Contains("ZoneWoodCutter"))
-                            {
-                                <MudButton @onclick="default_Shturman_Woods_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ShturmanWoodsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ShturmanWoodsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ShturmanWoodsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoShturmanWoodsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ShturmanWoodsSpawnChance != 30)
+                                {
+                                    <MudButton @onclick="DefaultShturmanWoodsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ShturmanWoodsSpawnZones"
+                                               SelectedValuesChanged="OnShturmanWoodsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ShturmanWoodsSpawnChance == 0">
+                                        @foreach (var name in _woodsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ShturmanWoodsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoShturmanWoodsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ShturmanWoodsSpawnZones.Count != 1 ||
+                                         !ShturmanWoodsSpawnZones.Contains("ZoneWoodCutter"))
+                                {
+                                    <MudButton @onclick="DefaultShturmanWoodsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -959,195 +893,191 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_shturman_Labyrinth_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_shturman_Labyrinth_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_shturman_Labyrinth_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Shturman_Labyrinth_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _shturman_Labyrinth_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Shturman_Labyrinth_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_shturman_Labyrinth_SpawnZones"
-                                           SelectedValuesChanged="On_Shturman_Labyrinth_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_shturman_Labyrinth_SpawnChance == 0">
-                                    @foreach (var name in LabyrinthSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_shturman_Labyrinth_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Shturman_Labyrinth_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_shturman_Labyrinth_SpawnZones.Contains(String.Empty))
-                            {
-                                <MudButton @onclick="default_Shturman_Labyrinth_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ShturmanLabyrinthSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ShturmanLabyrinthSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ShturmanLabyrinthSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoShturmanLabyrinthSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ShturmanLabyrinthSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultShturmanLabyrinthSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ShturmanLabyrinthSpawnZones"
+                                               SelectedValuesChanged="OnShturmanLabyrinthSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ShturmanLabyrinthSpawnChance == 0">
+                                        @foreach (var name in _labyrinthSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ShturmanLabyrinthSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoShturmanLabyrinthSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !ShturmanLabyrinthSpawnZones.Contains(String.Empty))
+                                {
+                                    <MudButton @onclick="DefaultShturmanLabyrinthSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
                     </MudGrid>
-                </MudExpansionPanel>
+                    </MudPaper>
+                </MudTabPanel>
             }
-        </MudExpansionPanels>
+        </MudTabs>
     </MudContainer>
 </MudMainContent>
 
 @code {
     #region LocationZones
-    private string[] CustomsSpawnZones =
-    {
+    private readonly string[] _customsSpawnZones =
+    [
         "ZoneBrige","ZoneCrossRoad","ZoneDormitory","ZoneGasStation","ZoneFactoryCenter","ZoneFactorySide","ZoneOldAZS","ZoneBlockPost","ZoneTankSquare","ZoneWade","ZoneCustoms","ZoneScavBase"
-    };
-    private string[] FactorySpawnZones =
-    {
+    ];
+    private readonly string[] _factorySpawnZones =
+    [
         "BotZone"
-    };
-    private string[] InterchangeSpawnZones =
-    {
+    ];
+    private readonly string[] _interchangeSpawnZones =
+    [
         "ZoneCenterBot","ZoneIDEA","ZoneCenter","ZoneIDEAPark",
         "ZoneTrucks","ZoneRoad","ZoneOLI","ZoneGoshan",
         "ZoneOLIPark","ZonePowerStation"
-    };
-    private string[] LabsSpawnZones =
-    {
+    ];
+    private readonly string[] _labsSpawnZones =
+    [
         "BotZoneBasement","BotZoneFloor1","BotZoneFloor2","BotZoneGate1",
         "BotZoneGate2"
-    };
-    private string[] LighthouseSpawnZones =
-    {
+    ];
+    private readonly string[] _lighthouseSpawnZones =
+    [
         "Zone_Containers","Zone_Rocks","Zone_Chalet","Zone_Village",
         "Zone_Bridge","Zone_OldHouse","Zone_LongRoad","Zone_RoofBeach",
         "Zone_DestroyedHouse","Zone_RoofContainers","Zone_Blockpost","Zone_RoofRocks",
         "Zone_TreatmentRocks","Zone_TreatmentContainers","Zone_TreatmentBeach","Zone_Hellicopter",
         "Zone_SniperPeak","Zone_Island"
-    };
-    private string[] ReserveSpawnZones =
-    {
+    ];
+    private readonly string[] _reserveSpawnZones =
+    [
         "ZoneRailStrorage","ZonePTOR1","ZonePTOR2","ZoneBarrack",
         "ZoneBunkerStorage","ZoneSubStorage","ZoneSubCommand"
-    };
-    private string[] GroundZeroSpawnZones =
-    {
+    ];
+    private readonly string[] _groundZeroSpawnZones =
+    [
         "ZoneSandbox"
-    };
-    private string[] ShorelineSpawnZones =
-    {
+    ];
+    private readonly string[] _shorelineSpawnZones =
+    [
         "ZoneGreenHouses","ZoneIsland","ZoneForestGasStation","ZoneGasStation",
         "ZonePowerStation","ZoneBunker","ZoneBusStation","ZonePort",
         "ZoneForestTruck","ZoneForestSpawn","ZoneSanatorium1","ZoneSanatorium2",
         "ZoneStartVillage","ZoneMeteoStation","ZoneRailWays","ZoneSmuglers",
         "ZonePassClose","ZoneTunnel"
-    };
-    private string[] StreetsSpawnZones =
-    {
+    ];
+    private readonly string[] _streetsSpawnZones =
+    [
         "ZoneSW01","ZoneConstruction","ZoneCarShowroom","ZoneCinema",
         "ZoneFactory","ZoneHotel_1","ZoneHotel_2","ZoneConcordia_1",
         "ZoneConcordiaParking","ZoneColumn","ZoneSW00","ZoneStilo",
         "ZoneCard1","ZoneMvd","ZoneClimova"
-    };
-    private string[] WoodsSpawnZones =
-    {
+    ];
+    private readonly string[] _woodsSpawnZones =
+    [
         "ZoneWoodCutter","ZoneHouse","ZoneBigRocks","ZoneRoad",
         "ZoneHighRocks","ZoneMiniHouse","ZoneRedHouse","ZoneScavBase2",
         "ZoneClearVill","ZoneBrokenVill","ZoneUsecBase","ZoneStoneBunker",
         "ZoneDepo"
-    };
-    private string[] LabyrinthSpawnZones =
-    {
+    ];
+    private readonly string[] _labyrinthSpawnZones =
+    [
         ""
-    };
+    ];
     #endregion
 
     #region ShturmanGlobalConfig
-    private bool _shturman_Enabled
+    private bool ShturmanEnabled
     {
         get => ModConfig.Config.BossConfig.BossKojaniy.Enable;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.Enable);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.Enable, nameof(ShturmanEnabled));
             ModConfig.Config.BossConfig.BossKojaniy.Enable = value;
         }
     }
-    private void undo_Shturman_Enable() => _shturman_Enabled = ModConfig.OriginalConfig.BossConfig.BossKojaniy.Enable;
-    private void default_Shturman_Enable() => _shturman_Enabled = true;
-    private bool _shturman_DisableFollowers
+    private void UndoShturmanEnable() => ShturmanEnabled = ModConfig.OriginalConfig.BossConfig.BossKojaniy.Enable;
+    private void DefaultShturmanEnable() => ShturmanEnabled = true;
+    private bool ShturmanDisableFollowers
     {
         get => ModConfig.Config.BossConfig.BossKojaniy.DisableFollowers;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.DisableFollowers);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.DisableFollowers, nameof(ShturmanDisableFollowers));
             ModConfig.Config.BossConfig.BossKojaniy.DisableFollowers = value;
         }
     }
-    private void undo_Shturman_DisableFollowers() => _shturman_DisableFollowers = ModConfig.OriginalConfig.BossConfig.BossKojaniy.DisableFollowers;
-    private void default_Shturman_DisableFollowers() => _shturman_DisableFollowers = false;
-    private long _shturman_Time
+    private void UndoShturmanDisableFollowers() => ShturmanDisableFollowers = ModConfig.OriginalConfig.BossConfig.BossKojaniy.DisableFollowers;
+    private void DefaultShturmanDisableFollowers() => ShturmanDisableFollowers = false;
+    private long ShturmanTime
     {
         get => ModConfig.Config.BossConfig.BossKojaniy.Time;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.Time);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.Time, nameof(ShturmanTime));
             ModConfig.Config.BossConfig.BossKojaniy.Time = value;
         }
     }
-    private void undo_Shturman_Time() => _shturman_Time = ModConfig.OriginalConfig.BossConfig.BossKojaniy.Time;
-    private void default_Shturman_Time() => _shturman_Time = -1;
+    private void UndoShturmanTime() => ShturmanTime = ModConfig.OriginalConfig.BossConfig.BossKojaniy.Time;
+    private void DefaultShturmanTime() => ShturmanTime = -1;
     #endregion
     #region ShturmanSpawnConfig
     #region ShturmanCustoms
-    private int _shturman_Customs_SpawnChance
+    private int ShturmanCustomsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKojaniy.SpawnChance.Customs;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Customs);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Customs, nameof(ShturmanCustomsSpawnChance));
             ModConfig.Config.BossConfig.BossKojaniy.SpawnChance.Customs = value;
         }
     }
-    private void undo_Shturman_Customs_SpawnChance() => _shturman_Customs_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Customs;
-    private void default_Shturman_Customs_SpawnChance() => _shturman_Customs_SpawnChance = 0;
-    private List<string> _shturman_Customs_SpawnZones
+    private void UndoShturmanCustomsSpawnChance() => ShturmanCustomsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Customs;
+    private void DefaultShturmanCustomsSpawnChance() => ShturmanCustomsSpawnChance = 0;
+    private List<string> ShturmanCustomsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKojaniy.BossZone.Customs.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKojaniy.BossZone.Customs.Split(',')];
             return listValues;
         }
         set 
@@ -1155,41 +1085,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKojaniy.BossZone.Customs = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Customs);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Customs, nameof(ShturmanCustomsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKojaniy.BossZone.Customs = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Customs);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Customs, nameof(ShturmanCustomsSpawnZones));
             }
         }
     }
-    private void On_Shturman_Customs_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnShturmanCustomsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _shturman_Customs_SpawnZones = selected.ToList();
+        ShturmanCustomsSpawnZones = [.. selected];
     }
-    private void undo_Shturman_Customs_SpawnZones() => _shturman_Customs_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Customs };
-    private void default_Shturman_Customs_SpawnZones() => _shturman_Customs_SpawnZones = new List<string>();
+    private void UndoShturmanCustomsSpawnZones() => ShturmanCustomsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Customs];
+    private void DefaultShturmanCustomsSpawnZones() => ShturmanCustomsSpawnZones = [];
     #endregion
     #region ShturmanFactory
-    private int _shturman_FactoryDay_SpawnChance
+    private int ShturmanFactoryDaySpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKojaniy.SpawnChance.Factory4Day;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Factory4Day);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Factory4Day, nameof(ShturmanFactoryDaySpawnChance));
             ModConfig.Config.BossConfig.BossKojaniy.SpawnChance.Factory4Day = value;
         }
     }
-    private void undo_Shturman_FactoryDay_SpawnChance() => _shturman_FactoryDay_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Factory4Day;
-    private void default_Shturman_FactoryDay_SpawnChance() => _shturman_FactoryDay_SpawnChance = 0;
-    private List<string> _shturman_FactoryDay_SpawnZones
+    private void UndoShturmanFactoryDaySpawnChance() => ShturmanFactoryDaySpawnChance = ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Factory4Day;
+    private void DefaultShturmanFactoryDaySpawnChance() => ShturmanFactoryDaySpawnChance = 0;
+    private List<string> ShturmanFactoryDaySpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKojaniy.BossZone.Factory4Day.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKojaniy.BossZone.Factory4Day.Split(',')];
             return listValues;
         }
         set
@@ -1197,39 +1127,39 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKojaniy.BossZone.Factory4Day = string.Empty;
-                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Factory4Day);
+                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Factory4Day, nameof(ShturmanFactoryDaySpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKojaniy.BossZone.Factory4Day = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Factory4Day);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Factory4Day, nameof(ShturmanFactoryDaySpawnZones));
             }
         }
     }
-    private void On_Shturman_FactoryDay_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnShturmanFactoryDaySpawnZonesChanged(IEnumerable<string> selected)
     {
-        _shturman_FactoryDay_SpawnZones = selected.ToList();
+        ShturmanFactoryDaySpawnZones = [.. selected];
     }
-    private void undo_Shturman_FactoryDay_SpawnZones() => _shturman_FactoryDay_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Factory4Day };
-    private void default_Shturman_FactoryDay_SpawnZones() => _shturman_FactoryDay_SpawnZones = new List<string>();
-    private int _shturman_FactoryNight_SpawnChance
+    private void UndoShturmanFactoryDaySpawnZones() => ShturmanFactoryDaySpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Factory4Day];
+    private void DefaultShturmanFactoryDaySpawnZones() => ShturmanFactoryDaySpawnZones = [];
+    private int ShturmanFactoryNightSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKojaniy.SpawnChance.Factory4Night;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Factory4Night);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Factory4Night, nameof(ShturmanFactoryNightSpawnChance));
             ModConfig.Config.BossConfig.BossKojaniy.SpawnChance.Factory4Night = value;
         }
     }
-    private void undo_Shturman_FactoryNight_SpawnChance() => _shturman_FactoryNight_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Factory4Night;
-    private void default_Shturman_FactoryNight_SpawnChance() => _shturman_FactoryNight_SpawnChance = 0;
-    private List<string> _shturman_FactoryNight_SpawnZones
+    private void UndoShturmanFactoryNightSpawnChance() => ShturmanFactoryNightSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Factory4Night;
+    private void DefaultShturmanFactoryNightSpawnChance() => ShturmanFactoryNightSpawnChance = 0;
+    private List<string> ShturmanFactoryNightSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKojaniy.BossZone.Factory4Night.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKojaniy.BossZone.Factory4Night.Split(',')];
             return listValues;
         }
         set
@@ -1237,41 +1167,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKojaniy.BossZone.Factory4Night = string.Empty;
-                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Factory4Night);
+                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Factory4Night, nameof(ShturmanFactoryNightSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKojaniy.BossZone.Factory4Night = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Factory4Night);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Factory4Night, nameof(ShturmanFactoryNightSpawnZones));
             }
         }
     }
-    private void On_Shturman_FactoryNight_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnShturmanFactoryNightSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _shturman_FactoryNight_SpawnZones = selected.ToList();
+        ShturmanFactoryNightSpawnZones = [.. selected];
     }
-    private void undo_Shturman_FactoryNight_SpawnZones() => _shturman_FactoryNight_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Factory4Night };
-    private void default_Shturman_FactoryNight_SpawnZones() => _shturman_FactoryNight_SpawnZones = new List<string>();
+    private void UndoShturmanFactoryNightSpawnZones() => ShturmanFactoryNightSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Factory4Night];
+    private void DefaultShturmanFactoryNightSpawnZones() => ShturmanFactoryNightSpawnZones = [];
     #endregion
     #region ShturmanInterchange
-    private int _shturman_Interchange_SpawnChance
+    private int ShturmanInterchangeSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKojaniy.SpawnChance.Interchange;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Interchange);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Interchange, nameof(ShturmanInterchangeSpawnChance));
             ModConfig.Config.BossConfig.BossKojaniy.SpawnChance.Interchange = value;
         }
     }
-    private void undo_Shturman_Interchange_SpawnChance() => _shturman_Interchange_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Interchange;
-    private void default_Shturman_Interchange_SpawnChance() => _shturman_Interchange_SpawnChance = 0;
-    private List<string> _shturman_Interchange_SpawnZones
+    private void UndoShturmanInterchangeSpawnChance() => ShturmanInterchangeSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Interchange;
+    private void DefaultShturmanInterchangeSpawnChance() => ShturmanInterchangeSpawnChance = 0;
+    private List<string> ShturmanInterchangeSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKojaniy.BossZone.Interchange.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKojaniy.BossZone.Interchange.Split(',')];
             return listValues;
         }
         set
@@ -1279,41 +1209,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKojaniy.BossZone.Interchange = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Interchange);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Interchange, nameof(ShturmanInterchangeSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKojaniy.BossZone.Interchange = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Interchange);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Interchange, nameof(ShturmanInterchangeSpawnZones));
             }
         }
     }
-    private void On_Shturman_Interchange_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnShturmanInterchangeSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _shturman_Interchange_SpawnZones = selected.ToList();
+        ShturmanInterchangeSpawnZones = [.. selected];
     }
-    private void undo_Shturman_Interchange_SpawnZones() => _shturman_Interchange_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Interchange };
-    private void default_Shturman_Interchange_SpawnZones() => _shturman_Interchange_SpawnZones = new List<string>();
+    private void UndoShturmanInterchangeSpawnZones() => ShturmanInterchangeSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Interchange];
+    private void DefaultShturmanInterchangeSpawnZones() => ShturmanInterchangeSpawnZones = [];
     #endregion
     #region ShturmanLabs
-    private int _shturman_Labs_SpawnChance
+    private int ShturmanLabsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKojaniy.SpawnChance.Laboratory;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Laboratory);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Laboratory, nameof(ShturmanLabsSpawnChance));
             ModConfig.Config.BossConfig.BossKojaniy.SpawnChance.Laboratory = value;
         }
     }
-    private void undo_Shturman_Labs_SpawnChance() => _shturman_Labs_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Laboratory;
-    private void default_Shturman_Labs_SpawnChance() => _shturman_Labs_SpawnChance = 0;
-    private List<string> _shturman_Labs_SpawnZones
+    private void UndoShturmanLabsSpawnChance() => ShturmanLabsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Laboratory;
+    private void DefaultShturmanLabsSpawnChance() => ShturmanLabsSpawnChance = 0;
+    private List<string> ShturmanLabsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKojaniy.BossZone.Laboratory.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKojaniy.BossZone.Laboratory.Split(',')];
             return listValues;
         }
         set
@@ -1321,41 +1251,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKojaniy.BossZone.Laboratory = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Laboratory);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Laboratory, nameof(ShturmanLabsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKojaniy.BossZone.Laboratory = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Laboratory);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Laboratory, nameof(ShturmanLabsSpawnZones));
             }
         }
     }
-    private void On_Shturman_Labs_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnShturmanLabsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _shturman_Labs_SpawnZones = selected.ToList();
+        ShturmanLabsSpawnZones = [.. selected];
     }
-    private void undo_Shturman_Labs_SpawnZones() => _shturman_Labs_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Laboratory };
-    private void default_Shturman_Labs_SpawnZones() => _shturman_Labs_SpawnZones = new List<string>();
+    private void UndoShturmanLabsSpawnZones() => ShturmanLabsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Laboratory];
+    private void DefaultShturmanLabsSpawnZones() => ShturmanLabsSpawnZones = [];
     #endregion
     #region ShturmanLighthouse
-    private int _shturman_Lighthouse_SpawnChance
+    private int ShturmanLighthouseSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKojaniy.SpawnChance.Lighthouse;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Lighthouse);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Lighthouse, nameof(ShturmanLighthouseSpawnChance));
             ModConfig.Config.BossConfig.BossKojaniy.SpawnChance.Lighthouse = value;
         }
     }
-    private void undo_Shturman_Lighthouse_SpawnChance() => _shturman_Lighthouse_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Lighthouse;
-    private void default_Shturman_Lighthouse_SpawnChance() => _shturman_Lighthouse_SpawnChance = 0;
-    private List<string> _shturman_Lighthouse_SpawnZones
+    private void UndoShturmanLighthouseSpawnChance() => ShturmanLighthouseSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Lighthouse;
+    private void DefaultShturmanLighthouseSpawnChance() => ShturmanLighthouseSpawnChance = 0;
+    private List<string> ShturmanLighthouseSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKojaniy.BossZone.Lighthouse.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKojaniy.BossZone.Lighthouse.Split(',')];
             return listValues;
         }
         set
@@ -1363,41 +1293,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKojaniy.BossZone.Lighthouse = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Lighthouse);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Lighthouse, nameof(ShturmanLighthouseSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKojaniy.BossZone.Lighthouse = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Lighthouse);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Lighthouse, nameof(ShturmanLighthouseSpawnZones));
             }
         }
     }
-    private void On_Shturman_Lighthouse_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnShturmanLighthouseSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _shturman_Lighthouse_SpawnZones = selected.ToList();
+        ShturmanLighthouseSpawnZones = [.. selected];
     }
-    private void undo_Shturman_Lighthouse_SpawnZones() => _shturman_Lighthouse_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Lighthouse };
-    private void default_Shturman_Lighthouse_SpawnZones() => _shturman_Lighthouse_SpawnZones = new List<string>();
+    private void UndoShturmanLighthouseSpawnZones() => ShturmanLighthouseSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Lighthouse];
+    private void DefaultShturmanLighthouseSpawnZones() => ShturmanLighthouseSpawnZones = [];
     #endregion
     #region ShturmanReserve
-    private int _shturman_Reserve_SpawnChance
+    private int ShturmanReserveSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKojaniy.SpawnChance.Reserve;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Reserve);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Reserve, nameof(ShturmanReserveSpawnChance));
             ModConfig.Config.BossConfig.BossKojaniy.SpawnChance.Reserve = value;
         }
     }
-    private void undo_Shturman_Reserve_SpawnChance() => _shturman_Reserve_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Reserve;
-    private void default_Shturman_Reserve_SpawnChance() => _shturman_Reserve_SpawnChance = 0;
-    private List<string> _shturman_Reserve_SpawnZones
+    private void UndoShturmanReserveSpawnChance() => ShturmanReserveSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Reserve;
+    private void DefaultShturmanReserveSpawnChance() => ShturmanReserveSpawnChance = 0;
+    private List<string> ShturmanReserveSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKojaniy.BossZone.Reserve.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKojaniy.BossZone.Reserve.Split(',')];
             return listValues;
         }
         set
@@ -1405,41 +1335,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKojaniy.BossZone.Reserve = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Reserve);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Reserve, nameof(ShturmanReserveSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKojaniy.BossZone.Reserve = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Reserve);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Reserve, nameof(ShturmanReserveSpawnZones));
             }
         }
     }
-    private void On_Shturman_Reserve_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnShturmanReserveSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _shturman_Reserve_SpawnZones = selected.ToList();
+        ShturmanReserveSpawnZones = [.. selected];
     }
-    private void undo_Shturman_Reserve_SpawnZones() => _shturman_Reserve_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Reserve };
-    private void default_Shturman_Reserve_SpawnZones() => _shturman_Reserve_SpawnZones = new List<string>();
+    private void UndoShturmanReserveSpawnZones() => ShturmanReserveSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Reserve];
+    private void DefaultShturmanReserveSpawnZones() => ShturmanReserveSpawnZones = [];
     #endregion
     #region ShturmanGroundZero
-    private int _shturman_GroundZero_SpawnChance
+    private int ShturmanGroundZeroSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKojaniy.SpawnChance.GroundZero;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.GroundZero);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.GroundZero, nameof(ShturmanGroundZeroSpawnChance));
             ModConfig.Config.BossConfig.BossKojaniy.SpawnChance.GroundZero = value;
         }
     }
-    private void undo_Shturman_GroundZero_SpawnChance() => _shturman_GroundZero_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.GroundZero;
-    private void default_Shturman_GroundZero_SpawnChance() => _shturman_GroundZero_SpawnChance = 0;
-    private List<string> _shturman_GroundZero_SpawnZones
+    private void UndoShturmanGroundZeroSpawnChance() => ShturmanGroundZeroSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.GroundZero;
+    private void DefaultShturmanGroundZeroSpawnChance() => ShturmanGroundZeroSpawnChance = 0;
+    private List<string> ShturmanGroundZeroSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKojaniy.BossZone.GroundZero.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKojaniy.BossZone.GroundZero.Split(',')];
             return listValues;
         }
         set
@@ -1447,39 +1377,39 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKojaniy.BossZone.GroundZero = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.GroundZero);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.GroundZero, nameof(ShturmanGroundZeroSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKojaniy.BossZone.GroundZero = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.GroundZero);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.GroundZero, nameof(ShturmanGroundZeroSpawnZones));
             }
         }
     }
-    private void On_Shturman_GroundZero_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnShturmanGroundZeroSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _shturman_GroundZero_SpawnZones = selected.ToList();
+        ShturmanGroundZeroSpawnZones = [.. selected];
     }
-    private void undo_Shturman_GroundZero_SpawnZones() => _shturman_GroundZero_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.GroundZero };
-    private void default_Shturman_GroundZero_SpawnZones() => _shturman_GroundZero_SpawnZones = new List<string>();
-    private int _shturman_GroundZeroHigh_SpawnChance
+    private void UndoShturmanGroundZeroSpawnZones() => ShturmanGroundZeroSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.GroundZero];
+    private void DefaultShturmanGroundZeroSpawnZones() => ShturmanGroundZeroSpawnZones = [];
+    private int ShturmanGroundZeroHighSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKojaniy.SpawnChance.GroundZeroHigh;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.GroundZeroHigh);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.GroundZeroHigh, nameof(ShturmanGroundZeroHighSpawnChance));
             ModConfig.Config.BossConfig.BossKojaniy.SpawnChance.GroundZeroHigh = value;
         }
     }
-    private void undo_Shturman_GroundZeroHigh_SpawnChance() => _shturman_GroundZeroHigh_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.GroundZeroHigh;
-    private void default_Shturman_GroundZeroHigh_SpawnChance() => _shturman_GroundZeroHigh_SpawnChance = 0;
-    private List<string> _shturman_GroundZeroHigh_SpawnZones
+    private void UndoShturmanGroundZeroHighSpawnChance() => ShturmanGroundZeroHighSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.GroundZeroHigh;
+    private void DefaultShturmanGroundZeroHighSpawnChance() => ShturmanGroundZeroHighSpawnChance = 0;
+    private List<string> ShturmanGroundZeroHighSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKojaniy.BossZone.GroundZeroHigh.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKojaniy.BossZone.GroundZeroHigh.Split(',')];
             return listValues;
         }
         set
@@ -1487,41 +1417,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKojaniy.BossZone.GroundZeroHigh = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.GroundZeroHigh);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.GroundZeroHigh, nameof(ShturmanGroundZeroHighSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKojaniy.BossZone.GroundZeroHigh = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.GroundZeroHigh);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.GroundZeroHigh, nameof(ShturmanGroundZeroHighSpawnZones));
             }
         }
     }
-    private void On_Shturman_GroundZeroHigh_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnShturmanGroundZeroHighSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _shturman_GroundZeroHigh_SpawnZones = selected.ToList();
+        ShturmanGroundZeroHighSpawnZones = [.. selected];
     }
-    private void undo_Shturman_GroundZeroHigh_SpawnZones() => _shturman_GroundZeroHigh_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.GroundZeroHigh };
-    private void default_Shturman_GroundZeroHigh_SpawnZones() => _shturman_GroundZeroHigh_SpawnZones = new List<string>();
+    private void UndoShturmanGroundZeroHighSpawnZones() => ShturmanGroundZeroHighSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.GroundZeroHigh];
+    private void DefaultShturmanGroundZeroHighSpawnZones() => ShturmanGroundZeroHighSpawnZones = [];
     #endregion
     #region ShturmanShoreline
-    private int _shturman_Shoreline_SpawnChance
+    private int ShturmanShorelineSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKojaniy.SpawnChance.Shoreline;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Shoreline);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Shoreline, nameof(ShturmanShorelineSpawnChance));
             ModConfig.Config.BossConfig.BossKojaniy.SpawnChance.Shoreline = value;
         }
     }
-    private void undo_Shturman_Shoreline_SpawnChance() => _shturman_Shoreline_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Shoreline;
-    private void default_Shturman_Shoreline_SpawnChance() => _shturman_Shoreline_SpawnChance = 0;
-    private List<string> _shturman_Shoreline_SpawnZones
+    private void UndoShturmanShorelineSpawnChance() => ShturmanShorelineSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Shoreline;
+    private void DefaultShturmanShorelineSpawnChance() => ShturmanShorelineSpawnChance = 0;
+    private List<string> ShturmanShorelineSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKojaniy.BossZone.Shoreline.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKojaniy.BossZone.Shoreline.Split(',')];
             return listValues;
         }
         set
@@ -1529,41 +1459,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKojaniy.BossZone.Shoreline = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Shoreline);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Shoreline, nameof(ShturmanShorelineSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKojaniy.BossZone.Shoreline = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Shoreline);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Shoreline, nameof(ShturmanShorelineSpawnZones));
             }
         }
     }
-    private void On_Shturman_Shoreline_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnShturmanShorelineSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _shturman_Shoreline_SpawnZones = selected.ToList();
+        ShturmanShorelineSpawnZones = [.. selected];
     }
-    private void undo_Shturman_Shoreline_SpawnZones() => _shturman_Shoreline_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Shoreline };
-    private void default_Shturman_Shoreline_SpawnZones() => _shturman_Shoreline_SpawnZones = new List<string>();
+    private void UndoShturmanShorelineSpawnZones() => ShturmanShorelineSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Shoreline];
+    private void DefaultShturmanShorelineSpawnZones() => ShturmanShorelineSpawnZones = [];
     #endregion
     #region ShturmanStreets
-    private int _shturman_Streets_SpawnChance
+    private int ShturmanStreetsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKojaniy.SpawnChance.TarkovStreets;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.TarkovStreets);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.TarkovStreets, nameof(ShturmanStreetsSpawnChance));
             ModConfig.Config.BossConfig.BossKojaniy.SpawnChance.TarkovStreets = value;
         }
     }
-    private void undo_Shturman_Streets_SpawnChance() => _shturman_Streets_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.TarkovStreets;
-    private void default_Shturman_Streets_SpawnChance() => _shturman_Streets_SpawnChance = 0;
-    private List<string> _shturman_Streets_SpawnZones
+    private void UndoShturmanStreetsSpawnChance() => ShturmanStreetsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.TarkovStreets;
+    private void DefaultShturmanStreetsSpawnChance() => ShturmanStreetsSpawnChance = 0;
+    private List<string> ShturmanStreetsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKojaniy.BossZone.TarkovStreets.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKojaniy.BossZone.TarkovStreets.Split(',')];
             return listValues;
         }
         set
@@ -1571,41 +1501,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKojaniy.BossZone.TarkovStreets = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.TarkovStreets);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.TarkovStreets, nameof(ShturmanStreetsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKojaniy.BossZone.TarkovStreets = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.TarkovStreets);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.TarkovStreets, nameof(ShturmanStreetsSpawnZones));
             }
         }
     }
-    private void On_Shturman_Streets_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnShturmanStreetsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _shturman_Streets_SpawnZones = selected.ToList();
+        ShturmanStreetsSpawnZones = [.. selected];
     }
-    private void undo_Shturman_Streets_SpawnZones() => _shturman_Streets_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.TarkovStreets };
-    private void default_Shturman_Streets_SpawnZones() => _shturman_Streets_SpawnZones = new List<string>();
+    private void UndoShturmanStreetsSpawnZones() => ShturmanStreetsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.TarkovStreets];
+    private void DefaultShturmanStreetsSpawnZones() => ShturmanStreetsSpawnZones = [];
     #endregion
     #region ShturmanWoods
-    private int _shturman_Woods_SpawnChance
+    private int ShturmanWoodsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKojaniy.SpawnChance.Woods;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Woods);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Woods, nameof(ShturmanWoodsSpawnChance));
             ModConfig.Config.BossConfig.BossKojaniy.SpawnChance.Woods = value;
         }
     }
-    private void undo_Shturman_Woods_SpawnChance() => _shturman_Woods_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Woods;
-    private void default_Shturman_Woods_SpawnChance() => _shturman_Woods_SpawnChance = 30;
-    private List<string> _shturman_Woods_SpawnZones
+    private void UndoShturmanWoodsSpawnChance() => ShturmanWoodsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Woods;
+    private void DefaultShturmanWoodsSpawnChance() => ShturmanWoodsSpawnChance = 30;
+    private List<string> ShturmanWoodsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKojaniy.BossZone.Woods.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKojaniy.BossZone.Woods.Split(',')];
             return listValues;
         }
         set
@@ -1613,41 +1543,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKojaniy.BossZone.Woods = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Woods);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Woods, nameof(ShturmanWoodsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKojaniy.BossZone.Woods = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Woods);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Woods, nameof(ShturmanWoodsSpawnZones));
             }
         }
     }
-    private void On_Shturman_Woods_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnShturmanWoodsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _shturman_Woods_SpawnZones = selected.ToList();
+        ShturmanWoodsSpawnZones = [.. selected];
     }
-    private void undo_Shturman_Woods_SpawnZones() => _shturman_Woods_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Woods };
-    private void default_Shturman_Woods_SpawnZones() => _shturman_Woods_SpawnZones = new List<string> { "ZoneWoodCutter" };
+    private void UndoShturmanWoodsSpawnZones() => ShturmanWoodsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Woods];
+    private void DefaultShturmanWoodsSpawnZones() => ShturmanWoodsSpawnZones = ["ZoneWoodCutter"];
     #endregion
     #region ShturmanLabyrinth
-    private int _shturman_Labyrinth_SpawnChance
+    private int ShturmanLabyrinthSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKojaniy.SpawnChance.Labyrinth;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Labyrinth);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Labyrinth, nameof(ShturmanLabyrinthSpawnChance));
             ModConfig.Config.BossConfig.BossKojaniy.SpawnChance.Labyrinth = value;
         }
     }
-    private void undo_Shturman_Labyrinth_SpawnChance() => _shturman_Labyrinth_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Labyrinth;
-    private void default_Shturman_Labyrinth_SpawnChance() => _shturman_Labyrinth_SpawnChance = 0;
-    private List<string> _shturman_Labyrinth_SpawnZones
+    private void UndoShturmanLabyrinthSpawnChance() => ShturmanLabyrinthSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKojaniy.SpawnChance.Labyrinth;
+    private void DefaultShturmanLabyrinthSpawnChance() => ShturmanLabyrinthSpawnChance = 0;
+    private List<string> ShturmanLabyrinthSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKojaniy.BossZone.Labyrinth.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKojaniy.BossZone.Labyrinth.Split(',')];
             return listValues;
         }
         set
@@ -1655,23 +1585,23 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKojaniy.BossZone.Labyrinth = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Labyrinth);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Labyrinth, nameof(ShturmanLabyrinthSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKojaniy.BossZone.Labyrinth = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Labyrinth);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Labyrinth, nameof(ShturmanLabyrinthSpawnZones));
             }
         }
     }
-    private void On_Shturman_Labyrinth_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnShturmanLabyrinthSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _shturman_Labyrinth_SpawnZones = selected.ToList();
+        ShturmanLabyrinthSpawnZones = [.. selected];
     }
-    private void undo_Shturman_Labyrinth_SpawnZones() => _shturman_Labyrinth_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Labyrinth };
-    private void default_Shturman_Labyrinth_SpawnZones() => _shturman_Labyrinth_SpawnZones = new List<string>();
+    private void UndoShturmanLabyrinthSpawnZones() => ShturmanLabyrinthSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKojaniy.BossZone.Labyrinth];
+    private void DefaultShturmanLabyrinthSpawnZones() => ShturmanLabyrinthSpawnZones = [];
     #endregion
     #endregion
 

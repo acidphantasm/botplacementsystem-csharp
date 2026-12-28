@@ -1,104 +1,98 @@
 ﻿@page "/botplacementsystem/bossconfig/sectantPriest"
-@layout MainLayout
+@layout BossLayout
 @attribute [Authorize(Policy = "Administrator")]
 
-<style>
-    .mud-divider {
-    border-width: 2.5px;
-    }
-</style>
-
+<h1 class="abps-page-title">Cultists</h1>
 <MudMainContent>
-    <MudContainer Class="mb-20">
-        <MudExpansionPanels MultiExpansion="true">
-            <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Text="Enable/Disable" Expanded=true>
+    <MudContainer>
+        <MudTabs Class="abps-tabs abps-section-tabs" TabHeaderClass="abps-section-tab-header" MinimumTabWidth="auto" KeepPanelsAlive="true" LazyLoadPanels="true">
+            <MudTabPanel Text="Enable/Disable" PanelClass="abps-section-panel">
+                <MudPaper Class="abps-panel" Elevation="0">
                 <MudGrid>
-                    <MudItem xs="1" />
-                    <MudItem xs="4">
-                        <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                            <MudTooltip Text="Allows Cultist to spawn if enabled, they will never spawn if disabled." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                <MudText>Enable Cultist</MudText>
-                            </MudTooltip>
-                        </MudPaper>
-                    </MudItem>
-                    <MudItem xs="6">
-                        <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                            <MudSwitch T="bool" @bind-Value="_sectantPriest_Enabled" Color="Color.Success" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@_sectantPriest_Enabled</MudSwitch>
-                        </MudPaper>
-                    </MudItem>
-                    <MudItem xs="1">
-                        @if (MainLayout._appUndoButtonToggle &&
-                        MainLayout.pendingChanges.Contains("_sectantPriest_Enabled"))
-                        {
-                            <MudButton @onclick="undo_Cultist_Enable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                        }
-                        else if (MainLayout._appDefaultButtonToggle &&
-                        _sectantPriest_Enabled != true)
-                        {
-                            <MudButton @onclick="default_Cultist_Enable" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                        }
-                    </MudItem>
-                </MudGrid>
-            </MudExpansionPanel>
-            @if (_sectantPriest_Enabled)
-            {
-                <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Text="General" Expanded=true>
-                    <MudGrid>
-                        <MudItem xs="1" />
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Disables the bosses followers (if any). They will spawn alone." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Disable Followers</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="6">
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Enable Cultist</div>
+                            <div class="abps-setting-description">Allows Cultist to spawn if enabled, they will never spawn if disabled.</div>
+                        </div>
+                        <div class="abps-setting-control">
                             <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                                <MudSwitch T="bool" @bind-Value="_sectantPriest_DisableFollowers" Color="Color.Success" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@_sectantPriest_DisableFollowers</MudSwitch>
+                                <MudSwitch T="bool" @bind-Value="SectantPriestEnabled" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@SectantPriestEnabled</MudSwitch>
                             </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sectantPriest_DisableFollowers"))
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle &&
+                            MainLayout.PendingChanges.Contains(nameof(SectantPriestEnabled)))
                             {
-                                <MudButton @onclick="undo_Cultist_DisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                <MudButton @onclick="UndoCultistEnable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sectantPriest_DisableFollowers != false)
+                            else if (MainLayout.AppDefaultButtonToggle &&
+                            SectantPriestEnabled != true)
                             {
-                                <MudButton @onclick="default_Cultist_DisableFollowers" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
+                                <MudButton @onclick="DefaultCultistEnable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
-                        </MudItem>
+                        </div>
+                    </div>
+                </MudGrid>
+                </MudPaper>
+            </MudTabPanel>
+            @if (SectantPriestEnabled)
+            {
+                <MudTabPanel Text="General" PanelClass="abps-section-panel">
+                    <MudPaper Class="abps-panel" Elevation="0">
+                    <MudGrid>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Disable Followers</div>
+                                <div class="abps-setting-description">Disables the bosses followers (if any). They will spawn alone.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
+                                    <MudSwitch T="bool" @bind-Value="SectantPriestDisableFollowers" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@SectantPriestDisableFollowers</MudSwitch>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SectantPriestDisableFollowers)))
+                                {
+                                    <MudButton @onclick="UndoCultistDisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SectantPriestDisableFollowers != false)
+                                {
+                                    <MudButton @onclick="DefaultCultistDisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
                         
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How much time must pass before the spawn is triggered, in seconds. -1 is immediate." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Timer</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_sectantPriest_Time</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_sectantPriest_Time" ValueLabel="true" Min="-1" Max="3600" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sectantPriest_Time"))
-                            {
-                                <MudButton @onclick="undo_Cultist_Time" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sectantPriest_Time != -1)
-                            {
-                                <MudButton @onclick="default_Cultist_Time" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Timer</div>
+                                <div class="abps-setting-description">How much time must pass before the spawn is triggered, in seconds. -1 is immediate.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SectantPriestTime</span>
+
+
+                                <MudSlider @bind-Value="SectantPriestTime" ValueLabel="true" Min="-1" Max="3600" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SectantPriestTime)))
+                                {
+                                    <MudButton @onclick="UndoCultistTime" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SectantPriestTime != -1)
+                                {
+                                    <MudButton @onclick="DefaultCultistTime" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
                     </MudGrid>
-                </MudExpansionPanel>
-                <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Style="padding-bottom:25px" Text="Spawn Chances & Zones" Expanded=true>
+                    </MudPaper>
+                </MudTabPanel>
+                <MudTabPanel Text="Spawn Chances & Zones" PanelClass="abps-section-panel">
+                    <MudPaper Class="abps-panel" Elevation="0">
                     <MudGrid>
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -106,72 +100,67 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_sectantPriest_Customs_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_sectantPriest_Customs_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sectantPriest_Customs_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Cultist_Customs_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sectantPriest_Customs_SpawnChance != 15)
-                            {
-                                <MudButton @onclick="default_Cultist_Customs_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_sectantPriest_Customs_SpawnZones"
-                                           SelectedValuesChanged="On_Cultist_Customs_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_sectantPriest_Customs_SpawnChance == 0">
-                                    @foreach (var name in CustomsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sectantPriest_Customs_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Cultist_Customs_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sectantPriest_Customs_SpawnZones.Count != 1 ||
-                                     !_sectantPriest_Customs_SpawnZones.Contains("ZoneScavBase") ||
-                                     _sectantPriest_Customs_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Cultist_Customs_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SectantPriestCustomsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SectantPriestCustomsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SectantPriestCustomsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoCultistCustomsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SectantPriestCustomsSpawnChance != 15)
+                                {
+                                    <MudButton @onclick="DefaultCultistCustomsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SectantPriestCustomsSpawnZones"
+                                               SelectedValuesChanged="OnCultistCustomsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SectantPriestCustomsSpawnChance == 0">
+                                        @foreach (var name in _customsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SectantPriestCustomsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoCultistCustomsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SectantPriestCustomsSpawnZones.Count != 1 ||
+                                         !SectantPriestCustomsSpawnZones.Contains("ZoneScavBase") ||
+                                         SectantPriestCustomsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultCultistCustomsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -179,70 +168,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_sectantPriest_FactoryDay_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_sectantPriest_FactoryDay_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sectantPriest_FactoryDay_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Cultist_FactoryDay_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sectantPriest_FactoryDay_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Cultist_FactoryDay_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_sectantPriest_FactoryDay_SpawnZones"
-                                           SelectedValuesChanged="On_Cultist_FactoryDay_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_sectantPriest_FactoryDay_SpawnChance == 0">
-                                    @foreach (var name in FactorySpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sectantPriest_FactoryDay_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Cultist_FactoryDay_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_sectantPriest_FactoryDay_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Cultist_FactoryDay_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SectantPriestFactoryDaySpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SectantPriestFactoryDaySpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SectantPriestFactoryDaySpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoCultistFactoryDaySpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SectantPriestFactoryDaySpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultCultistFactoryDaySpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SectantPriestFactoryDaySpawnZones"
+                                               SelectedValuesChanged="OnCultistFactoryDaySpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SectantPriestFactoryDaySpawnChance == 0">
+                                        @foreach (var name in _factorySpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SectantPriestFactoryDaySpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoCultistFactoryDaySpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !SectantPriestFactoryDaySpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultCultistFactoryDaySpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -250,70 +234,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_sectantPriest_FactoryNight_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_sectantPriest_FactoryNight_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sectantPriest_FactoryNight_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Cultist_FactoryNight_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sectantPriest_FactoryNight_SpawnChance != 20)
-                            {
-                                <MudButton @onclick="default_Cultist_FactoryNight_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_sectantPriest_FactoryNight_SpawnZones"
-                                           SelectedValuesChanged="On_Cultist_FactoryNight_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_sectantPriest_FactoryNight_SpawnChance == 0">
-                                    @foreach (var name in FactorySpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sectantPriest_FactoryNight_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Cultist_FactoryNight_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_sectantPriest_FactoryNight_SpawnZones.Contains("BotZone"))
-                            {
-                                <MudButton @onclick="default_Cultist_FactoryNight_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SectantPriestFactoryNightSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SectantPriestFactoryNightSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SectantPriestFactoryNightSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoCultistFactoryNightSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SectantPriestFactoryNightSpawnChance != 20)
+                                {
+                                    <MudButton @onclick="DefaultCultistFactoryNightSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SectantPriestFactoryNightSpawnZones"
+                                               SelectedValuesChanged="OnCultistFactoryNightSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SectantPriestFactoryNightSpawnChance == 0">
+                                        @foreach (var name in _factorySpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SectantPriestFactoryNightSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoCultistFactoryNightSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !SectantPriestFactoryNightSpawnZones.Contains("BotZone"))
+                                {
+                                    <MudButton @onclick="DefaultCultistFactoryNightSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -321,71 +300,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_sectantPriest_Interchange_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_sectantPriest_Interchange_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sectantPriest_Interchange_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Cultist_Interchange_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sectantPriest_Interchange_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Cultist_Interchange_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_sectantPriest_Interchange_SpawnZones"
-                                           SelectedValuesChanged="On_Cultist_Interchange_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_sectantPriest_Interchange_SpawnChance == 0">
-                                    @foreach (var name in InterchangeSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sectantPriest_Interchange_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Cultist_Interchange_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sectantPriest_Interchange_SpawnZones.Count != 1 ||
-                                     !_sectantPriest_Interchange_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Cultist_Interchange_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SectantPriestInterchangeSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SectantPriestInterchangeSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SectantPriestInterchangeSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoCultistInterchangeSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SectantPriestInterchangeSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultCultistInterchangeSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SectantPriestInterchangeSpawnZones"
+                                               SelectedValuesChanged="OnCultistInterchangeSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SectantPriestInterchangeSpawnChance == 0">
+                                        @foreach (var name in _interchangeSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SectantPriestInterchangeSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoCultistInterchangeSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SectantPriestInterchangeSpawnZones.Count != 1 ||
+                                         !SectantPriestInterchangeSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultCultistInterchangeSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -393,70 +367,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_sectantPriest_Labs_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_sectantPriest_Labs_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sectantPriest_Labs_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Cultist_Labs_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sectantPriest_Labs_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Cultist_Labs_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_sectantPriest_Labs_SpawnZones"
-                                           SelectedValuesChanged="On_Cultist_Labs_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_sectantPriest_Labs_SpawnChance == 0">
-                                    @foreach (var name in LabsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sectantPriest_Labs_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Cultist_Labs_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_sectantPriest_Labs_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Cultist_Labs_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SectantPriestLabsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SectantPriestLabsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SectantPriestLabsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoCultistLabsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SectantPriestLabsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultCultistLabsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SectantPriestLabsSpawnZones"
+                                               SelectedValuesChanged="OnCultistLabsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SectantPriestLabsSpawnChance == 0">
+                                        @foreach (var name in _labsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SectantPriestLabsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoCultistLabsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !SectantPriestLabsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultCultistLabsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -464,69 +433,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_sectantPriest_Lighthouse_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_sectantPriest_Lighthouse_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sectantPriest_Lighthouse_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Cultist_Lighthouse_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sectantPriest_Lighthouse_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Cultist_Lighthouse_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_sectantPriest_Lighthouse_SpawnZones"
-                                           SelectedValuesChanged="On_Cultist_Lighthouse_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_sectantPriest_Lighthouse_SpawnChance == 0">
-                                    @foreach (var name in LighthouseSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sectantPriest_Lighthouse_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Cultist_Lighthouse_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_sectantPriest_Lighthouse_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Cultist_Lighthouse_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SectantPriestLighthouseSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SectantPriestLighthouseSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SectantPriestLighthouseSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoCultistLighthouseSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SectantPriestLighthouseSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultCultistLighthouseSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SectantPriestLighthouseSpawnZones"
+                                               SelectedValuesChanged="OnCultistLighthouseSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SectantPriestLighthouseSpawnChance == 0">
+                                        @foreach (var name in _lighthouseSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SectantPriestLighthouseSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoCultistLighthouseSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !SectantPriestLighthouseSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultCultistLighthouseSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -534,71 +498,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_sectantPriest_Reserve_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_sectantPriest_Reserve_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sectantPriest_Reserve_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Cultist_Reserve_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sectantPriest_Reserve_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Cultist_Reserve_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_sectantPriest_Reserve_SpawnZones"
-                                           SelectedValuesChanged="On_Cultist_Reserve_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_sectantPriest_Reserve_SpawnChance == 0">
-                                    @foreach (var name in ReserveSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sectantPriest_Reserve_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Cultist_Reserve_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sectantPriest_Reserve_SpawnZones.Count != 1 ||
-                                     !_sectantPriest_Reserve_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Cultist_Reserve_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SectantPriestReserveSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SectantPriestReserveSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SectantPriestReserveSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoCultistReserveSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SectantPriestReserveSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultCultistReserveSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SectantPriestReserveSpawnZones"
+                                               SelectedValuesChanged="OnCultistReserveSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SectantPriestReserveSpawnChance == 0">
+                                        @foreach (var name in _reserveSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SectantPriestReserveSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoCultistReserveSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SectantPriestReserveSpawnZones.Count != 1 ||
+                                         !SectantPriestReserveSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultCultistReserveSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -606,71 +565,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_sectantPriest_GroundZero_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_sectantPriest_GroundZero_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sectantPriest_GroundZero_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Cultist_GroundZero_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sectantPriest_GroundZero_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Cultist_GroundZero_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_sectantPriest_GroundZero_SpawnZones"
-                                           SelectedValuesChanged="On_Cultist_GroundZero_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_sectantPriest_GroundZero_SpawnChance == 0">
-                                    @foreach (var name in GroundZeroSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sectantPriest_GroundZero_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Cultist_GroundZero_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sectantPriest_GroundZero_SpawnZones.Count != 1 ||
-                                     !_sectantPriest_GroundZero_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Cultist_GroundZero_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SectantPriestGroundZeroSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SectantPriestGroundZeroSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SectantPriestGroundZeroSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoCultistGroundZeroSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SectantPriestGroundZeroSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultCultistGroundZeroSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SectantPriestGroundZeroSpawnZones"
+                                               SelectedValuesChanged="OnCultistGroundZeroSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SectantPriestGroundZeroSpawnChance == 0">
+                                        @foreach (var name in _groundZeroSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SectantPriestGroundZeroSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoCultistGroundZeroSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SectantPriestGroundZeroSpawnZones.Count != 1 ||
+                                         !SectantPriestGroundZeroSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultCultistGroundZeroSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -678,72 +632,67 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_sectantPriest_GroundZeroHigh_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_sectantPriest_GroundZeroHigh_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sectantPriest_GroundZeroHigh_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Cultist_GroundZeroHigh_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sectantPriest_GroundZeroHigh_SpawnChance != 44)
-                            {
-                                <MudButton @onclick="default_Cultist_GroundZeroHigh_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_sectantPriest_GroundZeroHigh_SpawnZones"
-                                           SelectedValuesChanged="On_Cultist_GroundZeroHigh_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_sectantPriest_GroundZeroHigh_SpawnChance == 0">
-                                    @foreach (var name in GroundZeroSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sectantPriest_GroundZeroHigh_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Cultist_GroundZeroHigh_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sectantPriest_GroundZeroHigh_SpawnZones.Count != 1 ||
-                                     !_sectantPriest_GroundZeroHigh_SpawnZones.Contains("ZoneSandbox") ||
-                                     _sectantPriest_GroundZeroHigh_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Cultist_GroundZeroHigh_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SectantPriestGroundZeroHighSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SectantPriestGroundZeroHighSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SectantPriestGroundZeroHighSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoCultistGroundZeroHighSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SectantPriestGroundZeroHighSpawnChance != 44)
+                                {
+                                    <MudButton @onclick="DefaultCultistGroundZeroHighSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SectantPriestGroundZeroHighSpawnZones"
+                                               SelectedValuesChanged="OnCultistGroundZeroHighSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SectantPriestGroundZeroHighSpawnChance == 0">
+                                        @foreach (var name in _groundZeroSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SectantPriestGroundZeroHighSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoCultistGroundZeroHighSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SectantPriestGroundZeroHighSpawnZones.Count != 1 ||
+                                         !SectantPriestGroundZeroHighSpawnZones.Contains("ZoneSandbox") ||
+                                         SectantPriestGroundZeroHighSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultCultistGroundZeroHighSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -751,74 +700,69 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_sectantPriest_Shoreline_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_sectantPriest_Shoreline_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sectantPriest_Shoreline_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Cultist_Shoreline_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sectantPriest_Shoreline_SpawnChance != 15)
-                            {
-                                <MudButton @onclick="default_Cultist_Shoreline_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_sectantPriest_Shoreline_SpawnZones"
-                                           SelectedValuesChanged="On_Cultist_Shoreline_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_sectantPriest_Shoreline_SpawnChance == 0">
-                                    @foreach (var name in ShorelineSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sectantPriest_Shoreline_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Cultist_Shoreline_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sectantPriest_Shoreline_SpawnZones.Count != 3 ||
-                                     !_sectantPriest_Shoreline_SpawnZones.Contains("ZoneSanatorium1") ||
-                                     !_sectantPriest_Shoreline_SpawnZones.Contains("ZoneSanatorium2") ||
-                                     !_sectantPriest_Shoreline_SpawnZones.Contains("ZoneForestSpawn") ||
-                                     _sectantPriest_Shoreline_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Cultist_Shoreline_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SectantPriestShorelineSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SectantPriestShorelineSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SectantPriestShorelineSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoCultistShorelineSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SectantPriestShorelineSpawnChance != 15)
+                                {
+                                    <MudButton @onclick="DefaultCultistShorelineSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SectantPriestShorelineSpawnZones"
+                                               SelectedValuesChanged="OnCultistShorelineSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SectantPriestShorelineSpawnChance == 0">
+                                        @foreach (var name in _shorelineSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SectantPriestShorelineSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoCultistShorelineSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SectantPriestShorelineSpawnZones.Count != 3 ||
+                                         !SectantPriestShorelineSpawnZones.Contains("ZoneSanatorium1") ||
+                                         !SectantPriestShorelineSpawnZones.Contains("ZoneSanatorium2") ||
+                                         !SectantPriestShorelineSpawnZones.Contains("ZoneForestSpawn") ||
+                                         SectantPriestShorelineSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultCultistShorelineSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -826,71 +770,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_sectantPriest_Streets_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_sectantPriest_Streets_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sectantPriest_Streets_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Cultist_Streets_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sectantPriest_Streets_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Cultist_Streets_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_sectantPriest_Streets_SpawnZones"
-                                           SelectedValuesChanged="On_Cultist_Streets_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_sectantPriest_Streets_SpawnChance == 0">
-                                    @foreach (var name in StreetsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sectantPriest_Streets_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Cultist_Streets_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sectantPriest_Streets_SpawnZones.Count != 1 ||
-                                     !_sectantPriest_Streets_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Cultist_Streets_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SectantPriestStreetsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SectantPriestStreetsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SectantPriestStreetsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoCultistStreetsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SectantPriestStreetsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultCultistStreetsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SectantPriestStreetsSpawnZones"
+                                               SelectedValuesChanged="OnCultistStreetsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SectantPriestStreetsSpawnChance == 0">
+                                        @foreach (var name in _streetsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SectantPriestStreetsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoCultistStreetsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SectantPriestStreetsSpawnZones.Count != 1 ||
+                                         !SectantPriestStreetsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultCultistStreetsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -898,73 +837,68 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_sectantPriest_Woods_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_sectantPriest_Woods_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sectantPriest_Woods_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Cultist_Woods_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sectantPriest_Woods_SpawnChance != 15)
-                            {
-                                <MudButton @onclick="default_Cultist_Woods_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_sectantPriest_Woods_SpawnZones"
-                                           SelectedValuesChanged="On_Cultist_Woods_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_sectantPriest_Woods_SpawnChance == 0">
-                                    @foreach (var name in WoodsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sectantPriest_Woods_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Cultist_Woods_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sectantPriest_Woods_SpawnZones.Count != 2 ||
-                                     !_sectantPriest_Woods_SpawnZones.Contains("ZoneMiniHouse") ||
-                                     !_sectantPriest_Woods_SpawnZones.Contains("ZoneBrokenVill") ||
-                                     _sectantPriest_Woods_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Cultist_Woods_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SectantPriestWoodsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SectantPriestWoodsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SectantPriestWoodsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoCultistWoodsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SectantPriestWoodsSpawnChance != 15)
+                                {
+                                    <MudButton @onclick="DefaultCultistWoodsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SectantPriestWoodsSpawnZones"
+                                               SelectedValuesChanged="OnCultistWoodsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SectantPriestWoodsSpawnChance == 0">
+                                        @foreach (var name in _woodsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SectantPriestWoodsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoCultistWoodsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SectantPriestWoodsSpawnZones.Count != 2 ||
+                                         !SectantPriestWoodsSpawnZones.Contains("ZoneMiniHouse") ||
+                                         !SectantPriestWoodsSpawnZones.Contains("ZoneBrokenVill") ||
+                                         SectantPriestWoodsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultCultistWoodsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -972,195 +906,191 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_sectantPriest_Labyrinth_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_sectantPriest_Labyrinth_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sectantPriest_Labyrinth_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Cultist_Labyrinth_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _sectantPriest_Labyrinth_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Cultist_Labyrinth_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_sectantPriest_Labyrinth_SpawnZones"
-                                           SelectedValuesChanged="On_Cultist_Labyrinth_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_sectantPriest_Labyrinth_SpawnChance == 0">
-                                    @foreach (var name in LabyrinthSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_sectantPriest_Labyrinth_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Cultist_Labyrinth_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_sectantPriest_Labyrinth_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Cultist_Labyrinth_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SectantPriestLabyrinthSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SectantPriestLabyrinthSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SectantPriestLabyrinthSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoCultistLabyrinthSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SectantPriestLabyrinthSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultCultistLabyrinthSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SectantPriestLabyrinthSpawnZones"
+                                               SelectedValuesChanged="OnCultistLabyrinthSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SectantPriestLabyrinthSpawnChance == 0">
+                                        @foreach (var name in _labyrinthSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SectantPriestLabyrinthSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoCultistLabyrinthSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !SectantPriestLabyrinthSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultCultistLabyrinthSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
                     </MudGrid>
-                </MudExpansionPanel>
+                    </MudPaper>
+                </MudTabPanel>
             }
-        </MudExpansionPanels>
+        </MudTabs>
     </MudContainer>
 </MudMainContent>
 
 @code {
     #region LocationZones
-    private string[] CustomsSpawnZones =
-    {
+    private readonly string[] _customsSpawnZones =
+    [
         "ZoneBrige","ZoneCrossRoad","ZoneDormitory","ZoneGasStation","ZoneFactoryCenter","ZoneFactorySide","ZoneOldAZS","ZoneBlockPost","ZoneTankSquare","ZoneWade","ZoneCustoms","ZoneScavBase"
-    };
-    private string[] FactorySpawnZones =
-    {
+    ];
+    private readonly string[] _factorySpawnZones =
+    [
         "BotZone"
-    };
-    private string[] InterchangeSpawnZones =
-    {
+    ];
+    private readonly string[] _interchangeSpawnZones =
+    [
         "ZoneCenterBot","ZoneIDEA","ZoneCenter","ZoneIDEAPark",
         "ZoneTrucks","ZoneRoad","ZoneOLI","ZoneGoshan",
         "ZoneOLIPark","ZonePowerStation"
-    };
-    private string[] LabsSpawnZones =
-    {
+    ];
+    private readonly string[] _labsSpawnZones =
+    [
         "BotZoneBasement","BotZoneFloor1","BotZoneFloor2","BotZoneGate1",
         "BotZoneGate2"
-    };
-    private string[] LighthouseSpawnZones =
-    {
+    ];
+    private readonly string[] _lighthouseSpawnZones =
+    [
         "Zone_Containers","Zone_Rocks","Zone_Chalet","Zone_Village",
         "Zone_Bridge","Zone_OldHouse","Zone_LongRoad","Zone_RoofBeach",
         "Zone_DestroyedHouse","Zone_RoofContainers","Zone_Blockpost","Zone_RoofRocks",
         "Zone_TreatmentRocks","Zone_TreatmentContainers","Zone_TreatmentBeach","Zone_Hellicopter",
         "Zone_SniperPeak","Zone_Island"
-    };
-    private string[] ReserveSpawnZones =
-    {
+    ];
+    private readonly string[] _reserveSpawnZones =
+    [
         "ZoneRailStrorage","ZonePTOR1","ZonePTOR2","ZoneBarrack",
         "ZoneBunkerStorage","ZoneSubStorage","ZoneSubCommand"
-    };
-    private string[] GroundZeroSpawnZones =
-    {
+    ];
+    private readonly string[] _groundZeroSpawnZones =
+    [
         "ZoneSandbox"
-    };
-    private string[] ShorelineSpawnZones =
-    {
+    ];
+    private readonly string[] _shorelineSpawnZones =
+    [
         "ZoneGreenHouses","ZoneIsland","ZoneForestGasStation","ZoneGasStation",
         "ZonePowerStation","ZoneBunker","ZoneBusStation","ZonePort",
         "ZoneForestTruck","ZoneForestSpawn","ZoneSanatorium1","ZoneSanatorium2",
         "ZoneStartVillage","ZoneMeteoStation","ZoneRailWays","ZoneSmuglers",
         "ZonePassClose","ZoneTunnel"
-    };
-    private string[] StreetsSpawnZones =
-    {
+    ];
+    private readonly string[] _streetsSpawnZones =
+    [
         "ZoneSW01","ZoneConstruction","ZoneCarShowroom","ZoneCinema",
         "ZoneFactory","ZoneHotel_1","ZoneHotel_2","ZoneConcordia_1",
         "ZoneConcordiaParking","ZoneColumn","ZoneSW00","ZoneStilo",
         "ZoneCard1","ZoneMvd","ZoneClimova"
-    };
-    private string[] WoodsSpawnZones =
-    {
+    ];
+    private readonly string[] _woodsSpawnZones =
+    [
         "ZoneWoodCutter","ZoneHouse","ZoneBigRocks","ZoneRoad",
         "ZoneHighRocks","ZoneMiniHouse","ZoneRedHouse","ZoneScavBase2",
         "ZoneClearVill","ZoneBrokenVill","ZoneUsecBase","ZoneStoneBunker",
         "ZoneDepo"
-    };
-    private string[] LabyrinthSpawnZones =
-    {
+    ];
+    private readonly string[] _labyrinthSpawnZones =
+    [
         ""
-    };
+    ];
     #endregion
 
     #region CultistGlobalConfig
-    private bool _sectantPriest_Enabled
+    private bool SectantPriestEnabled
     {
         get => ModConfig.Config.BossConfig.SectantPriest.Enable;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.Enable);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.Enable, nameof(SectantPriestEnabled));
             ModConfig.Config.BossConfig.SectantPriest.Enable = value;
         }
     }
-    private void undo_Cultist_Enable() => _sectantPriest_Enabled = ModConfig.OriginalConfig.BossConfig.SectantPriest.Enable;
-    private void default_Cultist_Enable() => _sectantPriest_Enabled = true;
-    private bool _sectantPriest_DisableFollowers
+    private void UndoCultistEnable() => SectantPriestEnabled = ModConfig.OriginalConfig.BossConfig.SectantPriest.Enable;
+    private void DefaultCultistEnable() => SectantPriestEnabled = true;
+    private bool SectantPriestDisableFollowers
     {
         get => ModConfig.Config.BossConfig.SectantPriest.DisableFollowers;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.DisableFollowers);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.DisableFollowers, nameof(SectantPriestDisableFollowers));
             ModConfig.Config.BossConfig.SectantPriest.DisableFollowers = value;
         }
     }
-    private void undo_Cultist_DisableFollowers() => _sectantPriest_DisableFollowers = ModConfig.OriginalConfig.BossConfig.SectantPriest.DisableFollowers;
-    private void default_Cultist_DisableFollowers() => _sectantPriest_DisableFollowers = false;
-    private long _sectantPriest_Time
+    private void UndoCultistDisableFollowers() => SectantPriestDisableFollowers = ModConfig.OriginalConfig.BossConfig.SectantPriest.DisableFollowers;
+    private void DefaultCultistDisableFollowers() => SectantPriestDisableFollowers = false;
+    private long SectantPriestTime
     {
         get => ModConfig.Config.BossConfig.SectantPriest.Time;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.Time);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.Time, nameof(SectantPriestTime));
             ModConfig.Config.BossConfig.SectantPriest.Time = value;
         }
     }
-    private void undo_Cultist_Time() => _sectantPriest_Time = ModConfig.OriginalConfig.BossConfig.SectantPriest.Time;
-    private void default_Cultist_Time() => _sectantPriest_Time = -1;
+    private void UndoCultistTime() => SectantPriestTime = ModConfig.OriginalConfig.BossConfig.SectantPriest.Time;
+    private void DefaultCultistTime() => SectantPriestTime = -1;
     #endregion
     #region CultistSpawnConfig
     #region CultistCustoms
-    private int _sectantPriest_Customs_SpawnChance
+    private int SectantPriestCustomsSpawnChance
     {
         get => ModConfig.Config.BossConfig.SectantPriest.SpawnChance.Customs;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Customs);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Customs, nameof(SectantPriestCustomsSpawnChance));
             ModConfig.Config.BossConfig.SectantPriest.SpawnChance.Customs = value;
         }
     }
-    private void undo_Cultist_Customs_SpawnChance() => _sectantPriest_Customs_SpawnChance = ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Customs;
-    private void default_Cultist_Customs_SpawnChance() => _sectantPriest_Customs_SpawnChance = 15;
-    private List<string> _sectantPriest_Customs_SpawnZones
+    private void UndoCultistCustomsSpawnChance() => SectantPriestCustomsSpawnChance = ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Customs;
+    private void DefaultCultistCustomsSpawnChance() => SectantPriestCustomsSpawnChance = 15;
+    private List<string> SectantPriestCustomsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.SectantPriest.BossZone.Customs.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.SectantPriest.BossZone.Customs.Split(',')];
             return listValues;
         }
         set 
@@ -1168,41 +1098,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.SectantPriest.BossZone.Customs = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Customs);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Customs, nameof(SectantPriestCustomsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.SectantPriest.BossZone.Customs = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Customs);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Customs, nameof(SectantPriestCustomsSpawnZones));
             }
         }
     }
-    private void On_Cultist_Customs_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnCultistCustomsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _sectantPriest_Customs_SpawnZones = selected.ToList();
+        SectantPriestCustomsSpawnZones = [.. selected];
     }
-    private void undo_Cultist_Customs_SpawnZones() => _sectantPriest_Customs_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Customs };
-    private void default_Cultist_Customs_SpawnZones() => _sectantPriest_Customs_SpawnZones = new List<string> { "ZoneScavBase" };
+    private void UndoCultistCustomsSpawnZones() => SectantPriestCustomsSpawnZones = [ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Customs];
+    private void DefaultCultistCustomsSpawnZones() => SectantPriestCustomsSpawnZones = ["ZoneScavBase"];
     #endregion
     #region CultistFactory
-    private int _sectantPriest_FactoryDay_SpawnChance
+    private int SectantPriestFactoryDaySpawnChance
     {
         get => ModConfig.Config.BossConfig.SectantPriest.SpawnChance.Factory4Day;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Factory4Day);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Factory4Day, nameof(SectantPriestFactoryDaySpawnChance));
             ModConfig.Config.BossConfig.SectantPriest.SpawnChance.Factory4Day = value;
         }
     }
-    private void undo_Cultist_FactoryDay_SpawnChance() => _sectantPriest_FactoryDay_SpawnChance = ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Factory4Day;
-    private void default_Cultist_FactoryDay_SpawnChance() => _sectantPriest_FactoryDay_SpawnChance = 0;
-    private List<string> _sectantPriest_FactoryDay_SpawnZones
+    private void UndoCultistFactoryDaySpawnChance() => SectantPriestFactoryDaySpawnChance = ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Factory4Day;
+    private void DefaultCultistFactoryDaySpawnChance() => SectantPriestFactoryDaySpawnChance = 0;
+    private List<string> SectantPriestFactoryDaySpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.SectantPriest.BossZone.Factory4Day.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.SectantPriest.BossZone.Factory4Day.Split(',')];
             return listValues;
         }
         set
@@ -1210,39 +1140,39 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.SectantPriest.BossZone.Factory4Day = string.Empty;
-                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Factory4Day);
+                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Factory4Day, nameof(SectantPriestFactoryDaySpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.SectantPriest.BossZone.Factory4Day = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Factory4Day);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Factory4Day, nameof(SectantPriestFactoryDaySpawnZones));
             }
         }
     }
-    private void On_Cultist_FactoryDay_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnCultistFactoryDaySpawnZonesChanged(IEnumerable<string> selected)
     {
-        _sectantPriest_FactoryDay_SpawnZones = selected.ToList();
+        SectantPriestFactoryDaySpawnZones = [.. selected];
     }
-    private void undo_Cultist_FactoryDay_SpawnZones() => _sectantPriest_FactoryDay_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Factory4Day };
-    private void default_Cultist_FactoryDay_SpawnZones() => _sectantPriest_FactoryDay_SpawnZones = new List<string>();
-    private int _sectantPriest_FactoryNight_SpawnChance
+    private void UndoCultistFactoryDaySpawnZones() => SectantPriestFactoryDaySpawnZones = [ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Factory4Day];
+    private void DefaultCultistFactoryDaySpawnZones() => SectantPriestFactoryDaySpawnZones = [];
+    private int SectantPriestFactoryNightSpawnChance
     {
         get => ModConfig.Config.BossConfig.SectantPriest.SpawnChance.Factory4Night;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Factory4Night);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Factory4Night, nameof(SectantPriestFactoryNightSpawnChance));
             ModConfig.Config.BossConfig.SectantPriest.SpawnChance.Factory4Night = value;
         }
     }
-    private void undo_Cultist_FactoryNight_SpawnChance() => _sectantPriest_FactoryNight_SpawnChance = ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Factory4Night;
-    private void default_Cultist_FactoryNight_SpawnChance() => _sectantPriest_FactoryNight_SpawnChance = 20;
-    private List<string> _sectantPriest_FactoryNight_SpawnZones
+    private void UndoCultistFactoryNightSpawnChance() => SectantPriestFactoryNightSpawnChance = ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Factory4Night;
+    private void DefaultCultistFactoryNightSpawnChance() => SectantPriestFactoryNightSpawnChance = 20;
+    private List<string> SectantPriestFactoryNightSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.SectantPriest.BossZone.Factory4Night.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.SectantPriest.BossZone.Factory4Night.Split(',')];
             return listValues;
         }
         set
@@ -1250,41 +1180,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.SectantPriest.BossZone.Factory4Night = string.Empty;
-                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Factory4Night);
+                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Factory4Night, nameof(SectantPriestFactoryNightSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.SectantPriest.BossZone.Factory4Night = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Factory4Night);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Factory4Night, nameof(SectantPriestFactoryNightSpawnZones));
             }
         }
     }
-    private void On_Cultist_FactoryNight_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnCultistFactoryNightSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _sectantPriest_FactoryNight_SpawnZones = selected.ToList();
+        SectantPriestFactoryNightSpawnZones = [.. selected];
     }
-    private void undo_Cultist_FactoryNight_SpawnZones() => _sectantPriest_FactoryNight_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Factory4Night };
-    private void default_Cultist_FactoryNight_SpawnZones() => _sectantPriest_FactoryNight_SpawnZones = new List<string> { "BotZone" };
+    private void UndoCultistFactoryNightSpawnZones() => SectantPriestFactoryNightSpawnZones = [ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Factory4Night];
+    private void DefaultCultistFactoryNightSpawnZones() => SectantPriestFactoryNightSpawnZones = ["BotZone"];
     #endregion
     #region CultistInterchange
-    private int _sectantPriest_Interchange_SpawnChance
+    private int SectantPriestInterchangeSpawnChance
     {
         get => ModConfig.Config.BossConfig.SectantPriest.SpawnChance.Interchange;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Interchange);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Interchange, nameof(SectantPriestInterchangeSpawnChance));
             ModConfig.Config.BossConfig.SectantPriest.SpawnChance.Interchange = value;
         }
     }
-    private void undo_Cultist_Interchange_SpawnChance() => _sectantPriest_Interchange_SpawnChance = ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Interchange;
-    private void default_Cultist_Interchange_SpawnChance() => _sectantPriest_Interchange_SpawnChance = 0;
-    private List<string> _sectantPriest_Interchange_SpawnZones
+    private void UndoCultistInterchangeSpawnChance() => SectantPriestInterchangeSpawnChance = ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Interchange;
+    private void DefaultCultistInterchangeSpawnChance() => SectantPriestInterchangeSpawnChance = 0;
+    private List<string> SectantPriestInterchangeSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.SectantPriest.BossZone.Interchange.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.SectantPriest.BossZone.Interchange.Split(',')];
             return listValues;
         }
         set
@@ -1292,41 +1222,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.SectantPriest.BossZone.Interchange = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Interchange);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Interchange, nameof(SectantPriestInterchangeSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.SectantPriest.BossZone.Interchange = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Interchange);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Interchange, nameof(SectantPriestInterchangeSpawnZones));
             }
         }
     }
-    private void On_Cultist_Interchange_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnCultistInterchangeSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _sectantPriest_Interchange_SpawnZones = selected.ToList();
+        SectantPriestInterchangeSpawnZones = [.. selected];
     }
-    private void undo_Cultist_Interchange_SpawnZones() => _sectantPriest_Interchange_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Interchange };
-    private void default_Cultist_Interchange_SpawnZones() => _sectantPriest_Interchange_SpawnZones = new List<string>();
+    private void UndoCultistInterchangeSpawnZones() => SectantPriestInterchangeSpawnZones = [ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Interchange];
+    private void DefaultCultistInterchangeSpawnZones() => SectantPriestInterchangeSpawnZones = [];
     #endregion
     #region CultistLabs
-    private int _sectantPriest_Labs_SpawnChance
+    private int SectantPriestLabsSpawnChance
     {
         get => ModConfig.Config.BossConfig.SectantPriest.SpawnChance.Laboratory;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Laboratory);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Laboratory, nameof(SectantPriestLabsSpawnChance));
             ModConfig.Config.BossConfig.SectantPriest.SpawnChance.Laboratory = value;
         }
     }
-    private void undo_Cultist_Labs_SpawnChance() => _sectantPriest_Labs_SpawnChance = ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Laboratory;
-    private void default_Cultist_Labs_SpawnChance() => _sectantPriest_Labs_SpawnChance = 0;
-    private List<string> _sectantPriest_Labs_SpawnZones
+    private void UndoCultistLabsSpawnChance() => SectantPriestLabsSpawnChance = ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Laboratory;
+    private void DefaultCultistLabsSpawnChance() => SectantPriestLabsSpawnChance = 0;
+    private List<string> SectantPriestLabsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.SectantPriest.BossZone.Laboratory.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.SectantPriest.BossZone.Laboratory.Split(',')];
             return listValues;
         }
         set
@@ -1334,41 +1264,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.SectantPriest.BossZone.Laboratory = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Laboratory);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Laboratory, nameof(SectantPriestLabsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.SectantPriest.BossZone.Laboratory = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Laboratory);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Laboratory, nameof(SectantPriestLabsSpawnZones));
             }
         }
     }
-    private void On_Cultist_Labs_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnCultistLabsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _sectantPriest_Labs_SpawnZones = selected.ToList();
+        SectantPriestLabsSpawnZones = [.. selected];
     }
-    private void undo_Cultist_Labs_SpawnZones() => _sectantPriest_Labs_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Laboratory };
-    private void default_Cultist_Labs_SpawnZones() => _sectantPriest_Labs_SpawnZones = new List<string>();
+    private void UndoCultistLabsSpawnZones() => SectantPriestLabsSpawnZones = [ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Laboratory];
+    private void DefaultCultistLabsSpawnZones() => SectantPriestLabsSpawnZones = [];
     #endregion
     #region CultistLighthouse
-    private int _sectantPriest_Lighthouse_SpawnChance
+    private int SectantPriestLighthouseSpawnChance
     {
         get => ModConfig.Config.BossConfig.SectantPriest.SpawnChance.Lighthouse;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Lighthouse);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Lighthouse, nameof(SectantPriestLighthouseSpawnChance));
             ModConfig.Config.BossConfig.SectantPriest.SpawnChance.Lighthouse = value;
         }
     }
-    private void undo_Cultist_Lighthouse_SpawnChance() => _sectantPriest_Lighthouse_SpawnChance = ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Lighthouse;
-    private void default_Cultist_Lighthouse_SpawnChance() => _sectantPriest_Lighthouse_SpawnChance = 0;
-    private List<string> _sectantPriest_Lighthouse_SpawnZones
+    private void UndoCultistLighthouseSpawnChance() => SectantPriestLighthouseSpawnChance = ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Lighthouse;
+    private void DefaultCultistLighthouseSpawnChance() => SectantPriestLighthouseSpawnChance = 0;
+    private List<string> SectantPriestLighthouseSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.SectantPriest.BossZone.Lighthouse.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.SectantPriest.BossZone.Lighthouse.Split(',')];
             return listValues;
         }
         set
@@ -1376,41 +1306,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.SectantPriest.BossZone.Lighthouse = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Lighthouse);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Lighthouse, nameof(SectantPriestLighthouseSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.SectantPriest.BossZone.Lighthouse = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Lighthouse);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Lighthouse, nameof(SectantPriestLighthouseSpawnZones));
             }
         }
     }
-    private void On_Cultist_Lighthouse_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnCultistLighthouseSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _sectantPriest_Lighthouse_SpawnZones = selected.ToList();
+        SectantPriestLighthouseSpawnZones = [.. selected];
     }
-    private void undo_Cultist_Lighthouse_SpawnZones() => _sectantPriest_Lighthouse_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Lighthouse };
-    private void default_Cultist_Lighthouse_SpawnZones() => _sectantPriest_Lighthouse_SpawnZones = new List<string>();
+    private void UndoCultistLighthouseSpawnZones() => SectantPriestLighthouseSpawnZones = [ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Lighthouse];
+    private void DefaultCultistLighthouseSpawnZones() => SectantPriestLighthouseSpawnZones = [];
     #endregion
     #region CultistReserve
-    private int _sectantPriest_Reserve_SpawnChance
+    private int SectantPriestReserveSpawnChance
     {
         get => ModConfig.Config.BossConfig.SectantPriest.SpawnChance.Reserve;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Reserve);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Reserve, nameof(SectantPriestReserveSpawnChance));
             ModConfig.Config.BossConfig.SectantPriest.SpawnChance.Reserve = value;
         }
     }
-    private void undo_Cultist_Reserve_SpawnChance() => _sectantPriest_Reserve_SpawnChance = ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Reserve;
-    private void default_Cultist_Reserve_SpawnChance() => _sectantPriest_Reserve_SpawnChance = 0;
-    private List<string> _sectantPriest_Reserve_SpawnZones
+    private void UndoCultistReserveSpawnChance() => SectantPriestReserveSpawnChance = ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Reserve;
+    private void DefaultCultistReserveSpawnChance() => SectantPriestReserveSpawnChance = 0;
+    private List<string> SectantPriestReserveSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.SectantPriest.BossZone.Reserve.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.SectantPriest.BossZone.Reserve.Split(',')];
             return listValues;
         }
         set
@@ -1418,41 +1348,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.SectantPriest.BossZone.Reserve = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Reserve);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Reserve, nameof(SectantPriestReserveSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.SectantPriest.BossZone.Reserve = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Reserve);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Reserve, nameof(SectantPriestReserveSpawnZones));
             }
         }
     }
-    private void On_Cultist_Reserve_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnCultistReserveSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _sectantPriest_Reserve_SpawnZones = selected.ToList();
+        SectantPriestReserveSpawnZones = [.. selected];
     }
-    private void undo_Cultist_Reserve_SpawnZones() => _sectantPriest_Reserve_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Reserve };
-    private void default_Cultist_Reserve_SpawnZones() => _sectantPriest_Reserve_SpawnZones = new List<string>();
+    private void UndoCultistReserveSpawnZones() => SectantPriestReserveSpawnZones = [ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Reserve];
+    private void DefaultCultistReserveSpawnZones() => SectantPriestReserveSpawnZones = [];
     #endregion
     #region CultistGroundZero
-    private int _sectantPriest_GroundZero_SpawnChance
+    private int SectantPriestGroundZeroSpawnChance
     {
         get => ModConfig.Config.BossConfig.SectantPriest.SpawnChance.GroundZero;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.GroundZero);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.GroundZero, nameof(SectantPriestGroundZeroSpawnChance));
             ModConfig.Config.BossConfig.SectantPriest.SpawnChance.GroundZero = value;
         }
     }
-    private void undo_Cultist_GroundZero_SpawnChance() => _sectantPriest_GroundZero_SpawnChance = ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.GroundZero;
-    private void default_Cultist_GroundZero_SpawnChance() => _sectantPriest_GroundZero_SpawnChance = 0;
-    private List<string> _sectantPriest_GroundZero_SpawnZones
+    private void UndoCultistGroundZeroSpawnChance() => SectantPriestGroundZeroSpawnChance = ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.GroundZero;
+    private void DefaultCultistGroundZeroSpawnChance() => SectantPriestGroundZeroSpawnChance = 0;
+    private List<string> SectantPriestGroundZeroSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.SectantPriest.BossZone.GroundZero.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.SectantPriest.BossZone.GroundZero.Split(',')];
             return listValues;
         }
         set
@@ -1460,39 +1390,39 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.SectantPriest.BossZone.GroundZero = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.GroundZero);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.GroundZero, nameof(SectantPriestGroundZeroSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.SectantPriest.BossZone.GroundZero = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.GroundZero);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.GroundZero, nameof(SectantPriestGroundZeroSpawnZones));
             }
         }
     }
-    private void On_Cultist_GroundZero_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnCultistGroundZeroSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _sectantPriest_GroundZero_SpawnZones = selected.ToList();
+        SectantPriestGroundZeroSpawnZones = [.. selected];
     }
-    private void undo_Cultist_GroundZero_SpawnZones() => _sectantPriest_GroundZero_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.GroundZero };
-    private void default_Cultist_GroundZero_SpawnZones() => _sectantPriest_GroundZero_SpawnZones = new List<string>();
-    private int _sectantPriest_GroundZeroHigh_SpawnChance
+    private void UndoCultistGroundZeroSpawnZones() => SectantPriestGroundZeroSpawnZones = [ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.GroundZero];
+    private void DefaultCultistGroundZeroSpawnZones() => SectantPriestGroundZeroSpawnZones = [];
+    private int SectantPriestGroundZeroHighSpawnChance
     {
         get => ModConfig.Config.BossConfig.SectantPriest.SpawnChance.GroundZeroHigh;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.GroundZeroHigh);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.GroundZeroHigh, nameof(SectantPriestGroundZeroHighSpawnChance));
             ModConfig.Config.BossConfig.SectantPriest.SpawnChance.GroundZeroHigh = value;
         }
     }
-    private void undo_Cultist_GroundZeroHigh_SpawnChance() => _sectantPriest_GroundZeroHigh_SpawnChance = ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.GroundZeroHigh;
-    private void default_Cultist_GroundZeroHigh_SpawnChance() => _sectantPriest_GroundZeroHigh_SpawnChance = 44;
-    private List<string> _sectantPriest_GroundZeroHigh_SpawnZones
+    private void UndoCultistGroundZeroHighSpawnChance() => SectantPriestGroundZeroHighSpawnChance = ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.GroundZeroHigh;
+    private void DefaultCultistGroundZeroHighSpawnChance() => SectantPriestGroundZeroHighSpawnChance = 44;
+    private List<string> SectantPriestGroundZeroHighSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.SectantPriest.BossZone.GroundZeroHigh.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.SectantPriest.BossZone.GroundZeroHigh.Split(',')];
             return listValues;
         }
         set
@@ -1500,41 +1430,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.SectantPriest.BossZone.GroundZeroHigh = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.GroundZeroHigh);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.GroundZeroHigh, nameof(SectantPriestGroundZeroHighSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.SectantPriest.BossZone.GroundZeroHigh = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.GroundZeroHigh);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.GroundZeroHigh, nameof(SectantPriestGroundZeroHighSpawnZones));
             }
         }
     }
-    private void On_Cultist_GroundZeroHigh_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnCultistGroundZeroHighSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _sectantPriest_GroundZeroHigh_SpawnZones = selected.ToList();
+        SectantPriestGroundZeroHighSpawnZones = [.. selected];
     }
-    private void undo_Cultist_GroundZeroHigh_SpawnZones() => _sectantPriest_GroundZeroHigh_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.GroundZeroHigh };
-    private void default_Cultist_GroundZeroHigh_SpawnZones() => _sectantPriest_GroundZeroHigh_SpawnZones = new List<string> { "ZoneSandbox" };
+    private void UndoCultistGroundZeroHighSpawnZones() => SectantPriestGroundZeroHighSpawnZones = [ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.GroundZeroHigh];
+    private void DefaultCultistGroundZeroHighSpawnZones() => SectantPriestGroundZeroHighSpawnZones = ["ZoneSandbox"];
     #endregion
     #region CultistShoreline
-    private int _sectantPriest_Shoreline_SpawnChance
+    private int SectantPriestShorelineSpawnChance
     {
         get => ModConfig.Config.BossConfig.SectantPriest.SpawnChance.Shoreline;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Shoreline);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Shoreline, nameof(SectantPriestShorelineSpawnChance));
             ModConfig.Config.BossConfig.SectantPriest.SpawnChance.Shoreline = value;
         }
     }
-    private void undo_Cultist_Shoreline_SpawnChance() => _sectantPriest_Shoreline_SpawnChance = ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Shoreline;
-    private void default_Cultist_Shoreline_SpawnChance() => _sectantPriest_Shoreline_SpawnChance = 15;
-    private List<string> _sectantPriest_Shoreline_SpawnZones
+    private void UndoCultistShorelineSpawnChance() => SectantPriestShorelineSpawnChance = ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Shoreline;
+    private void DefaultCultistShorelineSpawnChance() => SectantPriestShorelineSpawnChance = 15;
+    private List<string> SectantPriestShorelineSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.SectantPriest.BossZone.Shoreline.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.SectantPriest.BossZone.Shoreline.Split(',')];
             return listValues;
         }
         set
@@ -1542,41 +1472,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.SectantPriest.BossZone.Shoreline = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Shoreline);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Shoreline, nameof(SectantPriestShorelineSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.SectantPriest.BossZone.Shoreline = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Shoreline);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Shoreline, nameof(SectantPriestShorelineSpawnZones));
             }
         }
     }
-    private void On_Cultist_Shoreline_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnCultistShorelineSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _sectantPriest_Shoreline_SpawnZones = selected.ToList();
+        SectantPriestShorelineSpawnZones = [.. selected];
     }
-    private void undo_Cultist_Shoreline_SpawnZones() => _sectantPriest_Shoreline_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Shoreline };
-    private void default_Cultist_Shoreline_SpawnZones() => _sectantPriest_Shoreline_SpawnZones = new List<string> { "ZoneSanatorium1,ZoneSanatorium2,ZoneForestSpawn" };
+    private void UndoCultistShorelineSpawnZones() => SectantPriestShorelineSpawnZones = [ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Shoreline];
+    private void DefaultCultistShorelineSpawnZones() => SectantPriestShorelineSpawnZones = ["ZoneSanatorium1,ZoneSanatorium2,ZoneForestSpawn"];
     #endregion
     #region CultistStreets
-    private int _sectantPriest_Streets_SpawnChance
+    private int SectantPriestStreetsSpawnChance
     {
         get => ModConfig.Config.BossConfig.SectantPriest.SpawnChance.TarkovStreets;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.TarkovStreets);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.TarkovStreets, nameof(SectantPriestStreetsSpawnChance));
             ModConfig.Config.BossConfig.SectantPriest.SpawnChance.TarkovStreets = value;
         }
     }
-    private void undo_Cultist_Streets_SpawnChance() => _sectantPriest_Streets_SpawnChance = ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.TarkovStreets;
-    private void default_Cultist_Streets_SpawnChance() => _sectantPriest_Streets_SpawnChance = 0;
-    private List<string> _sectantPriest_Streets_SpawnZones
+    private void UndoCultistStreetsSpawnChance() => SectantPriestStreetsSpawnChance = ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.TarkovStreets;
+    private void DefaultCultistStreetsSpawnChance() => SectantPriestStreetsSpawnChance = 0;
+    private List<string> SectantPriestStreetsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.SectantPriest.BossZone.TarkovStreets.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.SectantPriest.BossZone.TarkovStreets.Split(',')];
             return listValues;
         }
         set
@@ -1584,41 +1514,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.SectantPriest.BossZone.TarkovStreets = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.TarkovStreets);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.TarkovStreets, nameof(SectantPriestStreetsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.SectantPriest.BossZone.TarkovStreets = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.TarkovStreets);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.TarkovStreets, nameof(SectantPriestStreetsSpawnZones));
             }
         }
     }
-    private void On_Cultist_Streets_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnCultistStreetsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _sectantPriest_Streets_SpawnZones = selected.ToList();
+        SectantPriestStreetsSpawnZones = [.. selected];
     }
-    private void undo_Cultist_Streets_SpawnZones() => _sectantPriest_Streets_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.TarkovStreets };
-    private void default_Cultist_Streets_SpawnZones() => _sectantPriest_Streets_SpawnZones = new List<string>();
+    private void UndoCultistStreetsSpawnZones() => SectantPriestStreetsSpawnZones = [ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.TarkovStreets];
+    private void DefaultCultistStreetsSpawnZones() => SectantPriestStreetsSpawnZones = [];
     #endregion
     #region CultistWoods
-    private int _sectantPriest_Woods_SpawnChance
+    private int SectantPriestWoodsSpawnChance
     {
         get => ModConfig.Config.BossConfig.SectantPriest.SpawnChance.Woods;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Woods);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Woods, nameof(SectantPriestWoodsSpawnChance));
             ModConfig.Config.BossConfig.SectantPriest.SpawnChance.Woods = value;
         }
     }
-    private void undo_Cultist_Woods_SpawnChance() => _sectantPriest_Woods_SpawnChance = ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Woods;
-    private void default_Cultist_Woods_SpawnChance() => _sectantPriest_Woods_SpawnChance = 15;
-    private List<string> _sectantPriest_Woods_SpawnZones
+    private void UndoCultistWoodsSpawnChance() => SectantPriestWoodsSpawnChance = ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Woods;
+    private void DefaultCultistWoodsSpawnChance() => SectantPriestWoodsSpawnChance = 15;
+    private List<string> SectantPriestWoodsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.SectantPriest.BossZone.Woods.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.SectantPriest.BossZone.Woods.Split(',')];
             return listValues;
         }
         set
@@ -1626,41 +1556,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.SectantPriest.BossZone.Woods = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Woods);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Woods, nameof(SectantPriestWoodsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.SectantPriest.BossZone.Woods = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Woods);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Woods, nameof(SectantPriestWoodsSpawnZones));
             }
         }
     }
-    private void On_Cultist_Woods_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnCultistWoodsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _sectantPriest_Woods_SpawnZones = selected.ToList();
+        SectantPriestWoodsSpawnZones = [.. selected];
     }
-    private void undo_Cultist_Woods_SpawnZones() => _sectantPriest_Woods_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Woods };
-    private void default_Cultist_Woods_SpawnZones() => _sectantPriest_Woods_SpawnZones = new List<string> { "ZoneMiniHouse,ZoneBrokenVill" };
+    private void UndoCultistWoodsSpawnZones() => SectantPriestWoodsSpawnZones = [ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Woods];
+    private void DefaultCultistWoodsSpawnZones() => SectantPriestWoodsSpawnZones = ["ZoneMiniHouse,ZoneBrokenVill"];
     #endregion
     #region CultistLabyrinth
-    private int _sectantPriest_Labyrinth_SpawnChance
+    private int SectantPriestLabyrinthSpawnChance
     {
         get => ModConfig.Config.BossConfig.SectantPriest.SpawnChance.Labyrinth;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Labyrinth);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Labyrinth, nameof(SectantPriestLabyrinthSpawnChance));
             ModConfig.Config.BossConfig.SectantPriest.SpawnChance.Labyrinth = value;
         }
     }
-    private void undo_Cultist_Labyrinth_SpawnChance() => _sectantPriest_Labyrinth_SpawnChance = ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Labyrinth;
-    private void default_Cultist_Labyrinth_SpawnChance() => _sectantPriest_Labyrinth_SpawnChance = 0;
-    private List<string> _sectantPriest_Labyrinth_SpawnZones
+    private void UndoCultistLabyrinthSpawnChance() => SectantPriestLabyrinthSpawnChance = ModConfig.OriginalConfig.BossConfig.SectantPriest.SpawnChance.Labyrinth;
+    private void DefaultCultistLabyrinthSpawnChance() => SectantPriestLabyrinthSpawnChance = 0;
+    private List<string> SectantPriestLabyrinthSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.SectantPriest.BossZone.Labyrinth.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.SectantPriest.BossZone.Labyrinth.Split(',')];
             return listValues;
         }
         set
@@ -1668,23 +1598,23 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.SectantPriest.BossZone.Labyrinth = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Labyrinth);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Labyrinth, nameof(SectantPriestLabyrinthSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.SectantPriest.BossZone.Labyrinth = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Labyrinth);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Labyrinth, nameof(SectantPriestLabyrinthSpawnZones));
             }
         }
     }
-    private void On_Cultist_Labyrinth_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnCultistLabyrinthSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _sectantPriest_Labyrinth_SpawnZones = selected.ToList();
+        SectantPriestLabyrinthSpawnZones = [.. selected];
     }
-    private void undo_Cultist_Labyrinth_SpawnZones() => _sectantPriest_Labyrinth_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Labyrinth };
-    private void default_Cultist_Labyrinth_SpawnZones() => _sectantPriest_Labyrinth_SpawnZones = new List<string>();
+    private void UndoCultistLabyrinthSpawnZones() => SectantPriestLabyrinthSpawnZones = [ModConfig.OriginalConfig.BossConfig.SectantPriest.BossZone.Labyrinth];
+    private void DefaultCultistLabyrinthSpawnZones() => SectantPriestLabyrinthSpawnZones = [];
     #endregion
     #endregion
 

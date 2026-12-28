@@ -1,104 +1,98 @@
 ﻿@page "/botplacementsystem/bossconfig/kaban"
-@layout MainLayout
+@layout BossLayout
 @attribute [Authorize(Policy = "Administrator")]
 
-<style>
-    .mud-divider {
-    border-width: 2.5px;
-    }
-</style>
-
+<h1 class="abps-page-title">Kaban</h1>
 <MudMainContent>
-    <MudContainer Class="mb-20">
-        <MudExpansionPanels MultiExpansion="true">
-            <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Text="Enable/Disable" Expanded=true>
+    <MudContainer>
+        <MudTabs Class="abps-tabs abps-section-tabs" TabHeaderClass="abps-section-tab-header" MinimumTabWidth="auto" KeepPanelsAlive="true" LazyLoadPanels="true">
+            <MudTabPanel Text="Enable/Disable" PanelClass="abps-section-panel">
+                <MudPaper Class="abps-panel" Elevation="0">
                 <MudGrid>
-                    <MudItem xs="1" />
-                    <MudItem xs="4">
-                        <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                            <MudTooltip Text="Allows Kaban to spawn if enabled, they will never spawn if disabled." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                <MudText>Enable Kaban</MudText>
-                            </MudTooltip>
-                        </MudPaper>
-                    </MudItem>
-                    <MudItem xs="6">
-                        <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                            <MudSwitch T="bool" @bind-Value="_kaban_Enabled" Color="Color.Success" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@_kaban_Enabled</MudSwitch>
-                        </MudPaper>
-                    </MudItem>
-                    <MudItem xs="1">
-                        @if (MainLayout._appUndoButtonToggle &&
-                        MainLayout.pendingChanges.Contains("_kaban_Enabled"))
-                        {
-                            <MudButton @onclick="undo_Kaban_Enable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                        }
-                        else if (MainLayout._appDefaultButtonToggle &&
-                        _kaban_Enabled != true)
-                        {
-                            <MudButton @onclick="default_Kaban_Enable" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                        }
-                    </MudItem>
-                </MudGrid>
-            </MudExpansionPanel>
-            @if (_kaban_Enabled)
-            {
-                <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Text="General" Expanded=true>
-                    <MudGrid>
-                        <MudItem xs="1" />
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Disables the bosses followers (if any). They will spawn alone." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Disable Followers</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="6">
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Enable Kaban</div>
+                            <div class="abps-setting-description">Allows Kaban to spawn if enabled, they will never spawn if disabled.</div>
+                        </div>
+                        <div class="abps-setting-control">
                             <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                                <MudSwitch T="bool" @bind-Value="_kaban_DisableFollowers" Color="Color.Success" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@_kaban_DisableFollowers</MudSwitch>
+                                <MudSwitch T="bool" @bind-Value="KabanEnabled" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@KabanEnabled</MudSwitch>
                             </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kaban_DisableFollowers"))
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle &&
+                            MainLayout.PendingChanges.Contains(nameof(KabanEnabled)))
                             {
-                                <MudButton @onclick="undo_Kaban_DisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                <MudButton @onclick="UndoKabanEnable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kaban_DisableFollowers != false)
+                            else if (MainLayout.AppDefaultButtonToggle &&
+                            KabanEnabled != true)
                             {
-                                <MudButton @onclick="default_Kaban_DisableFollowers" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
+                                <MudButton @onclick="DefaultKabanEnable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
-                        </MudItem>
+                        </div>
+                    </div>
+                </MudGrid>
+                </MudPaper>
+            </MudTabPanel>
+            @if (KabanEnabled)
+            {
+                <MudTabPanel Text="General" PanelClass="abps-section-panel">
+                    <MudPaper Class="abps-panel" Elevation="0">
+                    <MudGrid>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Disable Followers</div>
+                                <div class="abps-setting-description">Disables the bosses followers (if any). They will spawn alone.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
+                                    <MudSwitch T="bool" @bind-Value="KabanDisableFollowers" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@KabanDisableFollowers</MudSwitch>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KabanDisableFollowers)))
+                                {
+                                    <MudButton @onclick="UndoKabanDisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KabanDisableFollowers != false)
+                                {
+                                    <MudButton @onclick="DefaultKabanDisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How much time must pass before the spawn is triggered, in seconds. -1 is immediate." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Timer</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_kaban_Time</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_kaban_Time" ValueLabel="true" Min="-1" Max="3600" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kaban_Time"))
-                            {
-                                <MudButton @onclick="undo_Kaban_Time" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kaban_Time != -1)
-                            {
-                                <MudButton @onclick="default_Kaban_Time" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Timer</div>
+                                <div class="abps-setting-description">How much time must pass before the spawn is triggered, in seconds. -1 is immediate.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@KabanTime</span>
+
+
+                                <MudSlider @bind-Value="KabanTime" ValueLabel="true" Min="-1" Max="3600" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KabanTime)))
+                                {
+                                    <MudButton @onclick="UndoKabanTime" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KabanTime != -1)
+                                {
+                                    <MudButton @onclick="DefaultKabanTime" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
                     </MudGrid>
-                </MudExpansionPanel>
-                <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Style="padding-bottom:25px" Text="Spawn Chances & Zones" Expanded=true>
+                    </MudPaper>
+                </MudTabPanel>
+                <MudTabPanel Text="Spawn Chances & Zones" PanelClass="abps-section-panel">
+                    <MudPaper Class="abps-panel" Elevation="0">
                     <MudGrid>
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -106,69 +100,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_kaban_Customs_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_kaban_Customs_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kaban_Customs_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Kaban_Customs_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kaban_Customs_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Kaban_Customs_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_kaban_Customs_SpawnZones"
-                                           SelectedValuesChanged="On_Kaban_Customs_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_kaban_Customs_SpawnChance == 0">
-                                    @foreach (var name in CustomsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kaban_Customs_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Kaban_Customs_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_kaban_Customs_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Kaban_Customs_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@KabanCustomsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="KabanCustomsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KabanCustomsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoKabanCustomsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KabanCustomsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultKabanCustomsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="KabanCustomsSpawnZones"
+                                               SelectedValuesChanged="OnKabanCustomsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="KabanCustomsSpawnChance == 0">
+                                        @foreach (var name in _customsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KabanCustomsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoKabanCustomsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !KabanCustomsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultKabanCustomsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -176,70 +165,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_kaban_FactoryDay_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_kaban_FactoryDay_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kaban_FactoryDay_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Kaban_FactoryDay_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kaban_FactoryDay_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Kaban_FactoryDay_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_kaban_FactoryDay_SpawnZones"
-                                           SelectedValuesChanged="On_Kaban_FactoryDay_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_kaban_FactoryDay_SpawnChance == 0">
-                                    @foreach (var name in FactorySpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kaban_FactoryDay_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Kaban_FactoryDay_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_kaban_FactoryDay_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Kaban_FactoryDay_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@KabanFactoryDaySpawnChance</span>
+
+
+                                <MudSlider @bind-Value="KabanFactoryDaySpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KabanFactoryDaySpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoKabanFactoryDaySpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KabanFactoryDaySpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultKabanFactoryDaySpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="KabanFactoryDaySpawnZones"
+                                               SelectedValuesChanged="OnKabanFactoryDaySpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="KabanFactoryDaySpawnChance == 0">
+                                        @foreach (var name in _factorySpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KabanFactoryDaySpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoKabanFactoryDaySpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !KabanFactoryDaySpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultKabanFactoryDaySpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -247,70 +231,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_kaban_FactoryNight_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_kaban_FactoryNight_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kaban_FactoryNight_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Kaban_FactoryNight_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kaban_FactoryNight_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Kaban_FactoryNight_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_kaban_FactoryNight_SpawnZones"
-                                           SelectedValuesChanged="On_Kaban_FactoryNight_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_kaban_FactoryNight_SpawnChance == 0">
-                                    @foreach (var name in FactorySpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kaban_FactoryNight_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Kaban_FactoryNight_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_kaban_FactoryNight_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Kaban_FactoryNight_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@KabanFactoryNightSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="KabanFactoryNightSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KabanFactoryNightSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoKabanFactoryNightSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KabanFactoryNightSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultKabanFactoryNightSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="KabanFactoryNightSpawnZones"
+                                               SelectedValuesChanged="OnKabanFactoryNightSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="KabanFactoryNightSpawnChance == 0">
+                                        @foreach (var name in _factorySpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KabanFactoryNightSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoKabanFactoryNightSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !KabanFactoryNightSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultKabanFactoryNightSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -318,71 +297,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_kaban_Interchange_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_kaban_Interchange_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kaban_Interchange_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Kaban_Interchange_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kaban_Interchange_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Kaban_Interchange_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_kaban_Interchange_SpawnZones"
-                                           SelectedValuesChanged="On_Kaban_Interchange_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_kaban_Interchange_SpawnChance == 0">
-                                    @foreach (var name in InterchangeSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kaban_Interchange_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Kaban_Interchange_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kaban_Interchange_SpawnZones.Count != 1 ||
-                                     !_kaban_Interchange_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Kaban_Interchange_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@KabanInterchangeSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="KabanInterchangeSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KabanInterchangeSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoKabanInterchangeSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KabanInterchangeSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultKabanInterchangeSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="KabanInterchangeSpawnZones"
+                                               SelectedValuesChanged="OnKabanInterchangeSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="KabanInterchangeSpawnChance == 0">
+                                        @foreach (var name in _interchangeSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KabanInterchangeSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoKabanInterchangeSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KabanInterchangeSpawnZones.Count != 1 ||
+                                         !KabanInterchangeSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultKabanInterchangeSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -390,70 +364,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_kaban_Labs_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_kaban_Labs_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kaban_Labs_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Kaban_Labs_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kaban_Labs_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Kaban_Labs_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_kaban_Labs_SpawnZones"
-                                           SelectedValuesChanged="On_Kaban_Labs_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_kaban_Labs_SpawnChance == 0">
-                                    @foreach (var name in LabsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kaban_Labs_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Kaban_Labs_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_kaban_Labs_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Kaban_Labs_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@KabanLabsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="KabanLabsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KabanLabsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoKabanLabsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KabanLabsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultKabanLabsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="KabanLabsSpawnZones"
+                                               SelectedValuesChanged="OnKabanLabsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="KabanLabsSpawnChance == 0">
+                                        @foreach (var name in _labsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KabanLabsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoKabanLabsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !KabanLabsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultKabanLabsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -461,69 +430,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_kaban_Lighthouse_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_kaban_Lighthouse_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kaban_Lighthouse_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Kaban_Lighthouse_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kaban_Lighthouse_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Kaban_Lighthouse_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_kaban_Lighthouse_SpawnZones"
-                                           SelectedValuesChanged="On_Kaban_Lighthouse_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_kaban_Lighthouse_SpawnChance == 0">
-                                    @foreach (var name in LighthouseSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kaban_Lighthouse_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Kaban_Lighthouse_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_kaban_Lighthouse_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Kaban_Lighthouse_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@KabanLighthouseSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="KabanLighthouseSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KabanLighthouseSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoKabanLighthouseSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KabanLighthouseSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultKabanLighthouseSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="KabanLighthouseSpawnZones"
+                                               SelectedValuesChanged="OnKabanLighthouseSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="KabanLighthouseSpawnChance == 0">
+                                        @foreach (var name in _lighthouseSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KabanLighthouseSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoKabanLighthouseSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !KabanLighthouseSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultKabanLighthouseSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -531,71 +495,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_kaban_Reserve_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_kaban_Reserve_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kaban_Reserve_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Kaban_Reserve_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kaban_Reserve_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Kaban_Reserve_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_kaban_Reserve_SpawnZones"
-                                           SelectedValuesChanged="On_Kaban_Reserve_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_kaban_Reserve_SpawnChance == 0">
-                                    @foreach (var name in ReserveSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kaban_Reserve_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Kaban_Reserve_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kaban_Reserve_SpawnZones.Count != 1 ||
-                                     !_kaban_Reserve_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Kaban_Reserve_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@KabanReserveSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="KabanReserveSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KabanReserveSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoKabanReserveSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KabanReserveSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultKabanReserveSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="KabanReserveSpawnZones"
+                                               SelectedValuesChanged="OnKabanReserveSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="KabanReserveSpawnChance == 0">
+                                        @foreach (var name in _reserveSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KabanReserveSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoKabanReserveSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KabanReserveSpawnZones.Count != 1 ||
+                                         !KabanReserveSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultKabanReserveSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -603,71 +562,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_kaban_GroundZero_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_kaban_GroundZero_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kaban_GroundZero_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Kaban_GroundZero_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kaban_GroundZero_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Kaban_GroundZero_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_kaban_GroundZero_SpawnZones"
-                                           SelectedValuesChanged="On_Kaban_GroundZero_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_kaban_GroundZero_SpawnChance == 0">
-                                    @foreach (var name in GroundZeroSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kaban_GroundZero_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Kaban_GroundZero_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kaban_GroundZero_SpawnZones.Count != 1 ||
-                                     !_kaban_GroundZero_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Kaban_GroundZero_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@KabanGroundZeroSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="KabanGroundZeroSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KabanGroundZeroSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoKabanGroundZeroSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KabanGroundZeroSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultKabanGroundZeroSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="KabanGroundZeroSpawnZones"
+                                               SelectedValuesChanged="OnKabanGroundZeroSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="KabanGroundZeroSpawnChance == 0">
+                                        @foreach (var name in _groundZeroSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KabanGroundZeroSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoKabanGroundZeroSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KabanGroundZeroSpawnZones.Count != 1 ||
+                                         !KabanGroundZeroSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultKabanGroundZeroSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -675,71 +629,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_kaban_GroundZeroHigh_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_kaban_GroundZeroHigh_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kaban_GroundZeroHigh_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Kaban_GroundZeroHigh_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kaban_GroundZeroHigh_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Kaban_GroundZeroHigh_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_kaban_GroundZeroHigh_SpawnZones"
-                                           SelectedValuesChanged="On_Kaban_GroundZeroHigh_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_kaban_GroundZeroHigh_SpawnChance == 0">
-                                    @foreach (var name in GroundZeroSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kaban_GroundZeroHigh_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Kaban_GroundZeroHigh_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kaban_GroundZeroHigh_SpawnZones.Count != 1 ||
-                                     !_kaban_GroundZeroHigh_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Kaban_GroundZeroHigh_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@KabanGroundZeroHighSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="KabanGroundZeroHighSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KabanGroundZeroHighSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoKabanGroundZeroHighSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KabanGroundZeroHighSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultKabanGroundZeroHighSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="KabanGroundZeroHighSpawnZones"
+                                               SelectedValuesChanged="OnKabanGroundZeroHighSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="KabanGroundZeroHighSpawnChance == 0">
+                                        @foreach (var name in _groundZeroSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KabanGroundZeroHighSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoKabanGroundZeroHighSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KabanGroundZeroHighSpawnZones.Count != 1 ||
+                                         !KabanGroundZeroHighSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultKabanGroundZeroHighSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -747,69 +696,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_kaban_Shoreline_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_kaban_Shoreline_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kaban_Shoreline_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Kaban_Shoreline_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kaban_Shoreline_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Kaban_Shoreline_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_kaban_Shoreline_SpawnZones"
-                                           SelectedValuesChanged="On_Kaban_Shoreline_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_kaban_Shoreline_SpawnChance == 0">
-                                    @foreach (var name in ShorelineSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kaban_Shoreline_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Kaban_Shoreline_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_kaban_Shoreline_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Kaban_Shoreline_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@KabanShorelineSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="KabanShorelineSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KabanShorelineSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoKabanShorelineSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KabanShorelineSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultKabanShorelineSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="KabanShorelineSpawnZones"
+                                               SelectedValuesChanged="OnKabanShorelineSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="KabanShorelineSpawnChance == 0">
+                                        @foreach (var name in _shorelineSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KabanShorelineSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoKabanShorelineSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !KabanShorelineSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultKabanShorelineSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -817,72 +761,67 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_kaban_Streets_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_kaban_Streets_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kaban_Streets_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Kaban_Streets_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kaban_Streets_SpawnChance != 30)
-                            {
-                                <MudButton @onclick="default_Kaban_Streets_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_kaban_Streets_SpawnZones"
-                                           SelectedValuesChanged="On_Kaban_Streets_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_kaban_Streets_SpawnChance == 0">
-                                    @foreach (var name in StreetsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kaban_Streets_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Kaban_Streets_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kaban_Streets_SpawnZones.Count != 1 ||
-                                     !_kaban_Streets_SpawnZones.Contains("ZoneCarShowroom") ||
-                                     _kaban_Streets_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Kaban_Streets_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@KabanStreetsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="KabanStreetsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KabanStreetsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoKabanStreetsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KabanStreetsSpawnChance != 30)
+                                {
+                                    <MudButton @onclick="DefaultKabanStreetsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="KabanStreetsSpawnZones"
+                                               SelectedValuesChanged="OnKabanStreetsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="KabanStreetsSpawnChance == 0">
+                                        @foreach (var name in _streetsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KabanStreetsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoKabanStreetsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KabanStreetsSpawnZones.Count != 1 ||
+                                         !KabanStreetsSpawnZones.Contains("ZoneCarShowroom") ||
+                                         KabanStreetsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultKabanStreetsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -890,69 +829,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_kaban_Woods_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_kaban_Woods_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kaban_Woods_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Kaban_Woods_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kaban_Woods_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Kaban_Woods_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_kaban_Woods_SpawnZones"
-                                           SelectedValuesChanged="On_Kaban_Woods_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_kaban_Woods_SpawnChance == 0">
-                                    @foreach (var name in WoodsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kaban_Woods_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Kaban_Woods_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_kaban_Woods_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Kaban_Woods_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@KabanWoodsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="KabanWoodsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KabanWoodsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoKabanWoodsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KabanWoodsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultKabanWoodsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="KabanWoodsSpawnZones"
+                                               SelectedValuesChanged="OnKabanWoodsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="KabanWoodsSpawnChance == 0">
+                                        @foreach (var name in _woodsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KabanWoodsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoKabanWoodsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !KabanWoodsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultKabanWoodsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -960,195 +894,191 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_kaban_Labyrinth_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_kaban_Labyrinth_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kaban_Labyrinth_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Kaban_Labyrinth_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kaban_Labyrinth_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Kaban_Labyrinth_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_kaban_Labyrinth_SpawnZones"
-                                           SelectedValuesChanged="On_Kaban_Labyrinth_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_kaban_Labyrinth_SpawnChance == 0">
-                                    @foreach (var name in LabyrinthSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kaban_Labyrinth_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Kaban_Labyrinth_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_kaban_Labyrinth_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Kaban_Labyrinth_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@KabanLabyrinthSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="KabanLabyrinthSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KabanLabyrinthSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoKabanLabyrinthSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KabanLabyrinthSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultKabanLabyrinthSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="KabanLabyrinthSpawnZones"
+                                               SelectedValuesChanged="OnKabanLabyrinthSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="KabanLabyrinthSpawnChance == 0">
+                                        @foreach (var name in _labyrinthSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KabanLabyrinthSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoKabanLabyrinthSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !KabanLabyrinthSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultKabanLabyrinthSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
                     </MudGrid>
-                </MudExpansionPanel>
+                    </MudPaper>
+                </MudTabPanel>
             }
-        </MudExpansionPanels>
+        </MudTabs>
     </MudContainer>
 </MudMainContent>
 
 @code {
     #region LocationZones
-    private string[] CustomsSpawnZones =
-    {
+    private readonly string[] _customsSpawnZones =
+    [
         "ZoneBrige","ZoneCrossRoad","ZoneDormitory","ZoneGasStation","ZoneFactoryCenter","ZoneFactorySide","ZoneOldAZS","ZoneBlockPost","ZoneTankSquare","ZoneWade","ZoneCustoms","ZoneScavBase"
-    };
-    private string[] FactorySpawnZones =
-    {
+    ];
+    private readonly string[] _factorySpawnZones =
+    [
         "BotZone"
-    };
-    private string[] InterchangeSpawnZones =
-    {
+    ];
+    private readonly string[] _interchangeSpawnZones =
+    [
         "ZoneCenterBot","ZoneIDEA","ZoneCenter","ZoneIDEAPark",
         "ZoneTrucks","ZoneRoad","ZoneOLI","ZoneGoshan",
         "ZoneOLIPark","ZonePowerStation"
-    };
-    private string[] LabsSpawnZones =
-    {
+    ];
+    private readonly string[] _labsSpawnZones =
+    [
         "BotZoneBasement","BotZoneFloor1","BotZoneFloor2","BotZoneGate1",
         "BotZoneGate2"
-    };
-    private string[] LighthouseSpawnZones =
-    {
+    ];
+    private readonly string[] _lighthouseSpawnZones =
+    [
         "Zone_Containers","Zone_Rocks","Zone_Chalet","Zone_Village",
         "Zone_Bridge","Zone_OldHouse","Zone_LongRoad","Zone_RoofBeach",
         "Zone_DestroyedHouse","Zone_RoofContainers","Zone_Blockpost","Zone_RoofRocks",
         "Zone_TreatmentRocks","Zone_TreatmentContainers","Zone_TreatmentBeach","Zone_Hellicopter",
         "Zone_SniperPeak","Zone_Island"
-    };
-    private string[] ReserveSpawnZones =
-    {
+    ];
+    private readonly string[] _reserveSpawnZones =
+    [
         "ZoneRailStrorage","ZonePTOR1","ZonePTOR2","ZoneBarrack",
         "ZoneBunkerStorage","ZoneSubStorage","ZoneSubCommand"
-    };
-    private string[] GroundZeroSpawnZones =
-    {
+    ];
+    private readonly string[] _groundZeroSpawnZones =
+    [
         "ZoneSandbox"
-    };
-    private string[] ShorelineSpawnZones =
-    {
+    ];
+    private readonly string[] _shorelineSpawnZones =
+    [
         "ZoneGreenHouses","ZoneIsland","ZoneForestGasStation","ZoneGasStation",
         "ZonePowerStation","ZoneBunker","ZoneBusStation","ZonePort",
         "ZoneForestTruck","ZoneForestSpawn","ZoneSanatorium1","ZoneSanatorium2",
         "ZoneStartVillage","ZoneMeteoStation","ZoneRailWays","ZoneSmuglers",
         "ZonePassClose","ZoneTunnel"
-    };
-    private string[] StreetsSpawnZones =
-    {
+    ];
+    private readonly string[] _streetsSpawnZones =
+    [
         "ZoneSW01","ZoneConstruction","ZoneCarShowroom","ZoneCinema",
         "ZoneFactory","ZoneHotel_1","ZoneHotel_2","ZoneConcordia_1",
         "ZoneConcordiaParking","ZoneColumn","ZoneSW00","ZoneStilo",
         "ZoneCard1","ZoneMvd","ZoneClimova"
-    };
-    private string[] WoodsSpawnZones =
-    {
+    ];
+    private readonly string[] _woodsSpawnZones =
+    [
         "ZoneWoodCutter","ZoneHouse","ZoneBigRocks","ZoneRoad",
         "ZoneHighRocks","ZoneMiniHouse","ZoneRedHouse","ZoneScavBase2",
         "ZoneClearVill","ZoneBrokenVill","ZoneUsecBase","ZoneStoneBunker",
         "ZoneDepo"
-    };
-    private string[] LabyrinthSpawnZones =
-    {
+    ];
+    private readonly string[] _labyrinthSpawnZones =
+    [
         ""
-    };
+    ];
     #endregion
 
     #region KabanGlobalConfig
-    private bool _kaban_Enabled
+    private bool KabanEnabled
     {
         get => ModConfig.Config.BossConfig.BossBoar.Enable;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.Enable);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.Enable, nameof(KabanEnabled));
             ModConfig.Config.BossConfig.BossBoar.Enable = value;
         }
     }
-    private void undo_Kaban_Enable() => _kaban_Enabled = ModConfig.OriginalConfig.BossConfig.BossBoar.Enable;
-    private void default_Kaban_Enable() => _kaban_Enabled = true;
-    private bool _kaban_DisableFollowers
+    private void UndoKabanEnable() => KabanEnabled = ModConfig.OriginalConfig.BossConfig.BossBoar.Enable;
+    private void DefaultKabanEnable() => KabanEnabled = true;
+    private bool KabanDisableFollowers
     {
         get => ModConfig.Config.BossConfig.BossBoar.DisableFollowers;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.DisableFollowers);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.DisableFollowers, nameof(KabanDisableFollowers));
             ModConfig.Config.BossConfig.BossBoar.DisableFollowers = value;
         }
     }
-    private void undo_Kaban_DisableFollowers() => _kaban_DisableFollowers = ModConfig.OriginalConfig.BossConfig.BossBoar.DisableFollowers;
-    private void default_Kaban_DisableFollowers() => _kaban_DisableFollowers = false;
-    private long _kaban_Time
+    private void UndoKabanDisableFollowers() => KabanDisableFollowers = ModConfig.OriginalConfig.BossConfig.BossBoar.DisableFollowers;
+    private void DefaultKabanDisableFollowers() => KabanDisableFollowers = false;
+    private long KabanTime
     {
         get => ModConfig.Config.BossConfig.BossBoar.Time;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.Time);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.Time, nameof(KabanTime));
             ModConfig.Config.BossConfig.BossBoar.Time = value;
         }
     }
-    private void undo_Kaban_Time() => _kaban_Time = ModConfig.OriginalConfig.BossConfig.BossBoar.Time;
-    private void default_Kaban_Time() => _kaban_Time = -1;
+    private void UndoKabanTime() => KabanTime = ModConfig.OriginalConfig.BossConfig.BossBoar.Time;
+    private void DefaultKabanTime() => KabanTime = -1;
     #endregion
     #region KabanSpawnConfig
     #region KabanCustoms
-    private int _kaban_Customs_SpawnChance
+    private int KabanCustomsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossBoar.SpawnChance.Customs;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Customs);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Customs, nameof(KabanCustomsSpawnChance));
             ModConfig.Config.BossConfig.BossBoar.SpawnChance.Customs = value;
         }
     }
-    private void undo_Kaban_Customs_SpawnChance() => _kaban_Customs_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Customs;
-    private void default_Kaban_Customs_SpawnChance() => _kaban_Customs_SpawnChance = 0;
-    private List<string> _kaban_Customs_SpawnZones
+    private void UndoKabanCustomsSpawnChance() => KabanCustomsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Customs;
+    private void DefaultKabanCustomsSpawnChance() => KabanCustomsSpawnChance = 0;
+    private List<string> KabanCustomsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossBoar.BossZone.Customs.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossBoar.BossZone.Customs.Split(',')];
             return listValues;
         }
         set 
@@ -1156,41 +1086,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossBoar.BossZone.Customs = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Customs);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Customs, nameof(KabanCustomsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossBoar.BossZone.Customs = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Customs);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Customs, nameof(KabanCustomsSpawnZones));
             }
         }
     }
-    private void On_Kaban_Customs_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnKabanCustomsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _kaban_Customs_SpawnZones = selected.ToList();
+        KabanCustomsSpawnZones = [.. selected];
     }
-    private void undo_Kaban_Customs_SpawnZones() => _kaban_Customs_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Customs };
-    private void default_Kaban_Customs_SpawnZones() => _kaban_Customs_SpawnZones = new List<string>();
+    private void UndoKabanCustomsSpawnZones() => KabanCustomsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Customs];
+    private void DefaultKabanCustomsSpawnZones() => KabanCustomsSpawnZones = [];
     #endregion
     #region KabanFactory
-    private int _kaban_FactoryDay_SpawnChance
+    private int KabanFactoryDaySpawnChance
     {
         get => ModConfig.Config.BossConfig.BossBoar.SpawnChance.Factory4Day;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Factory4Day);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Factory4Day, nameof(KabanFactoryDaySpawnChance));
             ModConfig.Config.BossConfig.BossBoar.SpawnChance.Factory4Day = value;
         }
     }
-    private void undo_Kaban_FactoryDay_SpawnChance() => _kaban_FactoryDay_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Factory4Day;
-    private void default_Kaban_FactoryDay_SpawnChance() => _kaban_FactoryDay_SpawnChance = 0;
-    private List<string> _kaban_FactoryDay_SpawnZones
+    private void UndoKabanFactoryDaySpawnChance() => KabanFactoryDaySpawnChance = ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Factory4Day;
+    private void DefaultKabanFactoryDaySpawnChance() => KabanFactoryDaySpawnChance = 0;
+    private List<string> KabanFactoryDaySpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossBoar.BossZone.Factory4Day.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossBoar.BossZone.Factory4Day.Split(',')];
             return listValues;
         }
         set
@@ -1198,39 +1128,39 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossBoar.BossZone.Factory4Day = string.Empty;
-                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Factory4Day);
+                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Factory4Day, nameof(KabanFactoryDaySpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossBoar.BossZone.Factory4Day = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Factory4Day);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Factory4Day, nameof(KabanFactoryDaySpawnZones));
             }
         }
     }
-    private void On_Kaban_FactoryDay_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnKabanFactoryDaySpawnZonesChanged(IEnumerable<string> selected)
     {
-        _kaban_FactoryDay_SpawnZones = selected.ToList();
+        KabanFactoryDaySpawnZones = [.. selected];
     }
-    private void undo_Kaban_FactoryDay_SpawnZones() => _kaban_FactoryDay_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Factory4Day };
-    private void default_Kaban_FactoryDay_SpawnZones() => _kaban_FactoryDay_SpawnZones = new List<string>();
-    private int _kaban_FactoryNight_SpawnChance
+    private void UndoKabanFactoryDaySpawnZones() => KabanFactoryDaySpawnZones = [ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Factory4Day];
+    private void DefaultKabanFactoryDaySpawnZones() => KabanFactoryDaySpawnZones = [];
+    private int KabanFactoryNightSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossBoar.SpawnChance.Factory4Night;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Factory4Night);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Factory4Night, nameof(KabanFactoryNightSpawnChance));
             ModConfig.Config.BossConfig.BossBoar.SpawnChance.Factory4Night = value;
         }
     }
-    private void undo_Kaban_FactoryNight_SpawnChance() => _kaban_FactoryNight_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Factory4Night;
-    private void default_Kaban_FactoryNight_SpawnChance() => _kaban_FactoryNight_SpawnChance = 0;
-    private List<string> _kaban_FactoryNight_SpawnZones
+    private void UndoKabanFactoryNightSpawnChance() => KabanFactoryNightSpawnChance = ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Factory4Night;
+    private void DefaultKabanFactoryNightSpawnChance() => KabanFactoryNightSpawnChance = 0;
+    private List<string> KabanFactoryNightSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossBoar.BossZone.Factory4Night.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossBoar.BossZone.Factory4Night.Split(',')];
             return listValues;
         }
         set
@@ -1238,41 +1168,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossBoar.BossZone.Factory4Night = string.Empty;
-                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Factory4Night);
+                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Factory4Night, nameof(KabanFactoryNightSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossBoar.BossZone.Factory4Night = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Factory4Night);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Factory4Night, nameof(KabanFactoryNightSpawnZones));
             }
         }
     }
-    private void On_Kaban_FactoryNight_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnKabanFactoryNightSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _kaban_FactoryNight_SpawnZones = selected.ToList();
+        KabanFactoryNightSpawnZones = [.. selected];
     }
-    private void undo_Kaban_FactoryNight_SpawnZones() => _kaban_FactoryNight_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Factory4Night };
-    private void default_Kaban_FactoryNight_SpawnZones() => _kaban_FactoryNight_SpawnZones = new List<string>();
+    private void UndoKabanFactoryNightSpawnZones() => KabanFactoryNightSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Factory4Night];
+    private void DefaultKabanFactoryNightSpawnZones() => KabanFactoryNightSpawnZones = [];
     #endregion
     #region KabanInterchange
-    private int _kaban_Interchange_SpawnChance
+    private int KabanInterchangeSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossBoar.SpawnChance.Interchange;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Interchange);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Interchange, nameof(KabanInterchangeSpawnChance));
             ModConfig.Config.BossConfig.BossBoar.SpawnChance.Interchange = value;
         }
     }
-    private void undo_Kaban_Interchange_SpawnChance() => _kaban_Interchange_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Interchange;
-    private void default_Kaban_Interchange_SpawnChance() => _kaban_Interchange_SpawnChance = 0;
-    private List<string> _kaban_Interchange_SpawnZones
+    private void UndoKabanInterchangeSpawnChance() => KabanInterchangeSpawnChance = ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Interchange;
+    private void DefaultKabanInterchangeSpawnChance() => KabanInterchangeSpawnChance = 0;
+    private List<string> KabanInterchangeSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossBoar.BossZone.Interchange.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossBoar.BossZone.Interchange.Split(',')];
             return listValues;
         }
         set
@@ -1280,41 +1210,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossBoar.BossZone.Interchange = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Interchange);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Interchange, nameof(KabanInterchangeSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossBoar.BossZone.Interchange = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Interchange);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Interchange, nameof(KabanInterchangeSpawnZones));
             }
         }
     }
-    private void On_Kaban_Interchange_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnKabanInterchangeSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _kaban_Interchange_SpawnZones = selected.ToList();
+        KabanInterchangeSpawnZones = [.. selected];
     }
-    private void undo_Kaban_Interchange_SpawnZones() => _kaban_Interchange_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Interchange };
-    private void default_Kaban_Interchange_SpawnZones() => _kaban_Interchange_SpawnZones = new List<string>();
+    private void UndoKabanInterchangeSpawnZones() => KabanInterchangeSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Interchange];
+    private void DefaultKabanInterchangeSpawnZones() => KabanInterchangeSpawnZones = [];
     #endregion
     #region KabanLabs
-    private int _kaban_Labs_SpawnChance
+    private int KabanLabsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossBoar.SpawnChance.Laboratory;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Laboratory);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Laboratory, nameof(KabanLabsSpawnChance));
             ModConfig.Config.BossConfig.BossBoar.SpawnChance.Laboratory = value;
         }
     }
-    private void undo_Kaban_Labs_SpawnChance() => _kaban_Labs_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Laboratory;
-    private void default_Kaban_Labs_SpawnChance() => _kaban_Labs_SpawnChance = 0;
-    private List<string> _kaban_Labs_SpawnZones
+    private void UndoKabanLabsSpawnChance() => KabanLabsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Laboratory;
+    private void DefaultKabanLabsSpawnChance() => KabanLabsSpawnChance = 0;
+    private List<string> KabanLabsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossBoar.BossZone.Laboratory.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossBoar.BossZone.Laboratory.Split(',')];
             return listValues;
         }
         set
@@ -1322,41 +1252,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossBoar.BossZone.Laboratory = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Laboratory);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Laboratory, nameof(KabanLabsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossBoar.BossZone.Laboratory = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Laboratory);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Laboratory, nameof(KabanLabsSpawnZones));
             }
         }
     }
-    private void On_Kaban_Labs_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnKabanLabsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _kaban_Labs_SpawnZones = selected.ToList();
+        KabanLabsSpawnZones = [.. selected];
     }
-    private void undo_Kaban_Labs_SpawnZones() => _kaban_Labs_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Laboratory };
-    private void default_Kaban_Labs_SpawnZones() => _kaban_Labs_SpawnZones = new List<string>();
+    private void UndoKabanLabsSpawnZones() => KabanLabsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Laboratory];
+    private void DefaultKabanLabsSpawnZones() => KabanLabsSpawnZones = [];
     #endregion
     #region KabanLighthouse
-    private int _kaban_Lighthouse_SpawnChance
+    private int KabanLighthouseSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossBoar.SpawnChance.Lighthouse;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Lighthouse);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Lighthouse, nameof(KabanLighthouseSpawnChance));
             ModConfig.Config.BossConfig.BossBoar.SpawnChance.Lighthouse = value;
         }
     }
-    private void undo_Kaban_Lighthouse_SpawnChance() => _kaban_Lighthouse_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Lighthouse;
-    private void default_Kaban_Lighthouse_SpawnChance() => _kaban_Lighthouse_SpawnChance = 0;
-    private List<string> _kaban_Lighthouse_SpawnZones
+    private void UndoKabanLighthouseSpawnChance() => KabanLighthouseSpawnChance = ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Lighthouse;
+    private void DefaultKabanLighthouseSpawnChance() => KabanLighthouseSpawnChance = 0;
+    private List<string> KabanLighthouseSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossBoar.BossZone.Lighthouse.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossBoar.BossZone.Lighthouse.Split(',')];
             return listValues;
         }
         set
@@ -1364,41 +1294,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossBoar.BossZone.Lighthouse = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Lighthouse);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Lighthouse, nameof(KabanLighthouseSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossBoar.BossZone.Lighthouse = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Lighthouse);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Lighthouse, nameof(KabanLighthouseSpawnZones));
             }
         }
     }
-    private void On_Kaban_Lighthouse_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnKabanLighthouseSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _kaban_Lighthouse_SpawnZones = selected.ToList();
+        KabanLighthouseSpawnZones = [.. selected];
     }
-    private void undo_Kaban_Lighthouse_SpawnZones() => _kaban_Lighthouse_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Lighthouse };
-    private void default_Kaban_Lighthouse_SpawnZones() => _kaban_Lighthouse_SpawnZones = new List<string>();
+    private void UndoKabanLighthouseSpawnZones() => KabanLighthouseSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Lighthouse];
+    private void DefaultKabanLighthouseSpawnZones() => KabanLighthouseSpawnZones = [];
     #endregion
     #region KabanReserve
-    private int _kaban_Reserve_SpawnChance
+    private int KabanReserveSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossBoar.SpawnChance.Reserve;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Reserve);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Reserve, nameof(KabanReserveSpawnChance));
             ModConfig.Config.BossConfig.BossBoar.SpawnChance.Reserve = value;
         }
     }
-    private void undo_Kaban_Reserve_SpawnChance() => _kaban_Reserve_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Reserve;
-    private void default_Kaban_Reserve_SpawnChance() => _kaban_Reserve_SpawnChance = 0;
-    private List<string> _kaban_Reserve_SpawnZones
+    private void UndoKabanReserveSpawnChance() => KabanReserveSpawnChance = ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Reserve;
+    private void DefaultKabanReserveSpawnChance() => KabanReserveSpawnChance = 0;
+    private List<string> KabanReserveSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossBoar.BossZone.Reserve.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossBoar.BossZone.Reserve.Split(',')];
             return listValues;
         }
         set
@@ -1406,41 +1336,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossBoar.BossZone.Reserve = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Reserve);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Reserve, nameof(KabanReserveSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossBoar.BossZone.Reserve = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Reserve);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Reserve, nameof(KabanReserveSpawnZones));
             }
         }
     }
-    private void On_Kaban_Reserve_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnKabanReserveSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _kaban_Reserve_SpawnZones = selected.ToList();
+        KabanReserveSpawnZones = [.. selected];
     }
-    private void undo_Kaban_Reserve_SpawnZones() => _kaban_Reserve_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Reserve };
-    private void default_Kaban_Reserve_SpawnZones() => _kaban_Reserve_SpawnZones = new List<string>();
+    private void UndoKabanReserveSpawnZones() => KabanReserveSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Reserve];
+    private void DefaultKabanReserveSpawnZones() => KabanReserveSpawnZones = [];
     #endregion
     #region KabanGroundZero
-    private int _kaban_GroundZero_SpawnChance
+    private int KabanGroundZeroSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossBoar.SpawnChance.GroundZero;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.GroundZero);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.GroundZero, nameof(KabanGroundZeroSpawnChance));
             ModConfig.Config.BossConfig.BossBoar.SpawnChance.GroundZero = value;
         }
     }
-    private void undo_Kaban_GroundZero_SpawnChance() => _kaban_GroundZero_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.GroundZero;
-    private void default_Kaban_GroundZero_SpawnChance() => _kaban_GroundZero_SpawnChance = 0;
-    private List<string> _kaban_GroundZero_SpawnZones
+    private void UndoKabanGroundZeroSpawnChance() => KabanGroundZeroSpawnChance = ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.GroundZero;
+    private void DefaultKabanGroundZeroSpawnChance() => KabanGroundZeroSpawnChance = 0;
+    private List<string> KabanGroundZeroSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossBoar.BossZone.GroundZero.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossBoar.BossZone.GroundZero.Split(',')];
             return listValues;
         }
         set
@@ -1448,39 +1378,39 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossBoar.BossZone.GroundZero = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.GroundZero);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.GroundZero, nameof(KabanGroundZeroSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossBoar.BossZone.GroundZero = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.GroundZero);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.GroundZero, nameof(KabanGroundZeroSpawnZones));
             }
         }
     }
-    private void On_Kaban_GroundZero_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnKabanGroundZeroSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _kaban_GroundZero_SpawnZones = selected.ToList();
+        KabanGroundZeroSpawnZones = [.. selected];
     }
-    private void undo_Kaban_GroundZero_SpawnZones() => _kaban_GroundZero_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.GroundZero };
-    private void default_Kaban_GroundZero_SpawnZones() => _kaban_GroundZero_SpawnZones = new List<string>();
-    private int _kaban_GroundZeroHigh_SpawnChance
+    private void UndoKabanGroundZeroSpawnZones() => KabanGroundZeroSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.GroundZero];
+    private void DefaultKabanGroundZeroSpawnZones() => KabanGroundZeroSpawnZones = [];
+    private int KabanGroundZeroHighSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossBoar.SpawnChance.GroundZeroHigh;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.GroundZeroHigh);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.GroundZeroHigh, nameof(KabanGroundZeroHighSpawnChance));
             ModConfig.Config.BossConfig.BossBoar.SpawnChance.GroundZeroHigh = value;
         }
     }
-    private void undo_Kaban_GroundZeroHigh_SpawnChance() => _kaban_GroundZeroHigh_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.GroundZeroHigh;
-    private void default_Kaban_GroundZeroHigh_SpawnChance() => _kaban_GroundZeroHigh_SpawnChance = 0;
-    private List<string> _kaban_GroundZeroHigh_SpawnZones
+    private void UndoKabanGroundZeroHighSpawnChance() => KabanGroundZeroHighSpawnChance = ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.GroundZeroHigh;
+    private void DefaultKabanGroundZeroHighSpawnChance() => KabanGroundZeroHighSpawnChance = 0;
+    private List<string> KabanGroundZeroHighSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossBoar.BossZone.GroundZeroHigh.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossBoar.BossZone.GroundZeroHigh.Split(',')];
             return listValues;
         }
         set
@@ -1488,41 +1418,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossBoar.BossZone.GroundZeroHigh = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.GroundZeroHigh);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.GroundZeroHigh, nameof(KabanGroundZeroHighSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossBoar.BossZone.GroundZeroHigh = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.GroundZeroHigh);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.GroundZeroHigh, nameof(KabanGroundZeroHighSpawnZones));
             }
         }
     }
-    private void On_Kaban_GroundZeroHigh_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnKabanGroundZeroHighSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _kaban_GroundZeroHigh_SpawnZones = selected.ToList();
+        KabanGroundZeroHighSpawnZones = [.. selected];
     }
-    private void undo_Kaban_GroundZeroHigh_SpawnZones() => _kaban_GroundZeroHigh_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.GroundZeroHigh };
-    private void default_Kaban_GroundZeroHigh_SpawnZones() => _kaban_GroundZeroHigh_SpawnZones = new List<string>();
+    private void UndoKabanGroundZeroHighSpawnZones() => KabanGroundZeroHighSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.GroundZeroHigh];
+    private void DefaultKabanGroundZeroHighSpawnZones() => KabanGroundZeroHighSpawnZones = [];
     #endregion
     #region KabanShoreline
-    private int _kaban_Shoreline_SpawnChance
+    private int KabanShorelineSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossBoar.SpawnChance.Shoreline;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Shoreline);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Shoreline, nameof(KabanShorelineSpawnChance));
             ModConfig.Config.BossConfig.BossBoar.SpawnChance.Shoreline = value;
         }
     }
-    private void undo_Kaban_Shoreline_SpawnChance() => _kaban_Shoreline_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Shoreline;
-    private void default_Kaban_Shoreline_SpawnChance() => _kaban_Shoreline_SpawnChance = 0;
-    private List<string> _kaban_Shoreline_SpawnZones
+    private void UndoKabanShorelineSpawnChance() => KabanShorelineSpawnChance = ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Shoreline;
+    private void DefaultKabanShorelineSpawnChance() => KabanShorelineSpawnChance = 0;
+    private List<string> KabanShorelineSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossBoar.BossZone.Shoreline.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossBoar.BossZone.Shoreline.Split(',')];
             return listValues;
         }
         set
@@ -1530,41 +1460,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossBoar.BossZone.Shoreline = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Shoreline);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Shoreline, nameof(KabanShorelineSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossBoar.BossZone.Shoreline = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Shoreline);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Shoreline, nameof(KabanShorelineSpawnZones));
             }
         }
     }
-    private void On_Kaban_Shoreline_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnKabanShorelineSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _kaban_Shoreline_SpawnZones = selected.ToList();
+        KabanShorelineSpawnZones = [.. selected];
     }
-    private void undo_Kaban_Shoreline_SpawnZones() => _kaban_Shoreline_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Shoreline };
-    private void default_Kaban_Shoreline_SpawnZones() => _kaban_Shoreline_SpawnZones = new List<string>();
+    private void UndoKabanShorelineSpawnZones() => KabanShorelineSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Shoreline];
+    private void DefaultKabanShorelineSpawnZones() => KabanShorelineSpawnZones = [];
     #endregion
     #region KabanStreets
-    private int _kaban_Streets_SpawnChance
+    private int KabanStreetsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossBoar.SpawnChance.TarkovStreets;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.TarkovStreets);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.TarkovStreets, nameof(KabanStreetsSpawnChance));
             ModConfig.Config.BossConfig.BossBoar.SpawnChance.TarkovStreets = value;
         }
     }
-    private void undo_Kaban_Streets_SpawnChance() => _kaban_Streets_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.TarkovStreets;
-    private void default_Kaban_Streets_SpawnChance() => _kaban_Streets_SpawnChance = 30;
-    private List<string> _kaban_Streets_SpawnZones
+    private void UndoKabanStreetsSpawnChance() => KabanStreetsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.TarkovStreets;
+    private void DefaultKabanStreetsSpawnChance() => KabanStreetsSpawnChance = 30;
+    private List<string> KabanStreetsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossBoar.BossZone.TarkovStreets.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossBoar.BossZone.TarkovStreets.Split(',')];
             return listValues;
         }
         set
@@ -1572,41 +1502,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossBoar.BossZone.TarkovStreets = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.TarkovStreets);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.TarkovStreets, nameof(KabanStreetsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossBoar.BossZone.TarkovStreets = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.TarkovStreets);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.TarkovStreets, nameof(KabanStreetsSpawnZones));
             }
         }
     }
-    private void On_Kaban_Streets_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnKabanStreetsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _kaban_Streets_SpawnZones = selected.ToList();
+        KabanStreetsSpawnZones = [.. selected];
     }
-    private void undo_Kaban_Streets_SpawnZones() => _kaban_Streets_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.TarkovStreets };
-    private void default_Kaban_Streets_SpawnZones() => _kaban_Streets_SpawnZones = new List<string> {"ZoneCarShowroom"};
+    private void UndoKabanStreetsSpawnZones() => KabanStreetsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.TarkovStreets];
+    private void DefaultKabanStreetsSpawnZones() => KabanStreetsSpawnZones = ["ZoneCarShowroom"];
     #endregion
     #region KabanWoods
-    private int _kaban_Woods_SpawnChance
+    private int KabanWoodsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossBoar.SpawnChance.Woods;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Woods);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Woods, nameof(KabanWoodsSpawnChance));
             ModConfig.Config.BossConfig.BossBoar.SpawnChance.Woods = value;
         }
     }
-    private void undo_Kaban_Woods_SpawnChance() => _kaban_Woods_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Woods;
-    private void default_Kaban_Woods_SpawnChance() => _kaban_Woods_SpawnChance = 0;
-    private List<string> _kaban_Woods_SpawnZones
+    private void UndoKabanWoodsSpawnChance() => KabanWoodsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Woods;
+    private void DefaultKabanWoodsSpawnChance() => KabanWoodsSpawnChance = 0;
+    private List<string> KabanWoodsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossBoar.BossZone.Woods.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossBoar.BossZone.Woods.Split(',')];
             return listValues;
         }
         set
@@ -1614,41 +1544,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossBoar.BossZone.Woods = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Woods);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Woods, nameof(KabanWoodsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossBoar.BossZone.Woods = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Woods);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Woods, nameof(KabanWoodsSpawnZones));
             }
         }
     }
-    private void On_Kaban_Woods_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnKabanWoodsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _kaban_Woods_SpawnZones = selected.ToList();
+        KabanWoodsSpawnZones = [.. selected];
     }
-    private void undo_Kaban_Woods_SpawnZones() => _kaban_Woods_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Woods };
-    private void default_Kaban_Woods_SpawnZones() => _kaban_Woods_SpawnZones = new List<string>();
+    private void UndoKabanWoodsSpawnZones() => KabanWoodsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Woods];
+    private void DefaultKabanWoodsSpawnZones() => KabanWoodsSpawnZones = [];
     #endregion
     #region KabanLabyrinth
-    private int _kaban_Labyrinth_SpawnChance
+    private int KabanLabyrinthSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossBoar.SpawnChance.Labyrinth;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Labyrinth);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Labyrinth, nameof(KabanLabyrinthSpawnChance));
             ModConfig.Config.BossConfig.BossBoar.SpawnChance.Labyrinth = value;
         }
     }
-    private void undo_Kaban_Labyrinth_SpawnChance() => _kaban_Labyrinth_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Labyrinth;
-    private void default_Kaban_Labyrinth_SpawnChance() => _kaban_Labyrinth_SpawnChance = 0;
-    private List<string> _kaban_Labyrinth_SpawnZones
+    private void UndoKabanLabyrinthSpawnChance() => KabanLabyrinthSpawnChance = ModConfig.OriginalConfig.BossConfig.BossBoar.SpawnChance.Labyrinth;
+    private void DefaultKabanLabyrinthSpawnChance() => KabanLabyrinthSpawnChance = 0;
+    private List<string> KabanLabyrinthSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossBoar.BossZone.Labyrinth.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossBoar.BossZone.Labyrinth.Split(',')];
             return listValues;
         }
         set
@@ -1656,23 +1586,23 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossBoar.BossZone.Labyrinth = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Labyrinth);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Labyrinth, nameof(KabanLabyrinthSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossBoar.BossZone.Labyrinth = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Labyrinth);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Labyrinth, nameof(KabanLabyrinthSpawnZones));
             }
         }
     }
-    private void On_Kaban_Labyrinth_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnKabanLabyrinthSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _kaban_Labyrinth_SpawnZones = selected.ToList();
+        KabanLabyrinthSpawnZones = [.. selected];
     }
-    private void undo_Kaban_Labyrinth_SpawnZones() => _kaban_Labyrinth_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Labyrinth };
-    private void default_Kaban_Labyrinth_SpawnZones() => _kaban_Labyrinth_SpawnZones = new List<string>();
+    private void UndoKabanLabyrinthSpawnZones() => KabanLabyrinthSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossBoar.BossZone.Labyrinth];
+    private void DefaultKabanLabyrinthSpawnZones() => KabanLabyrinthSpawnZones = [];
     #endregion
     #endregion
 

@@ -1,104 +1,98 @@
 ﻿@page "/botplacementsystem/bossconfig/kolontay"
-@layout MainLayout
+@layout BossLayout
 @attribute [Authorize(Policy = "Administrator")]
 
-<style>
-    .mud-divider {
-    border-width: 2.5px;
-    }
-</style>
-
+<h1 class="abps-page-title">Kolontay</h1>
 <MudMainContent>
-    <MudContainer Class="mb-20">
-        <MudExpansionPanels MultiExpansion="true">
-            <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Text="Enable/Disable" Expanded=true>
+    <MudContainer>
+        <MudTabs Class="abps-tabs abps-section-tabs" TabHeaderClass="abps-section-tab-header" MinimumTabWidth="auto" KeepPanelsAlive="true" LazyLoadPanels="true">
+            <MudTabPanel Text="Enable/Disable" PanelClass="abps-section-panel">
+                <MudPaper Class="abps-panel" Elevation="0">
                 <MudGrid>
-                    <MudItem xs="1" />
-                    <MudItem xs="4">
-                        <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                            <MudTooltip Text="Allows Kolontay to spawn if enabled, they will never spawn if disabled." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                <MudText>Enable Kolontay</MudText>
-                            </MudTooltip>
-                        </MudPaper>
-                    </MudItem>
-                    <MudItem xs="6">
-                        <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                            <MudSwitch T="bool" @bind-Value="_kolontay_Enabled" Color="Color.Success" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@_kolontay_Enabled</MudSwitch>
-                        </MudPaper>
-                    </MudItem>
-                    <MudItem xs="1">
-                        @if (MainLayout._appUndoButtonToggle &&
-                        MainLayout.pendingChanges.Contains("_kolontay_Enabled"))
-                        {
-                            <MudButton @onclick="undo_Kolontay_Enable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                        }
-                        else if (MainLayout._appDefaultButtonToggle &&
-                        _kolontay_Enabled != true)
-                        {
-                            <MudButton @onclick="default_Kolontay_Enable" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                        }
-                    </MudItem>
-                </MudGrid>
-            </MudExpansionPanel>
-            @if (_kolontay_Enabled)
-            {
-                <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Text="General" Expanded=true>
-                    <MudGrid>
-                        <MudItem xs="1" />
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Disables the bosses followers (if any). They will spawn alone." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Disable Followers</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="6">
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Enable Kolontay</div>
+                            <div class="abps-setting-description">Allows Kolontay to spawn if enabled, they will never spawn if disabled.</div>
+                        </div>
+                        <div class="abps-setting-control">
                             <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                                <MudSwitch T="bool" @bind-Value="_kolontay_DisableFollowers" Color="Color.Success" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@_kolontay_DisableFollowers</MudSwitch>
+                                <MudSwitch T="bool" @bind-Value="KolontayEnabled" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@KolontayEnabled</MudSwitch>
                             </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kolontay_DisableFollowers"))
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle &&
+                            MainLayout.PendingChanges.Contains(nameof(KolontayEnabled)))
                             {
-                                <MudButton @onclick="undo_Kolontay_DisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                <MudButton @onclick="UndoKolontayEnable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kolontay_DisableFollowers != false)
+                            else if (MainLayout.AppDefaultButtonToggle &&
+                            KolontayEnabled != true)
                             {
-                                <MudButton @onclick="default_Kolontay_DisableFollowers" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
+                                <MudButton @onclick="DefaultKolontayEnable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
-                        </MudItem>
+                        </div>
+                    </div>
+                </MudGrid>
+                </MudPaper>
+            </MudTabPanel>
+            @if (KolontayEnabled)
+            {
+                <MudTabPanel Text="General" PanelClass="abps-section-panel">
+                    <MudPaper Class="abps-panel" Elevation="0">
+                    <MudGrid>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Disable Followers</div>
+                                <div class="abps-setting-description">Disables the bosses followers (if any). They will spawn alone.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
+                                    <MudSwitch T="bool" @bind-Value="KolontayDisableFollowers" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@KolontayDisableFollowers</MudSwitch>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KolontayDisableFollowers)))
+                                {
+                                    <MudButton @onclick="UndoKolontayDisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KolontayDisableFollowers != false)
+                                {
+                                    <MudButton @onclick="DefaultKolontayDisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How much time must pass before the spawn is triggered, in seconds. -1 is immediate." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Timer</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_kolontay_Time</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_kolontay_Time" ValueLabel="true" Min="-1" Max="3600" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kolontay_Time"))
-                            {
-                                <MudButton @onclick="undo_Kolontay_Time" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kolontay_Time != -1)
-                            {
-                                <MudButton @onclick="default_Kolontay_Time" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Timer</div>
+                                <div class="abps-setting-description">How much time must pass before the spawn is triggered, in seconds. -1 is immediate.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@KolontayTime</span>
+
+
+                                <MudSlider @bind-Value="KolontayTime" ValueLabel="true" Min="-1" Max="3600" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KolontayTime)))
+                                {
+                                    <MudButton @onclick="UndoKolontayTime" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KolontayTime != -1)
+                                {
+                                    <MudButton @onclick="DefaultKolontayTime" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
                     </MudGrid>
-                </MudExpansionPanel>
-                <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Style="padding-bottom:25px" Text="Spawn Chances & Zones" Expanded=true>
+                    </MudPaper>
+                </MudTabPanel>
+                <MudTabPanel Text="Spawn Chances & Zones" PanelClass="abps-section-panel">
+                    <MudPaper Class="abps-panel" Elevation="0">
                     <MudGrid>
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -106,69 +100,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_kolontay_Customs_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_kolontay_Customs_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kolontay_Customs_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Kolontay_Customs_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kolontay_Customs_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Kolontay_Customs_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_kolontay_Customs_SpawnZones"
-                                           SelectedValuesChanged="On_Kolontay_Customs_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_kolontay_Customs_SpawnChance == 0">
-                                    @foreach (var name in CustomsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kolontay_Customs_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Kolontay_Customs_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_kolontay_Customs_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Kolontay_Customs_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@KolontayCustomsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="KolontayCustomsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KolontayCustomsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoKolontayCustomsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KolontayCustomsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultKolontayCustomsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="KolontayCustomsSpawnZones"
+                                               SelectedValuesChanged="OnKolontayCustomsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="KolontayCustomsSpawnChance == 0">
+                                        @foreach (var name in _customsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KolontayCustomsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoKolontayCustomsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !KolontayCustomsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultKolontayCustomsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -176,70 +165,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_kolontay_FactoryDay_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_kolontay_FactoryDay_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kolontay_FactoryDay_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Kolontay_FactoryDay_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kolontay_FactoryDay_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Kolontay_FactoryDay_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_kolontay_FactoryDay_SpawnZones"
-                                           SelectedValuesChanged="On_Kolontay_FactoryDay_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_kolontay_FactoryDay_SpawnChance == 0">
-                                    @foreach (var name in FactorySpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kolontay_FactoryDay_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Kolontay_FactoryDay_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_kolontay_FactoryDay_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Kolontay_FactoryDay_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@KolontayFactoryDaySpawnChance</span>
+
+
+                                <MudSlider @bind-Value="KolontayFactoryDaySpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KolontayFactoryDaySpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoKolontayFactoryDaySpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KolontayFactoryDaySpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultKolontayFactoryDaySpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="KolontayFactoryDaySpawnZones"
+                                               SelectedValuesChanged="OnKolontayFactoryDaySpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="KolontayFactoryDaySpawnChance == 0">
+                                        @foreach (var name in _factorySpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KolontayFactoryDaySpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoKolontayFactoryDaySpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !KolontayFactoryDaySpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultKolontayFactoryDaySpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -247,70 +231,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_kolontay_FactoryNight_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_kolontay_FactoryNight_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kolontay_FactoryNight_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Kolontay_FactoryNight_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kolontay_FactoryNight_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Kolontay_FactoryNight_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_kolontay_FactoryNight_SpawnZones"
-                                           SelectedValuesChanged="On_Kolontay_FactoryNight_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_kolontay_FactoryNight_SpawnChance == 0">
-                                    @foreach (var name in FactorySpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kolontay_FactoryNight_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Kolontay_FactoryNight_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_kolontay_FactoryNight_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Kolontay_FactoryNight_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@KolontayFactoryNightSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="KolontayFactoryNightSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KolontayFactoryNightSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoKolontayFactoryNightSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KolontayFactoryNightSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultKolontayFactoryNightSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="KolontayFactoryNightSpawnZones"
+                                               SelectedValuesChanged="OnKolontayFactoryNightSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="KolontayFactoryNightSpawnChance == 0">
+                                        @foreach (var name in _factorySpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KolontayFactoryNightSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoKolontayFactoryNightSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !KolontayFactoryNightSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultKolontayFactoryNightSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -318,71 +297,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_kolontay_Interchange_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_kolontay_Interchange_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kolontay_Interchange_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Kolontay_Interchange_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kolontay_Interchange_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Kolontay_Interchange_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_kolontay_Interchange_SpawnZones"
-                                           SelectedValuesChanged="On_Kolontay_Interchange_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_kolontay_Interchange_SpawnChance == 0">
-                                    @foreach (var name in InterchangeSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kolontay_Interchange_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Kolontay_Interchange_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kolontay_Interchange_SpawnZones.Count != 1 ||
-                                     !_kolontay_Interchange_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Kolontay_Interchange_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@KolontayInterchangeSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="KolontayInterchangeSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KolontayInterchangeSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoKolontayInterchangeSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KolontayInterchangeSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultKolontayInterchangeSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="KolontayInterchangeSpawnZones"
+                                               SelectedValuesChanged="OnKolontayInterchangeSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="KolontayInterchangeSpawnChance == 0">
+                                        @foreach (var name in _interchangeSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KolontayInterchangeSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoKolontayInterchangeSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KolontayInterchangeSpawnZones.Count != 1 ||
+                                         !KolontayInterchangeSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultKolontayInterchangeSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -390,70 +364,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_kolontay_Labs_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_kolontay_Labs_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kolontay_Labs_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Kolontay_Labs_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kolontay_Labs_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Kolontay_Labs_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_kolontay_Labs_SpawnZones"
-                                           SelectedValuesChanged="On_Kolontay_Labs_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_kolontay_Labs_SpawnChance == 0">
-                                    @foreach (var name in LabsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kolontay_Labs_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Kolontay_Labs_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_kolontay_Labs_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Kolontay_Labs_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@KolontayLabsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="KolontayLabsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KolontayLabsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoKolontayLabsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KolontayLabsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultKolontayLabsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="KolontayLabsSpawnZones"
+                                               SelectedValuesChanged="OnKolontayLabsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="KolontayLabsSpawnChance == 0">
+                                        @foreach (var name in _labsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KolontayLabsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoKolontayLabsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !KolontayLabsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultKolontayLabsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -461,69 +430,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_kolontay_Lighthouse_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_kolontay_Lighthouse_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kolontay_Lighthouse_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Kolontay_Lighthouse_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kolontay_Lighthouse_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Kolontay_Lighthouse_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_kolontay_Lighthouse_SpawnZones"
-                                           SelectedValuesChanged="On_Kolontay_Lighthouse_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_kolontay_Lighthouse_SpawnChance == 0">
-                                    @foreach (var name in LighthouseSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kolontay_Lighthouse_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Kolontay_Lighthouse_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_kolontay_Lighthouse_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Kolontay_Lighthouse_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@KolontayLighthouseSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="KolontayLighthouseSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KolontayLighthouseSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoKolontayLighthouseSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KolontayLighthouseSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultKolontayLighthouseSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="KolontayLighthouseSpawnZones"
+                                               SelectedValuesChanged="OnKolontayLighthouseSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="KolontayLighthouseSpawnChance == 0">
+                                        @foreach (var name in _lighthouseSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KolontayLighthouseSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoKolontayLighthouseSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !KolontayLighthouseSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultKolontayLighthouseSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -531,71 +495,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_kolontay_Reserve_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_kolontay_Reserve_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kolontay_Reserve_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Kolontay_Reserve_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kolontay_Reserve_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Kolontay_Reserve_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_kolontay_Reserve_SpawnZones"
-                                           SelectedValuesChanged="On_Kolontay_Reserve_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_kolontay_Reserve_SpawnChance == 0">
-                                    @foreach (var name in ReserveSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kolontay_Reserve_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Kolontay_Reserve_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kolontay_Reserve_SpawnZones.Count != 1 ||
-                                     !_kolontay_Reserve_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Kolontay_Reserve_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@KolontayReserveSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="KolontayReserveSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KolontayReserveSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoKolontayReserveSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KolontayReserveSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultKolontayReserveSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="KolontayReserveSpawnZones"
+                                               SelectedValuesChanged="OnKolontayReserveSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="KolontayReserveSpawnChance == 0">
+                                        @foreach (var name in _reserveSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KolontayReserveSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoKolontayReserveSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KolontayReserveSpawnZones.Count != 1 ||
+                                         !KolontayReserveSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultKolontayReserveSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -603,71 +562,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_kolontay_GroundZero_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_kolontay_GroundZero_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kolontay_GroundZero_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Kolontay_GroundZero_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kolontay_GroundZero_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Kolontay_GroundZero_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_kolontay_GroundZero_SpawnZones"
-                                           SelectedValuesChanged="On_Kolontay_GroundZero_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_kolontay_GroundZero_SpawnChance == 0">
-                                    @foreach (var name in GroundZeroSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kolontay_GroundZero_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Kolontay_GroundZero_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kolontay_GroundZero_SpawnZones.Count != 1 ||
-                                     !_kolontay_GroundZero_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Kolontay_GroundZero_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@KolontayGroundZeroSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="KolontayGroundZeroSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KolontayGroundZeroSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoKolontayGroundZeroSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KolontayGroundZeroSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultKolontayGroundZeroSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="KolontayGroundZeroSpawnZones"
+                                               SelectedValuesChanged="OnKolontayGroundZeroSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="KolontayGroundZeroSpawnChance == 0">
+                                        @foreach (var name in _groundZeroSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KolontayGroundZeroSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoKolontayGroundZeroSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KolontayGroundZeroSpawnZones.Count != 1 ||
+                                         !KolontayGroundZeroSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultKolontayGroundZeroSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -675,72 +629,67 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_kolontay_GroundZeroHigh_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_kolontay_GroundZeroHigh_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kolontay_GroundZeroHigh_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Kolontay_GroundZeroHigh_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kolontay_GroundZeroHigh_SpawnChance != 30)
-                            {
-                                <MudButton @onclick="default_Kolontay_GroundZeroHigh_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_kolontay_GroundZeroHigh_SpawnZones"
-                                           SelectedValuesChanged="On_Kolontay_GroundZeroHigh_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_kolontay_GroundZeroHigh_SpawnChance == 0">
-                                    @foreach (var name in GroundZeroSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kolontay_GroundZeroHigh_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Kolontay_GroundZeroHigh_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kolontay_GroundZeroHigh_SpawnZones.Count != 1 ||
-                                     !_kolontay_GroundZeroHigh_SpawnZones.Contains("ZoneSandbox") ||
-                                     _kolontay_GroundZeroHigh_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Kolontay_GroundZeroHigh_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@KolontayGroundZeroHighSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="KolontayGroundZeroHighSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KolontayGroundZeroHighSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoKolontayGroundZeroHighSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KolontayGroundZeroHighSpawnChance != 30)
+                                {
+                                    <MudButton @onclick="DefaultKolontayGroundZeroHighSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="KolontayGroundZeroHighSpawnZones"
+                                               SelectedValuesChanged="OnKolontayGroundZeroHighSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="KolontayGroundZeroHighSpawnChance == 0">
+                                        @foreach (var name in _groundZeroSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KolontayGroundZeroHighSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoKolontayGroundZeroHighSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KolontayGroundZeroHighSpawnZones.Count != 1 ||
+                                         !KolontayGroundZeroHighSpawnZones.Contains("ZoneSandbox") ||
+                                         KolontayGroundZeroHighSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultKolontayGroundZeroHighSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -748,69 +697,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_kolontay_Shoreline_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_kolontay_Shoreline_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kolontay_Shoreline_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Kolontay_Shoreline_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kolontay_Shoreline_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Kolontay_Shoreline_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_kolontay_Shoreline_SpawnZones"
-                                           SelectedValuesChanged="On_Kolontay_Shoreline_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_kolontay_Shoreline_SpawnChance == 0">
-                                    @foreach (var name in ShorelineSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kolontay_Shoreline_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Kolontay_Shoreline_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_kolontay_Shoreline_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Kolontay_Shoreline_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@KolontayShorelineSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="KolontayShorelineSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KolontayShorelineSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoKolontayShorelineSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KolontayShorelineSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultKolontayShorelineSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="KolontayShorelineSpawnZones"
+                                               SelectedValuesChanged="OnKolontayShorelineSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="KolontayShorelineSpawnChance == 0">
+                                        @foreach (var name in _shorelineSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KolontayShorelineSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoKolontayShorelineSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !KolontayShorelineSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultKolontayShorelineSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -818,73 +762,68 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_kolontay_Streets_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_kolontay_Streets_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kolontay_Streets_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Kolontay_Streets_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kolontay_Streets_SpawnChance != 30)
-                            {
-                                <MudButton @onclick="default_Kolontay_Streets_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_kolontay_Streets_SpawnZones"
-                                           SelectedValuesChanged="On_Kolontay_Streets_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_kolontay_Streets_SpawnChance == 0">
-                                    @foreach (var name in StreetsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kolontay_Streets_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Kolontay_Streets_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kolontay_Streets_SpawnZones.Count != 2 ||
-                                     !_kolontay_Streets_SpawnZones.Contains("ZoneClimova") ||
-                                     !_kolontay_Streets_SpawnZones.Contains("ZoneMvd") ||
-                                     _kolontay_Streets_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Kolontay_Streets_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@KolontayStreetsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="KolontayStreetsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KolontayStreetsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoKolontayStreetsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KolontayStreetsSpawnChance != 30)
+                                {
+                                    <MudButton @onclick="DefaultKolontayStreetsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="KolontayStreetsSpawnZones"
+                                               SelectedValuesChanged="OnKolontayStreetsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="KolontayStreetsSpawnChance == 0">
+                                        @foreach (var name in _streetsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KolontayStreetsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoKolontayStreetsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KolontayStreetsSpawnZones.Count != 2 ||
+                                         !KolontayStreetsSpawnZones.Contains("ZoneClimova") ||
+                                         !KolontayStreetsSpawnZones.Contains("ZoneMvd") ||
+                                         KolontayStreetsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultKolontayStreetsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -892,70 +831,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_kolontay_Woods_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_kolontay_Woods_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kolontay_Woods_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Kolontay_Woods_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kolontay_Woods_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Kolontay_Woods_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_kolontay_Woods_SpawnZones"
-                                           SelectedValuesChanged="On_Kolontay_Woods_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_kolontay_Woods_SpawnChance == 0">
-                                    @foreach (var name in WoodsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kolontay_Woods_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Kolontay_Woods_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_kolontay_Woods_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Kolontay_Woods_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@KolontayWoodsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="KolontayWoodsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KolontayWoodsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoKolontayWoodsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KolontayWoodsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultKolontayWoodsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="KolontayWoodsSpawnZones"
+                                               SelectedValuesChanged="OnKolontayWoodsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="KolontayWoodsSpawnChance == 0">
+                                        @foreach (var name in _woodsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KolontayWoodsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoKolontayWoodsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !KolontayWoodsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultKolontayWoodsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -963,195 +897,191 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_kolontay_Labyrinth_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_kolontay_Labyrinth_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kolontay_Labyrinth_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Kolontay_Labyrinth_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _kolontay_Labyrinth_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Kolontay_Labyrinth_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_kolontay_Labyrinth_SpawnZones"
-                                           SelectedValuesChanged="On_Kolontay_Labyrinth_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_kolontay_Labyrinth_SpawnChance == 0">
-                                    @foreach (var name in LabyrinthSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_kolontay_Labyrinth_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Kolontay_Labyrinth_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_kolontay_Labyrinth_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Kolontay_Labyrinth_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@KolontayLabyrinthSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="KolontayLabyrinthSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KolontayLabyrinthSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoKolontayLabyrinthSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         KolontayLabyrinthSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultKolontayLabyrinthSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="KolontayLabyrinthSpawnZones"
+                                               SelectedValuesChanged="OnKolontayLabyrinthSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="KolontayLabyrinthSpawnChance == 0">
+                                        @foreach (var name in _labyrinthSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(KolontayLabyrinthSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoKolontayLabyrinthSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !KolontayLabyrinthSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultKolontayLabyrinthSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
                     </MudGrid>
-                </MudExpansionPanel>
+                    </MudPaper>
+                </MudTabPanel>
             }
-        </MudExpansionPanels>
+        </MudTabs>
     </MudContainer>
 </MudMainContent>
 
 @code {
     #region LocationZones
-    private string[] CustomsSpawnZones =
-    {
+    private readonly string[] _customsSpawnZones =
+    [
         "ZoneBrige","ZoneCrossRoad","ZoneDormitory","ZoneGasStation","ZoneFactoryCenter","ZoneFactorySide","ZoneOldAZS","ZoneBlockPost","ZoneTankSquare","ZoneWade","ZoneCustoms","ZoneScavBase"
-    };
-    private string[] FactorySpawnZones =
-    {
+    ];
+    private readonly string[] _factorySpawnZones =
+    [
         "BotZone"
-    };
-    private string[] InterchangeSpawnZones =
-    {
+    ];
+    private readonly string[] _interchangeSpawnZones =
+    [
         "ZoneCenterBot","ZoneIDEA","ZoneCenter","ZoneIDEAPark",
         "ZoneTrucks","ZoneRoad","ZoneOLI","ZoneGoshan",
         "ZoneOLIPark","ZonePowerStation"
-    };
-    private string[] LabsSpawnZones =
-    {
+    ];
+    private readonly string[] _labsSpawnZones =
+    [
         "BotZoneBasement","BotZoneFloor1","BotZoneFloor2","BotZoneGate1",
         "BotZoneGate2"
-    };
-    private string[] LighthouseSpawnZones =
-    {
+    ];
+    private readonly string[] _lighthouseSpawnZones =
+    [
         "Zone_Containers","Zone_Rocks","Zone_Chalet","Zone_Village",
         "Zone_Bridge","Zone_OldHouse","Zone_LongRoad","Zone_RoofBeach",
         "Zone_DestroyedHouse","Zone_RoofContainers","Zone_Blockpost","Zone_RoofRocks",
         "Zone_TreatmentRocks","Zone_TreatmentContainers","Zone_TreatmentBeach","Zone_Hellicopter",
         "Zone_SniperPeak","Zone_Island"
-    };
-    private string[] ReserveSpawnZones =
-    {
+    ];
+    private readonly string[] _reserveSpawnZones =
+    [
         "ZoneRailStrorage","ZonePTOR1","ZonePTOR2","ZoneBarrack",
         "ZoneBunkerStorage","ZoneSubStorage","ZoneSubCommand"
-    };
-    private string[] GroundZeroSpawnZones =
-    {
+    ];
+    private readonly string[] _groundZeroSpawnZones =
+    [
         "ZoneSandbox"
-    };
-    private string[] ShorelineSpawnZones =
-    {
+    ];
+    private readonly string[] _shorelineSpawnZones =
+    [
         "ZoneGreenHouses","ZoneIsland","ZoneForestGasStation","ZoneGasStation",
         "ZonePowerStation","ZoneBunker","ZoneBusStation","ZonePort",
         "ZoneForestTruck","ZoneForestSpawn","ZoneSanatorium1","ZoneSanatorium2",
         "ZoneStartVillage","ZoneMeteoStation","ZoneRailWays","ZoneSmuglers",
         "ZonePassClose","ZoneTunnel"
-    };
-    private string[] StreetsSpawnZones =
-    {
+    ];
+    private readonly string[] _streetsSpawnZones =
+    [
         "ZoneSW01","ZoneConstruction","ZoneCarShowroom","ZoneCinema",
         "ZoneFactory","ZoneHotel_1","ZoneHotel_2","ZoneConcordia_1",
         "ZoneConcordiaParking","ZoneColumn","ZoneSW00","ZoneStilo",
         "ZoneCard1","ZoneMvd","ZoneClimova"
-    };
-    private string[] WoodsSpawnZones =
-    {
+    ];
+    private readonly string[] _woodsSpawnZones =
+    [
         "ZoneWoodCutter","ZoneHouse","ZoneBigRocks","ZoneRoad",
         "ZoneHighRocks","ZoneMiniHouse","ZoneRedHouse","ZoneScavBase2",
         "ZoneClearVill","ZoneBrokenVill","ZoneUsecBase","ZoneStoneBunker",
         "ZoneDepo"
-    };
-    private string[] LabyrinthSpawnZones =
-    {
+    ];
+    private readonly string[] _labyrinthSpawnZones =
+    [
         ""
-    };
+    ];
     #endregion
 
     #region KolontayGlobalConfig
-    private bool _kolontay_Enabled
+    private bool KolontayEnabled
     {
         get => ModConfig.Config.BossConfig.BossKolontay.Enable;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.Enable);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.Enable, nameof(KolontayEnabled));
             ModConfig.Config.BossConfig.BossKolontay.Enable = value;
         }
     }
-    private void undo_Kolontay_Enable() => _kolontay_Enabled = ModConfig.OriginalConfig.BossConfig.BossKolontay.Enable;
-    private void default_Kolontay_Enable() => _kolontay_Enabled = true;
-    private bool _kolontay_DisableFollowers
+    private void UndoKolontayEnable() => KolontayEnabled = ModConfig.OriginalConfig.BossConfig.BossKolontay.Enable;
+    private void DefaultKolontayEnable() => KolontayEnabled = true;
+    private bool KolontayDisableFollowers
     {
         get => ModConfig.Config.BossConfig.BossKolontay.DisableFollowers;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.DisableFollowers);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.DisableFollowers, nameof(KolontayDisableFollowers));
             ModConfig.Config.BossConfig.BossKolontay.DisableFollowers = value;
         }
     }
-    private void undo_Kolontay_DisableFollowers() => _kolontay_DisableFollowers = ModConfig.OriginalConfig.BossConfig.BossKolontay.DisableFollowers;
-    private void default_Kolontay_DisableFollowers() => _kolontay_DisableFollowers = false;
-    private long _kolontay_Time
+    private void UndoKolontayDisableFollowers() => KolontayDisableFollowers = ModConfig.OriginalConfig.BossConfig.BossKolontay.DisableFollowers;
+    private void DefaultKolontayDisableFollowers() => KolontayDisableFollowers = false;
+    private long KolontayTime
     {
         get => ModConfig.Config.BossConfig.BossKolontay.Time;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.Time);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.Time, nameof(KolontayTime));
             ModConfig.Config.BossConfig.BossKolontay.Time = value;
         }
     }
-    private void undo_Kolontay_Time() => _kolontay_Time = ModConfig.OriginalConfig.BossConfig.BossKolontay.Time;
-    private void default_Kolontay_Time() => _kolontay_Time = -1;
+    private void UndoKolontayTime() => KolontayTime = ModConfig.OriginalConfig.BossConfig.BossKolontay.Time;
+    private void DefaultKolontayTime() => KolontayTime = -1;
     #endregion
     #region KolontaySpawnConfig
     #region KolontayCustoms
-    private int _kolontay_Customs_SpawnChance
+    private int KolontayCustomsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKolontay.SpawnChance.Customs;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Customs);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Customs, nameof(KolontayCustomsSpawnChance));
             ModConfig.Config.BossConfig.BossKolontay.SpawnChance.Customs = value;
         }
     }
-    private void undo_Kolontay_Customs_SpawnChance() => _kolontay_Customs_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Customs;
-    private void default_Kolontay_Customs_SpawnChance() => _kolontay_Customs_SpawnChance = 0;
-    private List<string> _kolontay_Customs_SpawnZones
+    private void UndoKolontayCustomsSpawnChance() => KolontayCustomsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Customs;
+    private void DefaultKolontayCustomsSpawnChance() => KolontayCustomsSpawnChance = 0;
+    private List<string> KolontayCustomsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKolontay.BossZone.Customs.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKolontay.BossZone.Customs.Split(',')];
             return listValues;
         }
         set 
@@ -1159,41 +1089,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKolontay.BossZone.Customs = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Customs);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Customs, nameof(KolontayCustomsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKolontay.BossZone.Customs = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Customs);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Customs, nameof(KolontayCustomsSpawnZones));
             }
         }
     }
-    private void On_Kolontay_Customs_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnKolontayCustomsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _kolontay_Customs_SpawnZones = selected.ToList();
+        KolontayCustomsSpawnZones = [.. selected];
     }
-    private void undo_Kolontay_Customs_SpawnZones() => _kolontay_Customs_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Customs };
-    private void default_Kolontay_Customs_SpawnZones() => _kolontay_Customs_SpawnZones = new List<string>();
+    private void UndoKolontayCustomsSpawnZones() => KolontayCustomsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Customs];
+    private void DefaultKolontayCustomsSpawnZones() => KolontayCustomsSpawnZones = [];
     #endregion
     #region KolontayFactory
-    private int _kolontay_FactoryDay_SpawnChance
+    private int KolontayFactoryDaySpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKolontay.SpawnChance.Factory4Day;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Factory4Day);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Factory4Day, nameof(KolontayFactoryDaySpawnChance));
             ModConfig.Config.BossConfig.BossKolontay.SpawnChance.Factory4Day = value;
         }
     }
-    private void undo_Kolontay_FactoryDay_SpawnChance() => _kolontay_FactoryDay_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Factory4Day;
-    private void default_Kolontay_FactoryDay_SpawnChance() => _kolontay_FactoryDay_SpawnChance = 0;
-    private List<string> _kolontay_FactoryDay_SpawnZones
+    private void UndoKolontayFactoryDaySpawnChance() => KolontayFactoryDaySpawnChance = ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Factory4Day;
+    private void DefaultKolontayFactoryDaySpawnChance() => KolontayFactoryDaySpawnChance = 0;
+    private List<string> KolontayFactoryDaySpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKolontay.BossZone.Factory4Day.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKolontay.BossZone.Factory4Day.Split(',')];
             return listValues;
         }
         set
@@ -1201,39 +1131,39 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKolontay.BossZone.Factory4Day = string.Empty;
-                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Factory4Day);
+                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Factory4Day, nameof(KolontayFactoryDaySpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKolontay.BossZone.Factory4Day = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Factory4Day);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Factory4Day, nameof(KolontayFactoryDaySpawnZones));
             }
         }
     }
-    private void On_Kolontay_FactoryDay_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnKolontayFactoryDaySpawnZonesChanged(IEnumerable<string> selected)
     {
-        _kolontay_FactoryDay_SpawnZones = selected.ToList();
+        KolontayFactoryDaySpawnZones = [.. selected];
     }
-    private void undo_Kolontay_FactoryDay_SpawnZones() => _kolontay_FactoryDay_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Factory4Day };
-    private void default_Kolontay_FactoryDay_SpawnZones() => _kolontay_FactoryDay_SpawnZones = new List<string>();
-    private int _kolontay_FactoryNight_SpawnChance
+    private void UndoKolontayFactoryDaySpawnZones() => KolontayFactoryDaySpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Factory4Day];
+    private void DefaultKolontayFactoryDaySpawnZones() => KolontayFactoryDaySpawnZones = [];
+    private int KolontayFactoryNightSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKolontay.SpawnChance.Factory4Night;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Factory4Night);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Factory4Night, nameof(KolontayFactoryNightSpawnChance));
             ModConfig.Config.BossConfig.BossKolontay.SpawnChance.Factory4Night = value;
         }
     }
-    private void undo_Kolontay_FactoryNight_SpawnChance() => _kolontay_FactoryNight_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Factory4Night;
-    private void default_Kolontay_FactoryNight_SpawnChance() => _kolontay_FactoryNight_SpawnChance = 0;
-    private List<string> _kolontay_FactoryNight_SpawnZones
+    private void UndoKolontayFactoryNightSpawnChance() => KolontayFactoryNightSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Factory4Night;
+    private void DefaultKolontayFactoryNightSpawnChance() => KolontayFactoryNightSpawnChance = 0;
+    private List<string> KolontayFactoryNightSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKolontay.BossZone.Factory4Night.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKolontay.BossZone.Factory4Night.Split(',')];
             return listValues;
         }
         set
@@ -1241,41 +1171,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKolontay.BossZone.Factory4Night = string.Empty;
-                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Factory4Night);
+                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Factory4Night, nameof(KolontayFactoryNightSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKolontay.BossZone.Factory4Night = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Factory4Night);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Factory4Night, nameof(KolontayFactoryNightSpawnZones));
             }
         }
     }
-    private void On_Kolontay_FactoryNight_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnKolontayFactoryNightSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _kolontay_FactoryNight_SpawnZones = selected.ToList();
+        KolontayFactoryNightSpawnZones = [.. selected];
     }
-    private void undo_Kolontay_FactoryNight_SpawnZones() => _kolontay_FactoryNight_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Factory4Night };
-    private void default_Kolontay_FactoryNight_SpawnZones() => _kolontay_FactoryNight_SpawnZones = new List<string>();
+    private void UndoKolontayFactoryNightSpawnZones() => KolontayFactoryNightSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Factory4Night];
+    private void DefaultKolontayFactoryNightSpawnZones() => KolontayFactoryNightSpawnZones = [];
     #endregion
     #region KolontayInterchange
-    private int _kolontay_Interchange_SpawnChance
+    private int KolontayInterchangeSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKolontay.SpawnChance.Interchange;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Interchange);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Interchange, nameof(KolontayInterchangeSpawnChance));
             ModConfig.Config.BossConfig.BossKolontay.SpawnChance.Interchange = value;
         }
     }
-    private void undo_Kolontay_Interchange_SpawnChance() => _kolontay_Interchange_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Interchange;
-    private void default_Kolontay_Interchange_SpawnChance() => _kolontay_Interchange_SpawnChance = 0;
-    private List<string> _kolontay_Interchange_SpawnZones
+    private void UndoKolontayInterchangeSpawnChance() => KolontayInterchangeSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Interchange;
+    private void DefaultKolontayInterchangeSpawnChance() => KolontayInterchangeSpawnChance = 0;
+    private List<string> KolontayInterchangeSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKolontay.BossZone.Interchange.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKolontay.BossZone.Interchange.Split(',')];
             return listValues;
         }
         set
@@ -1283,41 +1213,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKolontay.BossZone.Interchange = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Interchange);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Interchange, nameof(KolontayInterchangeSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKolontay.BossZone.Interchange = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Interchange);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Interchange, nameof(KolontayInterchangeSpawnZones));
             }
         }
     }
-    private void On_Kolontay_Interchange_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnKolontayInterchangeSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _kolontay_Interchange_SpawnZones = selected.ToList();
+        KolontayInterchangeSpawnZones = [.. selected];
     }
-    private void undo_Kolontay_Interchange_SpawnZones() => _kolontay_Interchange_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Interchange };
-    private void default_Kolontay_Interchange_SpawnZones() => _kolontay_Interchange_SpawnZones = new List<string>();
+    private void UndoKolontayInterchangeSpawnZones() => KolontayInterchangeSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Interchange];
+    private void DefaultKolontayInterchangeSpawnZones() => KolontayInterchangeSpawnZones = [];
     #endregion
     #region KolontayLabs
-    private int _kolontay_Labs_SpawnChance
+    private int KolontayLabsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKolontay.SpawnChance.Laboratory;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Laboratory);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Laboratory, nameof(KolontayLabsSpawnChance));
             ModConfig.Config.BossConfig.BossKolontay.SpawnChance.Laboratory = value;
         }
     }
-    private void undo_Kolontay_Labs_SpawnChance() => _kolontay_Labs_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Laboratory;
-    private void default_Kolontay_Labs_SpawnChance() => _kolontay_Labs_SpawnChance = 0;
-    private List<string> _kolontay_Labs_SpawnZones
+    private void UndoKolontayLabsSpawnChance() => KolontayLabsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Laboratory;
+    private void DefaultKolontayLabsSpawnChance() => KolontayLabsSpawnChance = 0;
+    private List<string> KolontayLabsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKolontay.BossZone.Laboratory.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKolontay.BossZone.Laboratory.Split(',')];
             return listValues;
         }
         set
@@ -1325,41 +1255,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKolontay.BossZone.Laboratory = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Laboratory);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Laboratory, nameof(KolontayLabsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKolontay.BossZone.Laboratory = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Laboratory);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Laboratory, nameof(KolontayLabsSpawnZones));
             }
         }
     }
-    private void On_Kolontay_Labs_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnKolontayLabsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _kolontay_Labs_SpawnZones = selected.ToList();
+        KolontayLabsSpawnZones = [.. selected];
     }
-    private void undo_Kolontay_Labs_SpawnZones() => _kolontay_Labs_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Laboratory };
-    private void default_Kolontay_Labs_SpawnZones() => _kolontay_Labs_SpawnZones = new List<string>();
+    private void UndoKolontayLabsSpawnZones() => KolontayLabsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Laboratory];
+    private void DefaultKolontayLabsSpawnZones() => KolontayLabsSpawnZones = [];
     #endregion
     #region KolontayLighthouse
-    private int _kolontay_Lighthouse_SpawnChance
+    private int KolontayLighthouseSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKolontay.SpawnChance.Lighthouse;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Lighthouse);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Lighthouse, nameof(KolontayLighthouseSpawnChance));
             ModConfig.Config.BossConfig.BossKolontay.SpawnChance.Lighthouse = value;
         }
     }
-    private void undo_Kolontay_Lighthouse_SpawnChance() => _kolontay_Lighthouse_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Lighthouse;
-    private void default_Kolontay_Lighthouse_SpawnChance() => _kolontay_Lighthouse_SpawnChance = 0;
-    private List<string> _kolontay_Lighthouse_SpawnZones
+    private void UndoKolontayLighthouseSpawnChance() => KolontayLighthouseSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Lighthouse;
+    private void DefaultKolontayLighthouseSpawnChance() => KolontayLighthouseSpawnChance = 0;
+    private List<string> KolontayLighthouseSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKolontay.BossZone.Lighthouse.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKolontay.BossZone.Lighthouse.Split(',')];
             return listValues;
         }
         set
@@ -1367,41 +1297,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKolontay.BossZone.Lighthouse = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Lighthouse);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Lighthouse, nameof(KolontayLighthouseSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKolontay.BossZone.Lighthouse = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Lighthouse);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Lighthouse, nameof(KolontayLighthouseSpawnZones));
             }
         }
     }
-    private void On_Kolontay_Lighthouse_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnKolontayLighthouseSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _kolontay_Lighthouse_SpawnZones = selected.ToList();
+        KolontayLighthouseSpawnZones = [.. selected];
     }
-    private void undo_Kolontay_Lighthouse_SpawnZones() => _kolontay_Lighthouse_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Lighthouse };
-    private void default_Kolontay_Lighthouse_SpawnZones() => _kolontay_Lighthouse_SpawnZones = new List<string>();
+    private void UndoKolontayLighthouseSpawnZones() => KolontayLighthouseSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Lighthouse];
+    private void DefaultKolontayLighthouseSpawnZones() => KolontayLighthouseSpawnZones = [];
     #endregion
     #region KolontayReserve
-    private int _kolontay_Reserve_SpawnChance
+    private int KolontayReserveSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKolontay.SpawnChance.Reserve;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Reserve);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Reserve, nameof(KolontayReserveSpawnChance));
             ModConfig.Config.BossConfig.BossKolontay.SpawnChance.Reserve = value;
         }
     }
-    private void undo_Kolontay_Reserve_SpawnChance() => _kolontay_Reserve_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Reserve;
-    private void default_Kolontay_Reserve_SpawnChance() => _kolontay_Reserve_SpawnChance = 0;
-    private List<string> _kolontay_Reserve_SpawnZones
+    private void UndoKolontayReserveSpawnChance() => KolontayReserveSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Reserve;
+    private void DefaultKolontayReserveSpawnChance() => KolontayReserveSpawnChance = 0;
+    private List<string> KolontayReserveSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKolontay.BossZone.Reserve.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKolontay.BossZone.Reserve.Split(',')];
             return listValues;
         }
         set
@@ -1409,41 +1339,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKolontay.BossZone.Reserve = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Reserve);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Reserve, nameof(KolontayReserveSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKolontay.BossZone.Reserve = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Reserve);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Reserve, nameof(KolontayReserveSpawnZones));
             }
         }
     }
-    private void On_Kolontay_Reserve_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnKolontayReserveSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _kolontay_Reserve_SpawnZones = selected.ToList();
+        KolontayReserveSpawnZones = [.. selected];
     }
-    private void undo_Kolontay_Reserve_SpawnZones() => _kolontay_Reserve_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Reserve };
-    private void default_Kolontay_Reserve_SpawnZones() => _kolontay_Reserve_SpawnZones = new List<string>();
+    private void UndoKolontayReserveSpawnZones() => KolontayReserveSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Reserve];
+    private void DefaultKolontayReserveSpawnZones() => KolontayReserveSpawnZones = [];
     #endregion
     #region KolontayGroundZero
-    private int _kolontay_GroundZero_SpawnChance
+    private int KolontayGroundZeroSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKolontay.SpawnChance.GroundZero;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.GroundZero);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.GroundZero, nameof(KolontayGroundZeroSpawnChance));
             ModConfig.Config.BossConfig.BossKolontay.SpawnChance.GroundZero = value;
         }
     }
-    private void undo_Kolontay_GroundZero_SpawnChance() => _kolontay_GroundZero_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.GroundZero;
-    private void default_Kolontay_GroundZero_SpawnChance() => _kolontay_GroundZero_SpawnChance = 0;
-    private List<string> _kolontay_GroundZero_SpawnZones
+    private void UndoKolontayGroundZeroSpawnChance() => KolontayGroundZeroSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.GroundZero;
+    private void DefaultKolontayGroundZeroSpawnChance() => KolontayGroundZeroSpawnChance = 0;
+    private List<string> KolontayGroundZeroSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKolontay.BossZone.GroundZero.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKolontay.BossZone.GroundZero.Split(',')];
             return listValues;
         }
         set
@@ -1451,39 +1381,39 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKolontay.BossZone.GroundZero = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.GroundZero);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.GroundZero, nameof(KolontayGroundZeroSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKolontay.BossZone.GroundZero = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.GroundZero);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.GroundZero, nameof(KolontayGroundZeroSpawnZones));
             }
         }
     }
-    private void On_Kolontay_GroundZero_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnKolontayGroundZeroSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _kolontay_GroundZero_SpawnZones = selected.ToList();
+        KolontayGroundZeroSpawnZones = [.. selected];
     }
-    private void undo_Kolontay_GroundZero_SpawnZones() => _kolontay_GroundZero_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.GroundZero };
-    private void default_Kolontay_GroundZero_SpawnZones() => _kolontay_GroundZero_SpawnZones = new List<string>();
-    private int _kolontay_GroundZeroHigh_SpawnChance
+    private void UndoKolontayGroundZeroSpawnZones() => KolontayGroundZeroSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.GroundZero];
+    private void DefaultKolontayGroundZeroSpawnZones() => KolontayGroundZeroSpawnZones = [];
+    private int KolontayGroundZeroHighSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKolontay.SpawnChance.GroundZeroHigh;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.GroundZeroHigh);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.GroundZeroHigh, nameof(KolontayGroundZeroHighSpawnChance));
             ModConfig.Config.BossConfig.BossKolontay.SpawnChance.GroundZeroHigh = value;
         }
     }
-    private void undo_Kolontay_GroundZeroHigh_SpawnChance() => _kolontay_GroundZeroHigh_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.GroundZeroHigh;
-    private void default_Kolontay_GroundZeroHigh_SpawnChance() => _kolontay_GroundZeroHigh_SpawnChance = 30;
-    private List<string> _kolontay_GroundZeroHigh_SpawnZones
+    private void UndoKolontayGroundZeroHighSpawnChance() => KolontayGroundZeroHighSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.GroundZeroHigh;
+    private void DefaultKolontayGroundZeroHighSpawnChance() => KolontayGroundZeroHighSpawnChance = 30;
+    private List<string> KolontayGroundZeroHighSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKolontay.BossZone.GroundZeroHigh.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKolontay.BossZone.GroundZeroHigh.Split(',')];
             return listValues;
         }
         set
@@ -1491,41 +1421,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKolontay.BossZone.GroundZeroHigh = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.GroundZeroHigh);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.GroundZeroHigh, nameof(KolontayGroundZeroHighSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKolontay.BossZone.GroundZeroHigh = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.GroundZeroHigh);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.GroundZeroHigh, nameof(KolontayGroundZeroHighSpawnZones));
             }
         }
     }
-    private void On_Kolontay_GroundZeroHigh_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnKolontayGroundZeroHighSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _kolontay_GroundZeroHigh_SpawnZones = selected.ToList();
+        KolontayGroundZeroHighSpawnZones = [.. selected];
     }
-    private void undo_Kolontay_GroundZeroHigh_SpawnZones() => _kolontay_GroundZeroHigh_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.GroundZeroHigh };
-    private void default_Kolontay_GroundZeroHigh_SpawnZones() => _kolontay_GroundZeroHigh_SpawnZones = new List<string> {"ZoneSandbox"};
+    private void UndoKolontayGroundZeroHighSpawnZones() => KolontayGroundZeroHighSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.GroundZeroHigh];
+    private void DefaultKolontayGroundZeroHighSpawnZones() => KolontayGroundZeroHighSpawnZones = ["ZoneSandbox"];
     #endregion
     #region KolontayShoreline
-    private int _kolontay_Shoreline_SpawnChance
+    private int KolontayShorelineSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKolontay.SpawnChance.Shoreline;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Shoreline);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Shoreline, nameof(KolontayShorelineSpawnChance));
             ModConfig.Config.BossConfig.BossKolontay.SpawnChance.Shoreline = value;
         }
     }
-    private void undo_Kolontay_Shoreline_SpawnChance() => _kolontay_Shoreline_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Shoreline;
-    private void default_Kolontay_Shoreline_SpawnChance() => _kolontay_Shoreline_SpawnChance = 0;
-    private List<string> _kolontay_Shoreline_SpawnZones
+    private void UndoKolontayShorelineSpawnChance() => KolontayShorelineSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Shoreline;
+    private void DefaultKolontayShorelineSpawnChance() => KolontayShorelineSpawnChance = 0;
+    private List<string> KolontayShorelineSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKolontay.BossZone.Shoreline.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKolontay.BossZone.Shoreline.Split(',')];
             return listValues;
         }
         set
@@ -1533,41 +1463,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKolontay.BossZone.Shoreline = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Shoreline);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Shoreline, nameof(KolontayShorelineSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKolontay.BossZone.Shoreline = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Shoreline);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Shoreline, nameof(KolontayShorelineSpawnZones));
             }
         }
     }
-    private void On_Kolontay_Shoreline_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnKolontayShorelineSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _kolontay_Shoreline_SpawnZones = selected.ToList();
+        KolontayShorelineSpawnZones = [.. selected];
     }
-    private void undo_Kolontay_Shoreline_SpawnZones() => _kolontay_Shoreline_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Shoreline };
-    private void default_Kolontay_Shoreline_SpawnZones() => _kolontay_Shoreline_SpawnZones = new List<string>();
+    private void UndoKolontayShorelineSpawnZones() => KolontayShorelineSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Shoreline];
+    private void DefaultKolontayShorelineSpawnZones() => KolontayShorelineSpawnZones = [];
     #endregion
     #region KolontayStreets
-    private int _kolontay_Streets_SpawnChance
+    private int KolontayStreetsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKolontay.SpawnChance.TarkovStreets;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.TarkovStreets);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.TarkovStreets, nameof(KolontayStreetsSpawnChance));
             ModConfig.Config.BossConfig.BossKolontay.SpawnChance.TarkovStreets = value;
         }
     }
-    private void undo_Kolontay_Streets_SpawnChance() => _kolontay_Streets_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.TarkovStreets;
-    private void default_Kolontay_Streets_SpawnChance() => _kolontay_Streets_SpawnChance = 30;
-    private List<string> _kolontay_Streets_SpawnZones
+    private void UndoKolontayStreetsSpawnChance() => KolontayStreetsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.TarkovStreets;
+    private void DefaultKolontayStreetsSpawnChance() => KolontayStreetsSpawnChance = 30;
+    private List<string> KolontayStreetsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKolontay.BossZone.TarkovStreets.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKolontay.BossZone.TarkovStreets.Split(',')];
             return listValues;
         }
         set
@@ -1575,41 +1505,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKolontay.BossZone.TarkovStreets = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.TarkovStreets);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.TarkovStreets, nameof(KolontayStreetsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKolontay.BossZone.TarkovStreets = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.TarkovStreets);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.TarkovStreets, nameof(KolontayStreetsSpawnZones));
             }
         }
     }
-    private void On_Kolontay_Streets_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnKolontayStreetsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _kolontay_Streets_SpawnZones = selected.ToList();
+        KolontayStreetsSpawnZones = [.. selected];
     }
-    private void undo_Kolontay_Streets_SpawnZones() => _kolontay_Streets_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.TarkovStreets };
-    private void default_Kolontay_Streets_SpawnZones() => _kolontay_Streets_SpawnZones = new List<string> {"ZoneClimova,ZoneMvd"};
+    private void UndoKolontayStreetsSpawnZones() => KolontayStreetsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.TarkovStreets];
+    private void DefaultKolontayStreetsSpawnZones() => KolontayStreetsSpawnZones = ["ZoneClimova,ZoneMvd"];
     #endregion
     #region KolontayWoods
-    private int _kolontay_Woods_SpawnChance
+    private int KolontayWoodsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKolontay.SpawnChance.Woods;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Woods);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Woods, nameof(KolontayWoodsSpawnChance));
             ModConfig.Config.BossConfig.BossKolontay.SpawnChance.Woods = value;
         }
     }
-    private void undo_Kolontay_Woods_SpawnChance() => _kolontay_Woods_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Woods;
-    private void default_Kolontay_Woods_SpawnChance() => _kolontay_Woods_SpawnChance = 0;
-    private List<string> _kolontay_Woods_SpawnZones
+    private void UndoKolontayWoodsSpawnChance() => KolontayWoodsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Woods;
+    private void DefaultKolontayWoodsSpawnChance() => KolontayWoodsSpawnChance = 0;
+    private List<string> KolontayWoodsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKolontay.BossZone.Woods.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKolontay.BossZone.Woods.Split(',')];
             return listValues;
         }
         set
@@ -1617,41 +1547,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKolontay.BossZone.Woods = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Woods);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Woods, nameof(KolontayWoodsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKolontay.BossZone.Woods = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Woods);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Woods, nameof(KolontayWoodsSpawnZones));
             }
         }
     }
-    private void On_Kolontay_Woods_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnKolontayWoodsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _kolontay_Woods_SpawnZones = selected.ToList();
+        KolontayWoodsSpawnZones = [.. selected];
     }
-    private void undo_Kolontay_Woods_SpawnZones() => _kolontay_Woods_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Woods };
-    private void default_Kolontay_Woods_SpawnZones() => _kolontay_Woods_SpawnZones = new List<string>();
+    private void UndoKolontayWoodsSpawnZones() => KolontayWoodsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Woods];
+    private void DefaultKolontayWoodsSpawnZones() => KolontayWoodsSpawnZones = [];
     #endregion
     #region KolontayLabyrinth
-    private int _kolontay_Labyrinth_SpawnChance
+    private int KolontayLabyrinthSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKolontay.SpawnChance.Labyrinth;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Labyrinth);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Labyrinth, nameof(KolontayLabyrinthSpawnChance));
             ModConfig.Config.BossConfig.BossKolontay.SpawnChance.Labyrinth = value;
         }
     }
-    private void undo_Kolontay_Labyrinth_SpawnChance() => _kolontay_Labyrinth_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Labyrinth;
-    private void default_Kolontay_Labyrinth_SpawnChance() => _kolontay_Labyrinth_SpawnChance = 0;
-    private List<string> _kolontay_Labyrinth_SpawnZones
+    private void UndoKolontayLabyrinthSpawnChance() => KolontayLabyrinthSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKolontay.SpawnChance.Labyrinth;
+    private void DefaultKolontayLabyrinthSpawnChance() => KolontayLabyrinthSpawnChance = 0;
+    private List<string> KolontayLabyrinthSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKolontay.BossZone.Labyrinth.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKolontay.BossZone.Labyrinth.Split(',')];
             return listValues;
         }
         set
@@ -1659,23 +1589,23 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKolontay.BossZone.Labyrinth = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Labyrinth);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Labyrinth, nameof(KolontayLabyrinthSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKolontay.BossZone.Labyrinth = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Labyrinth);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Labyrinth, nameof(KolontayLabyrinthSpawnZones));
             }
         }
     }
-    private void On_Kolontay_Labyrinth_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnKolontayLabyrinthSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _kolontay_Labyrinth_SpawnZones = selected.ToList();
+        KolontayLabyrinthSpawnZones = [.. selected];
     }
-    private void undo_Kolontay_Labyrinth_SpawnZones() => _kolontay_Labyrinth_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Labyrinth };
-    private void default_Kolontay_Labyrinth_SpawnZones() => _kolontay_Labyrinth_SpawnZones = new List<string>();
+    private void UndoKolontayLabyrinthSpawnZones() => KolontayLabyrinthSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKolontay.BossZone.Labyrinth];
+    private void DefaultKolontayLabyrinthSpawnZones() => KolontayLabyrinthSpawnZones = [];
     #endregion
     #endregion
 

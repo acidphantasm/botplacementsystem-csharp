@@ -1,104 +1,98 @@
 ﻿@page "/botplacementsystem/bossconfig/santa"
-@layout MainLayout
+@layout BossLayout
 @attribute [Authorize(Policy = "Administrator")]
 
-<style>
-    .mud-divider {
-    border-width: 2.5px;
-    }
-</style>
-
+<h1 class="abps-page-title">Santa</h1>
 <MudMainContent>
-    <MudContainer Class="mb-20">
-        <MudExpansionPanels MultiExpansion="true">
-            <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Text="Enable/Disable" Expanded=true>
+    <MudContainer>
+        <MudTabs Class="abps-tabs abps-section-tabs" TabHeaderClass="abps-section-tab-header" MinimumTabWidth="auto" KeepPanelsAlive="true" LazyLoadPanels="true">
+            <MudTabPanel Text="Enable/Disable" PanelClass="abps-section-panel">
+                <MudPaper Class="abps-panel" Elevation="0">
                 <MudGrid>
-                    <MudItem xs="1" />
-                    <MudItem xs="4">
-                        <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                            <MudTooltip Text="Allows Santa to spawn if enabled, they will never spawn if disabled." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                <MudText>Enable Santa</MudText>
-                            </MudTooltip>
-                        </MudPaper>
-                    </MudItem>
-                    <MudItem xs="6">
-                        <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                            <MudSwitch T="bool" @bind-Value="_Santa_Enabled" Color="Color.Success" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@_Santa_Enabled</MudSwitch>
-                        </MudPaper>
-                    </MudItem>
-                    <MudItem xs="1">
-                        @if (MainLayout._appUndoButtonToggle &&
-                        MainLayout.pendingChanges.Contains("_Santa_Enabled"))
-                        {
-                            <MudButton @onclick="undo_Santa_Enable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                        }
-                        else if (MainLayout._appDefaultButtonToggle &&
-                        _Santa_Enabled != true)
-                        {
-                            <MudButton @onclick="default_Santa_Enable" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                        }
-                    </MudItem>
-                </MudGrid>
-            </MudExpansionPanel>
-            @if (_Santa_Enabled)
-            {
-                <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Text="General" Expanded=true>
-                    <MudGrid>
-                        <MudItem xs="1" />
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Disables the bosses followers (if any). They will spawn alone." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Disable Followers</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="6">
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Enable Santa</div>
+                            <div class="abps-setting-description">Allows Santa to spawn if enabled, they will never spawn if disabled.</div>
+                        </div>
+                        <div class="abps-setting-control">
                             <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                                <MudSwitch T="bool" @bind-Value="_Santa_DisableFollowers" Color="Color.Success" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@_Santa_DisableFollowers</MudSwitch>
+                                <MudSwitch T="bool" @bind-Value="SantaEnabled" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@SantaEnabled</MudSwitch>
                             </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Santa_DisableFollowers"))
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle &&
+                            MainLayout.PendingChanges.Contains(nameof(SantaEnabled)))
                             {
-                                <MudButton @onclick="undo_Santa_DisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                <MudButton @onclick="UndoSantaEnable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Santa_DisableFollowers != false)
+                            else if (MainLayout.AppDefaultButtonToggle &&
+                            SantaEnabled != true)
                             {
-                                <MudButton @onclick="default_Santa_DisableFollowers" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
+                                <MudButton @onclick="DefaultSantaEnable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
-                        </MudItem>
+                        </div>
+                    </div>
+                </MudGrid>
+                </MudPaper>
+            </MudTabPanel>
+            @if (SantaEnabled)
+            {
+                <MudTabPanel Text="General" PanelClass="abps-section-panel">
+                    <MudPaper Class="abps-panel" Elevation="0">
+                    <MudGrid>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Disable Followers</div>
+                                <div class="abps-setting-description">Disables the bosses followers (if any). They will spawn alone.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
+                                    <MudSwitch T="bool" @bind-Value="SantaDisableFollowers" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@SantaDisableFollowers</MudSwitch>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SantaDisableFollowers)))
+                                {
+                                    <MudButton @onclick="UndoSantaDisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SantaDisableFollowers != false)
+                                {
+                                    <MudButton @onclick="DefaultSantaDisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How much time must pass before the spawn is triggered, in seconds. -1 is immediate." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Timer</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Santa_Time</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Santa_Time" ValueLabel="true" Min="-1" Max="3600" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Santa_Time"))
-                            {
-                                <MudButton @onclick="undo_Santa_Time" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Santa_Time != -1)
-                            {
-                                <MudButton @onclick="default_Santa_Time" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Timer</div>
+                                <div class="abps-setting-description">How much time must pass before the spawn is triggered, in seconds. -1 is immediate.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SantaTime</span>
+
+
+                                <MudSlider @bind-Value="SantaTime" ValueLabel="true" Min="-1" Max="3600" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SantaTime)))
+                                {
+                                    <MudButton @onclick="UndoSantaTime" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SantaTime != -1)
+                                {
+                                    <MudButton @onclick="DefaultSantaTime" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
                     </MudGrid>
-                </MudExpansionPanel>
-                <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Style="padding-bottom:25px" Text="Spawn Chances & Zones" Expanded=true>
+                    </MudPaper>
+                </MudTabPanel>
+                <MudTabPanel Text="Spawn Chances & Zones" PanelClass="abps-section-panel">
+                    <MudPaper Class="abps-panel" Elevation="0">
                     <MudGrid>
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -106,69 +100,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Santa_Customs_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Santa_Customs_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Santa_Customs_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Santa_Customs_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Santa_Customs_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Santa_Customs_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Santa_Customs_SpawnZones"
-                                           SelectedValuesChanged="On_Santa_Customs_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Santa_Customs_SpawnChance == 0">
-                                    @foreach (var name in CustomsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Santa_Customs_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Santa_Customs_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_Santa_Customs_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Santa_Customs_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SantaCustomsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SantaCustomsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SantaCustomsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoSantaCustomsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SantaCustomsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultSantaCustomsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SantaCustomsSpawnZones"
+                                               SelectedValuesChanged="OnSantaCustomsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SantaCustomsSpawnChance == 0">
+                                        @foreach (var name in _customsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SantaCustomsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoSantaCustomsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !SantaCustomsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultSantaCustomsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -176,70 +165,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Santa_FactoryDay_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Santa_FactoryDay_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Santa_FactoryDay_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Santa_FactoryDay_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Santa_FactoryDay_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Santa_FactoryDay_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Santa_FactoryDay_SpawnZones"
-                                           SelectedValuesChanged="On_Santa_FactoryDay_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Santa_FactoryDay_SpawnChance == 0">
-                                    @foreach (var name in FactorySpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Santa_FactoryDay_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Santa_FactoryDay_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_Santa_FactoryDay_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Santa_FactoryDay_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SantaFactoryDaySpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SantaFactoryDaySpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SantaFactoryDaySpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoSantaFactoryDaySpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SantaFactoryDaySpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultSantaFactoryDaySpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SantaFactoryDaySpawnZones"
+                                               SelectedValuesChanged="OnSantaFactoryDaySpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SantaFactoryDaySpawnChance == 0">
+                                        @foreach (var name in _factorySpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SantaFactoryDaySpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoSantaFactoryDaySpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !SantaFactoryDaySpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultSantaFactoryDaySpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -247,70 +231,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Santa_FactoryNight_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Santa_FactoryNight_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Santa_FactoryNight_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Santa_FactoryNight_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Santa_FactoryNight_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Santa_FactoryNight_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Santa_FactoryNight_SpawnZones"
-                                           SelectedValuesChanged="On_Santa_FactoryNight_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Santa_FactoryNight_SpawnChance == 0">
-                                    @foreach (var name in FactorySpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Santa_FactoryNight_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Santa_FactoryNight_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_Santa_FactoryNight_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Santa_FactoryNight_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SantaFactoryNightSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SantaFactoryNightSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SantaFactoryNightSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoSantaFactoryNightSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SantaFactoryNightSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultSantaFactoryNightSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SantaFactoryNightSpawnZones"
+                                               SelectedValuesChanged="OnSantaFactoryNightSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SantaFactoryNightSpawnChance == 0">
+                                        @foreach (var name in _factorySpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SantaFactoryNightSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoSantaFactoryNightSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !SantaFactoryNightSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultSantaFactoryNightSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -318,71 +297,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Santa_Interchange_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Santa_Interchange_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Santa_Interchange_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Santa_Interchange_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Santa_Interchange_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Santa_Interchange_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Santa_Interchange_SpawnZones"
-                                           SelectedValuesChanged="On_Santa_Interchange_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Santa_Interchange_SpawnChance == 0">
-                                    @foreach (var name in InterchangeSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Santa_Interchange_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Santa_Interchange_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Santa_Interchange_SpawnZones.Count != 1 ||
-                                     !_Santa_Interchange_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Santa_Interchange_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SantaInterchangeSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SantaInterchangeSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SantaInterchangeSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoSantaInterchangeSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SantaInterchangeSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultSantaInterchangeSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SantaInterchangeSpawnZones"
+                                               SelectedValuesChanged="OnSantaInterchangeSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SantaInterchangeSpawnChance == 0">
+                                        @foreach (var name in _interchangeSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SantaInterchangeSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoSantaInterchangeSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SantaInterchangeSpawnZones.Count != 1 ||
+                                         !SantaInterchangeSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultSantaInterchangeSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -390,70 +364,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Santa_Labs_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Santa_Labs_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Santa_Labs_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Santa_Labs_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Santa_Labs_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Santa_Labs_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Santa_Labs_SpawnZones"
-                                           SelectedValuesChanged="On_Santa_Labs_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Santa_Labs_SpawnChance == 0">
-                                    @foreach (var name in LabsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Santa_Labs_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Santa_Labs_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_Santa_Labs_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Santa_Labs_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SantaLabsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SantaLabsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SantaLabsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoSantaLabsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SantaLabsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultSantaLabsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SantaLabsSpawnZones"
+                                               SelectedValuesChanged="OnSantaLabsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SantaLabsSpawnChance == 0">
+                                        @foreach (var name in _labsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SantaLabsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoSantaLabsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !SantaLabsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultSantaLabsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -461,69 +430,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Santa_Lighthouse_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Santa_Lighthouse_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Santa_Lighthouse_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Santa_Lighthouse_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Santa_Lighthouse_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Santa_Lighthouse_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Santa_Lighthouse_SpawnZones"
-                                           SelectedValuesChanged="On_Santa_Lighthouse_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Santa_Lighthouse_SpawnChance == 0">
-                                    @foreach (var name in LighthouseSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Santa_Lighthouse_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Santa_Lighthouse_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_Santa_Lighthouse_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Santa_Lighthouse_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SantaLighthouseSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SantaLighthouseSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SantaLighthouseSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoSantaLighthouseSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SantaLighthouseSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultSantaLighthouseSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SantaLighthouseSpawnZones"
+                                               SelectedValuesChanged="OnSantaLighthouseSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SantaLighthouseSpawnChance == 0">
+                                        @foreach (var name in _lighthouseSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SantaLighthouseSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoSantaLighthouseSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !SantaLighthouseSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultSantaLighthouseSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -531,71 +495,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Santa_Reserve_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Santa_Reserve_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Santa_Reserve_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Santa_Reserve_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Santa_Reserve_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Santa_Reserve_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Santa_Reserve_SpawnZones"
-                                           SelectedValuesChanged="On_Santa_Reserve_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Santa_Reserve_SpawnChance == 0">
-                                    @foreach (var name in ReserveSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Santa_Reserve_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Santa_Reserve_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Santa_Reserve_SpawnZones.Count != 1 ||
-                                     !_Santa_Reserve_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Santa_Reserve_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SantaReserveSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SantaReserveSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SantaReserveSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoSantaReserveSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SantaReserveSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultSantaReserveSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SantaReserveSpawnZones"
+                                               SelectedValuesChanged="OnSantaReserveSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SantaReserveSpawnChance == 0">
+                                        @foreach (var name in _reserveSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SantaReserveSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoSantaReserveSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SantaReserveSpawnZones.Count != 1 ||
+                                         !SantaReserveSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultSantaReserveSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -603,71 +562,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Santa_GroundZero_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Santa_GroundZero_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Santa_GroundZero_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Santa_GroundZero_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Santa_GroundZero_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Santa_GroundZero_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Santa_GroundZero_SpawnZones"
-                                           SelectedValuesChanged="On_Santa_GroundZero_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Santa_GroundZero_SpawnChance == 0">
-                                    @foreach (var name in GroundZeroSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Santa_GroundZero_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Santa_GroundZero_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Santa_GroundZero_SpawnZones.Count != 1 ||
-                                     !_Santa_GroundZero_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Santa_GroundZero_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SantaGroundZeroSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SantaGroundZeroSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SantaGroundZeroSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoSantaGroundZeroSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SantaGroundZeroSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultSantaGroundZeroSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SantaGroundZeroSpawnZones"
+                                               SelectedValuesChanged="OnSantaGroundZeroSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SantaGroundZeroSpawnChance == 0">
+                                        @foreach (var name in _groundZeroSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SantaGroundZeroSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoSantaGroundZeroSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SantaGroundZeroSpawnZones.Count != 1 ||
+                                         !SantaGroundZeroSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultSantaGroundZeroSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -675,71 +629,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Santa_GroundZeroHigh_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Santa_GroundZeroHigh_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Santa_GroundZeroHigh_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Santa_GroundZeroHigh_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Santa_GroundZeroHigh_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Santa_GroundZeroHigh_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Santa_GroundZeroHigh_SpawnZones"
-                                           SelectedValuesChanged="On_Santa_GroundZeroHigh_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Santa_GroundZeroHigh_SpawnChance == 0">
-                                    @foreach (var name in GroundZeroSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Santa_GroundZeroHigh_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Santa_GroundZeroHigh_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Santa_GroundZeroHigh_SpawnZones.Count != 1 ||
-                                     !_Santa_GroundZeroHigh_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Santa_GroundZeroHigh_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SantaGroundZeroHighSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SantaGroundZeroHighSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SantaGroundZeroHighSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoSantaGroundZeroHighSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SantaGroundZeroHighSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultSantaGroundZeroHighSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SantaGroundZeroHighSpawnZones"
+                                               SelectedValuesChanged="OnSantaGroundZeroHighSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SantaGroundZeroHighSpawnChance == 0">
+                                        @foreach (var name in _groundZeroSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SantaGroundZeroHighSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoSantaGroundZeroHighSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SantaGroundZeroHighSpawnZones.Count != 1 ||
+                                         !SantaGroundZeroHighSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultSantaGroundZeroHighSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -747,69 +696,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Santa_Shoreline_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Santa_Shoreline_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Santa_Shoreline_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Santa_Shoreline_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Santa_Shoreline_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Santa_Shoreline_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Santa_Shoreline_SpawnZones"
-                                           SelectedValuesChanged="On_Santa_Shoreline_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Santa_Shoreline_SpawnChance == 0">
-                                    @foreach (var name in ShorelineSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Santa_Shoreline_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Santa_Shoreline_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_Santa_Shoreline_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Santa_Shoreline_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SantaShorelineSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SantaShorelineSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SantaShorelineSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoSantaShorelineSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SantaShorelineSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultSantaShorelineSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SantaShorelineSpawnZones"
+                                               SelectedValuesChanged="OnSantaShorelineSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SantaShorelineSpawnChance == 0">
+                                        @foreach (var name in _shorelineSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SantaShorelineSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoSantaShorelineSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !SantaShorelineSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultSantaShorelineSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -817,71 +761,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Santa_Streets_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Santa_Streets_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Santa_Streets_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Santa_Streets_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Santa_Streets_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Santa_Streets_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Santa_Streets_SpawnZones"
-                                           SelectedValuesChanged="On_Santa_Streets_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Santa_Streets_SpawnChance == 0">
-                                    @foreach (var name in StreetsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Santa_Streets_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Santa_Streets_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Santa_Streets_SpawnZones.Count != 1 ||
-                                     !_Santa_Streets_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Santa_Streets_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SantaStreetsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SantaStreetsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SantaStreetsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoSantaStreetsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SantaStreetsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultSantaStreetsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SantaStreetsSpawnZones"
+                                               SelectedValuesChanged="OnSantaStreetsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SantaStreetsSpawnChance == 0">
+                                        @foreach (var name in _streetsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SantaStreetsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoSantaStreetsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SantaStreetsSpawnZones.Count != 1 ||
+                                         !SantaStreetsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultSantaStreetsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -889,69 +828,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Santa_Woods_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Santa_Woods_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Santa_Woods_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Santa_Woods_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Santa_Woods_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Santa_Woods_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Santa_Woods_SpawnZones"
-                                           SelectedValuesChanged="On_Santa_Woods_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Santa_Woods_SpawnChance == 0">
-                                    @foreach (var name in WoodsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Santa_Woods_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Santa_Woods_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_Santa_Woods_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Santa_Woods_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SantaWoodsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SantaWoodsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SantaWoodsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoSantaWoodsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SantaWoodsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultSantaWoodsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SantaWoodsSpawnZones"
+                                               SelectedValuesChanged="OnSantaWoodsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SantaWoodsSpawnChance == 0">
+                                        @foreach (var name in _woodsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SantaWoodsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoSantaWoodsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !SantaWoodsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultSantaWoodsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -959,195 +893,191 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Santa_Labyrinth_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Santa_Labyrinth_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Santa_Labyrinth_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Santa_Labyrinth_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Santa_Labyrinth_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Santa_Labyrinth_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Santa_Labyrinth_SpawnZones"
-                                           SelectedValuesChanged="On_Santa_Labyrinth_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Santa_Labyrinth_SpawnChance == 0">
-                                    @foreach (var name in LabyrinthSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Santa_Labyrinth_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Santa_Labyrinth_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_Santa_Labyrinth_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Santa_Labyrinth_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@SantaLabyrinthSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="SantaLabyrinthSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SantaLabyrinthSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoSantaLabyrinthSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         SantaLabyrinthSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultSantaLabyrinthSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="SantaLabyrinthSpawnZones"
+                                               SelectedValuesChanged="OnSantaLabyrinthSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="SantaLabyrinthSpawnChance == 0">
+                                        @foreach (var name in _labyrinthSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(SantaLabyrinthSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoSantaLabyrinthSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !SantaLabyrinthSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultSantaLabyrinthSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
                     </MudGrid>
-                </MudExpansionPanel>
+                    </MudPaper>
+                </MudTabPanel>
             }
-        </MudExpansionPanels>
+        </MudTabs>
     </MudContainer>
 </MudMainContent>
 
 @code {
     #region LocationZones
-    private string[] CustomsSpawnZones =
-    {
+    private readonly string[] _customsSpawnZones =
+    [
         "ZoneBrige","ZoneCrossRoad","ZoneDormitory","ZoneGasStation","ZoneFactoryCenter","ZoneFactorySide","ZoneOldAZS","ZoneBlockPost","ZoneTankSquare","ZoneWade","ZoneCustoms","ZoneScavBase"
-    };
-    private string[] FactorySpawnZones =
-    {
+    ];
+    private readonly string[] _factorySpawnZones =
+    [
         "BotZone"
-    };
-    private string[] InterchangeSpawnZones =
-    {
+    ];
+    private readonly string[] _interchangeSpawnZones =
+    [
         "ZoneCenterBot","ZoneIDEA","ZoneCenter","ZoneIDEAPark",
         "ZoneTrucks","ZoneRoad","ZoneOLI","ZoneGoshan",
         "ZoneOLIPark","ZonePowerStation"
-    };
-    private string[] LabsSpawnZones =
-    {
+    ];
+    private readonly string[] _labsSpawnZones =
+    [
         "BotZoneBasement","BotZoneFloor1","BotZoneFloor2","BotZoneGate1",
         "BotZoneGate2"
-    };
-    private string[] LighthouseSpawnZones =
-    {
+    ];
+    private readonly string[] _lighthouseSpawnZones =
+    [
         "Zone_Containers","Zone_Rocks","Zone_Chalet","Zone_Village",
         "Zone_Bridge","Zone_OldHouse","Zone_LongRoad","Zone_RoofBeach",
         "Zone_DestroyedHouse","Zone_RoofContainers","Zone_Blockpost","Zone_RoofRocks",
         "Zone_TreatmentRocks","Zone_TreatmentContainers","Zone_TreatmentBeach","Zone_Hellicopter",
         "Zone_SniperPeak","Zone_Island"
-    };
-    private string[] ReserveSpawnZones =
-    {
+    ];
+    private readonly string[] _reserveSpawnZones =
+    [
         "ZoneRailStrorage","ZonePTOR1","ZonePTOR2","ZoneBarrack",
         "ZoneBunkerStorage","ZoneSubStorage","ZoneSubCommand"
-    };
-    private string[] GroundZeroSpawnZones =
-    {
+    ];
+    private readonly string[] _groundZeroSpawnZones =
+    [
         "ZoneSandbox"
-    };
-    private string[] ShorelineSpawnZones =
-    {
+    ];
+    private readonly string[] _shorelineSpawnZones =
+    [
         "ZoneGreenHouses","ZoneIsland","ZoneForestGasStation","ZoneGasStation",
         "ZonePowerStation","ZoneBunker","ZoneBusStation","ZonePort",
         "ZoneForestTruck","ZoneForestSpawn","ZoneSanatorium1","ZoneSanatorium2",
         "ZoneStartVillage","ZoneMeteoStation","ZoneRailWays","ZoneSmuglers",
         "ZonePassClose","ZoneTunnel"
-    };
-    private string[] StreetsSpawnZones =
-    {
+    ];
+    private readonly string[] _streetsSpawnZones =
+    [
         "ZoneSW01","ZoneConstruction","ZoneCarShowroom","ZoneCinema",
         "ZoneFactory","ZoneHotel_1","ZoneHotel_2","ZoneConcordia_1",
         "ZoneConcordiaParking","ZoneColumn","ZoneSW00","ZoneStilo",
         "ZoneCard1","ZoneMvd","ZoneClimova"
-    };
-    private string[] WoodsSpawnZones =
-    {
+    ];
+    private readonly string[] _woodsSpawnZones =
+    [
         "ZoneWoodCutter","ZoneHouse","ZoneBigRocks","ZoneRoad",
         "ZoneHighRocks","ZoneMiniHouse","ZoneRedHouse","ZoneScavBase2",
         "ZoneClearVill","ZoneBrokenVill","ZoneUsecBase","ZoneStoneBunker",
         "ZoneDepo"
-    };
-    private string[] LabyrinthSpawnZones =
-    {
+    ];
+    private readonly string[] _labyrinthSpawnZones =
+    [
         ""
-    };
+    ];
     #endregion
 
     #region SantaGlobalConfig
-    private bool _Santa_Enabled
+    private bool SantaEnabled
     {
         get => ModConfig.Config.BossConfig.Gifter.Enable;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.Enable);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.Enable, nameof(SantaEnabled));
             ModConfig.Config.BossConfig.Gifter.Enable = value;
         }
     }
-    private void undo_Santa_Enable() => _Santa_Enabled = ModConfig.OriginalConfig.BossConfig.Gifter.Enable;
-    private void default_Santa_Enable() => _Santa_Enabled = true;
-    private bool _Santa_DisableFollowers
+    private void UndoSantaEnable() => SantaEnabled = ModConfig.OriginalConfig.BossConfig.Gifter.Enable;
+    private void DefaultSantaEnable() => SantaEnabled = true;
+    private bool SantaDisableFollowers
     {
         get => ModConfig.Config.BossConfig.Gifter.DisableFollowers;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.DisableFollowers);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.DisableFollowers, nameof(SantaDisableFollowers));
             ModConfig.Config.BossConfig.Gifter.DisableFollowers = value;
         }
     }
-    private void undo_Santa_DisableFollowers() => _Santa_DisableFollowers = ModConfig.OriginalConfig.BossConfig.Gifter.DisableFollowers;
-    private void default_Santa_DisableFollowers() => _Santa_DisableFollowers = false;
-    private long _Santa_Time
+    private void UndoSantaDisableFollowers() => SantaDisableFollowers = ModConfig.OriginalConfig.BossConfig.Gifter.DisableFollowers;
+    private void DefaultSantaDisableFollowers() => SantaDisableFollowers = false;
+    private long SantaTime
     {
         get => ModConfig.Config.BossConfig.Gifter.Time;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.Time);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.Time, nameof(SantaTime));
             ModConfig.Config.BossConfig.Gifter.Time = value;
         }
     }
-    private void undo_Santa_Time() => _Santa_Time = ModConfig.OriginalConfig.BossConfig.Gifter.Time;
-    private void default_Santa_Time() => _Santa_Time = -1;
+    private void UndoSantaTime() => SantaTime = ModConfig.OriginalConfig.BossConfig.Gifter.Time;
+    private void DefaultSantaTime() => SantaTime = -1;
     #endregion
     #region SantaSpawnConfig
     #region SantaCustoms
-    private int _Santa_Customs_SpawnChance
+    private int SantaCustomsSpawnChance
     {
         get => ModConfig.Config.BossConfig.Gifter.SpawnChance.Customs;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Customs);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Customs, nameof(SantaCustomsSpawnChance));
             ModConfig.Config.BossConfig.Gifter.SpawnChance.Customs = value;
         }
     }
-    private void undo_Santa_Customs_SpawnChance() => _Santa_Customs_SpawnChance = ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Customs;
-    private void default_Santa_Customs_SpawnChance() => _Santa_Customs_SpawnChance = 0;
-    private List<string> _Santa_Customs_SpawnZones
+    private void UndoSantaCustomsSpawnChance() => SantaCustomsSpawnChance = ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Customs;
+    private void DefaultSantaCustomsSpawnChance() => SantaCustomsSpawnChance = 0;
+    private List<string> SantaCustomsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.Gifter.BossZone.Customs.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.Gifter.BossZone.Customs.Split(',')];
             return listValues;
         }
         set 
@@ -1155,41 +1085,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.Gifter.BossZone.Customs = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Customs);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Customs, nameof(SantaCustomsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.Gifter.BossZone.Customs = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Customs);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Customs, nameof(SantaCustomsSpawnZones));
             }
         }
     }
-    private void On_Santa_Customs_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnSantaCustomsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Santa_Customs_SpawnZones = selected.ToList();
+        SantaCustomsSpawnZones = [.. selected];
     }
-    private void undo_Santa_Customs_SpawnZones() => _Santa_Customs_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Customs };
-    private void default_Santa_Customs_SpawnZones() => _Santa_Customs_SpawnZones = new List<string>();
+    private void UndoSantaCustomsSpawnZones() => SantaCustomsSpawnZones = [ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Customs];
+    private void DefaultSantaCustomsSpawnZones() => SantaCustomsSpawnZones = [];
     #endregion
     #region SantaFactory
-    private int _Santa_FactoryDay_SpawnChance
+    private int SantaFactoryDaySpawnChance
     {
         get => ModConfig.Config.BossConfig.Gifter.SpawnChance.Factory4Day;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Factory4Day);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Factory4Day, nameof(SantaFactoryDaySpawnChance));
             ModConfig.Config.BossConfig.Gifter.SpawnChance.Factory4Day = value;
         }
     }
-    private void undo_Santa_FactoryDay_SpawnChance() => _Santa_FactoryDay_SpawnChance = ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Factory4Day;
-    private void default_Santa_FactoryDay_SpawnChance() => _Santa_FactoryDay_SpawnChance = 0;
-    private List<string> _Santa_FactoryDay_SpawnZones
+    private void UndoSantaFactoryDaySpawnChance() => SantaFactoryDaySpawnChance = ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Factory4Day;
+    private void DefaultSantaFactoryDaySpawnChance() => SantaFactoryDaySpawnChance = 0;
+    private List<string> SantaFactoryDaySpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.Gifter.BossZone.Factory4Day.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.Gifter.BossZone.Factory4Day.Split(',')];
             return listValues;
         }
         set
@@ -1197,39 +1127,39 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.Gifter.BossZone.Factory4Day = string.Empty;
-                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Factory4Day);
+                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Factory4Day, nameof(SantaFactoryDaySpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.Gifter.BossZone.Factory4Day = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Factory4Day);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Factory4Day, nameof(SantaFactoryDaySpawnZones));
             }
         }
     }
-    private void On_Santa_FactoryDay_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnSantaFactoryDaySpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Santa_FactoryDay_SpawnZones = selected.ToList();
+        SantaFactoryDaySpawnZones = [.. selected];
     }
-    private void undo_Santa_FactoryDay_SpawnZones() => _Santa_FactoryDay_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Factory4Day };
-    private void default_Santa_FactoryDay_SpawnZones() => _Santa_FactoryDay_SpawnZones = new List<string>();
-    private int _Santa_FactoryNight_SpawnChance
+    private void UndoSantaFactoryDaySpawnZones() => SantaFactoryDaySpawnZones = [ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Factory4Day];
+    private void DefaultSantaFactoryDaySpawnZones() => SantaFactoryDaySpawnZones = [];
+    private int SantaFactoryNightSpawnChance
     {
         get => ModConfig.Config.BossConfig.Gifter.SpawnChance.Factory4Night;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Factory4Night);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Factory4Night, nameof(SantaFactoryNightSpawnChance));
             ModConfig.Config.BossConfig.Gifter.SpawnChance.Factory4Night = value;
         }
     }
-    private void undo_Santa_FactoryNight_SpawnChance() => _Santa_FactoryNight_SpawnChance = ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Factory4Night;
-    private void default_Santa_FactoryNight_SpawnChance() => _Santa_FactoryNight_SpawnChance = 0;
-    private List<string> _Santa_FactoryNight_SpawnZones
+    private void UndoSantaFactoryNightSpawnChance() => SantaFactoryNightSpawnChance = ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Factory4Night;
+    private void DefaultSantaFactoryNightSpawnChance() => SantaFactoryNightSpawnChance = 0;
+    private List<string> SantaFactoryNightSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.Gifter.BossZone.Factory4Night.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.Gifter.BossZone.Factory4Night.Split(',')];
             return listValues;
         }
         set
@@ -1237,41 +1167,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.Gifter.BossZone.Factory4Night = string.Empty;
-                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Factory4Night);
+                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Factory4Night, nameof(SantaFactoryNightSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.Gifter.BossZone.Factory4Night = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Factory4Night);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Factory4Night, nameof(SantaFactoryNightSpawnZones));
             }
         }
     }
-    private void On_Santa_FactoryNight_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnSantaFactoryNightSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Santa_FactoryNight_SpawnZones = selected.ToList();
+        SantaFactoryNightSpawnZones = [.. selected];
     }
-    private void undo_Santa_FactoryNight_SpawnZones() => _Santa_FactoryNight_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Factory4Night };
-    private void default_Santa_FactoryNight_SpawnZones() => _Santa_FactoryNight_SpawnZones = new List<string>();
+    private void UndoSantaFactoryNightSpawnZones() => SantaFactoryNightSpawnZones = [ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Factory4Night];
+    private void DefaultSantaFactoryNightSpawnZones() => SantaFactoryNightSpawnZones = [];
     #endregion
     #region SantaInterchange
-    private int _Santa_Interchange_SpawnChance
+    private int SantaInterchangeSpawnChance
     {
         get => ModConfig.Config.BossConfig.Gifter.SpawnChance.Interchange;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Interchange);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Interchange, nameof(SantaInterchangeSpawnChance));
             ModConfig.Config.BossConfig.Gifter.SpawnChance.Interchange = value;
         }
     }
-    private void undo_Santa_Interchange_SpawnChance() => _Santa_Interchange_SpawnChance = ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Interchange;
-    private void default_Santa_Interchange_SpawnChance() => _Santa_Interchange_SpawnChance = 0;
-    private List<string> _Santa_Interchange_SpawnZones
+    private void UndoSantaInterchangeSpawnChance() => SantaInterchangeSpawnChance = ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Interchange;
+    private void DefaultSantaInterchangeSpawnChance() => SantaInterchangeSpawnChance = 0;
+    private List<string> SantaInterchangeSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.Gifter.BossZone.Interchange.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.Gifter.BossZone.Interchange.Split(',')];
             return listValues;
         }
         set
@@ -1279,41 +1209,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.Gifter.BossZone.Interchange = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Interchange);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Interchange, nameof(SantaInterchangeSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.Gifter.BossZone.Interchange = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Interchange);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Interchange, nameof(SantaInterchangeSpawnZones));
             }
         }
     }
-    private void On_Santa_Interchange_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnSantaInterchangeSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Santa_Interchange_SpawnZones = selected.ToList();
+        SantaInterchangeSpawnZones = [.. selected];
     }
-    private void undo_Santa_Interchange_SpawnZones() => _Santa_Interchange_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Interchange };
-    private void default_Santa_Interchange_SpawnZones() => _Santa_Interchange_SpawnZones = new List<string>();
+    private void UndoSantaInterchangeSpawnZones() => SantaInterchangeSpawnZones = [ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Interchange];
+    private void DefaultSantaInterchangeSpawnZones() => SantaInterchangeSpawnZones = [];
     #endregion
     #region SantaLabs
-    private int _Santa_Labs_SpawnChance
+    private int SantaLabsSpawnChance
     {
         get => ModConfig.Config.BossConfig.Gifter.SpawnChance.Laboratory;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Laboratory);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Laboratory, nameof(SantaLabsSpawnChance));
             ModConfig.Config.BossConfig.Gifter.SpawnChance.Laboratory = value;
         }
     }
-    private void undo_Santa_Labs_SpawnChance() => _Santa_Labs_SpawnChance = ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Laboratory;
-    private void default_Santa_Labs_SpawnChance() => _Santa_Labs_SpawnChance = 0;
-    private List<string> _Santa_Labs_SpawnZones
+    private void UndoSantaLabsSpawnChance() => SantaLabsSpawnChance = ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Laboratory;
+    private void DefaultSantaLabsSpawnChance() => SantaLabsSpawnChance = 0;
+    private List<string> SantaLabsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.Gifter.BossZone.Laboratory.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.Gifter.BossZone.Laboratory.Split(',')];
             return listValues;
         }
         set
@@ -1321,41 +1251,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.Gifter.BossZone.Laboratory = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Laboratory);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Laboratory, nameof(SantaLabsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.Gifter.BossZone.Laboratory = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Laboratory);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Laboratory, nameof(SantaLabsSpawnZones));
             }
         }
     }
-    private void On_Santa_Labs_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnSantaLabsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Santa_Labs_SpawnZones = selected.ToList();
+        SantaLabsSpawnZones = [.. selected];
     }
-    private void undo_Santa_Labs_SpawnZones() => _Santa_Labs_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Laboratory };
-    private void default_Santa_Labs_SpawnZones() => _Santa_Labs_SpawnZones = new List<string>();
+    private void UndoSantaLabsSpawnZones() => SantaLabsSpawnZones = [ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Laboratory];
+    private void DefaultSantaLabsSpawnZones() => SantaLabsSpawnZones = [];
     #endregion
     #region SantaLighthouse
-    private int _Santa_Lighthouse_SpawnChance
+    private int SantaLighthouseSpawnChance
     {
         get => ModConfig.Config.BossConfig.Gifter.SpawnChance.Lighthouse;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Lighthouse);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Lighthouse, nameof(SantaLighthouseSpawnChance));
             ModConfig.Config.BossConfig.Gifter.SpawnChance.Lighthouse = value;
         }
     }
-    private void undo_Santa_Lighthouse_SpawnChance() => _Santa_Lighthouse_SpawnChance = ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Lighthouse;
-    private void default_Santa_Lighthouse_SpawnChance() => _Santa_Lighthouse_SpawnChance = 0;
-    private List<string> _Santa_Lighthouse_SpawnZones
+    private void UndoSantaLighthouseSpawnChance() => SantaLighthouseSpawnChance = ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Lighthouse;
+    private void DefaultSantaLighthouseSpawnChance() => SantaLighthouseSpawnChance = 0;
+    private List<string> SantaLighthouseSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.Gifter.BossZone.Lighthouse.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.Gifter.BossZone.Lighthouse.Split(',')];
             return listValues;
         }
         set
@@ -1363,41 +1293,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.Gifter.BossZone.Lighthouse = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Lighthouse);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Lighthouse, nameof(SantaLighthouseSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.Gifter.BossZone.Lighthouse = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Lighthouse);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Lighthouse, nameof(SantaLighthouseSpawnZones));
             }
         }
     }
-    private void On_Santa_Lighthouse_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnSantaLighthouseSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Santa_Lighthouse_SpawnZones = selected.ToList();
+        SantaLighthouseSpawnZones = [.. selected];
     }
-    private void undo_Santa_Lighthouse_SpawnZones() => _Santa_Lighthouse_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Lighthouse };
-    private void default_Santa_Lighthouse_SpawnZones() => _Santa_Lighthouse_SpawnZones = new List<string>();
+    private void UndoSantaLighthouseSpawnZones() => SantaLighthouseSpawnZones = [ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Lighthouse];
+    private void DefaultSantaLighthouseSpawnZones() => SantaLighthouseSpawnZones = [];
     #endregion
     #region SantaReserve
-    private int _Santa_Reserve_SpawnChance
+    private int SantaReserveSpawnChance
     {
         get => ModConfig.Config.BossConfig.Gifter.SpawnChance.Reserve;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Reserve);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Reserve, nameof(SantaReserveSpawnChance));
             ModConfig.Config.BossConfig.Gifter.SpawnChance.Reserve = value;
         }
     }
-    private void undo_Santa_Reserve_SpawnChance() => _Santa_Reserve_SpawnChance = ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Reserve;
-    private void default_Santa_Reserve_SpawnChance() => _Santa_Reserve_SpawnChance = 0;
-    private List<string> _Santa_Reserve_SpawnZones
+    private void UndoSantaReserveSpawnChance() => SantaReserveSpawnChance = ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Reserve;
+    private void DefaultSantaReserveSpawnChance() => SantaReserveSpawnChance = 0;
+    private List<string> SantaReserveSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.Gifter.BossZone.Reserve.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.Gifter.BossZone.Reserve.Split(',')];
             return listValues;
         }
         set
@@ -1405,41 +1335,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.Gifter.BossZone.Reserve = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Reserve);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Reserve, nameof(SantaReserveSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.Gifter.BossZone.Reserve = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Reserve);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Reserve, nameof(SantaReserveSpawnZones));
             }
         }
     }
-    private void On_Santa_Reserve_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnSantaReserveSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Santa_Reserve_SpawnZones = selected.ToList();
+        SantaReserveSpawnZones = [.. selected];
     }
-    private void undo_Santa_Reserve_SpawnZones() => _Santa_Reserve_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Reserve };
-    private void default_Santa_Reserve_SpawnZones() => _Santa_Reserve_SpawnZones = new List<string>();
+    private void UndoSantaReserveSpawnZones() => SantaReserveSpawnZones = [ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Reserve];
+    private void DefaultSantaReserveSpawnZones() => SantaReserveSpawnZones = [];
     #endregion
     #region SantaGroundZero
-    private int _Santa_GroundZero_SpawnChance
+    private int SantaGroundZeroSpawnChance
     {
         get => ModConfig.Config.BossConfig.Gifter.SpawnChance.GroundZero;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.GroundZero);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.GroundZero, nameof(SantaGroundZeroSpawnChance));
             ModConfig.Config.BossConfig.Gifter.SpawnChance.GroundZero = value;
         }
     }
-    private void undo_Santa_GroundZero_SpawnChance() => _Santa_GroundZero_SpawnChance = ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.GroundZero;
-    private void default_Santa_GroundZero_SpawnChance() => _Santa_GroundZero_SpawnChance = 0;
-    private List<string> _Santa_GroundZero_SpawnZones
+    private void UndoSantaGroundZeroSpawnChance() => SantaGroundZeroSpawnChance = ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.GroundZero;
+    private void DefaultSantaGroundZeroSpawnChance() => SantaGroundZeroSpawnChance = 0;
+    private List<string> SantaGroundZeroSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.Gifter.BossZone.GroundZero.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.Gifter.BossZone.GroundZero.Split(',')];
             return listValues;
         }
         set
@@ -1447,39 +1377,39 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.Gifter.BossZone.GroundZero = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.GroundZero);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.GroundZero, nameof(SantaGroundZeroSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.Gifter.BossZone.GroundZero = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.GroundZero);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.GroundZero, nameof(SantaGroundZeroSpawnZones));
             }
         }
     }
-    private void On_Santa_GroundZero_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnSantaGroundZeroSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Santa_GroundZero_SpawnZones = selected.ToList();
+        SantaGroundZeroSpawnZones = [.. selected];
     }
-    private void undo_Santa_GroundZero_SpawnZones() => _Santa_GroundZero_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.GroundZero };
-    private void default_Santa_GroundZero_SpawnZones() => _Santa_GroundZero_SpawnZones = new List<string>();
-    private int _Santa_GroundZeroHigh_SpawnChance
+    private void UndoSantaGroundZeroSpawnZones() => SantaGroundZeroSpawnZones = [ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.GroundZero];
+    private void DefaultSantaGroundZeroSpawnZones() => SantaGroundZeroSpawnZones = [];
+    private int SantaGroundZeroHighSpawnChance
     {
         get => ModConfig.Config.BossConfig.Gifter.SpawnChance.GroundZeroHigh;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.GroundZeroHigh);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.GroundZeroHigh, nameof(SantaGroundZeroHighSpawnChance));
             ModConfig.Config.BossConfig.Gifter.SpawnChance.GroundZeroHigh = value;
         }
     }
-    private void undo_Santa_GroundZeroHigh_SpawnChance() => _Santa_GroundZeroHigh_SpawnChance = ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.GroundZeroHigh;
-    private void default_Santa_GroundZeroHigh_SpawnChance() => _Santa_GroundZeroHigh_SpawnChance = 0;
-    private List<string> _Santa_GroundZeroHigh_SpawnZones
+    private void UndoSantaGroundZeroHighSpawnChance() => SantaGroundZeroHighSpawnChance = ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.GroundZeroHigh;
+    private void DefaultSantaGroundZeroHighSpawnChance() => SantaGroundZeroHighSpawnChance = 0;
+    private List<string> SantaGroundZeroHighSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.Gifter.BossZone.GroundZeroHigh.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.Gifter.BossZone.GroundZeroHigh.Split(',')];
             return listValues;
         }
         set
@@ -1487,41 +1417,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.Gifter.BossZone.GroundZeroHigh = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.GroundZeroHigh);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.GroundZeroHigh, nameof(SantaGroundZeroHighSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.Gifter.BossZone.GroundZeroHigh = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.GroundZeroHigh);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.GroundZeroHigh, nameof(SantaGroundZeroHighSpawnZones));
             }
         }
     }
-    private void On_Santa_GroundZeroHigh_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnSantaGroundZeroHighSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Santa_GroundZeroHigh_SpawnZones = selected.ToList();
+        SantaGroundZeroHighSpawnZones = [.. selected];
     }
-    private void undo_Santa_GroundZeroHigh_SpawnZones() => _Santa_GroundZeroHigh_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.GroundZeroHigh };
-    private void default_Santa_GroundZeroHigh_SpawnZones() => _Santa_GroundZeroHigh_SpawnZones = new List<string>();
+    private void UndoSantaGroundZeroHighSpawnZones() => SantaGroundZeroHighSpawnZones = [ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.GroundZeroHigh];
+    private void DefaultSantaGroundZeroHighSpawnZones() => SantaGroundZeroHighSpawnZones = [];
     #endregion
     #region SantaShoreline
-    private int _Santa_Shoreline_SpawnChance
+    private int SantaShorelineSpawnChance
     {
         get => ModConfig.Config.BossConfig.Gifter.SpawnChance.Shoreline;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Shoreline);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Shoreline, nameof(SantaShorelineSpawnChance));
             ModConfig.Config.BossConfig.Gifter.SpawnChance.Shoreline = value;
         }
     }
-    private void undo_Santa_Shoreline_SpawnChance() => _Santa_Shoreline_SpawnChance = ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Shoreline;
-    private void default_Santa_Shoreline_SpawnChance() => _Santa_Shoreline_SpawnChance = 0;
-    private List<string> _Santa_Shoreline_SpawnZones
+    private void UndoSantaShorelineSpawnChance() => SantaShorelineSpawnChance = ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Shoreline;
+    private void DefaultSantaShorelineSpawnChance() => SantaShorelineSpawnChance = 0;
+    private List<string> SantaShorelineSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.Gifter.BossZone.Shoreline.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.Gifter.BossZone.Shoreline.Split(',')];
             return listValues;
         }
         set
@@ -1529,41 +1459,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.Gifter.BossZone.Shoreline = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Shoreline);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Shoreline, nameof(SantaShorelineSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.Gifter.BossZone.Shoreline = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Shoreline);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Shoreline, nameof(SantaShorelineSpawnZones));
             }
         }
     }
-    private void On_Santa_Shoreline_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnSantaShorelineSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Santa_Shoreline_SpawnZones = selected.ToList();
+        SantaShorelineSpawnZones = [.. selected];
     }
-    private void undo_Santa_Shoreline_SpawnZones() => _Santa_Shoreline_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Shoreline };
-    private void default_Santa_Shoreline_SpawnZones() => _Santa_Shoreline_SpawnZones = new List<string>();
+    private void UndoSantaShorelineSpawnZones() => SantaShorelineSpawnZones = [ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Shoreline];
+    private void DefaultSantaShorelineSpawnZones() => SantaShorelineSpawnZones = [];
     #endregion
     #region SantaStreets
-    private int _Santa_Streets_SpawnChance
+    private int SantaStreetsSpawnChance
     {
         get => ModConfig.Config.BossConfig.Gifter.SpawnChance.TarkovStreets;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.TarkovStreets);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.TarkovStreets, nameof(SantaStreetsSpawnChance));
             ModConfig.Config.BossConfig.Gifter.SpawnChance.TarkovStreets = value;
         }
     }
-    private void undo_Santa_Streets_SpawnChance() => _Santa_Streets_SpawnChance = ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.TarkovStreets;
-    private void default_Santa_Streets_SpawnChance() => _Santa_Streets_SpawnChance = 0;
-    private List<string> _Santa_Streets_SpawnZones
+    private void UndoSantaStreetsSpawnChance() => SantaStreetsSpawnChance = ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.TarkovStreets;
+    private void DefaultSantaStreetsSpawnChance() => SantaStreetsSpawnChance = 0;
+    private List<string> SantaStreetsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.Gifter.BossZone.TarkovStreets.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.Gifter.BossZone.TarkovStreets.Split(',')];
             return listValues;
         }
         set
@@ -1571,41 +1501,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.Gifter.BossZone.TarkovStreets = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.TarkovStreets);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.TarkovStreets, nameof(SantaStreetsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.Gifter.BossZone.TarkovStreets = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.TarkovStreets);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.TarkovStreets, nameof(SantaStreetsSpawnZones));
             }
         }
     }
-    private void On_Santa_Streets_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnSantaStreetsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Santa_Streets_SpawnZones = selected.ToList();
+        SantaStreetsSpawnZones = [.. selected];
     }
-    private void undo_Santa_Streets_SpawnZones() => _Santa_Streets_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.TarkovStreets };
-    private void default_Santa_Streets_SpawnZones() => _Santa_Streets_SpawnZones = new List<string>();
+    private void UndoSantaStreetsSpawnZones() => SantaStreetsSpawnZones = [ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.TarkovStreets];
+    private void DefaultSantaStreetsSpawnZones() => SantaStreetsSpawnZones = [];
     #endregion
     #region SantaWoods
-    private int _Santa_Woods_SpawnChance
+    private int SantaWoodsSpawnChance
     {
         get => ModConfig.Config.BossConfig.Gifter.SpawnChance.Woods;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Woods);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Woods, nameof(SantaWoodsSpawnChance));
             ModConfig.Config.BossConfig.Gifter.SpawnChance.Woods = value;
         }
     }
-    private void undo_Santa_Woods_SpawnChance() => _Santa_Woods_SpawnChance = ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Woods;
-    private void default_Santa_Woods_SpawnChance() => _Santa_Woods_SpawnChance = 0;
-    private List<string> _Santa_Woods_SpawnZones
+    private void UndoSantaWoodsSpawnChance() => SantaWoodsSpawnChance = ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Woods;
+    private void DefaultSantaWoodsSpawnChance() => SantaWoodsSpawnChance = 0;
+    private List<string> SantaWoodsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.Gifter.BossZone.Woods.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.Gifter.BossZone.Woods.Split(',')];
             return listValues;
         }
         set
@@ -1613,41 +1543,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.Gifter.BossZone.Woods = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Woods);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Woods, nameof(SantaWoodsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.Gifter.BossZone.Woods = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Woods);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Woods, nameof(SantaWoodsSpawnZones));
             }
         }
     }
-    private void On_Santa_Woods_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnSantaWoodsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Santa_Woods_SpawnZones = selected.ToList();
+        SantaWoodsSpawnZones = [.. selected];
     }
-    private void undo_Santa_Woods_SpawnZones() => _Santa_Woods_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Woods };
-    private void default_Santa_Woods_SpawnZones() => _Santa_Woods_SpawnZones = new List<string>();
+    private void UndoSantaWoodsSpawnZones() => SantaWoodsSpawnZones = [ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Woods];
+    private void DefaultSantaWoodsSpawnZones() => SantaWoodsSpawnZones = [];
     #endregion
     #region SantaLabyrinth
-    private int _Santa_Labyrinth_SpawnChance
+    private int SantaLabyrinthSpawnChance
     {
         get => ModConfig.Config.BossConfig.Gifter.SpawnChance.Labyrinth;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Labyrinth);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Labyrinth, nameof(SantaLabyrinthSpawnChance));
             ModConfig.Config.BossConfig.Gifter.SpawnChance.Labyrinth = value;
         }
     }
-    private void undo_Santa_Labyrinth_SpawnChance() => _Santa_Labyrinth_SpawnChance = ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Labyrinth;
-    private void default_Santa_Labyrinth_SpawnChance() => _Santa_Labyrinth_SpawnChance = 0;
-    private List<string> _Santa_Labyrinth_SpawnZones
+    private void UndoSantaLabyrinthSpawnChance() => SantaLabyrinthSpawnChance = ModConfig.OriginalConfig.BossConfig.Gifter.SpawnChance.Labyrinth;
+    private void DefaultSantaLabyrinthSpawnChance() => SantaLabyrinthSpawnChance = 0;
+    private List<string> SantaLabyrinthSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.Gifter.BossZone.Labyrinth.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.Gifter.BossZone.Labyrinth.Split(',')];
             return listValues;
         }
         set
@@ -1655,23 +1585,23 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.Gifter.BossZone.Labyrinth = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Labyrinth);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Labyrinth, nameof(SantaLabyrinthSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.Gifter.BossZone.Labyrinth = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Labyrinth);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Labyrinth, nameof(SantaLabyrinthSpawnZones));
             }
         }
     }
-    private void On_Santa_Labyrinth_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnSantaLabyrinthSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Santa_Labyrinth_SpawnZones = selected.ToList();
+        SantaLabyrinthSpawnZones = [.. selected];
     }
-    private void undo_Santa_Labyrinth_SpawnZones() => _Santa_Labyrinth_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Labyrinth };
-    private void default_Santa_Labyrinth_SpawnZones() => _Santa_Labyrinth_SpawnZones = new List<string>();
+    private void UndoSantaLabyrinthSpawnZones() => SantaLabyrinthSpawnZones = [ModConfig.OriginalConfig.BossConfig.Gifter.BossZone.Labyrinth];
+    private void DefaultSantaLabyrinthSpawnZones() => SantaLabyrinthSpawnZones = [];
     #endregion
     #endregion
 

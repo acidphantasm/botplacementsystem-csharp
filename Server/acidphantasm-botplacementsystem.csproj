@@ -44,7 +44,7 @@
     <Content Update="Defaults\Scavs.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Update="wwwroot\images\background.jpg">
+    <Content Update="wwwroot\images\*.*">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Update="wwwroot\files\ReleaseNotes.json">

@@ -1,155 +1,145 @@
 ﻿@page "/botplacementsystem/bossconfig/rogue"
-@layout MainLayout
+@layout BossLayout
 @attribute [Authorize(Policy = "Administrator")]
 
-<style>
-    .mud-divider {
-    border-width: 2.5px;
-    }
-</style>
-
+<h1 class="abps-page-title">Rogues</h1>
 <MudMainContent>
-    <MudContainer Class="mb-20">
-        <MudExpansionPanels MultiExpansion="true">
-            <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Text="Enable/Disable" Expanded=true>
+    <MudContainer>
+        <MudTabs Class="abps-tabs abps-section-tabs" TabHeaderClass="abps-section-tab-header" MinimumTabWidth="auto" KeepPanelsAlive="true" LazyLoadPanels="true">
+            <MudTabPanel Text="Enable/Disable" PanelClass="abps-section-panel">
+                <MudPaper Class="abps-panel" Elevation="0">
                 <MudGrid>
-                    <MudItem xs="1" />
-                    <MudItem xs="4">
-                        <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                            <MudTooltip Text="Allows Rogues to spawn if enabled, they will never spawn if disabled." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                <MudText>Enable Rogues</MudText>
-                            </MudTooltip>
-                        </MudPaper>
-                    </MudItem>
-                    <MudItem xs="6">
-                        <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                            <MudSwitch T="bool" @bind-Value="_Rogue_Enabled" Color="Color.Success" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@_Rogue_Enabled</MudSwitch>
-                        </MudPaper>
-                    </MudItem>
-                    <MudItem xs="1">
-                        @if (MainLayout._appUndoButtonToggle &&
-                        MainLayout.pendingChanges.Contains("_Rogue_Enabled"))
-                        {
-                            <MudButton @onclick="undo_Rogues_Enable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                        }
-                        else if (MainLayout._appDefaultButtonToggle &&
-                        _Rogue_Enabled != true)
-                        {
-                            <MudButton @onclick="default_Rogues_Enable" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                        }
-                    </MudItem>
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Enable Rogues</div>
+                            <div class="abps-setting-description">Allows Rogues to spawn if enabled, they will never spawn if disabled.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
+                                <MudSwitch T="bool" @bind-Value="RogueEnabled" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@RogueEnabled</MudSwitch>
+                            </MudPaper>
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle &&
+                            MainLayout.PendingChanges.Contains(nameof(RogueEnabled)))
+                            {
+                                <MudButton @onclick="UndoRoguesEnable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle &&
+                            RogueEnabled != true)
+                            {
+                                <MudButton @onclick="DefaultRoguesEnable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
                 </MudGrid>
-            </MudExpansionPanel>
-            @if (_Rogue_Enabled)
+                </MudPaper>
+            </MudTabPanel>
+            @if (RogueEnabled)
             {
-                <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Text="General" Expanded=true>
+                <MudTabPanel Text="General" PanelClass="abps-section-panel">
+                    <MudPaper Class="abps-panel" Elevation="0">
                     <MudGrid>
-                        <MudItem xs="1" />
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Disables the bosses followers (if any). They will spawn alone." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Disable Followers</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="6">
-                            <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                                <MudSwitch T="bool" @bind-Value="_Rogue_DisableFollowers" Color="Color.Success" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@_Rogue_DisableFollowers</MudSwitch>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Rogue_DisableFollowers"))
-                            {
-                                <MudButton @onclick="undo_Rogues_DisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Rogue_DisableFollowers != false)
-                            {
-                                <MudButton @onclick="default_Rogues_DisableFollowers" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Disable Followers</div>
+                                <div class="abps-setting-description">Disables the bosses followers (if any). They will spawn alone.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
+                                    <MudSwitch T="bool" @bind-Value="RogueDisableFollowers" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@RogueDisableFollowers</MudSwitch>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RogueDisableFollowers)))
+                                {
+                                    <MudButton @onclick="UndoRoguesDisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RogueDisableFollowers != false)
+                                {
+                                    <MudButton @onclick="DefaultRoguesDisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
-                        <MudItem xs="1" />
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Adds additional spawns that you configure below per map." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Add Extra Spawns</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="6">
-                            <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                                <MudSwitch T="bool?" @bind-Value="_Rogue_AddExtraSpawns" Color="Color.Success" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@_Rogue_AddExtraSpawns</MudSwitch>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                           MainLayout.pendingChanges.Contains("_rogues_AddExtraSpawns"))
-                            {
-                                <MudButton @onclick="undo_Rogues_AddExtraSpawns" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                            _Rogue_AddExtraSpawns != false)
-                            {
-                                <MudButton @onclick="default_Rogues_AddExtraSpawns" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1" />
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Enabling this will remove the vanilla Rogue spawns from maps, if you still want rogues - enable 'Add Extra Spawns' and set the spawns below." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Remove Vanilla Spawns</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="6">
-                            <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                                <MudSwitch T="bool?" @bind-Value="_Rogue_DisableVanillaSpawns" Color="Color.Success" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@_Rogue_DisableVanillaSpawns</MudSwitch>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                           MainLayout.pendingChanges.Contains("_Rogue_DisableVanillaSpawns"))
-                            {
-                                <MudButton @onclick="undo_Rogues_DisableVanillaSpawns" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                            _Rogue_DisableVanillaSpawns != false)
-                            {
-                                <MudButton @onclick="default_Rogues_DisableVanillaSpawns" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Add Extra Spawns</div>
+                                <div class="abps-setting-description">Adds additional spawns that you configure below per map.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
+                                    <MudSwitch T="bool?" @bind-Value="RogueAddExtraSpawns" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@RogueAddExtraSpawns</MudSwitch>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                 @if (MainLayout.AppUndoButtonToggle &&
+                                MainLayout.PendingChanges.Contains(nameof(RogueAddExtraSpawns)))
+                                 {
+                                     <MudButton @onclick="UndoRoguesAddExtraSpawns" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                 }
+                                 else if (MainLayout.AppDefaultButtonToggle &&
+                                 RogueAddExtraSpawns != false)
+                                 {
+                                     <MudButton @onclick="DefaultRoguesAddExtraSpawns" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                 }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Remove Vanilla Spawns</div>
+                                <div class="abps-setting-description">Enabling this will remove the vanilla Rogue spawns from maps, if you still want rogues - enable 'Add Extra Spawns' and set the spawns below.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
+                                    <MudSwitch T="bool?" @bind-Value="RogueDisableVanillaSpawns" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@RogueDisableVanillaSpawns</MudSwitch>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                 @if (MainLayout.AppUndoButtonToggle &&
+                                MainLayout.PendingChanges.Contains(nameof(RogueDisableVanillaSpawns)))
+                                 {
+                                     <MudButton @onclick="UndoRoguesDisableVanillaSpawns" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                 }
+                                 else if (MainLayout.AppDefaultButtonToggle &&
+                                 RogueDisableVanillaSpawns != false)
+                                 {
+                                     <MudButton @onclick="DefaultRoguesDisableVanillaSpawns" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                 }
+                            </div>
+                        </div>
 
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How much time must pass before the spawn is triggered, in seconds. -1 is immediate." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Timer</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Rogue_Time</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Rogue_Time" ValueLabel="true" Min="-1" Max="3600" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Rogue_Time"))
-                            {
-                                <MudButton @onclick="undo_Rogues_Time" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Rogue_Time != -1)
-                            {
-                                <MudButton @onclick="default_Rogues_Time" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Timer</div>
+                                <div class="abps-setting-description">How much time must pass before the spawn is triggered, in seconds. -1 is immediate.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@RogueTime</span>
+
+
+                                <MudSlider @bind-Value="RogueTime" ValueLabel="true" Min="-1" Max="3600" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RogueTime)))
+                                {
+                                    <MudButton @onclick="UndoRoguesTime" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RogueTime != -1)
+                                {
+                                    <MudButton @onclick="DefaultRoguesTime" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
                     </MudGrid>
-                </MudExpansionPanel>
-                <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Style="padding-bottom:25px" Text="Spawn Chances & Zones" Expanded=true>
+                    </MudPaper>
+                </MudTabPanel>
+                <MudTabPanel Text="Spawn Chances & Zones" PanelClass="abps-section-panel">
+                    <MudPaper Class="abps-panel" Elevation="0">
                     <MudGrid>
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -157,69 +147,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Rogue_Customs_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Rogue_Customs_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Rogue_Customs_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Rogues_Customs_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Rogue_Customs_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Rogues_Customs_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Rogue_Customs_SpawnZones"
-                                           SelectedValuesChanged="On_Rogues_Customs_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Rogue_Customs_SpawnChance == 0">
-                                    @foreach (var name in CustomsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Rogue_Customs_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Rogues_Customs_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_Rogue_Customs_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Rogues_Customs_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@RogueCustomsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="RogueCustomsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RogueCustomsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoRoguesCustomsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RogueCustomsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultRoguesCustomsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="RogueCustomsSpawnZones"
+                                               SelectedValuesChanged="OnRoguesCustomsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="RogueCustomsSpawnChance == 0">
+                                        @foreach (var name in _customsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RogueCustomsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoRoguesCustomsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !RogueCustomsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultRoguesCustomsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -227,70 +212,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Rogue_FactoryDay_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Rogue_FactoryDay_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Rogue_FactoryDay_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Rogues_FactoryDay_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Rogue_FactoryDay_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Rogues_FactoryDay_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Rogue_FactoryDay_SpawnZones"
-                                           SelectedValuesChanged="On_Rogues_FactoryDay_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Rogue_FactoryDay_SpawnChance == 0">
-                                    @foreach (var name in FactorySpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Rogue_FactoryDay_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Rogues_FactoryDay_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_Rogue_FactoryDay_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Rogues_FactoryDay_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@RogueFactoryDaySpawnChance</span>
+
+
+                                <MudSlider @bind-Value="RogueFactoryDaySpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RogueFactoryDaySpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoRoguesFactoryDaySpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RogueFactoryDaySpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultRoguesFactoryDaySpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="RogueFactoryDaySpawnZones"
+                                               SelectedValuesChanged="OnRoguesFactoryDaySpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="RogueFactoryDaySpawnChance == 0">
+                                        @foreach (var name in _factorySpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RogueFactoryDaySpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoRoguesFactoryDaySpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !RogueFactoryDaySpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultRoguesFactoryDaySpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -298,70 +278,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Rogue_FactoryNight_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Rogue_FactoryNight_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Rogue_FactoryNight_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Rogues_FactoryNight_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Rogue_FactoryNight_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Rogues_FactoryNight_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Rogue_FactoryNight_SpawnZones"
-                                           SelectedValuesChanged="On_Rogues_FactoryNight_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Rogue_FactoryNight_SpawnChance == 0">
-                                    @foreach (var name in FactorySpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Rogue_FactoryNight_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Rogues_FactoryNight_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_Rogue_FactoryNight_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Rogues_FactoryNight_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@RogueFactoryNightSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="RogueFactoryNightSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RogueFactoryNightSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoRoguesFactoryNightSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RogueFactoryNightSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultRoguesFactoryNightSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="RogueFactoryNightSpawnZones"
+                                               SelectedValuesChanged="OnRoguesFactoryNightSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="RogueFactoryNightSpawnChance == 0">
+                                        @foreach (var name in _factorySpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RogueFactoryNightSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoRoguesFactoryNightSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !RogueFactoryNightSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultRoguesFactoryNightSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -369,71 +344,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Rogue_Interchange_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Rogue_Interchange_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Rogue_Interchange_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Rogues_Interchange_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Rogue_Interchange_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Rogues_Interchange_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Rogue_Interchange_SpawnZones"
-                                           SelectedValuesChanged="On_Rogues_Interchange_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Rogue_Interchange_SpawnChance == 0">
-                                    @foreach (var name in InterchangeSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Rogue_Interchange_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Rogues_Interchange_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Rogue_Interchange_SpawnZones.Count != 1 ||
-                                     !_Rogue_Interchange_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Rogues_Interchange_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@RogueInterchangeSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="RogueInterchangeSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RogueInterchangeSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoRoguesInterchangeSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RogueInterchangeSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultRoguesInterchangeSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="RogueInterchangeSpawnZones"
+                                               SelectedValuesChanged="OnRoguesInterchangeSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="RogueInterchangeSpawnChance == 0">
+                                        @foreach (var name in _interchangeSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RogueInterchangeSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoRoguesInterchangeSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RogueInterchangeSpawnZones.Count != 1 ||
+                                         !RogueInterchangeSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultRoguesInterchangeSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -441,70 +411,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Rogue_Labs_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Rogue_Labs_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Rogue_Labs_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Rogues_Labs_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Rogue_Labs_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Rogues_Labs_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Rogue_Labs_SpawnZones"
-                                           SelectedValuesChanged="On_Rogues_Labs_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Rogue_Labs_SpawnChance == 0">
-                                    @foreach (var name in LabsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Rogue_Labs_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Rogues_Labs_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_Rogue_Labs_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Rogues_Labs_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@RogueLabsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="RogueLabsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RogueLabsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoRoguesLabsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RogueLabsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultRoguesLabsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="RogueLabsSpawnZones"
+                                               SelectedValuesChanged="OnRoguesLabsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="RogueLabsSpawnChance == 0">
+                                        @foreach (var name in _labsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RogueLabsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoRoguesLabsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !RogueLabsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultRoguesLabsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -512,69 +477,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Rogue_Lighthouse_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Rogue_Lighthouse_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Rogue_Lighthouse_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Rogues_Lighthouse_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Rogue_Lighthouse_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Rogues_Lighthouse_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Rogue_Lighthouse_SpawnZones"
-                                           SelectedValuesChanged="On_Rogues_Lighthouse_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Rogue_Lighthouse_SpawnChance == 0">
-                                    @foreach (var name in LighthouseSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Rogue_Lighthouse_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Rogues_Lighthouse_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_Rogue_Lighthouse_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Rogues_Lighthouse_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@RogueLighthouseSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="RogueLighthouseSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RogueLighthouseSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoRoguesLighthouseSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RogueLighthouseSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultRoguesLighthouseSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="RogueLighthouseSpawnZones"
+                                               SelectedValuesChanged="OnRoguesLighthouseSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="RogueLighthouseSpawnChance == 0">
+                                        @foreach (var name in _lighthouseSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RogueLighthouseSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoRoguesLighthouseSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !RogueLighthouseSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultRoguesLighthouseSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -582,71 +542,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Rogue_Reserve_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Rogue_Reserve_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Rogue_Reserve_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Rogues_Reserve_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Rogue_Reserve_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Rogues_Reserve_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Rogue_Reserve_SpawnZones"
-                                           SelectedValuesChanged="On_Rogues_Reserve_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Rogue_Reserve_SpawnChance == 0">
-                                    @foreach (var name in ReserveSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Rogue_Reserve_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Rogues_Reserve_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Rogue_Reserve_SpawnZones.Count != 1 ||
-                                     !_Rogue_Reserve_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Rogues_Reserve_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@RogueReserveSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="RogueReserveSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RogueReserveSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoRoguesReserveSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RogueReserveSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultRoguesReserveSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="RogueReserveSpawnZones"
+                                               SelectedValuesChanged="OnRoguesReserveSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="RogueReserveSpawnChance == 0">
+                                        @foreach (var name in _reserveSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RogueReserveSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoRoguesReserveSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RogueReserveSpawnZones.Count != 1 ||
+                                         !RogueReserveSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultRoguesReserveSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -654,71 +609,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Rogue_GroundZero_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Rogue_GroundZero_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Rogue_GroundZero_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Rogues_GroundZero_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Rogue_GroundZero_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Rogues_GroundZero_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Rogue_GroundZero_SpawnZones"
-                                           SelectedValuesChanged="On_Rogues_GroundZero_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Rogue_GroundZero_SpawnChance == 0">
-                                    @foreach (var name in GroundZeroSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Rogue_GroundZero_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Rogues_GroundZero_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Rogue_GroundZero_SpawnZones.Count != 1 ||
-                                     !_Rogue_GroundZero_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Rogues_GroundZero_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@RogueGroundZeroSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="RogueGroundZeroSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RogueGroundZeroSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoRoguesGroundZeroSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RogueGroundZeroSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultRoguesGroundZeroSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="RogueGroundZeroSpawnZones"
+                                               SelectedValuesChanged="OnRoguesGroundZeroSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="RogueGroundZeroSpawnChance == 0">
+                                        @foreach (var name in _groundZeroSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RogueGroundZeroSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoRoguesGroundZeroSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RogueGroundZeroSpawnZones.Count != 1 ||
+                                         !RogueGroundZeroSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultRoguesGroundZeroSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -726,71 +676,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Rogue_GroundZeroHigh_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Rogue_GroundZeroHigh_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Rogue_GroundZeroHigh_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Rogues_GroundZeroHigh_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Rogue_GroundZeroHigh_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Rogues_GroundZeroHigh_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Rogue_GroundZeroHigh_SpawnZones"
-                                           SelectedValuesChanged="On_Rogues_GroundZeroHigh_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Rogue_GroundZeroHigh_SpawnChance == 0">
-                                    @foreach (var name in GroundZeroSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Rogue_GroundZeroHigh_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Rogues_GroundZeroHigh_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Rogue_GroundZeroHigh_SpawnZones.Count != 1 ||
-                                     !_Rogue_GroundZeroHigh_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Rogues_GroundZeroHigh_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@RogueGroundZeroHighSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="RogueGroundZeroHighSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RogueGroundZeroHighSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoRoguesGroundZeroHighSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RogueGroundZeroHighSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultRoguesGroundZeroHighSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="RogueGroundZeroHighSpawnZones"
+                                               SelectedValuesChanged="OnRoguesGroundZeroHighSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="RogueGroundZeroHighSpawnChance == 0">
+                                        @foreach (var name in _groundZeroSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RogueGroundZeroHighSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoRoguesGroundZeroHighSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RogueGroundZeroHighSpawnZones.Count != 1 ||
+                                         !RogueGroundZeroHighSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultRoguesGroundZeroHighSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -798,69 +743,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Rogue_Shoreline_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Rogue_Shoreline_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Rogue_Shoreline_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Rogues_Shoreline_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Rogue_Shoreline_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Rogues_Shoreline_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Rogue_Shoreline_SpawnZones"
-                                           SelectedValuesChanged="On_Rogues_Shoreline_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Rogue_Shoreline_SpawnChance == 0">
-                                    @foreach (var name in ShorelineSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Rogue_Shoreline_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Rogues_Shoreline_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_Rogue_Shoreline_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Rogues_Shoreline_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@RogueShorelineSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="RogueShorelineSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RogueShorelineSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoRoguesShorelineSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RogueShorelineSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultRoguesShorelineSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="RogueShorelineSpawnZones"
+                                               SelectedValuesChanged="OnRoguesShorelineSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="RogueShorelineSpawnChance == 0">
+                                        @foreach (var name in _shorelineSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RogueShorelineSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoRoguesShorelineSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !RogueShorelineSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultRoguesShorelineSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -868,71 +808,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Rogue_Streets_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Rogue_Streets_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Rogue_Streets_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Rogues_Streets_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Rogue_Streets_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Rogues_Streets_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Rogue_Streets_SpawnZones"
-                                           SelectedValuesChanged="On_Rogues_Streets_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Rogue_Streets_SpawnChance == 0">
-                                    @foreach (var name in StreetsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Rogue_Streets_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Rogues_Streets_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Rogue_Streets_SpawnZones.Count != 1 ||
-                                     !_Rogue_Streets_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Rogues_Streets_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@RogueStreetsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="RogueStreetsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RogueStreetsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoRoguesStreetsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RogueStreetsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultRoguesStreetsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="RogueStreetsSpawnZones"
+                                               SelectedValuesChanged="OnRoguesStreetsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="RogueStreetsSpawnChance == 0">
+                                        @foreach (var name in _streetsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RogueStreetsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoRoguesStreetsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RogueStreetsSpawnZones.Count != 1 ||
+                                         !RogueStreetsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultRoguesStreetsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -940,69 +875,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Rogue_Woods_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Rogue_Woods_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Rogue_Woods_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Rogues_Woods_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Rogue_Woods_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Rogues_Woods_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Rogue_Woods_SpawnZones"
-                                           SelectedValuesChanged="On_Rogues_Woods_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Rogue_Woods_SpawnChance == 0">
-                                    @foreach (var name in WoodsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Rogue_Woods_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Rogues_Woods_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_Rogue_Woods_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Rogues_Woods_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@RogueWoodsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="RogueWoodsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RogueWoodsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoRoguesWoodsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RogueWoodsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultRoguesWoodsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="RogueWoodsSpawnZones"
+                                               SelectedValuesChanged="OnRoguesWoodsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="RogueWoodsSpawnChance == 0">
+                                        @foreach (var name in _woodsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RogueWoodsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoRoguesWoodsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !RogueWoodsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultRoguesWoodsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -1010,217 +940,213 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Rogue_Labyrinth_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Rogue_Labyrinth_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Rogue_Labyrinth_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Rogues_Labyrinth_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Rogue_Labyrinth_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Rogues_Labyrinth_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Rogue_Labyrinth_SpawnZones"
-                                           SelectedValuesChanged="On_Rogues_Labyrinth_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Rogue_Labyrinth_SpawnChance == 0">
-                                    @foreach (var name in LabyrinthSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Rogue_Labyrinth_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Rogues_Labyrinth_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_Rogue_Labyrinth_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Rogues_Labyrinth_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@RogueLabyrinthSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="RogueLabyrinthSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RogueLabyrinthSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoRoguesLabyrinthSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RogueLabyrinthSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultRoguesLabyrinthSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="RogueLabyrinthSpawnZones"
+                                               SelectedValuesChanged="OnRoguesLabyrinthSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="RogueLabyrinthSpawnChance == 0">
+                                        @foreach (var name in _labyrinthSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RogueLabyrinthSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoRoguesLabyrinthSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !RogueLabyrinthSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultRoguesLabyrinthSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
                     </MudGrid>
-                </MudExpansionPanel>
+                    </MudPaper>
+                </MudTabPanel>
             }
-        </MudExpansionPanels>
+        </MudTabs>
     </MudContainer>
 </MudMainContent>
 
 @code {
     #region LocationZones
-    private string[] CustomsSpawnZones =
-    {
+    private readonly string[] _customsSpawnZones =
+    [
         "ZoneBrige","ZoneCrossRoad","ZoneDormitory","ZoneGasStation","ZoneFactoryCenter","ZoneFactorySide","ZoneOldAZS","ZoneBlockPost","ZoneTankSquare","ZoneWade","ZoneCustoms","ZoneScavBase"
-    };
-    private string[] FactorySpawnZones =
-    {
+    ];
+    private readonly string[] _factorySpawnZones =
+    [
         "BotZone"
-    };
-    private string[] InterchangeSpawnZones =
-    {
+    ];
+    private readonly string[] _interchangeSpawnZones =
+    [
         "ZoneCenterBot","ZoneIDEA","ZoneCenter","ZoneIDEAPark",
         "ZoneTrucks","ZoneRoad","ZoneOLI","ZoneGoshan",
         "ZoneOLIPark","ZonePowerStation"
-    };
-    private string[] LabsSpawnZones =
-    {
+    ];
+    private readonly string[] _labsSpawnZones =
+    [
         "BotZoneBasement","BotZoneFloor1","BotZoneFloor2","BotZoneGate1",
         "BotZoneGate2"
-    };
-    private string[] LighthouseSpawnZones =
-    {
+    ];
+    private readonly string[] _lighthouseSpawnZones =
+    [
         "Zone_Containers","Zone_Rocks","Zone_Chalet","Zone_Village",
         "Zone_Bridge","Zone_OldHouse","Zone_LongRoad","Zone_RoofBeach",
         "Zone_DestroyedHouse","Zone_RoofContainers","Zone_Blockpost","Zone_RoofRocks",
         "Zone_TreatmentRocks","Zone_TreatmentContainers","Zone_TreatmentBeach","Zone_Hellicopter",
         "Zone_SniperPeak","Zone_Island"
-    };
-    private string[] ReserveSpawnZones =
-    {
+    ];
+    private readonly string[] _reserveSpawnZones =
+    [
         "ZoneRailStrorage","ZonePTOR1","ZonePTOR2","ZoneBarrack",
         "ZoneBunkerStorage","ZoneSubStorage","ZoneSubCommand"
-    };
-    private string[] GroundZeroSpawnZones =
-    {
+    ];
+    private readonly string[] _groundZeroSpawnZones =
+    [
         "ZoneSandbox"
-    };
-    private string[] ShorelineSpawnZones =
-    {
+    ];
+    private readonly string[] _shorelineSpawnZones =
+    [
         "ZoneGreenHouses","ZoneIsland","ZoneForestGasStation","ZoneGasStation",
         "ZonePowerStation","ZoneBunker","ZoneBusStation","ZonePort",
         "ZoneForestTruck","ZoneForestSpawn","ZoneSanatorium1","ZoneSanatorium2",
         "ZoneStartVillage","ZoneMeteoStation","ZoneRailWays","ZoneSmuglers",
         "ZonePassClose","ZoneTunnel"
-    };
-    private string[] StreetsSpawnZones =
-    {
+    ];
+    private readonly string[] _streetsSpawnZones =
+    [
         "ZoneSW01","ZoneConstruction","ZoneCarShowroom","ZoneCinema",
         "ZoneFactory","ZoneHotel_1","ZoneHotel_2","ZoneConcordia_1",
         "ZoneConcordiaParking","ZoneColumn","ZoneSW00","ZoneStilo",
         "ZoneCard1","ZoneMvd","ZoneClimova"
-    };
-    private string[] WoodsSpawnZones =
-    {
+    ];
+    private readonly string[] _woodsSpawnZones =
+    [
         "ZoneWoodCutter","ZoneHouse","ZoneBigRocks","ZoneRoad",
         "ZoneHighRocks","ZoneMiniHouse","ZoneRedHouse","ZoneScavBase2",
         "ZoneClearVill","ZoneBrokenVill","ZoneUsecBase","ZoneStoneBunker",
         "ZoneDepo"
-    };
-    private string[] LabyrinthSpawnZones =
-    {
+    ];
+    private readonly string[] _labyrinthSpawnZones =
+    [
         ""
-    };
+    ];
     #endregion
 
     #region RoguesGlobalConfig
-    private bool _Rogue_Enabled
+    private bool RogueEnabled
     {
         get => ModConfig.Config.BossConfig.ExUsec.Enable;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.Enable);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.Enable, nameof(RogueEnabled));
             ModConfig.Config.BossConfig.ExUsec.Enable = value;
         }
     }
-    private void undo_Rogues_Enable() => _Rogue_Enabled = ModConfig.OriginalConfig.BossConfig.ExUsec.Enable;
-    private void default_Rogues_Enable() => _Rogue_Enabled = true;
-    private bool _Rogue_DisableFollowers
+    private void UndoRoguesEnable() => RogueEnabled = ModConfig.OriginalConfig.BossConfig.ExUsec.Enable;
+    private void DefaultRoguesEnable() => RogueEnabled = true;
+    private bool RogueDisableFollowers
     {
         get => ModConfig.Config.BossConfig.ExUsec.DisableFollowers;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.DisableFollowers);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.DisableFollowers, nameof(RogueDisableFollowers));
             ModConfig.Config.BossConfig.ExUsec.DisableFollowers = value;
         }
     }
-    private void undo_Rogues_DisableFollowers() => _Rogue_DisableFollowers = ModConfig.OriginalConfig.BossConfig.ExUsec.DisableFollowers;
-    private void default_Rogues_DisableFollowers() => _Rogue_DisableFollowers = false;
-    private bool? _Rogue_AddExtraSpawns
+    private void UndoRoguesDisableFollowers() => RogueDisableFollowers = ModConfig.OriginalConfig.BossConfig.ExUsec.DisableFollowers;
+    private void DefaultRoguesDisableFollowers() => RogueDisableFollowers = false;
+    private bool? RogueAddExtraSpawns
     {
         get => ModConfig.Config.BossConfig.ExUsec.AddExtraSpawns;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.AddExtraSpawns);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.AddExtraSpawns, nameof(RogueAddExtraSpawns));
             ModConfig.Config.BossConfig.ExUsec.AddExtraSpawns = value;
         }
     }
-    private void undo_Rogues_AddExtraSpawns() => _Rogue_AddExtraSpawns = ModConfig.OriginalConfig.BossConfig.ExUsec.AddExtraSpawns;
-    private void default_Rogues_AddExtraSpawns() => _Rogue_AddExtraSpawns = false;
-    private bool? _Rogue_DisableVanillaSpawns
+    private void UndoRoguesAddExtraSpawns() => RogueAddExtraSpawns = ModConfig.OriginalConfig.BossConfig.ExUsec.AddExtraSpawns;
+    private void DefaultRoguesAddExtraSpawns() => RogueAddExtraSpawns = false;
+    private bool? RogueDisableVanillaSpawns
     {
         get => ModConfig.Config.BossConfig.ExUsec.DisableVanillaSpawns;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.DisableVanillaSpawns);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.DisableVanillaSpawns, nameof(RogueDisableVanillaSpawns));
             ModConfig.Config.BossConfig.ExUsec.DisableVanillaSpawns = value;
         }
     }
-    private void undo_Rogues_DisableVanillaSpawns() => _Rogue_DisableVanillaSpawns = ModConfig.OriginalConfig.BossConfig.ExUsec.DisableVanillaSpawns;
-    private void default_Rogues_DisableVanillaSpawns() => _Rogue_DisableVanillaSpawns = false;
-    private long _Rogue_Time
+    private void UndoRoguesDisableVanillaSpawns() => RogueDisableVanillaSpawns = ModConfig.OriginalConfig.BossConfig.ExUsec.DisableVanillaSpawns;
+    private void DefaultRoguesDisableVanillaSpawns() => RogueDisableVanillaSpawns = false;
+    private long RogueTime
     {
         get => ModConfig.Config.BossConfig.ExUsec.Time;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.Time);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.Time, nameof(RogueTime));
             ModConfig.Config.BossConfig.ExUsec.Time = value;
         }
     }
-    private void undo_Rogues_Time() => _Rogue_Time = ModConfig.OriginalConfig.BossConfig.ExUsec.Time;
-    private void default_Rogues_Time() => _Rogue_Time = -1;
+    private void UndoRoguesTime() => RogueTime = ModConfig.OriginalConfig.BossConfig.ExUsec.Time;
+    private void DefaultRoguesTime() => RogueTime = -1;
     #endregion
     #region RoguesSpawnConfig
     #region RoguesCustoms
-    private int _Rogue_Customs_SpawnChance
+    private int RogueCustomsSpawnChance
     {
         get => ModConfig.Config.BossConfig.ExUsec.SpawnChance.Customs;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Customs);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Customs, nameof(RogueCustomsSpawnChance));
             ModConfig.Config.BossConfig.ExUsec.SpawnChance.Customs = value;
         }
     }
-    private void undo_Rogues_Customs_SpawnChance() => _Rogue_Customs_SpawnChance = ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Customs;
-    private void default_Rogues_Customs_SpawnChance() => _Rogue_Customs_SpawnChance = 0;
-    private List<string> _Rogue_Customs_SpawnZones
+    private void UndoRoguesCustomsSpawnChance() => RogueCustomsSpawnChance = ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Customs;
+    private void DefaultRoguesCustomsSpawnChance() => RogueCustomsSpawnChance = 0;
+    private List<string> RogueCustomsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.ExUsec.BossZone.Customs.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.ExUsec.BossZone.Customs.Split(',')];
             return listValues;
         }
         set 
@@ -1228,41 +1154,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.ExUsec.BossZone.Customs = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Customs);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Customs, nameof(RogueCustomsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.ExUsec.BossZone.Customs = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Customs);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Customs, nameof(RogueCustomsSpawnZones));
             }
         }
     }
-    private void On_Rogues_Customs_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnRoguesCustomsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Rogue_Customs_SpawnZones = selected.ToList();
+        RogueCustomsSpawnZones = [.. selected];
     }
-    private void undo_Rogues_Customs_SpawnZones() => _Rogue_Customs_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Customs };
-    private void default_Rogues_Customs_SpawnZones() => _Rogue_Customs_SpawnZones = new List<string>();
+    private void UndoRoguesCustomsSpawnZones() => RogueCustomsSpawnZones = [ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Customs];
+    private void DefaultRoguesCustomsSpawnZones() => RogueCustomsSpawnZones = [];
     #endregion
     #region RoguesFactory
-    private int _Rogue_FactoryDay_SpawnChance
+    private int RogueFactoryDaySpawnChance
     {
         get => ModConfig.Config.BossConfig.ExUsec.SpawnChance.Factory4Day;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Factory4Day);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Factory4Day, nameof(RogueFactoryDaySpawnChance));
             ModConfig.Config.BossConfig.ExUsec.SpawnChance.Factory4Day = value;
         }
     }
-    private void undo_Rogues_FactoryDay_SpawnChance() => _Rogue_FactoryDay_SpawnChance = ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Factory4Day;
-    private void default_Rogues_FactoryDay_SpawnChance() => _Rogue_FactoryDay_SpawnChance = 0;
-    private List<string> _Rogue_FactoryDay_SpawnZones
+    private void UndoRoguesFactoryDaySpawnChance() => RogueFactoryDaySpawnChance = ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Factory4Day;
+    private void DefaultRoguesFactoryDaySpawnChance() => RogueFactoryDaySpawnChance = 0;
+    private List<string> RogueFactoryDaySpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.ExUsec.BossZone.Factory4Day.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.ExUsec.BossZone.Factory4Day.Split(',')];
             return listValues;
         }
         set
@@ -1270,39 +1196,39 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.ExUsec.BossZone.Factory4Day = string.Empty;
-                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Factory4Day);
+                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Factory4Day, nameof(RogueFactoryDaySpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.ExUsec.BossZone.Factory4Day = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Factory4Day);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Factory4Day, nameof(RogueFactoryDaySpawnZones));
             }
         }
     }
-    private void On_Rogues_FactoryDay_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnRoguesFactoryDaySpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Rogue_FactoryDay_SpawnZones = selected.ToList();
+        RogueFactoryDaySpawnZones = [.. selected];
     }
-    private void undo_Rogues_FactoryDay_SpawnZones() => _Rogue_FactoryDay_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Factory4Day };
-    private void default_Rogues_FactoryDay_SpawnZones() => _Rogue_FactoryDay_SpawnZones = new List<string>();
-    private int _Rogue_FactoryNight_SpawnChance
+    private void UndoRoguesFactoryDaySpawnZones() => RogueFactoryDaySpawnZones = [ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Factory4Day];
+    private void DefaultRoguesFactoryDaySpawnZones() => RogueFactoryDaySpawnZones = [];
+    private int RogueFactoryNightSpawnChance
     {
         get => ModConfig.Config.BossConfig.ExUsec.SpawnChance.Factory4Night;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Factory4Night);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Factory4Night, nameof(RogueFactoryNightSpawnChance));
             ModConfig.Config.BossConfig.ExUsec.SpawnChance.Factory4Night = value;
         }
     }
-    private void undo_Rogues_FactoryNight_SpawnChance() => _Rogue_FactoryNight_SpawnChance = ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Factory4Night;
-    private void default_Rogues_FactoryNight_SpawnChance() => _Rogue_FactoryNight_SpawnChance = 0;
-    private List<string> _Rogue_FactoryNight_SpawnZones
+    private void UndoRoguesFactoryNightSpawnChance() => RogueFactoryNightSpawnChance = ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Factory4Night;
+    private void DefaultRoguesFactoryNightSpawnChance() => RogueFactoryNightSpawnChance = 0;
+    private List<string> RogueFactoryNightSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.ExUsec.BossZone.Factory4Night.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.ExUsec.BossZone.Factory4Night.Split(',')];
             return listValues;
         }
         set
@@ -1310,41 +1236,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.ExUsec.BossZone.Factory4Night = string.Empty;
-                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Factory4Night);
+                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Factory4Night, nameof(RogueFactoryNightSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.ExUsec.BossZone.Factory4Night = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Factory4Night);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Factory4Night, nameof(RogueFactoryNightSpawnZones));
             }
         }
     }
-    private void On_Rogues_FactoryNight_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnRoguesFactoryNightSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Rogue_FactoryNight_SpawnZones = selected.ToList();
+        RogueFactoryNightSpawnZones = [.. selected];
     }
-    private void undo_Rogues_FactoryNight_SpawnZones() => _Rogue_FactoryNight_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Factory4Night };
-    private void default_Rogues_FactoryNight_SpawnZones() => _Rogue_FactoryNight_SpawnZones = new List<string>();
+    private void UndoRoguesFactoryNightSpawnZones() => RogueFactoryNightSpawnZones = [ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Factory4Night];
+    private void DefaultRoguesFactoryNightSpawnZones() => RogueFactoryNightSpawnZones = [];
     #endregion
     #region RoguesInterchange
-    private int _Rogue_Interchange_SpawnChance
+    private int RogueInterchangeSpawnChance
     {
         get => ModConfig.Config.BossConfig.ExUsec.SpawnChance.Interchange;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Interchange);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Interchange, nameof(RogueInterchangeSpawnChance));
             ModConfig.Config.BossConfig.ExUsec.SpawnChance.Interchange = value;
         }
     }
-    private void undo_Rogues_Interchange_SpawnChance() => _Rogue_Interchange_SpawnChance = ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Interchange;
-    private void default_Rogues_Interchange_SpawnChance() => _Rogue_Interchange_SpawnChance = 0;
-    private List<string> _Rogue_Interchange_SpawnZones
+    private void UndoRoguesInterchangeSpawnChance() => RogueInterchangeSpawnChance = ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Interchange;
+    private void DefaultRoguesInterchangeSpawnChance() => RogueInterchangeSpawnChance = 0;
+    private List<string> RogueInterchangeSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.ExUsec.BossZone.Interchange.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.ExUsec.BossZone.Interchange.Split(',')];
             return listValues;
         }
         set
@@ -1352,41 +1278,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.ExUsec.BossZone.Interchange = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Interchange);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Interchange, nameof(RogueInterchangeSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.ExUsec.BossZone.Interchange = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Interchange);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Interchange, nameof(RogueInterchangeSpawnZones));
             }
         }
     }
-    private void On_Rogues_Interchange_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnRoguesInterchangeSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Rogue_Interchange_SpawnZones = selected.ToList();
+        RogueInterchangeSpawnZones = [.. selected];
     }
-    private void undo_Rogues_Interchange_SpawnZones() => _Rogue_Interchange_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Interchange };
-    private void default_Rogues_Interchange_SpawnZones() => _Rogue_Interchange_SpawnZones = new List<string>();
+    private void UndoRoguesInterchangeSpawnZones() => RogueInterchangeSpawnZones = [ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Interchange];
+    private void DefaultRoguesInterchangeSpawnZones() => RogueInterchangeSpawnZones = [];
     #endregion
     #region RoguesLabs
-    private int _Rogue_Labs_SpawnChance
+    private int RogueLabsSpawnChance
     {
         get => ModConfig.Config.BossConfig.ExUsec.SpawnChance.Laboratory;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Laboratory);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Laboratory, nameof(RogueLabsSpawnChance));
             ModConfig.Config.BossConfig.ExUsec.SpawnChance.Laboratory = value;
         }
     }
-    private void undo_Rogues_Labs_SpawnChance() => _Rogue_Labs_SpawnChance = ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Laboratory;
-    private void default_Rogues_Labs_SpawnChance() => _Rogue_Labs_SpawnChance = 0;
-    private List<string> _Rogue_Labs_SpawnZones
+    private void UndoRoguesLabsSpawnChance() => RogueLabsSpawnChance = ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Laboratory;
+    private void DefaultRoguesLabsSpawnChance() => RogueLabsSpawnChance = 0;
+    private List<string> RogueLabsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.ExUsec.BossZone.Laboratory.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.ExUsec.BossZone.Laboratory.Split(',')];
             return listValues;
         }
         set
@@ -1394,41 +1320,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.ExUsec.BossZone.Laboratory = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Laboratory);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Laboratory, nameof(RogueLabsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.ExUsec.BossZone.Laboratory = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Laboratory);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Laboratory, nameof(RogueLabsSpawnZones));
             }
         }
     }
-    private void On_Rogues_Labs_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnRoguesLabsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Rogue_Labs_SpawnZones = selected.ToList();
+        RogueLabsSpawnZones = [.. selected];
     }
-    private void undo_Rogues_Labs_SpawnZones() => _Rogue_Labs_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Laboratory };
-    private void default_Rogues_Labs_SpawnZones() => _Rogue_Labs_SpawnZones = new List<string>();
+    private void UndoRoguesLabsSpawnZones() => RogueLabsSpawnZones = [ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Laboratory];
+    private void DefaultRoguesLabsSpawnZones() => RogueLabsSpawnZones = [];
     #endregion
     #region RoguesLighthouse
-    private int _Rogue_Lighthouse_SpawnChance
+    private int RogueLighthouseSpawnChance
     {
         get => ModConfig.Config.BossConfig.ExUsec.SpawnChance.Lighthouse;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Lighthouse);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Lighthouse, nameof(RogueLighthouseSpawnChance));
             ModConfig.Config.BossConfig.ExUsec.SpawnChance.Lighthouse = value;
         }
     }
-    private void undo_Rogues_Lighthouse_SpawnChance() => _Rogue_Lighthouse_SpawnChance = ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Lighthouse;
-    private void default_Rogues_Lighthouse_SpawnChance() => _Rogue_Lighthouse_SpawnChance = 0;
-    private List<string> _Rogue_Lighthouse_SpawnZones
+    private void UndoRoguesLighthouseSpawnChance() => RogueLighthouseSpawnChance = ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Lighthouse;
+    private void DefaultRoguesLighthouseSpawnChance() => RogueLighthouseSpawnChance = 0;
+    private List<string> RogueLighthouseSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.ExUsec.BossZone.Lighthouse.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.ExUsec.BossZone.Lighthouse.Split(',')];
             return listValues;
         }
         set
@@ -1436,41 +1362,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.ExUsec.BossZone.Lighthouse = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Lighthouse);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Lighthouse, nameof(RogueLighthouseSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.ExUsec.BossZone.Lighthouse = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Lighthouse);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Lighthouse, nameof(RogueLighthouseSpawnZones));
             }
         }
     }
-    private void On_Rogues_Lighthouse_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnRoguesLighthouseSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Rogue_Lighthouse_SpawnZones = selected.ToList();
+        RogueLighthouseSpawnZones = [.. selected];
     }
-    private void undo_Rogues_Lighthouse_SpawnZones() => _Rogue_Lighthouse_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Lighthouse };
-    private void default_Rogues_Lighthouse_SpawnZones() => _Rogue_Lighthouse_SpawnZones = new List<string>();
+    private void UndoRoguesLighthouseSpawnZones() => RogueLighthouseSpawnZones = [ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Lighthouse];
+    private void DefaultRoguesLighthouseSpawnZones() => RogueLighthouseSpawnZones = [];
     #endregion
     #region RoguesReserve
-    private int _Rogue_Reserve_SpawnChance
+    private int RogueReserveSpawnChance
     {
         get => ModConfig.Config.BossConfig.ExUsec.SpawnChance.Reserve;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Reserve);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Reserve, nameof(RogueReserveSpawnChance));
             ModConfig.Config.BossConfig.ExUsec.SpawnChance.Reserve = value;
         }
     }
-    private void undo_Rogues_Reserve_SpawnChance() => _Rogue_Reserve_SpawnChance = ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Reserve;
-    private void default_Rogues_Reserve_SpawnChance() => _Rogue_Reserve_SpawnChance = 0;
-    private List<string> _Rogue_Reserve_SpawnZones
+    private void UndoRoguesReserveSpawnChance() => RogueReserveSpawnChance = ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Reserve;
+    private void DefaultRoguesReserveSpawnChance() => RogueReserveSpawnChance = 0;
+    private List<string> RogueReserveSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.ExUsec.BossZone.Reserve.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.ExUsec.BossZone.Reserve.Split(',')];
             return listValues;
         }
         set
@@ -1478,41 +1404,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.ExUsec.BossZone.Reserve = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Reserve);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Reserve, nameof(RogueReserveSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.ExUsec.BossZone.Reserve = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Reserve);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Reserve, nameof(RogueReserveSpawnZones));
             }
         }
     }
-    private void On_Rogues_Reserve_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnRoguesReserveSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Rogue_Reserve_SpawnZones = selected.ToList();
+        RogueReserveSpawnZones = [.. selected];
     }
-    private void undo_Rogues_Reserve_SpawnZones() => _Rogue_Reserve_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Reserve };
-    private void default_Rogues_Reserve_SpawnZones() => _Rogue_Reserve_SpawnZones = new List<string>();
+    private void UndoRoguesReserveSpawnZones() => RogueReserveSpawnZones = [ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Reserve];
+    private void DefaultRoguesReserveSpawnZones() => RogueReserveSpawnZones = [];
     #endregion
     #region RoguesGroundZero
-    private int _Rogue_GroundZero_SpawnChance
+    private int RogueGroundZeroSpawnChance
     {
         get => ModConfig.Config.BossConfig.ExUsec.SpawnChance.GroundZero;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.GroundZero);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.GroundZero, nameof(RogueGroundZeroSpawnChance));
             ModConfig.Config.BossConfig.ExUsec.SpawnChance.GroundZero = value;
         }
     }
-    private void undo_Rogues_GroundZero_SpawnChance() => _Rogue_GroundZero_SpawnChance = ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.GroundZero;
-    private void default_Rogues_GroundZero_SpawnChance() => _Rogue_GroundZero_SpawnChance = 0;
-    private List<string> _Rogue_GroundZero_SpawnZones
+    private void UndoRoguesGroundZeroSpawnChance() => RogueGroundZeroSpawnChance = ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.GroundZero;
+    private void DefaultRoguesGroundZeroSpawnChance() => RogueGroundZeroSpawnChance = 0;
+    private List<string> RogueGroundZeroSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.ExUsec.BossZone.GroundZero.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.ExUsec.BossZone.GroundZero.Split(',')];
             return listValues;
         }
         set
@@ -1520,39 +1446,39 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.ExUsec.BossZone.GroundZero = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.GroundZero);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.GroundZero, nameof(RogueGroundZeroSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.ExUsec.BossZone.GroundZero = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.GroundZero);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.GroundZero, nameof(RogueGroundZeroSpawnZones));
             }
         }
     }
-    private void On_Rogues_GroundZero_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnRoguesGroundZeroSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Rogue_GroundZero_SpawnZones = selected.ToList();
+        RogueGroundZeroSpawnZones = [.. selected];
     }
-    private void undo_Rogues_GroundZero_SpawnZones() => _Rogue_GroundZero_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.GroundZero };
-    private void default_Rogues_GroundZero_SpawnZones() => _Rogue_GroundZero_SpawnZones = new List<string>();
-    private int _Rogue_GroundZeroHigh_SpawnChance
+    private void UndoRoguesGroundZeroSpawnZones() => RogueGroundZeroSpawnZones = [ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.GroundZero];
+    private void DefaultRoguesGroundZeroSpawnZones() => RogueGroundZeroSpawnZones = [];
+    private int RogueGroundZeroHighSpawnChance
     {
         get => ModConfig.Config.BossConfig.ExUsec.SpawnChance.GroundZeroHigh;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.GroundZeroHigh);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.GroundZeroHigh, nameof(RogueGroundZeroHighSpawnChance));
             ModConfig.Config.BossConfig.ExUsec.SpawnChance.GroundZeroHigh = value;
         }
     }
-    private void undo_Rogues_GroundZeroHigh_SpawnChance() => _Rogue_GroundZeroHigh_SpawnChance = ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.GroundZeroHigh;
-    private void default_Rogues_GroundZeroHigh_SpawnChance() => _Rogue_GroundZeroHigh_SpawnChance = 0;
-    private List<string> _Rogue_GroundZeroHigh_SpawnZones
+    private void UndoRoguesGroundZeroHighSpawnChance() => RogueGroundZeroHighSpawnChance = ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.GroundZeroHigh;
+    private void DefaultRoguesGroundZeroHighSpawnChance() => RogueGroundZeroHighSpawnChance = 0;
+    private List<string> RogueGroundZeroHighSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.ExUsec.BossZone.GroundZeroHigh.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.ExUsec.BossZone.GroundZeroHigh.Split(',')];
             return listValues;
         }
         set
@@ -1560,41 +1486,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.ExUsec.BossZone.GroundZeroHigh = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.GroundZeroHigh);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.GroundZeroHigh, nameof(RogueGroundZeroHighSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.ExUsec.BossZone.GroundZeroHigh = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.GroundZeroHigh);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.GroundZeroHigh, nameof(RogueGroundZeroHighSpawnZones));
             }
         }
     }
-    private void On_Rogues_GroundZeroHigh_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnRoguesGroundZeroHighSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Rogue_GroundZeroHigh_SpawnZones = selected.ToList();
+        RogueGroundZeroHighSpawnZones = [.. selected];
     }
-    private void undo_Rogues_GroundZeroHigh_SpawnZones() => _Rogue_GroundZeroHigh_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.GroundZeroHigh };
-    private void default_Rogues_GroundZeroHigh_SpawnZones() => _Rogue_GroundZeroHigh_SpawnZones = new List<string>();
+    private void UndoRoguesGroundZeroHighSpawnZones() => RogueGroundZeroHighSpawnZones = [ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.GroundZeroHigh];
+    private void DefaultRoguesGroundZeroHighSpawnZones() => RogueGroundZeroHighSpawnZones = [];
     #endregion
     #region RoguesShoreline
-    private int _Rogue_Shoreline_SpawnChance
+    private int RogueShorelineSpawnChance
     {
         get => ModConfig.Config.BossConfig.ExUsec.SpawnChance.Shoreline;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Shoreline);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Shoreline, nameof(RogueShorelineSpawnChance));
             ModConfig.Config.BossConfig.ExUsec.SpawnChance.Shoreline = value;
         }
     }
-    private void undo_Rogues_Shoreline_SpawnChance() => _Rogue_Shoreline_SpawnChance = ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Shoreline;
-    private void default_Rogues_Shoreline_SpawnChance() => _Rogue_Shoreline_SpawnChance = 0;
-    private List<string> _Rogue_Shoreline_SpawnZones
+    private void UndoRoguesShorelineSpawnChance() => RogueShorelineSpawnChance = ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Shoreline;
+    private void DefaultRoguesShorelineSpawnChance() => RogueShorelineSpawnChance = 0;
+    private List<string> RogueShorelineSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.ExUsec.BossZone.Shoreline.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.ExUsec.BossZone.Shoreline.Split(',')];
             return listValues;
         }
         set
@@ -1602,41 +1528,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.ExUsec.BossZone.Shoreline = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Shoreline);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Shoreline, nameof(RogueShorelineSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.ExUsec.BossZone.Shoreline = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Shoreline);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Shoreline, nameof(RogueShorelineSpawnZones));
             }
         }
     }
-    private void On_Rogues_Shoreline_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnRoguesShorelineSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Rogue_Shoreline_SpawnZones = selected.ToList();
+        RogueShorelineSpawnZones = [.. selected];
     }
-    private void undo_Rogues_Shoreline_SpawnZones() => _Rogue_Shoreline_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Shoreline };
-    private void default_Rogues_Shoreline_SpawnZones() => _Rogue_Shoreline_SpawnZones = new List<string>();
+    private void UndoRoguesShorelineSpawnZones() => RogueShorelineSpawnZones = [ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Shoreline];
+    private void DefaultRoguesShorelineSpawnZones() => RogueShorelineSpawnZones = [];
     #endregion
     #region RoguesStreets
-    private int _Rogue_Streets_SpawnChance
+    private int RogueStreetsSpawnChance
     {
         get => ModConfig.Config.BossConfig.ExUsec.SpawnChance.TarkovStreets;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.TarkovStreets);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.TarkovStreets, nameof(RogueStreetsSpawnChance));
             ModConfig.Config.BossConfig.ExUsec.SpawnChance.TarkovStreets = value;
         }
     }
-    private void undo_Rogues_Streets_SpawnChance() => _Rogue_Streets_SpawnChance = ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.TarkovStreets;
-    private void default_Rogues_Streets_SpawnChance() => _Rogue_Streets_SpawnChance = 0;
-    private List<string> _Rogue_Streets_SpawnZones
+    private void UndoRoguesStreetsSpawnChance() => RogueStreetsSpawnChance = ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.TarkovStreets;
+    private void DefaultRoguesStreetsSpawnChance() => RogueStreetsSpawnChance = 0;
+    private List<string> RogueStreetsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.ExUsec.BossZone.TarkovStreets.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.ExUsec.BossZone.TarkovStreets.Split(',')];
             return listValues;
         }
         set
@@ -1644,41 +1570,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.ExUsec.BossZone.TarkovStreets = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.TarkovStreets);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.TarkovStreets, nameof(RogueStreetsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.ExUsec.BossZone.TarkovStreets = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.TarkovStreets);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.TarkovStreets, nameof(RogueStreetsSpawnZones));
             }
         }
     }
-    private void On_Rogues_Streets_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnRoguesStreetsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Rogue_Streets_SpawnZones = selected.ToList();
+        RogueStreetsSpawnZones = [.. selected];
     }
-    private void undo_Rogues_Streets_SpawnZones() => _Rogue_Streets_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.TarkovStreets };
-    private void default_Rogues_Streets_SpawnZones() => _Rogue_Streets_SpawnZones = new List<string>();
+    private void UndoRoguesStreetsSpawnZones() => RogueStreetsSpawnZones = [ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.TarkovStreets];
+    private void DefaultRoguesStreetsSpawnZones() => RogueStreetsSpawnZones = [];
     #endregion
     #region RoguesWoods
-    private int _Rogue_Woods_SpawnChance
+    private int RogueWoodsSpawnChance
     {
         get => ModConfig.Config.BossConfig.ExUsec.SpawnChance.Woods;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Woods);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Woods, nameof(RogueWoodsSpawnChance));
             ModConfig.Config.BossConfig.ExUsec.SpawnChance.Woods = value;
         }
     }
-    private void undo_Rogues_Woods_SpawnChance() => _Rogue_Woods_SpawnChance = ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Woods;
-    private void default_Rogues_Woods_SpawnChance() => _Rogue_Woods_SpawnChance = 0;
-    private List<string> _Rogue_Woods_SpawnZones
+    private void UndoRoguesWoodsSpawnChance() => RogueWoodsSpawnChance = ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Woods;
+    private void DefaultRoguesWoodsSpawnChance() => RogueWoodsSpawnChance = 0;
+    private List<string> RogueWoodsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.ExUsec.BossZone.Woods.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.ExUsec.BossZone.Woods.Split(',')];
             return listValues;
         }
         set
@@ -1686,41 +1612,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.ExUsec.BossZone.Woods = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Woods);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Woods, nameof(RogueWoodsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.ExUsec.BossZone.Woods = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Woods);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Woods, nameof(RogueWoodsSpawnZones));
             }
         }
     }
-    private void On_Rogues_Woods_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnRoguesWoodsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Rogue_Woods_SpawnZones = selected.ToList();
+        RogueWoodsSpawnZones = [.. selected];
     }
-    private void undo_Rogues_Woods_SpawnZones() => _Rogue_Woods_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Woods };
-    private void default_Rogues_Woods_SpawnZones() => _Rogue_Woods_SpawnZones = new List<string>();
+    private void UndoRoguesWoodsSpawnZones() => RogueWoodsSpawnZones = [ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Woods];
+    private void DefaultRoguesWoodsSpawnZones() => RogueWoodsSpawnZones = [];
     #endregion
     #region RoguesLabyrinth
-    private int _Rogue_Labyrinth_SpawnChance
+    private int RogueLabyrinthSpawnChance
     {
         get => ModConfig.Config.BossConfig.ExUsec.SpawnChance.Labyrinth;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Labyrinth);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Labyrinth, nameof(RogueLabyrinthSpawnChance));
             ModConfig.Config.BossConfig.ExUsec.SpawnChance.Labyrinth = value;
         }
     }
-    private void undo_Rogues_Labyrinth_SpawnChance() => _Rogue_Labyrinth_SpawnChance = ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Labyrinth;
-    private void default_Rogues_Labyrinth_SpawnChance() => _Rogue_Labyrinth_SpawnChance = 0;
-    private List<string> _Rogue_Labyrinth_SpawnZones
+    private void UndoRoguesLabyrinthSpawnChance() => RogueLabyrinthSpawnChance = ModConfig.OriginalConfig.BossConfig.ExUsec.SpawnChance.Labyrinth;
+    private void DefaultRoguesLabyrinthSpawnChance() => RogueLabyrinthSpawnChance = 0;
+    private List<string> RogueLabyrinthSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.ExUsec.BossZone.Labyrinth.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.ExUsec.BossZone.Labyrinth.Split(',')];
             return listValues;
         }
         set
@@ -1728,23 +1654,23 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.ExUsec.BossZone.Labyrinth = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Labyrinth);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Labyrinth, nameof(RogueLabyrinthSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.ExUsec.BossZone.Labyrinth = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Labyrinth);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Labyrinth, nameof(RogueLabyrinthSpawnZones));
             }
         }
     }
-    private void On_Rogues_Labyrinth_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnRoguesLabyrinthSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Rogue_Labyrinth_SpawnZones = selected.ToList();
+        RogueLabyrinthSpawnZones = [.. selected];
     }
-    private void undo_Rogues_Labyrinth_SpawnZones() => _Rogue_Labyrinth_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Labyrinth };
-    private void default_Rogues_Labyrinth_SpawnZones() => _Rogue_Labyrinth_SpawnZones = new List<string>();
+    private void UndoRoguesLabyrinthSpawnZones() => RogueLabyrinthSpawnZones = [ModConfig.OriginalConfig.BossConfig.ExUsec.BossZone.Labyrinth];
+    private void DefaultRoguesLabyrinthSpawnZones() => RogueLabyrinthSpawnZones = [];
     #endregion
     #endregion
 

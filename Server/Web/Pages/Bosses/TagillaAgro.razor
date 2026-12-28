@@ -1,104 +1,98 @@
 ﻿@page "/botplacementsystem/bossconfig/tagillaagro"
-@layout MainLayout
+@layout BossLayout
 @attribute [Authorize(Policy = "Administrator")]
 
-<style>
-    .mud-divider {
-    border-width: 2.5px;
-    }
-</style>
-
+<h1 class="abps-page-title">TagillaAgro</h1>
 <MudMainContent>
-    <MudContainer Class="mb-20">
-        <MudExpansionPanels MultiExpansion="true">
-            <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Text="Enable/Disable" Expanded=true>
+    <MudContainer>
+        <MudTabs Class="abps-tabs abps-section-tabs" TabHeaderClass="abps-section-tab-header" MinimumTabWidth="auto" KeepPanelsAlive="true" LazyLoadPanels="true">
+            <MudTabPanel Text="Enable/Disable" PanelClass="abps-section-panel">
+                <MudPaper Class="abps-panel" Elevation="0">
                 <MudGrid>
-                    <MudItem xs="1" />
-                    <MudItem xs="4">
-                        <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                            <MudTooltip Text="Allows TagillaAgro to spawn if enabled, they will never spawn if disabled." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                <MudText>Enable TagillaAgro</MudText>
-                            </MudTooltip>
-                        </MudPaper>
-                    </MudItem>
-                    <MudItem xs="6">
-                        <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                            <MudSwitch T="bool" @bind-Value="_tagillaAgro_Enabled" Color="Color.Success" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@_tagillaAgro_Enabled</MudSwitch>
-                        </MudPaper>
-                    </MudItem>
-                    <MudItem xs="1">
-                        @if (MainLayout._appUndoButtonToggle &&
-                        MainLayout.pendingChanges.Contains("_tagillaAgro_Enabled"))
-                        {
-                            <MudButton @onclick="undo_TagillaAgro_Enable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                        }
-                        else if (MainLayout._appDefaultButtonToggle &&
-                        _tagillaAgro_Enabled != true)
-                        {
-                            <MudButton @onclick="default_TagillaAgro_Enable" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                        }
-                    </MudItem>
-                </MudGrid>
-            </MudExpansionPanel>
-            @if (_tagillaAgro_Enabled)
-            {
-                <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Text="General" Expanded=true>
-                    <MudGrid>
-                        <MudItem xs="1" />
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Disables the bosses followers (if any). They will spawn alone." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Disable Followers</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="6">
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Enable TagillaAgro</div>
+                            <div class="abps-setting-description">Allows TagillaAgro to spawn if enabled, they will never spawn if disabled.</div>
+                        </div>
+                        <div class="abps-setting-control">
                             <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                                <MudSwitch T="bool" @bind-Value="_tagillaAgro_DisableFollowers" Color="Color.Success" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@_tagillaAgro_DisableFollowers</MudSwitch>
+                                <MudSwitch T="bool" @bind-Value="TagillaAgroEnabled" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@TagillaAgroEnabled</MudSwitch>
                             </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_tagillaAgro_DisableFollowers"))
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle &&
+                            MainLayout.PendingChanges.Contains(nameof(TagillaAgroEnabled)))
                             {
-                                <MudButton @onclick="undo_TagillaAgro_DisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                <MudButton @onclick="UndoTagillaAgroEnable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _tagillaAgro_DisableFollowers != false)
+                            else if (MainLayout.AppDefaultButtonToggle &&
+                            TagillaAgroEnabled != true)
                             {
-                                <MudButton @onclick="default_TagillaAgro_DisableFollowers" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
+                                <MudButton @onclick="DefaultTagillaAgroEnable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
-                        </MudItem>
+                        </div>
+                    </div>
+                </MudGrid>
+                </MudPaper>
+            </MudTabPanel>
+            @if (TagillaAgroEnabled)
+            {
+                <MudTabPanel Text="General" PanelClass="abps-section-panel">
+                    <MudPaper Class="abps-panel" Elevation="0">
+                    <MudGrid>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Disable Followers</div>
+                                <div class="abps-setting-description">Disables the bosses followers (if any). They will spawn alone.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
+                                    <MudSwitch T="bool" @bind-Value="TagillaAgroDisableFollowers" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@TagillaAgroDisableFollowers</MudSwitch>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(TagillaAgroDisableFollowers)))
+                                {
+                                    <MudButton @onclick="UndoTagillaAgroDisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         TagillaAgroDisableFollowers != false)
+                                {
+                                    <MudButton @onclick="DefaultTagillaAgroDisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How much time must pass before the spawn is triggered, in seconds. -1 is immediate." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Timer</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_tagillaAgro_Time</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_tagillaAgro_Time" ValueLabel="true" Min="-1" Max="3600" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_tagillaAgro_Time"))
-                            {
-                                <MudButton @onclick="undo_TagillaAgro_Time" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _tagillaAgro_Time != -1)
-                            {
-                                <MudButton @onclick="default_TagillaAgro_Time" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Timer</div>
+                                <div class="abps-setting-description">How much time must pass before the spawn is triggered, in seconds. -1 is immediate.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@TagillaAgroTime</span>
+
+
+                                <MudSlider @bind-Value="TagillaAgroTime" ValueLabel="true" Min="-1" Max="3600" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(TagillaAgroTime)))
+                                {
+                                    <MudButton @onclick="UndoTagillaAgroTime" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         TagillaAgroTime != -1)
+                                {
+                                    <MudButton @onclick="DefaultTagillaAgroTime" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
                     </MudGrid>
-                </MudExpansionPanel>
-                <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Style="padding-bottom:25px" Text="Spawn Chances & Zones" Expanded=true>
+                    </MudPaper>
+                </MudTabPanel>
+                <MudTabPanel Text="Spawn Chances & Zones" PanelClass="abps-section-panel">
+                    <MudPaper Class="abps-panel" Elevation="0">
                     <MudGrid>
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -106,69 +100,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_tagillaAgro_Customs_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_tagillaAgro_Customs_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_tagillaAgro_Customs_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_TagillaAgro_Customs_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _tagillaAgro_Customs_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_TagillaAgro_Customs_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_tagillaAgro_Customs_SpawnZones"
-                                           SelectedValuesChanged="On_TagillaAgro_Customs_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_tagillaAgro_Customs_SpawnChance == 0">
-                                    @foreach (var name in CustomsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_tagillaAgro_Customs_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_TagillaAgro_Customs_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_tagillaAgro_Customs_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_TagillaAgro_Customs_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@TagillaAgroCustomsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="TagillaAgroCustomsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(TagillaAgroCustomsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoTagillaAgroCustomsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         TagillaAgroCustomsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultTagillaAgroCustomsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="TagillaAgroCustomsSpawnZones"
+                                               SelectedValuesChanged="OnTagillaAgroCustomsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="TagillaAgroCustomsSpawnChance == 0">
+                                        @foreach (var name in _customsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(TagillaAgroCustomsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoTagillaAgroCustomsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !TagillaAgroCustomsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultTagillaAgroCustomsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -176,70 +165,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_tagillaAgro_FactoryDay_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_tagillaAgro_FactoryDay_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_tagillaAgro_FactoryDay_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_TagillaAgro_FactoryDay_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _tagillaAgro_FactoryDay_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_TagillaAgro_FactoryDay_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_tagillaAgro_FactoryDay_SpawnZones"
-                                           SelectedValuesChanged="On_TagillaAgro_FactoryDay_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_tagillaAgro_FactoryDay_SpawnChance == 0">
-                                    @foreach (var name in FactorySpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_tagillaAgro_FactoryDay_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_TagillaAgro_FactoryDay_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_tagillaAgro_FactoryDay_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_TagillaAgro_FactoryDay_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@TagillaAgroFactoryDaySpawnChance</span>
+
+
+                                <MudSlider @bind-Value="TagillaAgroFactoryDaySpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(TagillaAgroFactoryDaySpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoTagillaAgroFactoryDaySpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         TagillaAgroFactoryDaySpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultTagillaAgroFactoryDaySpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="TagillaAgroFactoryDaySpawnZones"
+                                               SelectedValuesChanged="OnTagillaAgroFactoryDaySpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="TagillaAgroFactoryDaySpawnChance == 0">
+                                        @foreach (var name in _factorySpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(TagillaAgroFactoryDaySpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoTagillaAgroFactoryDaySpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !TagillaAgroFactoryDaySpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultTagillaAgroFactoryDaySpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -247,70 +231,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_tagillaAgro_FactoryNight_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_tagillaAgro_FactoryNight_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_tagillaAgro_FactoryNight_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_TagillaAgro_FactoryNight_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _tagillaAgro_FactoryNight_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_TagillaAgro_FactoryNight_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_tagillaAgro_FactoryNight_SpawnZones"
-                                           SelectedValuesChanged="On_TagillaAgro_FactoryNight_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_tagillaAgro_FactoryNight_SpawnChance == 0">
-                                    @foreach (var name in FactorySpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_tagillaAgro_FactoryNight_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_TagillaAgro_FactoryNight_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_tagillaAgro_FactoryNight_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_TagillaAgro_FactoryNight_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@TagillaAgroFactoryNightSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="TagillaAgroFactoryNightSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(TagillaAgroFactoryNightSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoTagillaAgroFactoryNightSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         TagillaAgroFactoryNightSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultTagillaAgroFactoryNightSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="TagillaAgroFactoryNightSpawnZones"
+                                               SelectedValuesChanged="OnTagillaAgroFactoryNightSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="TagillaAgroFactoryNightSpawnChance == 0">
+                                        @foreach (var name in _factorySpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(TagillaAgroFactoryNightSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoTagillaAgroFactoryNightSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !TagillaAgroFactoryNightSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultTagillaAgroFactoryNightSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -318,71 +297,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_tagillaAgro_Interchange_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_tagillaAgro_Interchange_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_tagillaAgro_Interchange_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_TagillaAgro_Interchange_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _tagillaAgro_Interchange_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_TagillaAgro_Interchange_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_tagillaAgro_Interchange_SpawnZones"
-                                           SelectedValuesChanged="On_TagillaAgro_Interchange_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_tagillaAgro_Interchange_SpawnChance == 0">
-                                    @foreach (var name in InterchangeSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_tagillaAgro_Interchange_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_TagillaAgro_Interchange_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _tagillaAgro_Interchange_SpawnZones.Count != 1 ||
-                                     !_tagillaAgro_Interchange_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_TagillaAgro_Interchange_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@TagillaAgroInterchangeSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="TagillaAgroInterchangeSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(TagillaAgroInterchangeSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoTagillaAgroInterchangeSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         TagillaAgroInterchangeSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultTagillaAgroInterchangeSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="TagillaAgroInterchangeSpawnZones"
+                                               SelectedValuesChanged="OnTagillaAgroInterchangeSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="TagillaAgroInterchangeSpawnChance == 0">
+                                        @foreach (var name in _interchangeSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(TagillaAgroInterchangeSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoTagillaAgroInterchangeSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         TagillaAgroInterchangeSpawnZones.Count != 1 ||
+                                         !TagillaAgroInterchangeSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultTagillaAgroInterchangeSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -390,70 +364,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_tagillaAgro_Labs_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_tagillaAgro_Labs_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_tagillaAgro_Labs_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_TagillaAgro_Labs_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _tagillaAgro_Labs_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_TagillaAgro_Labs_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_tagillaAgro_Labs_SpawnZones"
-                                           SelectedValuesChanged="On_TagillaAgro_Labs_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_tagillaAgro_Labs_SpawnChance == 0">
-                                    @foreach (var name in LabsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_tagillaAgro_Labs_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_TagillaAgro_Labs_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_tagillaAgro_Labs_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_TagillaAgro_Labs_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@TagillaAgroLabsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="TagillaAgroLabsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(TagillaAgroLabsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoTagillaAgroLabsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         TagillaAgroLabsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultTagillaAgroLabsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="TagillaAgroLabsSpawnZones"
+                                               SelectedValuesChanged="OnTagillaAgroLabsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="TagillaAgroLabsSpawnChance == 0">
+                                        @foreach (var name in _labsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(TagillaAgroLabsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoTagillaAgroLabsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !TagillaAgroLabsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultTagillaAgroLabsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -461,69 +430,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_tagillaAgro_Lighthouse_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_tagillaAgro_Lighthouse_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_tagillaAgro_Lighthouse_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_TagillaAgro_Lighthouse_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _tagillaAgro_Lighthouse_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_TagillaAgro_Lighthouse_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_tagillaAgro_Lighthouse_SpawnZones"
-                                           SelectedValuesChanged="On_TagillaAgro_Lighthouse_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_tagillaAgro_Lighthouse_SpawnChance == 0">
-                                    @foreach (var name in LighthouseSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_tagillaAgro_Lighthouse_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_TagillaAgro_Lighthouse_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_tagillaAgro_Lighthouse_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_TagillaAgro_Lighthouse_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@TagillaAgroLighthouseSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="TagillaAgroLighthouseSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(TagillaAgroLighthouseSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoTagillaAgroLighthouseSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         TagillaAgroLighthouseSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultTagillaAgroLighthouseSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="TagillaAgroLighthouseSpawnZones"
+                                               SelectedValuesChanged="OnTagillaAgroLighthouseSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="TagillaAgroLighthouseSpawnChance == 0">
+                                        @foreach (var name in _lighthouseSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(TagillaAgroLighthouseSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoTagillaAgroLighthouseSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !TagillaAgroLighthouseSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultTagillaAgroLighthouseSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -531,71 +495,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_tagillaAgro_Reserve_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_tagillaAgro_Reserve_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_tagillaAgro_Reserve_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_TagillaAgro_Reserve_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _tagillaAgro_Reserve_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_TagillaAgro_Reserve_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_tagillaAgro_Reserve_SpawnZones"
-                                           SelectedValuesChanged="On_TagillaAgro_Reserve_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_tagillaAgro_Reserve_SpawnChance == 0">
-                                    @foreach (var name in ReserveSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_tagillaAgro_Reserve_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_TagillaAgro_Reserve_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _tagillaAgro_Reserve_SpawnZones.Count != 1 ||
-                                     !_tagillaAgro_Reserve_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_TagillaAgro_Reserve_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@TagillaAgroReserveSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="TagillaAgroReserveSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(TagillaAgroReserveSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoTagillaAgroReserveSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         TagillaAgroReserveSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultTagillaAgroReserveSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="TagillaAgroReserveSpawnZones"
+                                               SelectedValuesChanged="OnTagillaAgroReserveSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="TagillaAgroReserveSpawnChance == 0">
+                                        @foreach (var name in _reserveSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(TagillaAgroReserveSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoTagillaAgroReserveSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         TagillaAgroReserveSpawnZones.Count != 1 ||
+                                         !TagillaAgroReserveSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultTagillaAgroReserveSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -603,71 +562,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_tagillaAgro_GroundZero_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_tagillaAgro_GroundZero_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_tagillaAgro_GroundZero_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_TagillaAgro_GroundZero_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _tagillaAgro_GroundZero_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_TagillaAgro_GroundZero_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_tagillaAgro_GroundZero_SpawnZones"
-                                           SelectedValuesChanged="On_TagillaAgro_GroundZero_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_tagillaAgro_GroundZero_SpawnChance == 0">
-                                    @foreach (var name in GroundZeroSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_tagillaAgro_GroundZero_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_TagillaAgro_GroundZero_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _tagillaAgro_GroundZero_SpawnZones.Count != 1 ||
-                                     !_tagillaAgro_GroundZero_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_TagillaAgro_GroundZero_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@TagillaAgroGroundZeroSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="TagillaAgroGroundZeroSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(TagillaAgroGroundZeroSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoTagillaAgroGroundZeroSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         TagillaAgroGroundZeroSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultTagillaAgroGroundZeroSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="TagillaAgroGroundZeroSpawnZones"
+                                               SelectedValuesChanged="OnTagillaAgroGroundZeroSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="TagillaAgroGroundZeroSpawnChance == 0">
+                                        @foreach (var name in _groundZeroSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(TagillaAgroGroundZeroSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoTagillaAgroGroundZeroSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         TagillaAgroGroundZeroSpawnZones.Count != 1 ||
+                                         !TagillaAgroGroundZeroSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultTagillaAgroGroundZeroSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -675,69 +629,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_tagillaAgro_GroundZeroHigh_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_tagillaAgro_GroundZeroHigh_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_tagillaAgro_GroundZeroHigh_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_TagillaAgro_GroundZeroHigh_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _tagillaAgro_GroundZeroHigh_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_TagillaAgro_GroundZeroHigh_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_tagillaAgro_GroundZeroHigh_SpawnZones"
-                                           SelectedValuesChanged="On_TagillaAgro_GroundZeroHigh_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_tagillaAgro_GroundZeroHigh_SpawnChance == 0">
-                                    @foreach (var name in GroundZeroSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_tagillaAgro_GroundZeroHigh_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_TagillaAgro_GroundZeroHigh_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_tagillaAgro_GroundZeroHigh_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_TagillaAgro_GroundZeroHigh_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@TagillaAgroGroundZeroHighSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="TagillaAgroGroundZeroHighSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(TagillaAgroGroundZeroHighSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoTagillaAgroGroundZeroHighSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         TagillaAgroGroundZeroHighSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultTagillaAgroGroundZeroHighSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="TagillaAgroGroundZeroHighSpawnZones"
+                                               SelectedValuesChanged="OnTagillaAgroGroundZeroHighSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="TagillaAgroGroundZeroHighSpawnChance == 0">
+                                        @foreach (var name in _groundZeroSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(TagillaAgroGroundZeroHighSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoTagillaAgroGroundZeroHighSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !TagillaAgroGroundZeroHighSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultTagillaAgroGroundZeroHighSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -745,69 +694,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_tagillaAgro_Shoreline_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_tagillaAgro_Shoreline_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_tagillaAgro_Shoreline_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_TagillaAgro_Shoreline_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _tagillaAgro_Shoreline_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_TagillaAgro_Shoreline_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_tagillaAgro_Shoreline_SpawnZones"
-                                           SelectedValuesChanged="On_TagillaAgro_Shoreline_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_tagillaAgro_Shoreline_SpawnChance == 0">
-                                    @foreach (var name in ShorelineSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_tagillaAgro_Shoreline_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_TagillaAgro_Shoreline_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_tagillaAgro_Shoreline_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_TagillaAgro_Shoreline_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@TagillaAgroShorelineSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="TagillaAgroShorelineSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(TagillaAgroShorelineSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoTagillaAgroShorelineSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         TagillaAgroShorelineSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultTagillaAgroShorelineSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="TagillaAgroShorelineSpawnZones"
+                                               SelectedValuesChanged="OnTagillaAgroShorelineSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="TagillaAgroShorelineSpawnChance == 0">
+                                        @foreach (var name in _shorelineSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(TagillaAgroShorelineSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoTagillaAgroShorelineSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !TagillaAgroShorelineSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultTagillaAgroShorelineSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -815,71 +759,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_tagillaAgro_Streets_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_tagillaAgro_Streets_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_tagillaAgro_Streets_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_TagillaAgro_Streets_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _tagillaAgro_Streets_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_TagillaAgro_Streets_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_tagillaAgro_Streets_SpawnZones"
-                                           SelectedValuesChanged="On_TagillaAgro_Streets_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_tagillaAgro_Streets_SpawnChance == 0">
-                                    @foreach (var name in StreetsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_tagillaAgro_Streets_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_TagillaAgro_Streets_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _tagillaAgro_Streets_SpawnZones.Count != 1 ||
-                                     !_tagillaAgro_Streets_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_TagillaAgro_Streets_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@TagillaAgroStreetsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="TagillaAgroStreetsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(TagillaAgroStreetsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoTagillaAgroStreetsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         TagillaAgroStreetsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultTagillaAgroStreetsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="TagillaAgroStreetsSpawnZones"
+                                               SelectedValuesChanged="OnTagillaAgroStreetsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="TagillaAgroStreetsSpawnChance == 0">
+                                        @foreach (var name in _streetsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(TagillaAgroStreetsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoTagillaAgroStreetsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         TagillaAgroStreetsSpawnZones.Count != 1 ||
+                                         !TagillaAgroStreetsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultTagillaAgroStreetsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -887,69 +826,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_tagillaAgro_Woods_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_tagillaAgro_Woods_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_tagillaAgro_Woods_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_TagillaAgro_Woods_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _tagillaAgro_Woods_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_TagillaAgro_Woods_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_tagillaAgro_Woods_SpawnZones"
-                                           SelectedValuesChanged="On_TagillaAgro_Woods_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_tagillaAgro_Woods_SpawnChance == 0">
-                                    @foreach (var name in WoodsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_tagillaAgro_Woods_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_TagillaAgro_Woods_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_tagillaAgro_Woods_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_TagillaAgro_Woods_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@TagillaAgroWoodsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="TagillaAgroWoodsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(TagillaAgroWoodsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoTagillaAgroWoodsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         TagillaAgroWoodsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultTagillaAgroWoodsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="TagillaAgroWoodsSpawnZones"
+                                               SelectedValuesChanged="OnTagillaAgroWoodsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="TagillaAgroWoodsSpawnChance == 0">
+                                        @foreach (var name in _woodsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(TagillaAgroWoodsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoTagillaAgroWoodsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !TagillaAgroWoodsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultTagillaAgroWoodsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -957,195 +891,191 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_tagillaAgro_Labyrinth_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_tagillaAgro_Labyrinth_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_tagillaAgro_Labyrinth_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_TagillaAgro_Labyrinth_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _tagillaAgro_Labyrinth_SpawnChance != 100)
-                            {
-                                <MudButton @onclick="default_TagillaAgro_Labyrinth_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_tagillaAgro_Labyrinth_SpawnZones"
-                                           SelectedValuesChanged="On_TagillaAgro_Labyrinth_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_tagillaAgro_Labyrinth_SpawnChance == 0">
-                                    @foreach (var name in LabyrinthSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_tagillaAgro_Labyrinth_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_TagillaAgro_Labyrinth_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_tagillaAgro_Labyrinth_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_TagillaAgro_Labyrinth_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@TagillaAgroLabyrinthSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="TagillaAgroLabyrinthSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(TagillaAgroLabyrinthSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoTagillaAgroLabyrinthSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         TagillaAgroLabyrinthSpawnChance != 100)
+                                {
+                                    <MudButton @onclick="DefaultTagillaAgroLabyrinthSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="TagillaAgroLabyrinthSpawnZones"
+                                               SelectedValuesChanged="OnTagillaAgroLabyrinthSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="TagillaAgroLabyrinthSpawnChance == 0">
+                                        @foreach (var name in _labyrinthSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(TagillaAgroLabyrinthSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoTagillaAgroLabyrinthSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !TagillaAgroLabyrinthSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultTagillaAgroLabyrinthSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
                     </MudGrid>
-                </MudExpansionPanel>
+                    </MudPaper>
+                </MudTabPanel>
             }
-        </MudExpansionPanels>
+        </MudTabs>
     </MudContainer>
 </MudMainContent>
 
 @code {
     #region LocationZones
-    private string[] CustomsSpawnZones =
-    {
+    private readonly string[] _customsSpawnZones =
+    [
         "ZoneBrige","ZoneCrossRoad","ZoneDormitory","ZoneGasStation","ZoneFactoryCenter","ZoneFactorySide","ZoneOldAZS","ZoneBlockPost","ZoneTankSquare","ZoneWade","ZoneCustoms","ZoneScavBase"
-    };
-    private string[] FactorySpawnZones =
-    {
+    ];
+    private readonly string[] _factorySpawnZones =
+    [
         "BotZone"
-    };
-    private string[] InterchangeSpawnZones =
-    {
+    ];
+    private readonly string[] _interchangeSpawnZones =
+    [
         "ZoneCenterBot","ZoneIDEA","ZoneCenter","ZoneIDEAPark",
         "ZoneTrucks","ZoneRoad","ZoneOLI","ZoneGoshan",
         "ZoneOLIPark","ZonePowerStation"
-    };
-    private string[] LabsSpawnZones =
-    {
+    ];
+    private readonly string[] _labsSpawnZones =
+    [
         "BotZoneBasement","BotZoneFloor1","BotZoneFloor2","BotZoneGate1",
         "BotZoneGate2"
-    };
-    private string[] LighthouseSpawnZones =
-    {
+    ];
+    private readonly string[] _lighthouseSpawnZones =
+    [
         "Zone_Containers","Zone_Rocks","Zone_Chalet","Zone_Village",
         "Zone_Bridge","Zone_OldHouse","Zone_LongRoad","Zone_RoofBeach",
         "Zone_DestroyedHouse","Zone_RoofContainers","Zone_Blockpost","Zone_RoofRocks",
         "Zone_TreatmentRocks","Zone_TreatmentContainers","Zone_TreatmentBeach","Zone_Hellicopter",
         "Zone_SniperPeak","Zone_Island"
-    };
-    private string[] ReserveSpawnZones =
-    {
+    ];
+    private readonly string[] _reserveSpawnZones =
+    [
         "ZoneRailStrorage","ZonePTOR1","ZonePTOR2","ZoneBarrack",
         "ZoneBunkerStorage","ZoneSubStorage","ZoneSubCommand"
-    };
-    private string[] GroundZeroSpawnZones =
-    {
+    ];
+    private readonly string[] _groundZeroSpawnZones =
+    [
         "ZoneSandbox"
-    };
-    private string[] ShorelineSpawnZones =
-    {
+    ];
+    private readonly string[] _shorelineSpawnZones =
+    [
         "ZoneGreenHouses","ZoneIsland","ZoneForestGasStation","ZoneGasStation",
         "ZonePowerStation","ZoneBunker","ZoneBusStation","ZonePort",
         "ZoneForestTruck","ZoneForestSpawn","ZoneSanatorium1","ZoneSanatorium2",
         "ZoneStartVillage","ZoneMeteoStation","ZoneRailWays","ZoneSmuglers",
         "ZonePassClose","ZoneTunnel"
-    };
-    private string[] StreetsSpawnZones =
-    {
+    ];
+    private readonly string[] _streetsSpawnZones =
+    [
         "ZoneSW01","ZoneConstruction","ZoneCarShowroom","ZoneCinema",
         "ZoneFactory","ZoneHotel_1","ZoneHotel_2","ZoneConcordia_1",
         "ZoneConcordiaParking","ZoneColumn","ZoneSW00","ZoneStilo",
         "ZoneCard1","ZoneMvd","ZoneClimova"
-    };
-    private string[] WoodsSpawnZones =
-    {
+    ];
+    private readonly string[] _woodsSpawnZones =
+    [
         "ZoneWoodCutter","ZoneHouse","ZoneBigRocks","ZoneRoad",
         "ZoneHighRocks","ZoneMiniHouse","ZoneRedHouse","ZoneScavBase2",
         "ZoneClearVill","ZoneBrokenVill","ZoneUsecBase","ZoneStoneBunker",
         "ZoneDepo"
-    };
-    private string[] LabyrinthSpawnZones =
-    {
+    ];
+    private readonly string[] _labyrinthSpawnZones =
+    [
         ""
-    };
+    ];
     #endregion
 
     #region TagillaAgroGlobalConfig
-    private bool _tagillaAgro_Enabled
+    private bool TagillaAgroEnabled
     {
         get => ModConfig.Config.BossConfig.BossTagillaAgro.Enable;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.Enable);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.Enable, nameof(TagillaAgroEnabled));
             ModConfig.Config.BossConfig.BossTagillaAgro.Enable = value;
         }
     }
-    private void undo_TagillaAgro_Enable() => _tagillaAgro_Enabled = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.Enable;
-    private void default_TagillaAgro_Enable() => _tagillaAgro_Enabled = true;
-    private bool _tagillaAgro_DisableFollowers
+    private void UndoTagillaAgroEnable() => TagillaAgroEnabled = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.Enable;
+    private void DefaultTagillaAgroEnable() => TagillaAgroEnabled = true;
+    private bool TagillaAgroDisableFollowers
     {
         get => ModConfig.Config.BossConfig.BossTagillaAgro.DisableFollowers;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.DisableFollowers);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.DisableFollowers, nameof(TagillaAgroDisableFollowers));
             ModConfig.Config.BossConfig.BossTagillaAgro.DisableFollowers = value;
         }
     }
-    private void undo_TagillaAgro_DisableFollowers() => _tagillaAgro_DisableFollowers = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.DisableFollowers;
-    private void default_TagillaAgro_DisableFollowers() => _tagillaAgro_DisableFollowers = false;
-    private long _tagillaAgro_Time
+    private void UndoTagillaAgroDisableFollowers() => TagillaAgroDisableFollowers = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.DisableFollowers;
+    private void DefaultTagillaAgroDisableFollowers() => TagillaAgroDisableFollowers = false;
+    private long TagillaAgroTime
     {
         get => ModConfig.Config.BossConfig.BossTagillaAgro.Time;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.Time);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.Time, nameof(TagillaAgroTime));
             ModConfig.Config.BossConfig.BossTagillaAgro.Time = value;
         }
     }
-    private void undo_TagillaAgro_Time() => _tagillaAgro_Time = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.Time;
-    private void default_TagillaAgro_Time() => _tagillaAgro_Time = -1;
+    private void UndoTagillaAgroTime() => TagillaAgroTime = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.Time;
+    private void DefaultTagillaAgroTime() => TagillaAgroTime = -1;
     #endregion
     #region TagillaAgroSpawnConfig
     #region TagillaAgroCustoms
-    private int _tagillaAgro_Customs_SpawnChance
+    private int TagillaAgroCustomsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossTagillaAgro.SpawnChance.Customs;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Customs);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Customs, nameof(TagillaAgroCustomsSpawnChance));
             ModConfig.Config.BossConfig.BossTagillaAgro.SpawnChance.Customs = value;
         }
     }
-    private void undo_TagillaAgro_Customs_SpawnChance() => _tagillaAgro_Customs_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Customs;
-    private void default_TagillaAgro_Customs_SpawnChance() => _tagillaAgro_Customs_SpawnChance = 0;
-    private List<string> _tagillaAgro_Customs_SpawnZones
+    private void UndoTagillaAgroCustomsSpawnChance() => TagillaAgroCustomsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Customs;
+    private void DefaultTagillaAgroCustomsSpawnChance() => TagillaAgroCustomsSpawnChance = 0;
+    private List<string> TagillaAgroCustomsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Customs.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Customs.Split(',')];
             return listValues;
         }
         set 
@@ -1153,41 +1083,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Customs = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Customs);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Customs, nameof(TagillaAgroCustomsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Customs = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Customs);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Customs, nameof(TagillaAgroCustomsSpawnZones));
             }
         }
     }
-    private void On_TagillaAgro_Customs_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnTagillaAgroCustomsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _tagillaAgro_Customs_SpawnZones = selected.ToList();
+        TagillaAgroCustomsSpawnZones = [.. selected];
     }
-    private void undo_TagillaAgro_Customs_SpawnZones() => _tagillaAgro_Customs_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Customs };
-    private void default_TagillaAgro_Customs_SpawnZones() => _tagillaAgro_Customs_SpawnZones = new List<string>();
+    private void UndoTagillaAgroCustomsSpawnZones() => TagillaAgroCustomsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Customs];
+    private void DefaultTagillaAgroCustomsSpawnZones() => TagillaAgroCustomsSpawnZones = [];
     #endregion
     #region TagillaAgroFactory
-    private int _tagillaAgro_FactoryDay_SpawnChance
+    private int TagillaAgroFactoryDaySpawnChance
     {
         get => ModConfig.Config.BossConfig.BossTagillaAgro.SpawnChance.Factory4Day;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Factory4Day);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Factory4Day, nameof(TagillaAgroFactoryDaySpawnChance));
             ModConfig.Config.BossConfig.BossTagillaAgro.SpawnChance.Factory4Day = value;
         }
     }
-    private void undo_TagillaAgro_FactoryDay_SpawnChance() => _tagillaAgro_FactoryDay_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Factory4Day;
-    private void default_TagillaAgro_FactoryDay_SpawnChance() => _tagillaAgro_FactoryDay_SpawnChance = 0;
-    private List<string> _tagillaAgro_FactoryDay_SpawnZones
+    private void UndoTagillaAgroFactoryDaySpawnChance() => TagillaAgroFactoryDaySpawnChance = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Factory4Day;
+    private void DefaultTagillaAgroFactoryDaySpawnChance() => TagillaAgroFactoryDaySpawnChance = 0;
+    private List<string> TagillaAgroFactoryDaySpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Factory4Day.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Factory4Day.Split(',')];
             return listValues;
         }
         set
@@ -1195,39 +1125,39 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Factory4Day = string.Empty;
-                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Factory4Day);
+                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Factory4Day, nameof(TagillaAgroFactoryDaySpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Factory4Day = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Factory4Day);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Factory4Day, nameof(TagillaAgroFactoryDaySpawnZones));
             }
         }
     }
-    private void On_TagillaAgro_FactoryDay_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnTagillaAgroFactoryDaySpawnZonesChanged(IEnumerable<string> selected)
     {
-        _tagillaAgro_FactoryDay_SpawnZones = selected.ToList();
+        TagillaAgroFactoryDaySpawnZones = [.. selected];
     }
-    private void undo_TagillaAgro_FactoryDay_SpawnZones() => _tagillaAgro_FactoryDay_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Factory4Day };
-    private void default_TagillaAgro_FactoryDay_SpawnZones() => _tagillaAgro_FactoryDay_SpawnZones = new List<string>();
-    private int _tagillaAgro_FactoryNight_SpawnChance
+    private void UndoTagillaAgroFactoryDaySpawnZones() => TagillaAgroFactoryDaySpawnZones = [ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Factory4Day];
+    private void DefaultTagillaAgroFactoryDaySpawnZones() => TagillaAgroFactoryDaySpawnZones = [];
+    private int TagillaAgroFactoryNightSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossTagillaAgro.SpawnChance.Factory4Night;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Factory4Night);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Factory4Night, nameof(TagillaAgroFactoryNightSpawnChance));
             ModConfig.Config.BossConfig.BossTagillaAgro.SpawnChance.Factory4Night = value;
         }
     }
-    private void undo_TagillaAgro_FactoryNight_SpawnChance() => _tagillaAgro_FactoryNight_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Factory4Night;
-    private void default_TagillaAgro_FactoryNight_SpawnChance() => _tagillaAgro_FactoryNight_SpawnChance = 0;
-    private List<string> _tagillaAgro_FactoryNight_SpawnZones
+    private void UndoTagillaAgroFactoryNightSpawnChance() => TagillaAgroFactoryNightSpawnChance = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Factory4Night;
+    private void DefaultTagillaAgroFactoryNightSpawnChance() => TagillaAgroFactoryNightSpawnChance = 0;
+    private List<string> TagillaAgroFactoryNightSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Factory4Night.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Factory4Night.Split(',')];
             return listValues;
         }
         set
@@ -1235,41 +1165,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Factory4Night = string.Empty;
-                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Factory4Night);
+                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Factory4Night, nameof(TagillaAgroFactoryNightSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Factory4Night = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Factory4Night);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Factory4Night, nameof(TagillaAgroFactoryNightSpawnZones));
             }
         }
     }
-    private void On_TagillaAgro_FactoryNight_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnTagillaAgroFactoryNightSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _tagillaAgro_FactoryNight_SpawnZones = selected.ToList();
+        TagillaAgroFactoryNightSpawnZones = [.. selected];
     }
-    private void undo_TagillaAgro_FactoryNight_SpawnZones() => _tagillaAgro_FactoryNight_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Factory4Night };
-    private void default_TagillaAgro_FactoryNight_SpawnZones() => _tagillaAgro_FactoryNight_SpawnZones = new List<string>();
+    private void UndoTagillaAgroFactoryNightSpawnZones() => TagillaAgroFactoryNightSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Factory4Night];
+    private void DefaultTagillaAgroFactoryNightSpawnZones() => TagillaAgroFactoryNightSpawnZones = [];
     #endregion
     #region TagillaAgroInterchange
-    private int _tagillaAgro_Interchange_SpawnChance
+    private int TagillaAgroInterchangeSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossTagillaAgro.SpawnChance.Interchange;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Interchange);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Interchange, nameof(TagillaAgroInterchangeSpawnChance));
             ModConfig.Config.BossConfig.BossTagillaAgro.SpawnChance.Interchange = value;
         }
     }
-    private void undo_TagillaAgro_Interchange_SpawnChance() => _tagillaAgro_Interchange_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Interchange;
-    private void default_TagillaAgro_Interchange_SpawnChance() => _tagillaAgro_Interchange_SpawnChance = 0;
-    private List<string> _tagillaAgro_Interchange_SpawnZones
+    private void UndoTagillaAgroInterchangeSpawnChance() => TagillaAgroInterchangeSpawnChance = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Interchange;
+    private void DefaultTagillaAgroInterchangeSpawnChance() => TagillaAgroInterchangeSpawnChance = 0;
+    private List<string> TagillaAgroInterchangeSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Interchange.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Interchange.Split(',')];
             return listValues;
         }
         set
@@ -1277,41 +1207,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Interchange = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Interchange);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Interchange, nameof(TagillaAgroInterchangeSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Interchange = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Interchange);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Interchange, nameof(TagillaAgroInterchangeSpawnZones));
             }
         }
     }
-    private void On_TagillaAgro_Interchange_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnTagillaAgroInterchangeSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _tagillaAgro_Interchange_SpawnZones = selected.ToList();
+        TagillaAgroInterchangeSpawnZones = [.. selected];
     }
-    private void undo_TagillaAgro_Interchange_SpawnZones() => _tagillaAgro_Interchange_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Interchange };
-    private void default_TagillaAgro_Interchange_SpawnZones() => _tagillaAgro_Interchange_SpawnZones = new List<string>();
+    private void UndoTagillaAgroInterchangeSpawnZones() => TagillaAgroInterchangeSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Interchange];
+    private void DefaultTagillaAgroInterchangeSpawnZones() => TagillaAgroInterchangeSpawnZones = [];
     #endregion
     #region TagillaAgroLabs
-    private int _tagillaAgro_Labs_SpawnChance
+    private int TagillaAgroLabsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossTagillaAgro.SpawnChance.Laboratory;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Laboratory);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Laboratory, nameof(TagillaAgroLabsSpawnChance));
             ModConfig.Config.BossConfig.BossTagillaAgro.SpawnChance.Laboratory = value;
         }
     }
-    private void undo_TagillaAgro_Labs_SpawnChance() => _tagillaAgro_Labs_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Laboratory;
-    private void default_TagillaAgro_Labs_SpawnChance() => _tagillaAgro_Labs_SpawnChance = 0;
-    private List<string> _tagillaAgro_Labs_SpawnZones
+    private void UndoTagillaAgroLabsSpawnChance() => TagillaAgroLabsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Laboratory;
+    private void DefaultTagillaAgroLabsSpawnChance() => TagillaAgroLabsSpawnChance = 0;
+    private List<string> TagillaAgroLabsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Laboratory.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Laboratory.Split(',')];
             return listValues;
         }
         set
@@ -1319,41 +1249,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Laboratory = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Laboratory);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Laboratory, nameof(TagillaAgroLabsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Laboratory = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Laboratory);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Laboratory, nameof(TagillaAgroLabsSpawnZones));
             }
         }
     }
-    private void On_TagillaAgro_Labs_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnTagillaAgroLabsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _tagillaAgro_Labs_SpawnZones = selected.ToList();
+        TagillaAgroLabsSpawnZones = [.. selected];
     }
-    private void undo_TagillaAgro_Labs_SpawnZones() => _tagillaAgro_Labs_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Laboratory };
-    private void default_TagillaAgro_Labs_SpawnZones() => _tagillaAgro_Labs_SpawnZones = new List<string>();
+    private void UndoTagillaAgroLabsSpawnZones() => TagillaAgroLabsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Laboratory];
+    private void DefaultTagillaAgroLabsSpawnZones() => TagillaAgroLabsSpawnZones = [];
     #endregion
     #region TagillaAgroLighthouse
-    private int _tagillaAgro_Lighthouse_SpawnChance
+    private int TagillaAgroLighthouseSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossTagillaAgro.SpawnChance.Lighthouse;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Lighthouse);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Lighthouse, nameof(TagillaAgroLighthouseSpawnChance));
             ModConfig.Config.BossConfig.BossTagillaAgro.SpawnChance.Lighthouse = value;
         }
     }
-    private void undo_TagillaAgro_Lighthouse_SpawnChance() => _tagillaAgro_Lighthouse_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Lighthouse;
-    private void default_TagillaAgro_Lighthouse_SpawnChance() => _tagillaAgro_Lighthouse_SpawnChance = 0;
-    private List<string> _tagillaAgro_Lighthouse_SpawnZones
+    private void UndoTagillaAgroLighthouseSpawnChance() => TagillaAgroLighthouseSpawnChance = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Lighthouse;
+    private void DefaultTagillaAgroLighthouseSpawnChance() => TagillaAgroLighthouseSpawnChance = 0;
+    private List<string> TagillaAgroLighthouseSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Lighthouse.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Lighthouse.Split(',')];
             return listValues;
         }
         set
@@ -1361,41 +1291,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Lighthouse = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Lighthouse);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Lighthouse, nameof(TagillaAgroLighthouseSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Lighthouse = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Lighthouse);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Lighthouse, nameof(TagillaAgroLighthouseSpawnZones));
             }
         }
     }
-    private void On_TagillaAgro_Lighthouse_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnTagillaAgroLighthouseSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _tagillaAgro_Lighthouse_SpawnZones = selected.ToList();
+        TagillaAgroLighthouseSpawnZones = [.. selected];
     }
-    private void undo_TagillaAgro_Lighthouse_SpawnZones() => _tagillaAgro_Lighthouse_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Lighthouse };
-    private void default_TagillaAgro_Lighthouse_SpawnZones() => _tagillaAgro_Lighthouse_SpawnZones = new List<string>();
+    private void UndoTagillaAgroLighthouseSpawnZones() => TagillaAgroLighthouseSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Lighthouse];
+    private void DefaultTagillaAgroLighthouseSpawnZones() => TagillaAgroLighthouseSpawnZones = [];
     #endregion
     #region TagillaAgroReserve
-    private int _tagillaAgro_Reserve_SpawnChance
+    private int TagillaAgroReserveSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossTagillaAgro.SpawnChance.Reserve;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Reserve);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Reserve, nameof(TagillaAgroReserveSpawnChance));
             ModConfig.Config.BossConfig.BossTagillaAgro.SpawnChance.Reserve = value;
         }
     }
-    private void undo_TagillaAgro_Reserve_SpawnChance() => _tagillaAgro_Reserve_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Reserve;
-    private void default_TagillaAgro_Reserve_SpawnChance() => _tagillaAgro_Reserve_SpawnChance = 0;
-    private List<string> _tagillaAgro_Reserve_SpawnZones
+    private void UndoTagillaAgroReserveSpawnChance() => TagillaAgroReserveSpawnChance = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Reserve;
+    private void DefaultTagillaAgroReserveSpawnChance() => TagillaAgroReserveSpawnChance = 0;
+    private List<string> TagillaAgroReserveSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Reserve.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Reserve.Split(',')];
             return listValues;
         }
         set
@@ -1403,41 +1333,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Reserve = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Reserve);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Reserve, nameof(TagillaAgroReserveSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Reserve = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Reserve);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Reserve, nameof(TagillaAgroReserveSpawnZones));
             }
         }
     }
-    private void On_TagillaAgro_Reserve_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnTagillaAgroReserveSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _tagillaAgro_Reserve_SpawnZones = selected.ToList();
+        TagillaAgroReserveSpawnZones = [.. selected];
     }
-    private void undo_TagillaAgro_Reserve_SpawnZones() => _tagillaAgro_Reserve_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Reserve };
-    private void default_TagillaAgro_Reserve_SpawnZones() => _tagillaAgro_Reserve_SpawnZones = new List<string>();
+    private void UndoTagillaAgroReserveSpawnZones() => TagillaAgroReserveSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Reserve];
+    private void DefaultTagillaAgroReserveSpawnZones() => TagillaAgroReserveSpawnZones = [];
     #endregion
     #region TagillaAgroGroundZero
-    private int _tagillaAgro_GroundZero_SpawnChance
+    private int TagillaAgroGroundZeroSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossTagillaAgro.SpawnChance.GroundZero;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.GroundZero);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.GroundZero, nameof(TagillaAgroGroundZeroSpawnChance));
             ModConfig.Config.BossConfig.BossTagillaAgro.SpawnChance.GroundZero = value;
         }
     }
-    private void undo_TagillaAgro_GroundZero_SpawnChance() => _tagillaAgro_GroundZero_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.GroundZero;
-    private void default_TagillaAgro_GroundZero_SpawnChance() => _tagillaAgro_GroundZero_SpawnChance = 0;
-    private List<string> _tagillaAgro_GroundZero_SpawnZones
+    private void UndoTagillaAgroGroundZeroSpawnChance() => TagillaAgroGroundZeroSpawnChance = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.GroundZero;
+    private void DefaultTagillaAgroGroundZeroSpawnChance() => TagillaAgroGroundZeroSpawnChance = 0;
+    private List<string> TagillaAgroGroundZeroSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.GroundZero.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.GroundZero.Split(',')];
             return listValues;
         }
         set
@@ -1445,39 +1375,39 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.GroundZero = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.GroundZero);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.GroundZero, nameof(TagillaAgroGroundZeroSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.GroundZero = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.GroundZero);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.GroundZero, nameof(TagillaAgroGroundZeroSpawnZones));
             }
         }
     }
-    private void On_TagillaAgro_GroundZero_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnTagillaAgroGroundZeroSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _tagillaAgro_GroundZero_SpawnZones = selected.ToList();
+        TagillaAgroGroundZeroSpawnZones = [.. selected];
     }
-    private void undo_TagillaAgro_GroundZero_SpawnZones() => _tagillaAgro_GroundZero_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.GroundZero };
-    private void default_TagillaAgro_GroundZero_SpawnZones() => _tagillaAgro_GroundZero_SpawnZones = new List<string>();
-    private int _tagillaAgro_GroundZeroHigh_SpawnChance
+    private void UndoTagillaAgroGroundZeroSpawnZones() => TagillaAgroGroundZeroSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.GroundZero];
+    private void DefaultTagillaAgroGroundZeroSpawnZones() => TagillaAgroGroundZeroSpawnZones = [];
+    private int TagillaAgroGroundZeroHighSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossTagillaAgro.SpawnChance.GroundZeroHigh;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.GroundZeroHigh);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.GroundZeroHigh, nameof(TagillaAgroGroundZeroHighSpawnChance));
             ModConfig.Config.BossConfig.BossTagillaAgro.SpawnChance.GroundZeroHigh = value;
         }
     }
-    private void undo_TagillaAgro_GroundZeroHigh_SpawnChance() => _tagillaAgro_GroundZeroHigh_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.GroundZeroHigh;
-    private void default_TagillaAgro_GroundZeroHigh_SpawnChance() => _tagillaAgro_GroundZeroHigh_SpawnChance = 0;
-    private List<string> _tagillaAgro_GroundZeroHigh_SpawnZones
+    private void UndoTagillaAgroGroundZeroHighSpawnChance() => TagillaAgroGroundZeroHighSpawnChance = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.GroundZeroHigh;
+    private void DefaultTagillaAgroGroundZeroHighSpawnChance() => TagillaAgroGroundZeroHighSpawnChance = 0;
+    private List<string> TagillaAgroGroundZeroHighSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.GroundZeroHigh.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.GroundZeroHigh.Split(',')];
             return listValues;
         }
         set
@@ -1485,41 +1415,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.GroundZeroHigh = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.GroundZeroHigh);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.GroundZeroHigh, nameof(TagillaAgroGroundZeroHighSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.GroundZeroHigh = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.GroundZeroHigh);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.GroundZeroHigh, nameof(TagillaAgroGroundZeroHighSpawnZones));
             }
         }
     }
-    private void On_TagillaAgro_GroundZeroHigh_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnTagillaAgroGroundZeroHighSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _tagillaAgro_GroundZeroHigh_SpawnZones = selected.ToList();
+        TagillaAgroGroundZeroHighSpawnZones = [.. selected];
     }
-    private void undo_TagillaAgro_GroundZeroHigh_SpawnZones() => _tagillaAgro_GroundZeroHigh_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.GroundZeroHigh };
-    private void default_TagillaAgro_GroundZeroHigh_SpawnZones() => _tagillaAgro_GroundZeroHigh_SpawnZones = new List<string>();
+    private void UndoTagillaAgroGroundZeroHighSpawnZones() => TagillaAgroGroundZeroHighSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.GroundZeroHigh];
+    private void DefaultTagillaAgroGroundZeroHighSpawnZones() => TagillaAgroGroundZeroHighSpawnZones = [];
     #endregion
     #region TagillaAgroShoreline
-    private int _tagillaAgro_Shoreline_SpawnChance
+    private int TagillaAgroShorelineSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossTagillaAgro.SpawnChance.Shoreline;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Shoreline);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Shoreline, nameof(TagillaAgroShorelineSpawnChance));
             ModConfig.Config.BossConfig.BossTagillaAgro.SpawnChance.Shoreline = value;
         }
     }
-    private void undo_TagillaAgro_Shoreline_SpawnChance() => _tagillaAgro_Shoreline_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Shoreline;
-    private void default_TagillaAgro_Shoreline_SpawnChance() => _tagillaAgro_Shoreline_SpawnChance = 0;
-    private List<string> _tagillaAgro_Shoreline_SpawnZones
+    private void UndoTagillaAgroShorelineSpawnChance() => TagillaAgroShorelineSpawnChance = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Shoreline;
+    private void DefaultTagillaAgroShorelineSpawnChance() => TagillaAgroShorelineSpawnChance = 0;
+    private List<string> TagillaAgroShorelineSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Shoreline.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Shoreline.Split(',')];
             return listValues;
         }
         set
@@ -1527,41 +1457,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Shoreline = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Shoreline);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Shoreline, nameof(TagillaAgroShorelineSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Shoreline = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Shoreline);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Shoreline, nameof(TagillaAgroShorelineSpawnZones));
             }
         }
     }
-    private void On_TagillaAgro_Shoreline_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnTagillaAgroShorelineSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _tagillaAgro_Shoreline_SpawnZones = selected.ToList();
+        TagillaAgroShorelineSpawnZones = [.. selected];
     }
-    private void undo_TagillaAgro_Shoreline_SpawnZones() => _tagillaAgro_Shoreline_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Shoreline };
-    private void default_TagillaAgro_Shoreline_SpawnZones() => _tagillaAgro_Shoreline_SpawnZones = new List<string>();
+    private void UndoTagillaAgroShorelineSpawnZones() => TagillaAgroShorelineSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Shoreline];
+    private void DefaultTagillaAgroShorelineSpawnZones() => TagillaAgroShorelineSpawnZones = [];
     #endregion
     #region TagillaAgroStreets
-    private int _tagillaAgro_Streets_SpawnChance
+    private int TagillaAgroStreetsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossTagillaAgro.SpawnChance.TarkovStreets;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.TarkovStreets);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.TarkovStreets, nameof(TagillaAgroStreetsSpawnChance));
             ModConfig.Config.BossConfig.BossTagillaAgro.SpawnChance.TarkovStreets = value;
         }
     }
-    private void undo_TagillaAgro_Streets_SpawnChance() => _tagillaAgro_Streets_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.TarkovStreets;
-    private void default_TagillaAgro_Streets_SpawnChance() => _tagillaAgro_Streets_SpawnChance = 0;
-    private List<string> _tagillaAgro_Streets_SpawnZones
+    private void UndoTagillaAgroStreetsSpawnChance() => TagillaAgroStreetsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.TarkovStreets;
+    private void DefaultTagillaAgroStreetsSpawnChance() => TagillaAgroStreetsSpawnChance = 0;
+    private List<string> TagillaAgroStreetsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.TarkovStreets.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.TarkovStreets.Split(',')];
             return listValues;
         }
         set
@@ -1569,41 +1499,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.TarkovStreets = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.TarkovStreets);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.TarkovStreets, nameof(TagillaAgroStreetsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.TarkovStreets = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.TarkovStreets);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.TarkovStreets, nameof(TagillaAgroStreetsSpawnZones));
             }
         }
     }
-    private void On_TagillaAgro_Streets_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnTagillaAgroStreetsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _tagillaAgro_Streets_SpawnZones = selected.ToList();
+        TagillaAgroStreetsSpawnZones = [.. selected];
     }
-    private void undo_TagillaAgro_Streets_SpawnZones() => _tagillaAgro_Streets_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.TarkovStreets };
-    private void default_TagillaAgro_Streets_SpawnZones() => _tagillaAgro_Streets_SpawnZones = new List<string>();
+    private void UndoTagillaAgroStreetsSpawnZones() => TagillaAgroStreetsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.TarkovStreets];
+    private void DefaultTagillaAgroStreetsSpawnZones() => TagillaAgroStreetsSpawnZones = [];
     #endregion
     #region TagillaAgroWoods
-    private int _tagillaAgro_Woods_SpawnChance
+    private int TagillaAgroWoodsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossTagillaAgro.SpawnChance.Woods;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Woods);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Woods, nameof(TagillaAgroWoodsSpawnChance));
             ModConfig.Config.BossConfig.BossTagillaAgro.SpawnChance.Woods = value;
         }
     }
-    private void undo_TagillaAgro_Woods_SpawnChance() => _tagillaAgro_Woods_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Woods;
-    private void default_TagillaAgro_Woods_SpawnChance() => _tagillaAgro_Woods_SpawnChance = 0;
-    private List<string> _tagillaAgro_Woods_SpawnZones
+    private void UndoTagillaAgroWoodsSpawnChance() => TagillaAgroWoodsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Woods;
+    private void DefaultTagillaAgroWoodsSpawnChance() => TagillaAgroWoodsSpawnChance = 0;
+    private List<string> TagillaAgroWoodsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Woods.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Woods.Split(',')];
             return listValues;
         }
         set
@@ -1611,41 +1541,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Woods = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Woods);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Woods, nameof(TagillaAgroWoodsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Woods = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Woods);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Woods, nameof(TagillaAgroWoodsSpawnZones));
             }
         }
     }
-    private void On_TagillaAgro_Woods_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnTagillaAgroWoodsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _tagillaAgro_Woods_SpawnZones = selected.ToList();
+        TagillaAgroWoodsSpawnZones = [.. selected];
     }
-    private void undo_TagillaAgro_Woods_SpawnZones() => _tagillaAgro_Woods_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Woods };
-    private void default_TagillaAgro_Woods_SpawnZones() => _tagillaAgro_Woods_SpawnZones = new List<string>();
+    private void UndoTagillaAgroWoodsSpawnZones() => TagillaAgroWoodsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Woods];
+    private void DefaultTagillaAgroWoodsSpawnZones() => TagillaAgroWoodsSpawnZones = [];
     #endregion
     #region TagillaAgroLabyrinth
-    private int _tagillaAgro_Labyrinth_SpawnChance
+    private int TagillaAgroLabyrinthSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossTagillaAgro.SpawnChance.Labyrinth;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Labyrinth);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Labyrinth, nameof(TagillaAgroLabyrinthSpawnChance));
             ModConfig.Config.BossConfig.BossTagillaAgro.SpawnChance.Labyrinth = value;
         }
     }
-    private void undo_TagillaAgro_Labyrinth_SpawnChance() => _tagillaAgro_Labyrinth_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Labyrinth;
-    private void default_TagillaAgro_Labyrinth_SpawnChance() => _tagillaAgro_Labyrinth_SpawnChance = 100;
-    private List<string> _tagillaAgro_Labyrinth_SpawnZones
+    private void UndoTagillaAgroLabyrinthSpawnChance() => TagillaAgroLabyrinthSpawnChance = ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.SpawnChance.Labyrinth;
+    private void DefaultTagillaAgroLabyrinthSpawnChance() => TagillaAgroLabyrinthSpawnChance = 100;
+    private List<string> TagillaAgroLabyrinthSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Labyrinth.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Labyrinth.Split(',')];
             return listValues;
         }
         set
@@ -1653,23 +1583,23 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Labyrinth = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Labyrinth);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Labyrinth, nameof(TagillaAgroLabyrinthSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossTagillaAgro.BossZone.Labyrinth = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Labyrinth);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Labyrinth, nameof(TagillaAgroLabyrinthSpawnZones));
             }
         }
     }
-    private void On_TagillaAgro_Labyrinth_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnTagillaAgroLabyrinthSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _tagillaAgro_Labyrinth_SpawnZones = selected.ToList();
+        TagillaAgroLabyrinthSpawnZones = [.. selected];
     }
-    private void undo_TagillaAgro_Labyrinth_SpawnZones() => _tagillaAgro_Labyrinth_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Labyrinth };
-    private void default_TagillaAgro_Labyrinth_SpawnZones() => _tagillaAgro_Labyrinth_SpawnZones = new List<string>();
+    private void UndoTagillaAgroLabyrinthSpawnZones() => TagillaAgroLabyrinthSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossTagillaAgro.BossZone.Labyrinth];
+    private void DefaultTagillaAgroLabyrinthSpawnZones() => TagillaAgroLabyrinthSpawnZones = [];
     #endregion
     #endregion
 

@@ -1,104 +1,98 @@
 ﻿@page "/botplacementsystem/bossconfig/zryachiy"
-@layout MainLayout
+@layout BossLayout
 @attribute [Authorize(Policy = "Administrator")]
 
-<style>
-    .mud-divider {
-    border-width: 2.5px;
-    }
-</style>
-
+<h1 class="abps-page-title">Zryachiy</h1>
 <MudMainContent>
-    <MudContainer Class="mb-20">
-        <MudExpansionPanels MultiExpansion="true">
-            <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Text="Enable/Disable" Expanded=true>
+    <MudContainer>
+        <MudTabs Class="abps-tabs abps-section-tabs" TabHeaderClass="abps-section-tab-header" MinimumTabWidth="auto" KeepPanelsAlive="true" LazyLoadPanels="true">
+            <MudTabPanel Text="Enable/Disable" PanelClass="abps-section-panel">
+                <MudPaper Class="abps-panel" Elevation="0">
                 <MudGrid>
-                    <MudItem xs="1" />
-                    <MudItem xs="4">
-                        <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                            <MudTooltip Text="Allows Zryachiy to spawn if enabled, they will never spawn if disabled." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                <MudText>Enable Zryachiy</MudText>
-                            </MudTooltip>
-                        </MudPaper>
-                    </MudItem>
-                    <MudItem xs="6">
-                        <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                            <MudSwitch T="bool" @bind-Value="_zryachiy_Enabled" Color="Color.Success" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@_zryachiy_Enabled</MudSwitch>
-                        </MudPaper>
-                    </MudItem>
-                    <MudItem xs="1">
-                        @if (MainLayout._appUndoButtonToggle &&
-                        MainLayout.pendingChanges.Contains("_zryachiy_Enabled"))
-                        {
-                            <MudButton @onclick="undo_Zryachiy_Enable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                        }
-                        else if (MainLayout._appDefaultButtonToggle &&
-                        _zryachiy_Enabled != true)
-                        {
-                            <MudButton @onclick="default_Zryachiy_Enable" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                        }
-                    </MudItem>
-                </MudGrid>
-            </MudExpansionPanel>
-            @if (_zryachiy_Enabled)
-            {
-                <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Text="General" Expanded=true>
-                    <MudGrid>
-                        <MudItem xs="1" />
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Disables the bosses followers (if any). They will spawn alone." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Disable Followers</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="6">
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Enable Zryachiy</div>
+                            <div class="abps-setting-description">Allows Zryachiy to spawn if enabled, they will never spawn if disabled.</div>
+                        </div>
+                        <div class="abps-setting-control">
                             <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                                <MudSwitch T="bool" @bind-Value="_zryachiy_DisableFollowers" Color="Color.Success" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@_zryachiy_DisableFollowers</MudSwitch>
+                                <MudSwitch T="bool" @bind-Value="ZryachiyEnabled" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@ZryachiyEnabled</MudSwitch>
                             </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_zryachiy_DisableFollowers"))
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle &&
+                            MainLayout.PendingChanges.Contains(nameof(ZryachiyEnabled)))
                             {
-                                <MudButton @onclick="undo_Zryachiy_DisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                <MudButton @onclick="UndoZryachiyEnable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _zryachiy_DisableFollowers != false)
+                            else if (MainLayout.AppDefaultButtonToggle &&
+                            ZryachiyEnabled != true)
                             {
-                                <MudButton @onclick="default_Zryachiy_DisableFollowers" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
+                                <MudButton @onclick="DefaultZryachiyEnable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
-                        </MudItem>
+                        </div>
+                    </div>
+                </MudGrid>
+                </MudPaper>
+            </MudTabPanel>
+            @if (ZryachiyEnabled)
+            {
+                <MudTabPanel Text="General" PanelClass="abps-section-panel">
+                    <MudPaper Class="abps-panel" Elevation="0">
+                    <MudGrid>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Disable Followers</div>
+                                <div class="abps-setting-description">Disables the bosses followers (if any). They will spawn alone.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
+                                    <MudSwitch T="bool" @bind-Value="ZryachiyDisableFollowers" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@ZryachiyDisableFollowers</MudSwitch>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ZryachiyDisableFollowers)))
+                                {
+                                    <MudButton @onclick="UndoZryachiyDisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ZryachiyDisableFollowers != false)
+                                {
+                                    <MudButton @onclick="DefaultZryachiyDisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How much time must pass before the spawn is triggered, in seconds. -1 is immediate." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Timer</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_zryachiy_Time</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_zryachiy_Time" ValueLabel="true" Min="-1" Max="3600" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_zryachiy_Time"))
-                            {
-                                <MudButton @onclick="undo_Zryachiy_Time" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _zryachiy_Time != -1)
-                            {
-                                <MudButton @onclick="default_Zryachiy_Time" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Timer</div>
+                                <div class="abps-setting-description">How much time must pass before the spawn is triggered, in seconds. -1 is immediate.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ZryachiyTime</span>
+
+
+                                <MudSlider @bind-Value="ZryachiyTime" ValueLabel="true" Min="-1" Max="3600" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ZryachiyTime)))
+                                {
+                                    <MudButton @onclick="UndoZryachiyTime" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ZryachiyTime != -1)
+                                {
+                                    <MudButton @onclick="DefaultZryachiyTime" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
                     </MudGrid>
-                </MudExpansionPanel>
-                <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Style="padding-bottom:25px" Text="Spawn Chances & Zones" Expanded=true>
+                    </MudPaper>
+                </MudTabPanel>
+                <MudTabPanel Text="Spawn Chances & Zones" PanelClass="abps-section-panel">
+                    <MudPaper Class="abps-panel" Elevation="0">
                     <MudGrid>
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -106,69 +100,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_zryachiy_Customs_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_zryachiy_Customs_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_zryachiy_Customs_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Zryachiy_Customs_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _zryachiy_Customs_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Zryachiy_Customs_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_zryachiy_Customs_SpawnZones"
-                                           SelectedValuesChanged="On_Zryachiy_Customs_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_zryachiy_Customs_SpawnChance == 0">
-                                    @foreach (var name in CustomsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_zryachiy_Customs_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Zryachiy_Customs_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_zryachiy_Customs_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Zryachiy_Customs_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ZryachiyCustomsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ZryachiyCustomsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ZryachiyCustomsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoZryachiyCustomsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ZryachiyCustomsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultZryachiyCustomsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ZryachiyCustomsSpawnZones"
+                                               SelectedValuesChanged="OnZryachiyCustomsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ZryachiyCustomsSpawnChance == 0">
+                                        @foreach (var name in _customsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ZryachiyCustomsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoZryachiyCustomsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !ZryachiyCustomsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultZryachiyCustomsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -176,70 +165,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_zryachiy_FactoryDay_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_zryachiy_FactoryDay_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_zryachiy_FactoryDay_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Zryachiy_FactoryDay_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _zryachiy_FactoryDay_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Zryachiy_FactoryDay_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_zryachiy_FactoryDay_SpawnZones"
-                                           SelectedValuesChanged="On_Zryachiy_FactoryDay_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_zryachiy_FactoryDay_SpawnChance == 0">
-                                    @foreach (var name in FactorySpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_zryachiy_FactoryDay_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Zryachiy_FactoryDay_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_zryachiy_FactoryDay_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Zryachiy_FactoryDay_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ZryachiyFactoryDaySpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ZryachiyFactoryDaySpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ZryachiyFactoryDaySpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoZryachiyFactoryDaySpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ZryachiyFactoryDaySpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultZryachiyFactoryDaySpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ZryachiyFactoryDaySpawnZones"
+                                               SelectedValuesChanged="OnZryachiyFactoryDaySpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ZryachiyFactoryDaySpawnChance == 0">
+                                        @foreach (var name in _factorySpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ZryachiyFactoryDaySpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoZryachiyFactoryDaySpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !ZryachiyFactoryDaySpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultZryachiyFactoryDaySpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -247,70 +231,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_zryachiy_FactoryNight_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_zryachiy_FactoryNight_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_zryachiy_FactoryNight_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Zryachiy_FactoryNight_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _zryachiy_FactoryNight_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Zryachiy_FactoryNight_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_zryachiy_FactoryNight_SpawnZones"
-                                           SelectedValuesChanged="On_Zryachiy_FactoryNight_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_zryachiy_FactoryNight_SpawnChance == 0">
-                                    @foreach (var name in FactorySpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_zryachiy_FactoryNight_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Zryachiy_FactoryNight_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_zryachiy_FactoryNight_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Zryachiy_FactoryNight_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ZryachiyFactoryNightSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ZryachiyFactoryNightSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ZryachiyFactoryNightSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoZryachiyFactoryNightSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ZryachiyFactoryNightSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultZryachiyFactoryNightSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ZryachiyFactoryNightSpawnZones"
+                                               SelectedValuesChanged="OnZryachiyFactoryNightSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ZryachiyFactoryNightSpawnChance == 0">
+                                        @foreach (var name in _factorySpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ZryachiyFactoryNightSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoZryachiyFactoryNightSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !ZryachiyFactoryNightSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultZryachiyFactoryNightSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -318,71 +297,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_zryachiy_Interchange_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_zryachiy_Interchange_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_zryachiy_Interchange_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Zryachiy_Interchange_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _zryachiy_Interchange_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Zryachiy_Interchange_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_zryachiy_Interchange_SpawnZones"
-                                           SelectedValuesChanged="On_Zryachiy_Interchange_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_zryachiy_Interchange_SpawnChance == 0">
-                                    @foreach (var name in InterchangeSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_zryachiy_Interchange_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Zryachiy_Interchange_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _zryachiy_Interchange_SpawnZones.Count != 1 ||
-                                     !_zryachiy_Interchange_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Zryachiy_Interchange_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ZryachiyInterchangeSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ZryachiyInterchangeSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ZryachiyInterchangeSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoZryachiyInterchangeSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ZryachiyInterchangeSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultZryachiyInterchangeSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ZryachiyInterchangeSpawnZones"
+                                               SelectedValuesChanged="OnZryachiyInterchangeSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ZryachiyInterchangeSpawnChance == 0">
+                                        @foreach (var name in _interchangeSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ZryachiyInterchangeSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoZryachiyInterchangeSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ZryachiyInterchangeSpawnZones.Count != 1 ||
+                                         !ZryachiyInterchangeSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultZryachiyInterchangeSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -390,70 +364,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_zryachiy_Labs_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_zryachiy_Labs_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_zryachiy_Labs_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Zryachiy_Labs_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _zryachiy_Labs_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Zryachiy_Labs_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_zryachiy_Labs_SpawnZones"
-                                           SelectedValuesChanged="On_Zryachiy_Labs_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_zryachiy_Labs_SpawnChance == 0">
-                                    @foreach (var name in LabsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_zryachiy_Labs_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Zryachiy_Labs_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_zryachiy_Labs_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Zryachiy_Labs_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ZryachiyLabsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ZryachiyLabsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ZryachiyLabsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoZryachiyLabsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ZryachiyLabsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultZryachiyLabsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ZryachiyLabsSpawnZones"
+                                               SelectedValuesChanged="OnZryachiyLabsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ZryachiyLabsSpawnChance == 0">
+                                        @foreach (var name in _labsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ZryachiyLabsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoZryachiyLabsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !ZryachiyLabsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultZryachiyLabsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -461,71 +430,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_zryachiy_Lighthouse_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_zryachiy_Lighthouse_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_zryachiy_Lighthouse_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Zryachiy_Lighthouse_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _zryachiy_Lighthouse_SpawnChance != 30)
-                            {
-                                <MudButton @onclick="default_Zryachiy_Lighthouse_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_zryachiy_Lighthouse_SpawnZones"
-                                           SelectedValuesChanged="On_Zryachiy_Lighthouse_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_zryachiy_Lighthouse_SpawnChance == 0">
-                                    @foreach (var name in LighthouseSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_zryachiy_Lighthouse_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Zryachiy_Lighthouse_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _zryachiy_Lighthouse_SpawnZones.Count != 1 ||
-                                     !_zryachiy_Lighthouse_SpawnZones.Contains("Zone_Island"))
-                            {
-                                <MudButton @onclick="default_Zryachiy_Lighthouse_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ZryachiyLighthouseSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ZryachiyLighthouseSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ZryachiyLighthouseSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoZryachiyLighthouseSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ZryachiyLighthouseSpawnChance != 30)
+                                {
+                                    <MudButton @onclick="DefaultZryachiyLighthouseSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ZryachiyLighthouseSpawnZones"
+                                               SelectedValuesChanged="OnZryachiyLighthouseSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ZryachiyLighthouseSpawnChance == 0">
+                                        @foreach (var name in _lighthouseSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ZryachiyLighthouseSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoZryachiyLighthouseSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ZryachiyLighthouseSpawnZones.Count != 1 ||
+                                         !ZryachiyLighthouseSpawnZones.Contains("Zone_Island"))
+                                {
+                                    <MudButton @onclick="DefaultZryachiyLighthouseSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -533,71 +497,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_zryachiy_Reserve_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_zryachiy_Reserve_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_zryachiy_Reserve_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Zryachiy_Reserve_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _zryachiy_Reserve_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Zryachiy_Reserve_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_zryachiy_Reserve_SpawnZones"
-                                           SelectedValuesChanged="On_Zryachiy_Reserve_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_zryachiy_Reserve_SpawnChance == 0">
-                                    @foreach (var name in ReserveSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_zryachiy_Reserve_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Zryachiy_Reserve_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _zryachiy_Reserve_SpawnZones.Count != 1 ||
-                                     !_zryachiy_Reserve_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Zryachiy_Reserve_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ZryachiyReserveSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ZryachiyReserveSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ZryachiyReserveSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoZryachiyReserveSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ZryachiyReserveSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultZryachiyReserveSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ZryachiyReserveSpawnZones"
+                                               SelectedValuesChanged="OnZryachiyReserveSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ZryachiyReserveSpawnChance == 0">
+                                        @foreach (var name in _reserveSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ZryachiyReserveSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoZryachiyReserveSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ZryachiyReserveSpawnZones.Count != 1 ||
+                                         !ZryachiyReserveSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultZryachiyReserveSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -605,71 +564,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_zryachiy_GroundZero_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_zryachiy_GroundZero_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_zryachiy_GroundZero_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Zryachiy_GroundZero_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _zryachiy_GroundZero_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Zryachiy_GroundZero_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_zryachiy_GroundZero_SpawnZones"
-                                           SelectedValuesChanged="On_Zryachiy_GroundZero_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_zryachiy_GroundZero_SpawnChance == 0">
-                                    @foreach (var name in GroundZeroSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_zryachiy_GroundZero_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Zryachiy_GroundZero_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _zryachiy_GroundZero_SpawnZones.Count != 1 ||
-                                     !_zryachiy_GroundZero_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Zryachiy_GroundZero_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ZryachiyGroundZeroSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ZryachiyGroundZeroSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ZryachiyGroundZeroSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoZryachiyGroundZeroSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ZryachiyGroundZeroSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultZryachiyGroundZeroSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ZryachiyGroundZeroSpawnZones"
+                                               SelectedValuesChanged="OnZryachiyGroundZeroSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ZryachiyGroundZeroSpawnChance == 0">
+                                        @foreach (var name in _groundZeroSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ZryachiyGroundZeroSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoZryachiyGroundZeroSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ZryachiyGroundZeroSpawnZones.Count != 1 ||
+                                         !ZryachiyGroundZeroSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultZryachiyGroundZeroSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -677,71 +631,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_zryachiy_GroundZeroHigh_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_zryachiy_GroundZeroHigh_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_zryachiy_GroundZeroHigh_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Zryachiy_GroundZeroHigh_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _zryachiy_GroundZeroHigh_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Zryachiy_GroundZeroHigh_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_zryachiy_GroundZeroHigh_SpawnZones"
-                                           SelectedValuesChanged="On_Zryachiy_GroundZeroHigh_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_zryachiy_GroundZeroHigh_SpawnChance == 0">
-                                    @foreach (var name in GroundZeroSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_zryachiy_GroundZeroHigh_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Zryachiy_GroundZeroHigh_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _zryachiy_GroundZeroHigh_SpawnZones.Count != 1 ||
-                                     !_zryachiy_GroundZeroHigh_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Zryachiy_GroundZeroHigh_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ZryachiyGroundZeroHighSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ZryachiyGroundZeroHighSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ZryachiyGroundZeroHighSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoZryachiyGroundZeroHighSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ZryachiyGroundZeroHighSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultZryachiyGroundZeroHighSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ZryachiyGroundZeroHighSpawnZones"
+                                               SelectedValuesChanged="OnZryachiyGroundZeroHighSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ZryachiyGroundZeroHighSpawnChance == 0">
+                                        @foreach (var name in _groundZeroSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ZryachiyGroundZeroHighSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoZryachiyGroundZeroHighSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ZryachiyGroundZeroHighSpawnZones.Count != 1 ||
+                                         !ZryachiyGroundZeroHighSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultZryachiyGroundZeroHighSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -749,70 +698,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_zryachiy_Shoreline_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_zryachiy_Shoreline_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_zryachiy_Shoreline_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Zryachiy_Shoreline_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _zryachiy_Shoreline_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Zryachiy_Shoreline_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_zryachiy_Shoreline_SpawnZones"
-                                           SelectedValuesChanged="On_Zryachiy_Shoreline_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_zryachiy_Shoreline_SpawnChance == 0">
-                                    @foreach (var name in ShorelineSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_zryachiy_Shoreline_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Zryachiy_Shoreline_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_zryachiy_Shoreline_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Zryachiy_Shoreline_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ZryachiyShorelineSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ZryachiyShorelineSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ZryachiyShorelineSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoZryachiyShorelineSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ZryachiyShorelineSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultZryachiyShorelineSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ZryachiyShorelineSpawnZones"
+                                               SelectedValuesChanged="OnZryachiyShorelineSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ZryachiyShorelineSpawnChance == 0">
+                                        @foreach (var name in _shorelineSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ZryachiyShorelineSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoZryachiyShorelineSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !ZryachiyShorelineSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultZryachiyShorelineSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -820,71 +764,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_zryachiy_Streets_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_zryachiy_Streets_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_zryachiy_Streets_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Zryachiy_Streets_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _zryachiy_Streets_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Zryachiy_Streets_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_zryachiy_Streets_SpawnZones"
-                                           SelectedValuesChanged="On_Zryachiy_Streets_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_zryachiy_Streets_SpawnChance == 0">
-                                    @foreach (var name in StreetsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_zryachiy_Streets_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Zryachiy_Streets_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _zryachiy_Streets_SpawnZones.Count != 1 ||
-                                     !_zryachiy_Streets_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Zryachiy_Streets_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ZryachiyStreetsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ZryachiyStreetsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ZryachiyStreetsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoZryachiyStreetsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ZryachiyStreetsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultZryachiyStreetsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ZryachiyStreetsSpawnZones"
+                                               SelectedValuesChanged="OnZryachiyStreetsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ZryachiyStreetsSpawnChance == 0">
+                                        @foreach (var name in _streetsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ZryachiyStreetsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoZryachiyStreetsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ZryachiyStreetsSpawnZones.Count != 1 ||
+                                         !ZryachiyStreetsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultZryachiyStreetsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -892,69 +831,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_zryachiy_Woods_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_zryachiy_Woods_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_zryachiy_Woods_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Zryachiy_Woods_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _zryachiy_Woods_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Zryachiy_Woods_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_zryachiy_Woods_SpawnZones"
-                                           SelectedValuesChanged="On_Zryachiy_Woods_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_zryachiy_Woods_SpawnChance == 0">
-                                    @foreach (var name in WoodsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_zryachiy_Woods_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Zryachiy_Woods_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_zryachiy_Woods_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Zryachiy_Woods_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ZryachiyWoodsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ZryachiyWoodsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ZryachiyWoodsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoZryachiyWoodsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ZryachiyWoodsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultZryachiyWoodsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ZryachiyWoodsSpawnZones"
+                                               SelectedValuesChanged="OnZryachiyWoodsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ZryachiyWoodsSpawnChance == 0">
+                                        @foreach (var name in _woodsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ZryachiyWoodsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoZryachiyWoodsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !ZryachiyWoodsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultZryachiyWoodsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -962,196 +896,192 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_zryachiy_Labyrinth_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_zryachiy_Labyrinth_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_zryachiy_Labyrinth_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Zryachiy_Labyrinth_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _zryachiy_Labyrinth_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Zryachiy_Labyrinth_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_zryachiy_Labyrinth_SpawnZones"
-                                           SelectedValuesChanged="On_Zryachiy_Labyrinth_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_zryachiy_Labyrinth_SpawnChance == 0">
-                                    @foreach (var name in LabyrinthSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_zryachiy_Labyrinth_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Zryachiy_Labyrinth_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_zryachiy_Labyrinth_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Zryachiy_Labyrinth_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ZryachiyLabyrinthSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ZryachiyLabyrinthSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ZryachiyLabyrinthSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoZryachiyLabyrinthSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ZryachiyLabyrinthSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultZryachiyLabyrinthSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ZryachiyLabyrinthSpawnZones"
+                                               SelectedValuesChanged="OnZryachiyLabyrinthSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ZryachiyLabyrinthSpawnChance == 0">
+                                        @foreach (var name in _labyrinthSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ZryachiyLabyrinthSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoZryachiyLabyrinthSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !ZryachiyLabyrinthSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultZryachiyLabyrinthSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
                     </MudGrid>
-                </MudExpansionPanel>
+                    </MudPaper>
+                </MudTabPanel>
             }
-        </MudExpansionPanels>
+        </MudTabs>
     </MudContainer>
 </MudMainContent>
 
 @code {
     #region LocationZones
-    private string[] CustomsSpawnZones =
-    {
+    private readonly string[] _customsSpawnZones =
+    [
         "ZoneBrige","ZoneCrossRoad","ZoneDormitory","ZoneGasStation","ZoneFactoryCenter","ZoneFactorySide","ZoneOldAZS","ZoneBlockPost","ZoneTankSquare","ZoneWade","ZoneCustoms","ZoneScavBase"
-    };
-    private string[] FactorySpawnZones =
-    {
+    ];
+    private readonly string[] _factorySpawnZones =
+    [
         "BotZone"
-    };
-    private string[] InterchangeSpawnZones =
-    {
+    ];
+    private readonly string[] _interchangeSpawnZones =
+    [
         "ZoneCenterBot","ZoneIDEA","ZoneCenter","ZoneIDEAPark",
         "ZoneTrucks","ZoneRoad","ZoneOLI","ZoneGoshan",
         "ZoneOLIPark","ZonePowerStation"
-    };
-    private string[] LabsSpawnZones =
-    {
+    ];
+    private readonly string[] _labsSpawnZones =
+    [
         "BotZoneBasement","BotZoneFloor1","BotZoneFloor2","BotZoneGate1",
         "BotZoneGate2"
-    };
-    private string[] LighthouseSpawnZones =
-    {
+    ];
+    private readonly string[] _lighthouseSpawnZones =
+    [
         "Zone_Containers","Zone_Rocks","Zone_Chalet","Zone_Village",
         "Zone_Bridge","Zone_OldHouse","Zone_LongRoad","Zone_RoofBeach",
         "Zone_DestroyedHouse","Zone_RoofContainers","Zone_Blockpost","Zone_RoofRocks",
         "Zone_TreatmentRocks","Zone_TreatmentContainers","Zone_TreatmentBeach","Zone_Hellicopter",
         "Zone_SniperPeak","Zone_Island"
-    };
-    private string[] ReserveSpawnZones =
-    {
+    ];
+    private readonly string[] _reserveSpawnZones =
+    [
         "ZoneRailStrorage","ZonePTOR1","ZonePTOR2","ZoneBarrack",
         "ZoneBunkerStorage","ZoneSubStorage","ZoneSubCommand"
-    };
-    private string[] GroundZeroSpawnZones =
-    {
+    ];
+    private readonly string[] _groundZeroSpawnZones =
+    [
         "ZoneSandbox"
-    };
-    private string[] ShorelineSpawnZones =
-    {
+    ];
+    private readonly string[] _shorelineSpawnZones =
+    [
         "ZoneGreenHouses","ZoneIsland","ZoneForestGasStation","ZoneGasStation",
         "ZonePowerStation","ZoneBunker","ZoneBusStation","ZonePort",
         "ZoneForestTruck","ZoneForestSpawn","ZoneSanatorium1","ZoneSanatorium2",
         "ZoneStartVillage","ZoneMeteoStation","ZoneRailWays","ZoneSmuglers",
         "ZonePassClose","ZoneTunnel"
-    };
-    private string[] StreetsSpawnZones =
-    {
+    ];
+    private readonly string[] _streetsSpawnZones =
+    [
         "ZoneSW01","ZoneConstruction","ZoneCarShowroom","ZoneCinema",
         "ZoneFactory","ZoneHotel_1","ZoneHotel_2","ZoneConcordia_1",
         "ZoneConcordiaParking","ZoneColumn","ZoneSW00","ZoneStilo",
         "ZoneCard1","ZoneMvd","ZoneClimova"
-    };
-    private string[] WoodsSpawnZones =
-    {
+    ];
+    private readonly string[] _woodsSpawnZones =
+    [
         "ZoneWoodCutter","ZoneHouse","ZoneBigRocks","ZoneRoad",
         "ZoneHighRocks","ZoneMiniHouse","ZoneRedHouse","ZoneScavBase2",
         "ZoneClearVill","ZoneBrokenVill","ZoneUsecBase","ZoneStoneBunker",
         "ZoneDepo"
-    };
-    private string[] LabyrinthSpawnZones =
-    {
+    ];
+    private readonly string[] _labyrinthSpawnZones =
+    [
         ""
-    };
+    ];
     #endregion
 
     #region ZryachiyGlobalConfig
-    private bool _zryachiy_Enabled
+    private bool ZryachiyEnabled
     {
         get => ModConfig.Config.BossConfig.BossZryachiy.Enable;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.Enable);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.Enable, nameof(ZryachiyEnabled));
             ModConfig.Config.BossConfig.BossZryachiy.Enable = value;
         }
     }
-    private void undo_Zryachiy_Enable() => _zryachiy_Enabled = ModConfig.OriginalConfig.BossConfig.BossZryachiy.Enable;
-    private void default_Zryachiy_Enable() => _zryachiy_Enabled = true;
-    private bool _zryachiy_DisableFollowers
+    private void UndoZryachiyEnable() => ZryachiyEnabled = ModConfig.OriginalConfig.BossConfig.BossZryachiy.Enable;
+    private void DefaultZryachiyEnable() => ZryachiyEnabled = true;
+    private bool ZryachiyDisableFollowers
     {
         get => ModConfig.Config.BossConfig.BossZryachiy.DisableFollowers;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.DisableFollowers);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.DisableFollowers, nameof(ZryachiyDisableFollowers));
             ModConfig.Config.BossConfig.BossZryachiy.DisableFollowers = value;
         }
     }
-    private void undo_Zryachiy_DisableFollowers() => _zryachiy_DisableFollowers = ModConfig.OriginalConfig.BossConfig.BossZryachiy.DisableFollowers;
-    private void default_Zryachiy_DisableFollowers() => _zryachiy_DisableFollowers = false;
-    private long _zryachiy_Time
+    private void UndoZryachiyDisableFollowers() => ZryachiyDisableFollowers = ModConfig.OriginalConfig.BossConfig.BossZryachiy.DisableFollowers;
+    private void DefaultZryachiyDisableFollowers() => ZryachiyDisableFollowers = false;
+    private long ZryachiyTime
     {
         get => ModConfig.Config.BossConfig.BossZryachiy.Time;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.Time);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.Time, nameof(ZryachiyTime));
             ModConfig.Config.BossConfig.BossZryachiy.Time = value;
         }
     }
-    private void undo_Zryachiy_Time() => _zryachiy_Time = ModConfig.OriginalConfig.BossConfig.BossZryachiy.Time;
-    private void default_Zryachiy_Time() => _zryachiy_Time = -1;
+    private void UndoZryachiyTime() => ZryachiyTime = ModConfig.OriginalConfig.BossConfig.BossZryachiy.Time;
+    private void DefaultZryachiyTime() => ZryachiyTime = -1;
     #endregion
     #region ZryachiySpawnConfig
     #region ZryachiyCustoms
-    private int _zryachiy_Customs_SpawnChance
+    private int ZryachiyCustomsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossZryachiy.SpawnChance.Customs;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Customs);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Customs, nameof(ZryachiyCustomsSpawnChance));
             ModConfig.Config.BossConfig.BossZryachiy.SpawnChance.Customs = value;
         }
     }
-    private void undo_Zryachiy_Customs_SpawnChance() => _zryachiy_Customs_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Customs;
-    private void default_Zryachiy_Customs_SpawnChance() => _zryachiy_Customs_SpawnChance = 0;
-    private List<string> _zryachiy_Customs_SpawnZones
+    private void UndoZryachiyCustomsSpawnChance() => ZryachiyCustomsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Customs;
+    private void DefaultZryachiyCustomsSpawnChance() => ZryachiyCustomsSpawnChance = 0;
+    private List<string> ZryachiyCustomsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossZryachiy.BossZone.Customs.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossZryachiy.BossZone.Customs.Split(',')];
             return listValues;
         }
         set 
@@ -1159,41 +1089,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossZryachiy.BossZone.Customs = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Customs);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Customs, nameof(ZryachiyCustomsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossZryachiy.BossZone.Customs = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Customs);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Customs, nameof(ZryachiyCustomsSpawnZones));
             }
         }
     }
-    private void On_Zryachiy_Customs_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnZryachiyCustomsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _zryachiy_Customs_SpawnZones = selected.ToList();
+        ZryachiyCustomsSpawnZones = [.. selected];
     }
-    private void undo_Zryachiy_Customs_SpawnZones() => _zryachiy_Customs_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Customs };
-    private void default_Zryachiy_Customs_SpawnZones() => _zryachiy_Customs_SpawnZones = new List<string>();
+    private void UndoZryachiyCustomsSpawnZones() => ZryachiyCustomsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Customs];
+    private void DefaultZryachiyCustomsSpawnZones() => ZryachiyCustomsSpawnZones = [];
     #endregion
     #region ZryachiyFactory
-    private int _zryachiy_FactoryDay_SpawnChance
+    private int ZryachiyFactoryDaySpawnChance
     {
         get => ModConfig.Config.BossConfig.BossZryachiy.SpawnChance.Factory4Day;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Factory4Day);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Factory4Day, nameof(ZryachiyFactoryDaySpawnChance));
             ModConfig.Config.BossConfig.BossZryachiy.SpawnChance.Factory4Day = value;
         }
     }
-    private void undo_Zryachiy_FactoryDay_SpawnChance() => _zryachiy_FactoryDay_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Factory4Day;
-    private void default_Zryachiy_FactoryDay_SpawnChance() => _zryachiy_FactoryDay_SpawnChance = 0;
-    private List<string> _zryachiy_FactoryDay_SpawnZones
+    private void UndoZryachiyFactoryDaySpawnChance() => ZryachiyFactoryDaySpawnChance = ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Factory4Day;
+    private void DefaultZryachiyFactoryDaySpawnChance() => ZryachiyFactoryDaySpawnChance = 0;
+    private List<string> ZryachiyFactoryDaySpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossZryachiy.BossZone.Factory4Day.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossZryachiy.BossZone.Factory4Day.Split(',')];
             return listValues;
         }
         set
@@ -1201,39 +1131,39 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossZryachiy.BossZone.Factory4Day = string.Empty;
-                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Factory4Day);
+                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Factory4Day, nameof(ZryachiyFactoryDaySpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossZryachiy.BossZone.Factory4Day = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Factory4Day);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Factory4Day, nameof(ZryachiyFactoryDaySpawnZones));
             }
         }
     }
-    private void On_Zryachiy_FactoryDay_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnZryachiyFactoryDaySpawnZonesChanged(IEnumerable<string> selected)
     {
-        _zryachiy_FactoryDay_SpawnZones = selected.ToList();
+        ZryachiyFactoryDaySpawnZones = [.. selected];
     }
-    private void undo_Zryachiy_FactoryDay_SpawnZones() => _zryachiy_FactoryDay_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Factory4Day };
-    private void default_Zryachiy_FactoryDay_SpawnZones() => _zryachiy_FactoryDay_SpawnZones = new List<string>();
-    private int _zryachiy_FactoryNight_SpawnChance
+    private void UndoZryachiyFactoryDaySpawnZones() => ZryachiyFactoryDaySpawnZones = [ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Factory4Day];
+    private void DefaultZryachiyFactoryDaySpawnZones() => ZryachiyFactoryDaySpawnZones = [];
+    private int ZryachiyFactoryNightSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossZryachiy.SpawnChance.Factory4Night;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Factory4Night);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Factory4Night, nameof(ZryachiyFactoryNightSpawnChance));
             ModConfig.Config.BossConfig.BossZryachiy.SpawnChance.Factory4Night = value;
         }
     }
-    private void undo_Zryachiy_FactoryNight_SpawnChance() => _zryachiy_FactoryNight_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Factory4Night;
-    private void default_Zryachiy_FactoryNight_SpawnChance() => _zryachiy_FactoryNight_SpawnChance = 0;
-    private List<string> _zryachiy_FactoryNight_SpawnZones
+    private void UndoZryachiyFactoryNightSpawnChance() => ZryachiyFactoryNightSpawnChance = ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Factory4Night;
+    private void DefaultZryachiyFactoryNightSpawnChance() => ZryachiyFactoryNightSpawnChance = 0;
+    private List<string> ZryachiyFactoryNightSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossZryachiy.BossZone.Factory4Night.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossZryachiy.BossZone.Factory4Night.Split(',')];
             return listValues;
         }
         set
@@ -1241,41 +1171,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossZryachiy.BossZone.Factory4Night = string.Empty;
-                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Factory4Night);
+                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Factory4Night, nameof(ZryachiyFactoryNightSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossZryachiy.BossZone.Factory4Night = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Factory4Night);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Factory4Night, nameof(ZryachiyFactoryNightSpawnZones));
             }
         }
     }
-    private void On_Zryachiy_FactoryNight_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnZryachiyFactoryNightSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _zryachiy_FactoryNight_SpawnZones = selected.ToList();
+        ZryachiyFactoryNightSpawnZones = [.. selected];
     }
-    private void undo_Zryachiy_FactoryNight_SpawnZones() => _zryachiy_FactoryNight_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Factory4Night };
-    private void default_Zryachiy_FactoryNight_SpawnZones() => _zryachiy_FactoryNight_SpawnZones = new List<string>();
+    private void UndoZryachiyFactoryNightSpawnZones() => ZryachiyFactoryNightSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Factory4Night];
+    private void DefaultZryachiyFactoryNightSpawnZones() => ZryachiyFactoryNightSpawnZones = [];
     #endregion
     #region ZryachiyInterchange
-    private int _zryachiy_Interchange_SpawnChance
+    private int ZryachiyInterchangeSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossZryachiy.SpawnChance.Interchange;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Interchange);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Interchange, nameof(ZryachiyInterchangeSpawnChance));
             ModConfig.Config.BossConfig.BossZryachiy.SpawnChance.Interchange = value;
         }
     }
-    private void undo_Zryachiy_Interchange_SpawnChance() => _zryachiy_Interchange_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Interchange;
-    private void default_Zryachiy_Interchange_SpawnChance() => _zryachiy_Interchange_SpawnChance = 0;
-    private List<string> _zryachiy_Interchange_SpawnZones
+    private void UndoZryachiyInterchangeSpawnChance() => ZryachiyInterchangeSpawnChance = ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Interchange;
+    private void DefaultZryachiyInterchangeSpawnChance() => ZryachiyInterchangeSpawnChance = 0;
+    private List<string> ZryachiyInterchangeSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossZryachiy.BossZone.Interchange.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossZryachiy.BossZone.Interchange.Split(',')];
             return listValues;
         }
         set
@@ -1283,41 +1213,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossZryachiy.BossZone.Interchange = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Interchange);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Interchange, nameof(ZryachiyInterchangeSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossZryachiy.BossZone.Interchange = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Interchange);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Interchange, nameof(ZryachiyInterchangeSpawnZones));
             }
         }
     }
-    private void On_Zryachiy_Interchange_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnZryachiyInterchangeSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _zryachiy_Interchange_SpawnZones = selected.ToList();
+        ZryachiyInterchangeSpawnZones = [.. selected];
     }
-    private void undo_Zryachiy_Interchange_SpawnZones() => _zryachiy_Interchange_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Interchange };
-    private void default_Zryachiy_Interchange_SpawnZones() => _zryachiy_Interchange_SpawnZones = new List<string>();
+    private void UndoZryachiyInterchangeSpawnZones() => ZryachiyInterchangeSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Interchange];
+    private void DefaultZryachiyInterchangeSpawnZones() => ZryachiyInterchangeSpawnZones = [];
     #endregion
     #region ZryachiyLabs
-    private int _zryachiy_Labs_SpawnChance
+    private int ZryachiyLabsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossZryachiy.SpawnChance.Laboratory;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Laboratory);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Laboratory, nameof(ZryachiyLabsSpawnChance));
             ModConfig.Config.BossConfig.BossZryachiy.SpawnChance.Laboratory = value;
         }
     }
-    private void undo_Zryachiy_Labs_SpawnChance() => _zryachiy_Labs_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Laboratory;
-    private void default_Zryachiy_Labs_SpawnChance() => _zryachiy_Labs_SpawnChance = 0;
-    private List<string> _zryachiy_Labs_SpawnZones
+    private void UndoZryachiyLabsSpawnChance() => ZryachiyLabsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Laboratory;
+    private void DefaultZryachiyLabsSpawnChance() => ZryachiyLabsSpawnChance = 0;
+    private List<string> ZryachiyLabsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossZryachiy.BossZone.Laboratory.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossZryachiy.BossZone.Laboratory.Split(',')];
             return listValues;
         }
         set
@@ -1325,41 +1255,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossZryachiy.BossZone.Laboratory = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Laboratory);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Laboratory, nameof(ZryachiyLabsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossZryachiy.BossZone.Laboratory = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Laboratory);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Laboratory, nameof(ZryachiyLabsSpawnZones));
             }
         }
     }
-    private void On_Zryachiy_Labs_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnZryachiyLabsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _zryachiy_Labs_SpawnZones = selected.ToList();
+        ZryachiyLabsSpawnZones = [.. selected];
     }
-    private void undo_Zryachiy_Labs_SpawnZones() => _zryachiy_Labs_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Laboratory };
-    private void default_Zryachiy_Labs_SpawnZones() => _zryachiy_Labs_SpawnZones = new List<string>();
+    private void UndoZryachiyLabsSpawnZones() => ZryachiyLabsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Laboratory];
+    private void DefaultZryachiyLabsSpawnZones() => ZryachiyLabsSpawnZones = [];
     #endregion
     #region ZryachiyLighthouse
-    private int _zryachiy_Lighthouse_SpawnChance
+    private int ZryachiyLighthouseSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossZryachiy.SpawnChance.Lighthouse;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Lighthouse);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Lighthouse, nameof(ZryachiyLighthouseSpawnChance));
             ModConfig.Config.BossConfig.BossZryachiy.SpawnChance.Lighthouse = value;
         }
     }
-    private void undo_Zryachiy_Lighthouse_SpawnChance() => _zryachiy_Lighthouse_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Lighthouse;
-    private void default_Zryachiy_Lighthouse_SpawnChance() => _zryachiy_Lighthouse_SpawnChance = 100;
-    private List<string> _zryachiy_Lighthouse_SpawnZones
+    private void UndoZryachiyLighthouseSpawnChance() => ZryachiyLighthouseSpawnChance = ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Lighthouse;
+    private void DefaultZryachiyLighthouseSpawnChance() => ZryachiyLighthouseSpawnChance = 100;
+    private List<string> ZryachiyLighthouseSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossZryachiy.BossZone.Lighthouse.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossZryachiy.BossZone.Lighthouse.Split(',')];
             return listValues;
         }
         set
@@ -1367,41 +1297,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossZryachiy.BossZone.Lighthouse = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Lighthouse);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Lighthouse, nameof(ZryachiyLighthouseSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossZryachiy.BossZone.Lighthouse = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Lighthouse);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Lighthouse, nameof(ZryachiyLighthouseSpawnZones));
             }
         }
     }
-    private void On_Zryachiy_Lighthouse_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnZryachiyLighthouseSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _zryachiy_Lighthouse_SpawnZones = selected.ToList();
+        ZryachiyLighthouseSpawnZones = [.. selected];
     }
-    private void undo_Zryachiy_Lighthouse_SpawnZones() => _zryachiy_Lighthouse_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Lighthouse };
-    private void default_Zryachiy_Lighthouse_SpawnZones() => _zryachiy_Lighthouse_SpawnZones = new List<string> { "Zone_Island" };
+    private void UndoZryachiyLighthouseSpawnZones() => ZryachiyLighthouseSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Lighthouse];
+    private void DefaultZryachiyLighthouseSpawnZones() => ZryachiyLighthouseSpawnZones = ["Zone_Island"];
     #endregion
     #region ZryachiyReserve
-    private int _zryachiy_Reserve_SpawnChance
+    private int ZryachiyReserveSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossZryachiy.SpawnChance.Reserve;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Reserve);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Reserve, nameof(ZryachiyReserveSpawnChance));
             ModConfig.Config.BossConfig.BossZryachiy.SpawnChance.Reserve = value;
         }
     }
-    private void undo_Zryachiy_Reserve_SpawnChance() => _zryachiy_Reserve_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Reserve;
-    private void default_Zryachiy_Reserve_SpawnChance() => _zryachiy_Reserve_SpawnChance = 0;
-    private List<string> _zryachiy_Reserve_SpawnZones
+    private void UndoZryachiyReserveSpawnChance() => ZryachiyReserveSpawnChance = ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Reserve;
+    private void DefaultZryachiyReserveSpawnChance() => ZryachiyReserveSpawnChance = 0;
+    private List<string> ZryachiyReserveSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossZryachiy.BossZone.Reserve.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossZryachiy.BossZone.Reserve.Split(',')];
             return listValues;
         }
         set
@@ -1409,41 +1339,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossZryachiy.BossZone.Reserve = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Reserve);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Reserve, nameof(ZryachiyReserveSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossZryachiy.BossZone.Reserve = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Reserve);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Reserve, nameof(ZryachiyReserveSpawnZones));
             }
         }
     }
-    private void On_Zryachiy_Reserve_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnZryachiyReserveSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _zryachiy_Reserve_SpawnZones = selected.ToList();
+        ZryachiyReserveSpawnZones = [.. selected];
     }
-    private void undo_Zryachiy_Reserve_SpawnZones() => _zryachiy_Reserve_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Reserve };
-    private void default_Zryachiy_Reserve_SpawnZones() => _zryachiy_Reserve_SpawnZones = new List<string>();
+    private void UndoZryachiyReserveSpawnZones() => ZryachiyReserveSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Reserve];
+    private void DefaultZryachiyReserveSpawnZones() => ZryachiyReserveSpawnZones = [];
     #endregion
     #region ZryachiyGroundZero
-    private int _zryachiy_GroundZero_SpawnChance
+    private int ZryachiyGroundZeroSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossZryachiy.SpawnChance.GroundZero;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.GroundZero);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.GroundZero, nameof(ZryachiyGroundZeroSpawnChance));
             ModConfig.Config.BossConfig.BossZryachiy.SpawnChance.GroundZero = value;
         }
     }
-    private void undo_Zryachiy_GroundZero_SpawnChance() => _zryachiy_GroundZero_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.GroundZero;
-    private void default_Zryachiy_GroundZero_SpawnChance() => _zryachiy_GroundZero_SpawnChance = 0;
-    private List<string> _zryachiy_GroundZero_SpawnZones
+    private void UndoZryachiyGroundZeroSpawnChance() => ZryachiyGroundZeroSpawnChance = ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.GroundZero;
+    private void DefaultZryachiyGroundZeroSpawnChance() => ZryachiyGroundZeroSpawnChance = 0;
+    private List<string> ZryachiyGroundZeroSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossZryachiy.BossZone.GroundZero.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossZryachiy.BossZone.GroundZero.Split(',')];
             return listValues;
         }
         set
@@ -1451,39 +1381,39 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossZryachiy.BossZone.GroundZero = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.GroundZero);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.GroundZero, nameof(ZryachiyGroundZeroSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossZryachiy.BossZone.GroundZero = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.GroundZero);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.GroundZero, nameof(ZryachiyGroundZeroSpawnZones));
             }
         }
     }
-    private void On_Zryachiy_GroundZero_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnZryachiyGroundZeroSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _zryachiy_GroundZero_SpawnZones = selected.ToList();
+        ZryachiyGroundZeroSpawnZones = [.. selected];
     }
-    private void undo_Zryachiy_GroundZero_SpawnZones() => _zryachiy_GroundZero_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.GroundZero };
-    private void default_Zryachiy_GroundZero_SpawnZones() => _zryachiy_GroundZero_SpawnZones = new List<string>();
-    private int _zryachiy_GroundZeroHigh_SpawnChance
+    private void UndoZryachiyGroundZeroSpawnZones() => ZryachiyGroundZeroSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.GroundZero];
+    private void DefaultZryachiyGroundZeroSpawnZones() => ZryachiyGroundZeroSpawnZones = [];
+    private int ZryachiyGroundZeroHighSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossZryachiy.SpawnChance.GroundZeroHigh;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.GroundZeroHigh);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.GroundZeroHigh, nameof(ZryachiyGroundZeroHighSpawnChance));
             ModConfig.Config.BossConfig.BossZryachiy.SpawnChance.GroundZeroHigh = value;
         }
     }
-    private void undo_Zryachiy_GroundZeroHigh_SpawnChance() => _zryachiy_GroundZeroHigh_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.GroundZeroHigh;
-    private void default_Zryachiy_GroundZeroHigh_SpawnChance() => _zryachiy_GroundZeroHigh_SpawnChance = 0;
-    private List<string> _zryachiy_GroundZeroHigh_SpawnZones
+    private void UndoZryachiyGroundZeroHighSpawnChance() => ZryachiyGroundZeroHighSpawnChance = ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.GroundZeroHigh;
+    private void DefaultZryachiyGroundZeroHighSpawnChance() => ZryachiyGroundZeroHighSpawnChance = 0;
+    private List<string> ZryachiyGroundZeroHighSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossZryachiy.BossZone.GroundZeroHigh.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossZryachiy.BossZone.GroundZeroHigh.Split(',')];
             return listValues;
         }
         set
@@ -1491,41 +1421,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossZryachiy.BossZone.GroundZeroHigh = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.GroundZeroHigh);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.GroundZeroHigh, nameof(ZryachiyGroundZeroHighSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossZryachiy.BossZone.GroundZeroHigh = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.GroundZeroHigh);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.GroundZeroHigh, nameof(ZryachiyGroundZeroHighSpawnZones));
             }
         }
     }
-    private void On_Zryachiy_GroundZeroHigh_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnZryachiyGroundZeroHighSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _zryachiy_GroundZeroHigh_SpawnZones = selected.ToList();
+        ZryachiyGroundZeroHighSpawnZones = [.. selected];
     }
-    private void undo_Zryachiy_GroundZeroHigh_SpawnZones() => _zryachiy_GroundZeroHigh_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.GroundZeroHigh };
-    private void default_Zryachiy_GroundZeroHigh_SpawnZones() => _zryachiy_GroundZeroHigh_SpawnZones = new List<string>();
+    private void UndoZryachiyGroundZeroHighSpawnZones() => ZryachiyGroundZeroHighSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.GroundZeroHigh];
+    private void DefaultZryachiyGroundZeroHighSpawnZones() => ZryachiyGroundZeroHighSpawnZones = [];
     #endregion
     #region ZryachiyShoreline
-    private int _zryachiy_Shoreline_SpawnChance
+    private int ZryachiyShorelineSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossZryachiy.SpawnChance.Shoreline;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Shoreline);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Shoreline, nameof(ZryachiyShorelineSpawnChance));
             ModConfig.Config.BossConfig.BossZryachiy.SpawnChance.Shoreline = value;
         }
     }
-    private void undo_Zryachiy_Shoreline_SpawnChance() => _zryachiy_Shoreline_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Shoreline;
-    private void default_Zryachiy_Shoreline_SpawnChance() => _zryachiy_Shoreline_SpawnChance = 0;
-    private List<string> _zryachiy_Shoreline_SpawnZones
+    private void UndoZryachiyShorelineSpawnChance() => ZryachiyShorelineSpawnChance = ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Shoreline;
+    private void DefaultZryachiyShorelineSpawnChance() => ZryachiyShorelineSpawnChance = 0;
+    private List<string> ZryachiyShorelineSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossZryachiy.BossZone.Shoreline.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossZryachiy.BossZone.Shoreline.Split(',')];
             return listValues;
         }
         set
@@ -1533,41 +1463,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossZryachiy.BossZone.Shoreline = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Shoreline);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Shoreline, nameof(ZryachiyShorelineSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossZryachiy.BossZone.Shoreline = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Shoreline);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Shoreline, nameof(ZryachiyShorelineSpawnZones));
             }
         }
     }
-    private void On_Zryachiy_Shoreline_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnZryachiyShorelineSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _zryachiy_Shoreline_SpawnZones = selected.ToList();
+        ZryachiyShorelineSpawnZones = [.. selected];
     }
-    private void undo_Zryachiy_Shoreline_SpawnZones() => _zryachiy_Shoreline_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Shoreline };
-    private void default_Zryachiy_Shoreline_SpawnZones() => _zryachiy_Shoreline_SpawnZones = new List<string>();
+    private void UndoZryachiyShorelineSpawnZones() => ZryachiyShorelineSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Shoreline];
+    private void DefaultZryachiyShorelineSpawnZones() => ZryachiyShorelineSpawnZones = [];
     #endregion
     #region ZryachiyStreets
-    private int _zryachiy_Streets_SpawnChance
+    private int ZryachiyStreetsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossZryachiy.SpawnChance.TarkovStreets;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.TarkovStreets);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.TarkovStreets, nameof(ZryachiyStreetsSpawnChance));
             ModConfig.Config.BossConfig.BossZryachiy.SpawnChance.TarkovStreets = value;
         }
     }
-    private void undo_Zryachiy_Streets_SpawnChance() => _zryachiy_Streets_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.TarkovStreets;
-    private void default_Zryachiy_Streets_SpawnChance() => _zryachiy_Streets_SpawnChance = 0;
-    private List<string> _zryachiy_Streets_SpawnZones
+    private void UndoZryachiyStreetsSpawnChance() => ZryachiyStreetsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.TarkovStreets;
+    private void DefaultZryachiyStreetsSpawnChance() => ZryachiyStreetsSpawnChance = 0;
+    private List<string> ZryachiyStreetsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossZryachiy.BossZone.TarkovStreets.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossZryachiy.BossZone.TarkovStreets.Split(',')];
             return listValues;
         }
         set
@@ -1575,41 +1505,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossZryachiy.BossZone.TarkovStreets = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.TarkovStreets);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.TarkovStreets, nameof(ZryachiyStreetsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossZryachiy.BossZone.TarkovStreets = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.TarkovStreets);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.TarkovStreets, nameof(ZryachiyStreetsSpawnZones));
             }
         }
     }
-    private void On_Zryachiy_Streets_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnZryachiyStreetsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _zryachiy_Streets_SpawnZones = selected.ToList();
+        ZryachiyStreetsSpawnZones = [.. selected];
     }
-    private void undo_Zryachiy_Streets_SpawnZones() => _zryachiy_Streets_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.TarkovStreets };
-    private void default_Zryachiy_Streets_SpawnZones() => _zryachiy_Streets_SpawnZones = new List<string>();
+    private void UndoZryachiyStreetsSpawnZones() => ZryachiyStreetsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.TarkovStreets];
+    private void DefaultZryachiyStreetsSpawnZones() => ZryachiyStreetsSpawnZones = [];
     #endregion
     #region ZryachiyWoods
-    private int _zryachiy_Woods_SpawnChance
+    private int ZryachiyWoodsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossZryachiy.SpawnChance.Woods;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Woods);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Woods, nameof(ZryachiyWoodsSpawnChance));
             ModConfig.Config.BossConfig.BossZryachiy.SpawnChance.Woods = value;
         }
     }
-    private void undo_Zryachiy_Woods_SpawnChance() => _zryachiy_Woods_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Woods;
-    private void default_Zryachiy_Woods_SpawnChance() => _zryachiy_Woods_SpawnChance = 0;
-    private List<string> _zryachiy_Woods_SpawnZones
+    private void UndoZryachiyWoodsSpawnChance() => ZryachiyWoodsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Woods;
+    private void DefaultZryachiyWoodsSpawnChance() => ZryachiyWoodsSpawnChance = 0;
+    private List<string> ZryachiyWoodsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossZryachiy.BossZone.Woods.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossZryachiy.BossZone.Woods.Split(',')];
             return listValues;
         }
         set
@@ -1617,41 +1547,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossZryachiy.BossZone.Woods = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Woods);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Woods, nameof(ZryachiyWoodsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossZryachiy.BossZone.Woods = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Woods);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Woods, nameof(ZryachiyWoodsSpawnZones));
             }
         }
     }
-    private void On_Zryachiy_Woods_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnZryachiyWoodsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _zryachiy_Woods_SpawnZones = selected.ToList();
+        ZryachiyWoodsSpawnZones = [.. selected];
     }
-    private void undo_Zryachiy_Woods_SpawnZones() => _zryachiy_Woods_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Woods };
-    private void default_Zryachiy_Woods_SpawnZones() => _zryachiy_Woods_SpawnZones = new List<string>();
+    private void UndoZryachiyWoodsSpawnZones() => ZryachiyWoodsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Woods];
+    private void DefaultZryachiyWoodsSpawnZones() => ZryachiyWoodsSpawnZones = [];
     #endregion
     #region ZryachiyLabyrinth
-    private int _zryachiy_Labyrinth_SpawnChance
+    private int ZryachiyLabyrinthSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossZryachiy.SpawnChance.Labyrinth;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Labyrinth);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Labyrinth, nameof(ZryachiyLabyrinthSpawnChance));
             ModConfig.Config.BossConfig.BossZryachiy.SpawnChance.Labyrinth = value;
         }
     }
-    private void undo_Zryachiy_Labyrinth_SpawnChance() => _zryachiy_Labyrinth_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Labyrinth;
-    private void default_Zryachiy_Labyrinth_SpawnChance() => _zryachiy_Labyrinth_SpawnChance = 0;
-    private List<string> _zryachiy_Labyrinth_SpawnZones
+    private void UndoZryachiyLabyrinthSpawnChance() => ZryachiyLabyrinthSpawnChance = ModConfig.OriginalConfig.BossConfig.BossZryachiy.SpawnChance.Labyrinth;
+    private void DefaultZryachiyLabyrinthSpawnChance() => ZryachiyLabyrinthSpawnChance = 0;
+    private List<string> ZryachiyLabyrinthSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossZryachiy.BossZone.Labyrinth.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossZryachiy.BossZone.Labyrinth.Split(',')];
             return listValues;
         }
         set
@@ -1659,23 +1589,23 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossZryachiy.BossZone.Labyrinth = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Labyrinth);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Labyrinth, nameof(ZryachiyLabyrinthSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossZryachiy.BossZone.Labyrinth = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Labyrinth);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Labyrinth, nameof(ZryachiyLabyrinthSpawnZones));
             }
         }
     }
-    private void On_Zryachiy_Labyrinth_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnZryachiyLabyrinthSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _zryachiy_Labyrinth_SpawnZones = selected.ToList();
+        ZryachiyLabyrinthSpawnZones = [.. selected];
     }
-    private void undo_Zryachiy_Labyrinth_SpawnZones() => _zryachiy_Labyrinth_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Labyrinth };
-    private void default_Zryachiy_Labyrinth_SpawnZones() => _zryachiy_Labyrinth_SpawnZones = new List<string>();
+    private void UndoZryachiyLabyrinthSpawnZones() => ZryachiyLabyrinthSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossZryachiy.BossZone.Labyrinth];
+    private void DefaultZryachiyLabyrinthSpawnZones() => ZryachiyLabyrinthSpawnZones = [];
     #endregion
     #endregion
 

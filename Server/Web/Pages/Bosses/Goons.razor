@@ -1,102 +1,96 @@
 ﻿@page "/botplacementsystem/bossconfig/goons"
-@layout MainLayout
+@layout BossLayout
 @attribute [Authorize(Policy = "Administrator")]
 
-<style>
-    .mud-divider {
-    border-width: 2.5px;
-    }
-</style>
-
+<h1 class="abps-page-title">Goons</h1>
 <MudMainContent>
-    <MudContainer Class="mb-20">
-        <MudExpansionPanels MultiExpansion="true">
-            <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Text="Enable/Disable" Expanded=true>
+    <MudContainer>
+        <MudTabs Class="abps-tabs abps-section-tabs" TabHeaderClass="abps-section-tab-header" MinimumTabWidth="auto" KeepPanelsAlive="true" LazyLoadPanels="true">
+            <MudTabPanel Text="Enable/Disable" PanelClass="abps-section-panel">
+                <MudPaper Class="abps-panel" Elevation="0">
                 <MudGrid>
-                    <MudItem xs="1" />
-                    <MudItem xs="4">
-                        <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                            <MudTooltip Text="Allows Goons to spawn if enabled, they will never spawn if disabled." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                <MudText>Enable Goons</MudText>
-                            </MudTooltip>
-                        </MudPaper>
-                    </MudItem>
-                    <MudItem xs="6">
-                        <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                            <MudSwitch T="bool" @bind-Value="_goons_Enabled" Color="Color.Success" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@_goons_Enabled</MudSwitch>
-                        </MudPaper>
-                    </MudItem>
-                    <MudItem xs="1">
-                        @if (MainLayout._appUndoButtonToggle &&
-                        MainLayout.pendingChanges.Contains("_goons_Enabled"))
-                        {
-                            <MudButton @onclick="undo_Goons_Enable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                        }
-                        else if (MainLayout._appDefaultButtonToggle &&
-                        _goons_Enabled != true)
-                        {
-                            <MudButton @onclick="default_Goons_Enable" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                        }
-                    </MudItem>
-                </MudGrid>
-            </MudExpansionPanel>
-            @if (_goons_Enabled)
-            {
-                <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Text="General" Expanded=true>
-                    <MudGrid>
-                        <MudItem xs="1" />
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Disables the bosses followers (if any). They will spawn alone." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Disable Followers</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="6">
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Enable Goons</div>
+                            <div class="abps-setting-description">Allows Goons to spawn if enabled, they will never spawn if disabled.</div>
+                        </div>
+                        <div class="abps-setting-control">
                             <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                                <MudSwitch T="bool" @bind-Value="_goons_DisableFollowers" Color="Color.Success" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@_goons_DisableFollowers</MudSwitch>
+                                <MudSwitch T="bool" @bind-Value="GoonsEnabled" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@GoonsEnabled</MudSwitch>
                             </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_goons_DisableFollowers"))
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle &&
+                            MainLayout.PendingChanges.Contains(nameof(GoonsEnabled)))
                             {
-                                <MudButton @onclick="undo_Goons_DisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                <MudButton @onclick="UndoGoonsEnable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _goons_DisableFollowers != false)
+                            else if (MainLayout.AppDefaultButtonToggle &&
+                            GoonsEnabled != true)
                             {
-                                <MudButton @onclick="default_Goons_DisableFollowers" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
+                                <MudButton @onclick="DefaultGoonsEnable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
-                        </MudItem>
+                        </div>
+                    </div>
+                </MudGrid>
+                </MudPaper>
+            </MudTabPanel>
+            @if (GoonsEnabled)
+            {
+                <MudTabPanel Text="General" PanelClass="abps-section-panel">
+                    <MudPaper Class="abps-panel" Elevation="0">
+                    <MudGrid>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Disable Followers</div>
+                                <div class="abps-setting-description">Disables the bosses followers (if any). They will spawn alone.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
+                                    <MudSwitch T="bool" @bind-Value="GoonsDisableFollowers" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@GoonsDisableFollowers</MudSwitch>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(GoonsDisableFollowers)))
+                                {
+                                    <MudButton @onclick="UndoGoonsDisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         GoonsDisableFollowers != false)
+                                {
+                                    <MudButton @onclick="DefaultGoonsDisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How much time must pass before the spawn is triggered, in seconds. -1 is immediate." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Timer</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_goons_Time</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_goons_Time" ValueLabel="true" Min="-1" Max="3600" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle && MainLayout.pendingChanges.Contains("_goons_Time"))
-                            {
-                                <MudButton @onclick="undo_Goons_Time" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && _goons_Time != -1)
-                            {
-                                <MudButton @onclick="default_Goons_Time" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Timer</div>
+                                <div class="abps-setting-description">How much time must pass before the spawn is triggered, in seconds. -1 is immediate.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@GoonsTime</span>
+
+
+                                <MudSlider @bind-Value="GoonsTime" ValueLabel="true" Min="-1" Max="3600" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(GoonsTime)))
+                                {
+                                    <MudButton @onclick="UndoGoonsTime" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && GoonsTime != -1)
+                                {
+                                    <MudButton @onclick="DefaultGoonsTime" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
                     </MudGrid>
-                </MudExpansionPanel>
-                <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Style="padding-bottom:25px" Text="Spawn Chances & Zones" Expanded=true>
+                    </MudPaper>
+                </MudTabPanel>
+                <MudTabPanel Text="Spawn Chances & Zones" PanelClass="abps-section-panel">
+                    <MudPaper Class="abps-panel" Elevation="0">
                     <MudGrid>
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -104,70 +98,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_goons_Customs_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_goons_Customs_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle && MainLayout.pendingChanges.Contains("_goons_Customs_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Goons_Customs_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && _goons_Customs_SpawnChance != 30)
-                            {
-                                <MudButton @onclick="default_Goons_Customs_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_goons_Customs_SpawnZones"
-                                           SelectedValuesChanged="On_Goons_Customs_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_goons_Customs_SpawnChance == 0">
-                                    @foreach (var name in CustomsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_goons_Customs_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Goons_Customs_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _goons_Customs_SpawnZones.Count != 1 ||
-                                     !_goons_Customs_SpawnZones.Contains("ZoneScavBase") ||
-                                     _goons_Customs_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Goons_Customs_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@GoonsCustomsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="GoonsCustomsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(GoonsCustomsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoGoonsCustomsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && GoonsCustomsSpawnChance != 30)
+                                {
+                                    <MudButton @onclick="DefaultGoonsCustomsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="GoonsCustomsSpawnZones"
+                                               SelectedValuesChanged="OnGoonsCustomsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="GoonsCustomsSpawnChance == 0">
+                                        @foreach (var name in _customsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(GoonsCustomsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoGoonsCustomsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         GoonsCustomsSpawnZones.Count != 1 ||
+                                         !GoonsCustomsSpawnZones.Contains("ZoneScavBase") ||
+                                         GoonsCustomsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultGoonsCustomsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -175,66 +164,61 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_goons_FactoryDay_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_goons_FactoryDay_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle && MainLayout.pendingChanges.Contains("_goons_FactoryDay_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Goons_FactoryDay_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && _goons_FactoryDay_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Goons_FactoryDay_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_goons_FactoryDay_SpawnZones"
-                                           SelectedValuesChanged="On_Goons_FactoryDay_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_goons_FactoryDay_SpawnChance == 0">
-                                    @foreach (var name in FactorySpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle && MainLayout.pendingChanges.Contains("_goons_FactoryDay_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Goons_FactoryDay_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_goons_FactoryDay_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Goons_FactoryDay_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@GoonsFactoryDaySpawnChance</span>
+
+
+                                <MudSlider @bind-Value="GoonsFactoryDaySpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(GoonsFactoryDaySpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoGoonsFactoryDaySpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && GoonsFactoryDaySpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultGoonsFactoryDaySpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="GoonsFactoryDaySpawnZones"
+                                               SelectedValuesChanged="OnGoonsFactoryDaySpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="GoonsFactoryDaySpawnChance == 0">
+                                        @foreach (var name in _factorySpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(GoonsFactoryDaySpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoGoonsFactoryDaySpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !GoonsFactoryDaySpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultGoonsFactoryDaySpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -242,66 +226,61 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_goons_FactoryNight_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_goons_FactoryNight_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle && MainLayout.pendingChanges.Contains("_goons_FactoryNight_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Goons_FactoryNight_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && _goons_FactoryNight_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Goons_FactoryNight_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_goons_FactoryNight_SpawnZones"
-                                           SelectedValuesChanged="On_Goons_FactoryNight_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_goons_FactoryNight_SpawnChance == 0">
-                                    @foreach (var name in FactorySpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle && MainLayout.pendingChanges.Contains("_goons_FactoryNight_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Goons_FactoryNight_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_goons_FactoryNight_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Goons_FactoryNight_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@GoonsFactoryNightSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="GoonsFactoryNightSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(GoonsFactoryNightSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoGoonsFactoryNightSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && GoonsFactoryNightSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultGoonsFactoryNightSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="GoonsFactoryNightSpawnZones"
+                                               SelectedValuesChanged="OnGoonsFactoryNightSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="GoonsFactoryNightSpawnChance == 0">
+                                        @foreach (var name in _factorySpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(GoonsFactoryNightSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoGoonsFactoryNightSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !GoonsFactoryNightSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultGoonsFactoryNightSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -309,66 +288,61 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_goons_Interchange_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_goons_Interchange_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle && MainLayout.pendingChanges.Contains("_goons_Interchange_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Goons_Interchange_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && _goons_Interchange_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Goons_Interchange_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_goons_Interchange_SpawnZones"
-                                           SelectedValuesChanged="On_Goons_Interchange_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_goons_Interchange_SpawnChance == 0">
-                                    @foreach (var name in InterchangeSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle && MainLayout.pendingChanges.Contains("_goons_Interchange_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Goons_Interchange_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && _goons_Interchange_SpawnZones.Count != 1 || !_goons_Interchange_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Goons_Interchange_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@GoonsInterchangeSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="GoonsInterchangeSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(GoonsInterchangeSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoGoonsInterchangeSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && GoonsInterchangeSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultGoonsInterchangeSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="GoonsInterchangeSpawnZones"
+                                               SelectedValuesChanged="OnGoonsInterchangeSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="GoonsInterchangeSpawnChance == 0">
+                                        @foreach (var name in _interchangeSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(GoonsInterchangeSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoGoonsInterchangeSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && GoonsInterchangeSpawnZones.Count != 1 || !GoonsInterchangeSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultGoonsInterchangeSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -376,66 +350,61 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_goons_Labs_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_goons_Labs_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle && MainLayout.pendingChanges.Contains("_goons_Labs_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Goons_Labs_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && _goons_Labs_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Goons_Labs_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_goons_Labs_SpawnZones"
-                                           SelectedValuesChanged="On_Goons_Labs_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_goons_Labs_SpawnChance == 0">
-                                    @foreach (var name in LabsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle && MainLayout.pendingChanges.Contains("_goons_Labs_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Goons_Labs_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_goons_Labs_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Goons_Labs_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@GoonsLabsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="GoonsLabsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(GoonsLabsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoGoonsLabsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && GoonsLabsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultGoonsLabsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="GoonsLabsSpawnZones"
+                                               SelectedValuesChanged="OnGoonsLabsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="GoonsLabsSpawnChance == 0">
+                                        @foreach (var name in _labsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(GoonsLabsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoGoonsLabsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !GoonsLabsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultGoonsLabsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -443,71 +412,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_goons_Lighthouse_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_goons_Lighthouse_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle && MainLayout.pendingChanges.Contains("_goons_Lighthouse_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Goons_Lighthouse_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && _goons_Lighthouse_SpawnChance != 30)
-                            {
-                                <MudButton @onclick="default_Goons_Lighthouse_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_goons_Lighthouse_SpawnZones"
-                                           SelectedValuesChanged="On_Goons_Lighthouse_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_goons_Lighthouse_SpawnChance == 0">
-                                    @foreach (var name in LighthouseSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_goons_Lighthouse_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Goons_Lighthouse_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _goons_Lighthouse_SpawnZones.Count != 2 ||
-                                     _goons_Lighthouse_SpawnZones.Contains(string.Empty) ||
-                                     !_goons_Lighthouse_SpawnZones.Contains("Zone_TreatmentContainers") ||
-                                     !_goons_Lighthouse_SpawnZones.Contains("Zone_Chalet"))
-                            {
-                                <MudButton @onclick="default_Goons_Lighthouse_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@GoonsLighthouseSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="GoonsLighthouseSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(GoonsLighthouseSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoGoonsLighthouseSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && GoonsLighthouseSpawnChance != 30)
+                                {
+                                    <MudButton @onclick="DefaultGoonsLighthouseSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="GoonsLighthouseSpawnZones"
+                                               SelectedValuesChanged="OnGoonsLighthouseSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="GoonsLighthouseSpawnChance == 0">
+                                        @foreach (var name in _lighthouseSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(GoonsLighthouseSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoGoonsLighthouseSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         GoonsLighthouseSpawnZones.Count != 2 ||
+                                         GoonsLighthouseSpawnZones.Contains(string.Empty) ||
+                                         !GoonsLighthouseSpawnZones.Contains("Zone_TreatmentContainers") ||
+                                         !GoonsLighthouseSpawnZones.Contains("Zone_Chalet"))
+                                {
+                                    <MudButton @onclick="DefaultGoonsLighthouseSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -515,66 +479,61 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_goons_Reserve_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_goons_Reserve_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle && MainLayout.pendingChanges.Contains("_goons_Reserve_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Goons_Reserve_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && _goons_Reserve_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Goons_Reserve_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_goons_Reserve_SpawnZones"
-                                           SelectedValuesChanged="On_Goons_Reserve_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_goons_Reserve_SpawnChance == 0">
-                                    @foreach (var name in ReserveSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle && MainLayout.pendingChanges.Contains("_goons_Reserve_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Goons_Reserve_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && _goons_Reserve_SpawnZones.Count != 1 || !_goons_Reserve_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Goons_Reserve_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@GoonsReserveSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="GoonsReserveSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(GoonsReserveSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoGoonsReserveSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && GoonsReserveSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultGoonsReserveSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="GoonsReserveSpawnZones"
+                                               SelectedValuesChanged="OnGoonsReserveSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="GoonsReserveSpawnChance == 0">
+                                        @foreach (var name in _reserveSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(GoonsReserveSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoGoonsReserveSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && GoonsReserveSpawnZones.Count != 1 || !GoonsReserveSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultGoonsReserveSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -582,68 +541,63 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_goons_GroundZero_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_goons_GroundZero_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle && MainLayout.pendingChanges.Contains("_goons_GroundZero_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Goons_GroundZero_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && _goons_GroundZero_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Goons_GroundZero_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_goons_GroundZero_SpawnZones"
-                                           SelectedValuesChanged="On_Goons_GroundZero_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_goons_GroundZero_SpawnChance == 0">
-                                    @foreach (var name in GroundZeroSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle && MainLayout.pendingChanges.Contains("_goons_GroundZero_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Goons_GroundZero_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _goons_GroundZero_SpawnZones.Count != 1 ||
-                                     !_goons_GroundZero_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Goons_GroundZero_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@GoonsGroundZeroSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="GoonsGroundZeroSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(GoonsGroundZeroSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoGoonsGroundZeroSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && GoonsGroundZeroSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultGoonsGroundZeroSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="GoonsGroundZeroSpawnZones"
+                                               SelectedValuesChanged="OnGoonsGroundZeroSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="GoonsGroundZeroSpawnChance == 0">
+                                        @foreach (var name in _groundZeroSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(GoonsGroundZeroSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoGoonsGroundZeroSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         GoonsGroundZeroSpawnZones.Count != 1 ||
+                                         !GoonsGroundZeroSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultGoonsGroundZeroSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -651,70 +605,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_goons_GroundZeroHigh_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_goons_GroundZeroHigh_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle && MainLayout.pendingChanges.Contains("_goons_GroundZeroHigh_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Goons_GroundZeroHigh_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _goons_GroundZeroHigh_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Goons_GroundZeroHigh_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_goons_GroundZeroHigh_SpawnZones"
-                                           SelectedValuesChanged="On_Goons_GroundZeroHigh_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_goons_GroundZeroHigh_SpawnChance == 0">
-                                    @foreach (var name in GroundZeroSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_goons_GroundZeroHigh_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Goons_GroundZeroHigh_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _goons_GroundZeroHigh_SpawnZones.Count != 1 ||
-                                     !_goons_GroundZeroHigh_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Goons_GroundZeroHigh_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@GoonsGroundZeroHighSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="GoonsGroundZeroHighSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(GoonsGroundZeroHighSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoGoonsGroundZeroHighSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         GoonsGroundZeroHighSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultGoonsGroundZeroHighSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="GoonsGroundZeroHighSpawnZones"
+                                               SelectedValuesChanged="OnGoonsGroundZeroHighSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="GoonsGroundZeroHighSpawnChance == 0">
+                                        @foreach (var name in _groundZeroSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(GoonsGroundZeroHighSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoGoonsGroundZeroHighSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         GoonsGroundZeroHighSpawnZones.Count != 1 ||
+                                         !GoonsGroundZeroHighSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultGoonsGroundZeroHighSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -722,71 +671,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_goons_Shoreline_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_goons_Shoreline_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_goons_Shoreline_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Goons_Shoreline_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _goons_Shoreline_SpawnChance != 30)
-                            {
-                                <MudButton @onclick="default_Goons_Shoreline_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_goons_Shoreline_SpawnZones"
-                                           SelectedValuesChanged="On_Goons_Shoreline_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_goons_Shoreline_SpawnChance == 0">
-                                    @foreach (var name in ShorelineSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_goons_Shoreline_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Goons_Shoreline_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _goons_Shoreline_SpawnZones.Count != 1 ||
-                                     !_goons_Shoreline_SpawnZones.Contains("ZoneMeteoStation"))
-                            {
-                                <MudButton @onclick="default_Goons_Shoreline_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@GoonsShorelineSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="GoonsShorelineSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(GoonsShorelineSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoGoonsShorelineSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         GoonsShorelineSpawnChance != 30)
+                                {
+                                    <MudButton @onclick="DefaultGoonsShorelineSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="GoonsShorelineSpawnZones"
+                                               SelectedValuesChanged="OnGoonsShorelineSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="GoonsShorelineSpawnChance == 0">
+                                        @foreach (var name in _shorelineSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(GoonsShorelineSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoGoonsShorelineSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         GoonsShorelineSpawnZones.Count != 1 ||
+                                         !GoonsShorelineSpawnZones.Contains("ZoneMeteoStation"))
+                                {
+                                    <MudButton @onclick="DefaultGoonsShorelineSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -794,71 +738,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_goons_Streets_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_goons_Streets_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_goons_Streets_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Goons_Streets_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _goons_Streets_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Goons_Streets_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_goons_Streets_SpawnZones"
-                                           SelectedValuesChanged="On_Goons_Streets_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_goons_Streets_SpawnChance == 0">
-                                    @foreach (var name in StreetsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_goons_Streets_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Goons_Streets_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _goons_Streets_SpawnZones.Count != 1 ||
-                                     !_goons_Streets_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Goons_Streets_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@GoonsStreetsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="GoonsStreetsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(GoonsStreetsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoGoonsStreetsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         GoonsStreetsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultGoonsStreetsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="GoonsStreetsSpawnZones"
+                                               SelectedValuesChanged="OnGoonsStreetsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="GoonsStreetsSpawnChance == 0">
+                                        @foreach (var name in _streetsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(GoonsStreetsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoGoonsStreetsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         GoonsStreetsSpawnZones.Count != 1 ||
+                                         !GoonsStreetsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultGoonsStreetsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -866,71 +805,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_goons_Woods_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_goons_Woods_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_goons_Woods_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Goons_Woods_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _goons_Woods_SpawnChance != 30)
-                            {
-                                <MudButton @onclick="default_Goons_Woods_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_goons_Woods_SpawnZones"
-                                           SelectedValuesChanged="On_Goons_Woods_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_goons_Woods_SpawnChance == 0">
-                                    @foreach (var name in WoodsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_goons_Woods_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Goons_Woods_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _goons_Woods_SpawnZones.Count != 1 ||
-                                     !_goons_Woods_SpawnZones.Contains("ZoneScavBase2"))
-                            {
-                                <MudButton @onclick="default_Goons_Woods_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@GoonsWoodsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="GoonsWoodsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(GoonsWoodsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoGoonsWoodsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         GoonsWoodsSpawnChance != 30)
+                                {
+                                    <MudButton @onclick="DefaultGoonsWoodsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="GoonsWoodsSpawnZones"
+                                               SelectedValuesChanged="OnGoonsWoodsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="GoonsWoodsSpawnChance == 0">
+                                        @foreach (var name in _woodsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(GoonsWoodsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoGoonsWoodsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         GoonsWoodsSpawnZones.Count != 1 ||
+                                         !GoonsWoodsSpawnZones.Contains("ZoneScavBase2"))
+                                {
+                                    <MudButton @onclick="DefaultGoonsWoodsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -938,194 +872,190 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_goons_Labyrinth_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_goons_Labyrinth_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_goons_Labyrinth_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Goons_Labyrinth_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && _goons_Labyrinth_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Goons_Labyrinth_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_goons_Labyrinth_SpawnZones"
-                                           SelectedValuesChanged="On_Goons_Labyrinth_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_goons_Labyrinth_SpawnChance == 0">
-                                    @foreach (var name in LabyrinthSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_goons_Labyrinth_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Goons_Labyrinth_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_goons_Labyrinth_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Goons_Labyrinth_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@GoonsLabyrinthSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="GoonsLabyrinthSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(GoonsLabyrinthSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoGoonsLabyrinthSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && GoonsLabyrinthSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultGoonsLabyrinthSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="GoonsLabyrinthSpawnZones"
+                                               SelectedValuesChanged="OnGoonsLabyrinthSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="GoonsLabyrinthSpawnChance == 0">
+                                        @foreach (var name in _labyrinthSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(GoonsLabyrinthSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoGoonsLabyrinthSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !GoonsLabyrinthSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultGoonsLabyrinthSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
                     </MudGrid>
-                </MudExpansionPanel>
+                    </MudPaper>
+                </MudTabPanel>
             }
-        </MudExpansionPanels>
+        </MudTabs>
     </MudContainer>
 </MudMainContent>
 
 @code {
     #region LocationZones
-    private string[] CustomsSpawnZones =
-    {
+    private readonly string[] _customsSpawnZones =
+    [
         "ZoneBrige","ZoneCrossRoad","ZoneDormitory","ZoneGasStation","ZoneFactoryCenter","ZoneFactorySide","ZoneOldAZS","ZoneBlockPost","ZoneTankSquare","ZoneWade","ZoneCustoms","ZoneScavBase"
-    };
-    private string[] FactorySpawnZones =
-    {
+    ];
+    private readonly string[] _factorySpawnZones =
+    [
         "BotZone"
-    };
-    private string[] InterchangeSpawnZones =
-    {
+    ];
+    private readonly string[] _interchangeSpawnZones =
+    [
         "ZoneCenterBot","ZoneIDEA","ZoneCenter","ZoneIDEAPark",
         "ZoneTrucks","ZoneRoad","ZoneOLI","ZoneGoshan",
         "ZoneOLIPark","ZonePowerStation"
-    };
-    private string[] LabsSpawnZones =
-    {
+    ];
+    private readonly string[] _labsSpawnZones =
+    [
         "BotZoneBasement","BotZoneFloor1","BotZoneFloor2","BotZoneGate1",
         "BotZoneGate2"
-    };
-    private string[] LighthouseSpawnZones =
-    {
+    ];
+    private readonly string[] _lighthouseSpawnZones =
+    [
         "Zone_Containers","Zone_Rocks","Zone_Chalet","Zone_Village",
         "Zone_Bridge","Zone_OldHouse","Zone_LongRoad","Zone_RoofBeach",
         "Zone_DestroyedHouse","Zone_RoofContainers","Zone_Blockpost","Zone_RoofRocks",
         "Zone_TreatmentRocks","Zone_TreatmentContainers","Zone_TreatmentBeach","Zone_Hellicopter",
         "Zone_SniperPeak","Zone_Island"
-    };
-    private string[] ReserveSpawnZones =
-    {
+    ];
+    private readonly string[] _reserveSpawnZones =
+    [
         "ZoneRailStrorage","ZonePTOR1","ZonePTOR2","ZoneBarrack",
         "ZoneBunkerStorage","ZoneSubStorage","ZoneSubCommand"
-    };
-    private string[] GroundZeroSpawnZones =
-    {
+    ];
+    private readonly string[] _groundZeroSpawnZones =
+    [
         "ZoneSandbox"
-    };
-    private string[] ShorelineSpawnZones =
-    {
+    ];
+    private readonly string[] _shorelineSpawnZones =
+    [
         "ZoneGreenHouses","ZoneIsland","ZoneForestGasStation","ZoneGasStation",
         "ZonePowerStation","ZoneBunker","ZoneBusStation","ZonePort",
         "ZoneForestTruck","ZoneForestSpawn","ZoneSanatorium1","ZoneSanatorium2",
         "ZoneStartVillage","ZoneMeteoStation","ZoneRailWays","ZoneSmuglers",
         "ZonePassClose","ZoneTunnel"
-    };
-    private string[] StreetsSpawnZones =
-    {
+    ];
+    private readonly string[] _streetsSpawnZones =
+    [
         "ZoneSW01","ZoneConstruction","ZoneCarShowroom","ZoneCinema",
         "ZoneFactory","ZoneHotel_1","ZoneHotel_2","ZoneConcordia_1",
         "ZoneConcordiaParking","ZoneColumn","ZoneSW00","ZoneStilo",
         "ZoneCard1","ZoneMvd","ZoneClimova"
-    };
-    private string[] WoodsSpawnZones =
-    {
+    ];
+    private readonly string[] _woodsSpawnZones =
+    [
         "ZoneWoodCutter","ZoneHouse","ZoneBigRocks","ZoneRoad",
         "ZoneHighRocks","ZoneMiniHouse","ZoneRedHouse","ZoneScavBase2",
         "ZoneClearVill","ZoneBrokenVill","ZoneUsecBase","ZoneStoneBunker",
         "ZoneDepo"
-    };
-    private string[] LabyrinthSpawnZones =
-    {
+    ];
+    private readonly string[] _labyrinthSpawnZones =
+    [
         ""
-    };
+    ];
     #endregion
 
     #region GoonsGlobalConfig
-    private bool _goons_Enabled
+    private bool GoonsEnabled
     {
         get => ModConfig.Config.BossConfig.BossKnight.Enable;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.Enable);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.Enable, nameof(GoonsEnabled));
             ModConfig.Config.BossConfig.BossKnight.Enable = value;
         }
     }
-    private void undo_Goons_Enable() => _goons_Enabled = ModConfig.OriginalConfig.BossConfig.BossKnight.Enable;
-    private void default_Goons_Enable() => _goons_Enabled = true;
-    private bool _goons_DisableFollowers
+    private void UndoGoonsEnable() => GoonsEnabled = ModConfig.OriginalConfig.BossConfig.BossKnight.Enable;
+    private void DefaultGoonsEnable() => GoonsEnabled = true;
+    private bool GoonsDisableFollowers
     {
         get => ModConfig.Config.BossConfig.BossKnight.DisableFollowers;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.DisableFollowers);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.DisableFollowers, nameof(GoonsDisableFollowers));
             ModConfig.Config.BossConfig.BossKnight.DisableFollowers = value;
         }
     }
-    private void undo_Goons_DisableFollowers() => _goons_DisableFollowers = ModConfig.OriginalConfig.BossConfig.BossKnight.DisableFollowers;
-    private void default_Goons_DisableFollowers() => _goons_DisableFollowers = false;
-    private long _goons_Time
+    private void UndoGoonsDisableFollowers() => GoonsDisableFollowers = ModConfig.OriginalConfig.BossConfig.BossKnight.DisableFollowers;
+    private void DefaultGoonsDisableFollowers() => GoonsDisableFollowers = false;
+    private long GoonsTime
     {
         get => ModConfig.Config.BossConfig.BossKnight.Time;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.Time);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.Time, nameof(GoonsTime));
             ModConfig.Config.BossConfig.BossKnight.Time = value;
         }
     }
-    private void undo_Goons_Time() => _goons_Time = ModConfig.OriginalConfig.BossConfig.BossKnight.Time;
-    private void default_Goons_Time() => _goons_Time = -1;
+    private void UndoGoonsTime() => GoonsTime = ModConfig.OriginalConfig.BossConfig.BossKnight.Time;
+    private void DefaultGoonsTime() => GoonsTime = -1;
     #endregion
     #region GoonsSpawnConfig
     #region GoonsCustoms
-    private int _goons_Customs_SpawnChance
+    private int GoonsCustomsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKnight.SpawnChance.Customs;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Customs);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Customs, nameof(GoonsCustomsSpawnChance));
             ModConfig.Config.BossConfig.BossKnight.SpawnChance.Customs = value;
         }
     }
-    private void undo_Goons_Customs_SpawnChance() => _goons_Customs_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Customs;
-    private void default_Goons_Customs_SpawnChance() => _goons_Customs_SpawnChance = 30;
-    private List<string> _goons_Customs_SpawnZones
+    private void UndoGoonsCustomsSpawnChance() => GoonsCustomsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Customs;
+    private void DefaultGoonsCustomsSpawnChance() => GoonsCustomsSpawnChance = 30;
+    private List<string> GoonsCustomsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKnight.BossZone.Customs.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKnight.BossZone.Customs.Split(',')];
             return listValues;
         }
         set 
@@ -1133,41 +1063,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKnight.BossZone.Customs = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Customs);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Customs, nameof(GoonsCustomsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKnight.BossZone.Customs = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Customs);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Customs, nameof(GoonsCustomsSpawnZones));
             }
         }
     }
-    private void On_Goons_Customs_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnGoonsCustomsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _goons_Customs_SpawnZones = selected.ToList();
+        GoonsCustomsSpawnZones = [.. selected];
     }
-    private void undo_Goons_Customs_SpawnZones() => _goons_Customs_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Customs };
-    private void default_Goons_Customs_SpawnZones() => _goons_Customs_SpawnZones = new List<string> { "ZoneScavBase" };
+    private void UndoGoonsCustomsSpawnZones() => GoonsCustomsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Customs];
+    private void DefaultGoonsCustomsSpawnZones() => GoonsCustomsSpawnZones = ["ZoneScavBase"];
     #endregion
     #region GoonsFactory
-    private int _goons_FactoryDay_SpawnChance
+    private int GoonsFactoryDaySpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKnight.SpawnChance.Factory4Day;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Factory4Day);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Factory4Day, nameof(GoonsFactoryDaySpawnChance));
             ModConfig.Config.BossConfig.BossKnight.SpawnChance.Factory4Day = value;
         }
     }
-    private void undo_Goons_FactoryDay_SpawnChance() => _goons_FactoryDay_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Factory4Day;
-    private void default_Goons_FactoryDay_SpawnChance() => _goons_FactoryDay_SpawnChance = 0;
-    private List<string> _goons_FactoryDay_SpawnZones
+    private void UndoGoonsFactoryDaySpawnChance() => GoonsFactoryDaySpawnChance = ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Factory4Day;
+    private void DefaultGoonsFactoryDaySpawnChance() => GoonsFactoryDaySpawnChance = 0;
+    private List<string> GoonsFactoryDaySpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKnight.BossZone.Factory4Day.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKnight.BossZone.Factory4Day.Split(',')];
             return listValues;
         }
         set
@@ -1175,39 +1105,39 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKnight.BossZone.Factory4Day = string.Empty;
-                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Factory4Day);
+                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Factory4Day, nameof(GoonsFactoryDaySpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKnight.BossZone.Factory4Day = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Factory4Day);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Factory4Day, nameof(GoonsFactoryDaySpawnZones));
             }
         }
     }
-    private void On_Goons_FactoryDay_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnGoonsFactoryDaySpawnZonesChanged(IEnumerable<string> selected)
     {
-        _goons_FactoryDay_SpawnZones = selected.ToList();
+        GoonsFactoryDaySpawnZones = [.. selected];
     }
-    private void undo_Goons_FactoryDay_SpawnZones() => _goons_FactoryDay_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Factory4Day };
-    private void default_Goons_FactoryDay_SpawnZones() => _goons_FactoryDay_SpawnZones = new List<string>();
-    private int _goons_FactoryNight_SpawnChance
+    private void UndoGoonsFactoryDaySpawnZones() => GoonsFactoryDaySpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Factory4Day];
+    private void DefaultGoonsFactoryDaySpawnZones() => GoonsFactoryDaySpawnZones = [];
+    private int GoonsFactoryNightSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKnight.SpawnChance.Factory4Night;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Factory4Night);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Factory4Night, nameof(GoonsFactoryNightSpawnChance));
             ModConfig.Config.BossConfig.BossKnight.SpawnChance.Factory4Night = value;
         }
     }
-    private void undo_Goons_FactoryNight_SpawnChance() => _goons_FactoryNight_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Factory4Night;
-    private void default_Goons_FactoryNight_SpawnChance() => _goons_FactoryNight_SpawnChance = 0;
-    private List<string> _goons_FactoryNight_SpawnZones
+    private void UndoGoonsFactoryNightSpawnChance() => GoonsFactoryNightSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Factory4Night;
+    private void DefaultGoonsFactoryNightSpawnChance() => GoonsFactoryNightSpawnChance = 0;
+    private List<string> GoonsFactoryNightSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKnight.BossZone.Factory4Night.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKnight.BossZone.Factory4Night.Split(',')];
             return listValues;
         }
         set
@@ -1215,41 +1145,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKnight.BossZone.Factory4Night = string.Empty;
-                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Factory4Night);
+                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Factory4Night, nameof(GoonsFactoryNightSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKnight.BossZone.Factory4Night = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Factory4Night);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Factory4Night, nameof(GoonsFactoryNightSpawnZones));
             }
         }
     }
-    private void On_Goons_FactoryNight_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnGoonsFactoryNightSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _goons_FactoryNight_SpawnZones = selected.ToList();
+        GoonsFactoryNightSpawnZones = [.. selected];
     }
-    private void undo_Goons_FactoryNight_SpawnZones() => _goons_FactoryNight_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Factory4Night };
-    private void default_Goons_FactoryNight_SpawnZones() => _goons_FactoryNight_SpawnZones = new List<string>();
+    private void UndoGoonsFactoryNightSpawnZones() => GoonsFactoryNightSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Factory4Night];
+    private void DefaultGoonsFactoryNightSpawnZones() => GoonsFactoryNightSpawnZones = [];
     #endregion
     #region GoonsInterchange
-    private int _goons_Interchange_SpawnChance
+    private int GoonsInterchangeSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKnight.SpawnChance.Interchange;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Interchange);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Interchange, nameof(GoonsInterchangeSpawnChance));
             ModConfig.Config.BossConfig.BossKnight.SpawnChance.Interchange = value;
         }
     }
-    private void undo_Goons_Interchange_SpawnChance() => _goons_Interchange_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Interchange;
-    private void default_Goons_Interchange_SpawnChance() => _goons_Interchange_SpawnChance = 0;
-    private List<string> _goons_Interchange_SpawnZones
+    private void UndoGoonsInterchangeSpawnChance() => GoonsInterchangeSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Interchange;
+    private void DefaultGoonsInterchangeSpawnChance() => GoonsInterchangeSpawnChance = 0;
+    private List<string> GoonsInterchangeSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKnight.BossZone.Interchange.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKnight.BossZone.Interchange.Split(',')];
             return listValues;
         }
         set
@@ -1257,41 +1187,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKnight.BossZone.Interchange = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Interchange);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Interchange, nameof(GoonsInterchangeSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKnight.BossZone.Interchange = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Interchange);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Interchange, nameof(GoonsInterchangeSpawnZones));
             }
         }
     }
-    private void On_Goons_Interchange_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnGoonsInterchangeSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _goons_Interchange_SpawnZones = selected.ToList();
+        GoonsInterchangeSpawnZones = [.. selected];
     }
-    private void undo_Goons_Interchange_SpawnZones() => _goons_Interchange_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Interchange };
-    private void default_Goons_Interchange_SpawnZones() => _goons_Interchange_SpawnZones = new List<string>();
+    private void UndoGoonsInterchangeSpawnZones() => GoonsInterchangeSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Interchange];
+    private void DefaultGoonsInterchangeSpawnZones() => GoonsInterchangeSpawnZones = [];
     #endregion
     #region GoonsLabs
-    private int _goons_Labs_SpawnChance
+    private int GoonsLabsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKnight.SpawnChance.Laboratory;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Laboratory);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Laboratory, nameof(GoonsLabsSpawnChance));
             ModConfig.Config.BossConfig.BossKnight.SpawnChance.Laboratory = value;
         }
     }
-    private void undo_Goons_Labs_SpawnChance() => _goons_Labs_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Laboratory;
-    private void default_Goons_Labs_SpawnChance() => _goons_Labs_SpawnChance = 0;
-    private List<string> _goons_Labs_SpawnZones
+    private void UndoGoonsLabsSpawnChance() => GoonsLabsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Laboratory;
+    private void DefaultGoonsLabsSpawnChance() => GoonsLabsSpawnChance = 0;
+    private List<string> GoonsLabsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKnight.BossZone.Laboratory.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKnight.BossZone.Laboratory.Split(',')];
             return listValues;
         }
         set
@@ -1299,41 +1229,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKnight.BossZone.Laboratory = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Laboratory);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Laboratory, nameof(GoonsLabsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKnight.BossZone.Laboratory = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Laboratory);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Laboratory, nameof(GoonsLabsSpawnZones));
             }
         }
     }
-    private void On_Goons_Labs_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnGoonsLabsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _goons_Labs_SpawnZones = selected.ToList();
+        GoonsLabsSpawnZones = [.. selected];
     }
-    private void undo_Goons_Labs_SpawnZones() => _goons_Labs_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Laboratory };
-    private void default_Goons_Labs_SpawnZones() => _goons_Labs_SpawnZones = new List<string>();
+    private void UndoGoonsLabsSpawnZones() => GoonsLabsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Laboratory];
+    private void DefaultGoonsLabsSpawnZones() => GoonsLabsSpawnZones = [];
     #endregion
     #region GoonsLighthouse
-    private int _goons_Lighthouse_SpawnChance
+    private int GoonsLighthouseSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKnight.SpawnChance.Lighthouse;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Lighthouse);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Lighthouse, nameof(GoonsLighthouseSpawnChance));
             ModConfig.Config.BossConfig.BossKnight.SpawnChance.Lighthouse = value;
         }
     }
-    private void undo_Goons_Lighthouse_SpawnChance() => _goons_Lighthouse_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Lighthouse;
-    private void default_Goons_Lighthouse_SpawnChance() => _goons_Lighthouse_SpawnChance = 30;
-    private List<string> _goons_Lighthouse_SpawnZones
+    private void UndoGoonsLighthouseSpawnChance() => GoonsLighthouseSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Lighthouse;
+    private void DefaultGoonsLighthouseSpawnChance() => GoonsLighthouseSpawnChance = 30;
+    private List<string> GoonsLighthouseSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKnight.BossZone.Lighthouse.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKnight.BossZone.Lighthouse.Split(',')];
             return listValues;
         }
         set
@@ -1341,41 +1271,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKnight.BossZone.Lighthouse = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Lighthouse);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Lighthouse, nameof(GoonsLighthouseSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKnight.BossZone.Lighthouse = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Lighthouse);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Lighthouse, nameof(GoonsLighthouseSpawnZones));
             }
         }
     }
-    private void On_Goons_Lighthouse_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnGoonsLighthouseSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _goons_Lighthouse_SpawnZones = selected.ToList();
+        GoonsLighthouseSpawnZones = [.. selected];
     }
-    private void undo_Goons_Lighthouse_SpawnZones() => _goons_Lighthouse_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Lighthouse };
-    private void default_Goons_Lighthouse_SpawnZones() => _goons_Lighthouse_SpawnZones = new List<string> { "Zone_TreatmentContainers,Zone_Chalet" };
+    private void UndoGoonsLighthouseSpawnZones() => GoonsLighthouseSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Lighthouse];
+    private void DefaultGoonsLighthouseSpawnZones() => GoonsLighthouseSpawnZones = ["Zone_TreatmentContainers,Zone_Chalet"];
     #endregion
     #region GoonsReserve
-    private int _goons_Reserve_SpawnChance
+    private int GoonsReserveSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKnight.SpawnChance.Reserve;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Reserve);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Reserve, nameof(GoonsReserveSpawnChance));
             ModConfig.Config.BossConfig.BossKnight.SpawnChance.Reserve = value;
         }
     }
-    private void undo_Goons_Reserve_SpawnChance() => _goons_Reserve_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Reserve;
-    private void default_Goons_Reserve_SpawnChance() => _goons_Reserve_SpawnChance = 0;
-    private List<string> _goons_Reserve_SpawnZones
+    private void UndoGoonsReserveSpawnChance() => GoonsReserveSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Reserve;
+    private void DefaultGoonsReserveSpawnChance() => GoonsReserveSpawnChance = 0;
+    private List<string> GoonsReserveSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKnight.BossZone.Reserve.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKnight.BossZone.Reserve.Split(',')];
             return listValues;
         }
         set
@@ -1383,41 +1313,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKnight.BossZone.Reserve = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Reserve);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Reserve, nameof(GoonsReserveSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKnight.BossZone.Reserve = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Reserve);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Reserve, nameof(GoonsReserveSpawnZones));
             }
         }
     }
-    private void On_Goons_Reserve_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnGoonsReserveSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _goons_Reserve_SpawnZones = selected.ToList();
+        GoonsReserveSpawnZones = [.. selected];
     }
-    private void undo_Goons_Reserve_SpawnZones() => _goons_Reserve_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Reserve };
-    private void default_Goons_Reserve_SpawnZones() => _goons_Reserve_SpawnZones = new List<string>();
+    private void UndoGoonsReserveSpawnZones() => GoonsReserveSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Reserve];
+    private void DefaultGoonsReserveSpawnZones() => GoonsReserveSpawnZones = [];
     #endregion
     #region GoonsGroundZero
-    private int _goons_GroundZero_SpawnChance
+    private int GoonsGroundZeroSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKnight.SpawnChance.GroundZero;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.GroundZero);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.GroundZero, nameof(GoonsGroundZeroSpawnChance));
             ModConfig.Config.BossConfig.BossKnight.SpawnChance.GroundZero = value;
         }
     }
-    private void undo_Goons_GroundZero_SpawnChance() => _goons_GroundZero_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.GroundZero;
-    private void default_Goons_GroundZero_SpawnChance() => _goons_GroundZero_SpawnChance = 0;
-    private List<string> _goons_GroundZero_SpawnZones
+    private void UndoGoonsGroundZeroSpawnChance() => GoonsGroundZeroSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.GroundZero;
+    private void DefaultGoonsGroundZeroSpawnChance() => GoonsGroundZeroSpawnChance = 0;
+    private List<string> GoonsGroundZeroSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKnight.BossZone.GroundZero.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKnight.BossZone.GroundZero.Split(',')];
             return listValues;
         }
         set
@@ -1425,39 +1355,39 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKnight.BossZone.GroundZero = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.GroundZero);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.GroundZero, nameof(GoonsGroundZeroSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKnight.BossZone.GroundZero = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.GroundZero);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.GroundZero, nameof(GoonsGroundZeroSpawnZones));
             }
         }
     }
-    private void On_Goons_GroundZero_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnGoonsGroundZeroSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _goons_GroundZero_SpawnZones = selected.ToList();
+        GoonsGroundZeroSpawnZones = [.. selected];
     }
-    private void undo_Goons_GroundZero_SpawnZones() => _goons_GroundZero_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.GroundZero };
-    private void default_Goons_GroundZero_SpawnZones() => _goons_GroundZero_SpawnZones = new List<string>();
-    private int _goons_GroundZeroHigh_SpawnChance
+    private void UndoGoonsGroundZeroSpawnZones() => GoonsGroundZeroSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.GroundZero];
+    private void DefaultGoonsGroundZeroSpawnZones() => GoonsGroundZeroSpawnZones = [];
+    private int GoonsGroundZeroHighSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKnight.SpawnChance.GroundZeroHigh;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.GroundZeroHigh);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.GroundZeroHigh, nameof(GoonsGroundZeroHighSpawnChance));
             ModConfig.Config.BossConfig.BossKnight.SpawnChance.GroundZeroHigh = value;
         }
     }
-    private void undo_Goons_GroundZeroHigh_SpawnChance() => _goons_GroundZeroHigh_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.GroundZeroHigh;
-    private void default_Goons_GroundZeroHigh_SpawnChance() => _goons_GroundZeroHigh_SpawnChance = 0;
-    private List<string> _goons_GroundZeroHigh_SpawnZones
+    private void UndoGoonsGroundZeroHighSpawnChance() => GoonsGroundZeroHighSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.GroundZeroHigh;
+    private void DefaultGoonsGroundZeroHighSpawnChance() => GoonsGroundZeroHighSpawnChance = 0;
+    private List<string> GoonsGroundZeroHighSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKnight.BossZone.GroundZeroHigh.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKnight.BossZone.GroundZeroHigh.Split(',')];
             return listValues;
         }
         set
@@ -1465,41 +1395,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKnight.BossZone.GroundZeroHigh = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.GroundZeroHigh);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.GroundZeroHigh, nameof(GoonsGroundZeroHighSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKnight.BossZone.GroundZeroHigh = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.GroundZeroHigh);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.GroundZeroHigh, nameof(GoonsGroundZeroHighSpawnZones));
             }
         }
     }
-    private void On_Goons_GroundZeroHigh_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnGoonsGroundZeroHighSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _goons_GroundZeroHigh_SpawnZones = selected.ToList();
+        GoonsGroundZeroHighSpawnZones = [.. selected];
     }
-    private void undo_Goons_GroundZeroHigh_SpawnZones() => _goons_GroundZeroHigh_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.GroundZeroHigh };
-    private void default_Goons_GroundZeroHigh_SpawnZones() => _goons_GroundZeroHigh_SpawnZones = new List<string>();
+    private void UndoGoonsGroundZeroHighSpawnZones() => GoonsGroundZeroHighSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.GroundZeroHigh];
+    private void DefaultGoonsGroundZeroHighSpawnZones() => GoonsGroundZeroHighSpawnZones = [];
     #endregion
     #region GoonsShoreline
-    private int _goons_Shoreline_SpawnChance
+    private int GoonsShorelineSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKnight.SpawnChance.Shoreline;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Shoreline);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Shoreline, nameof(GoonsShorelineSpawnChance));
             ModConfig.Config.BossConfig.BossKnight.SpawnChance.Shoreline = value;
         }
     }
-    private void undo_Goons_Shoreline_SpawnChance() => _goons_Shoreline_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Shoreline;
-    private void default_Goons_Shoreline_SpawnChance() => _goons_Shoreline_SpawnChance = 30;
-    private List<string> _goons_Shoreline_SpawnZones
+    private void UndoGoonsShorelineSpawnChance() => GoonsShorelineSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Shoreline;
+    private void DefaultGoonsShorelineSpawnChance() => GoonsShorelineSpawnChance = 30;
+    private List<string> GoonsShorelineSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKnight.BossZone.Shoreline.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKnight.BossZone.Shoreline.Split(',')];
             return listValues;
         }
         set
@@ -1507,41 +1437,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKnight.BossZone.Shoreline = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Shoreline);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Shoreline, nameof(GoonsShorelineSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKnight.BossZone.Shoreline = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Shoreline);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Shoreline, nameof(GoonsShorelineSpawnZones));
             }
         }
     }
-    private void On_Goons_Shoreline_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnGoonsShorelineSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _goons_Shoreline_SpawnZones = selected.ToList();
+        GoonsShorelineSpawnZones = [.. selected];
     }
-    private void undo_Goons_Shoreline_SpawnZones() => _goons_Shoreline_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Shoreline };
-    private void default_Goons_Shoreline_SpawnZones() => _goons_Shoreline_SpawnZones = new List<string> { "ZoneMeteoStation" };
+    private void UndoGoonsShorelineSpawnZones() => GoonsShorelineSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Shoreline];
+    private void DefaultGoonsShorelineSpawnZones() => GoonsShorelineSpawnZones = ["ZoneMeteoStation"];
     #endregion
     #region GoonsStreets
-    private int _goons_Streets_SpawnChance
+    private int GoonsStreetsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKnight.SpawnChance.TarkovStreets;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.TarkovStreets);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.TarkovStreets, nameof(GoonsStreetsSpawnChance));
             ModConfig.Config.BossConfig.BossKnight.SpawnChance.TarkovStreets = value;
         }
     }
-    private void undo_Goons_Streets_SpawnChance() => _goons_Streets_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.TarkovStreets;
-    private void default_Goons_Streets_SpawnChance() => _goons_Streets_SpawnChance = 0;
-    private List<string> _goons_Streets_SpawnZones
+    private void UndoGoonsStreetsSpawnChance() => GoonsStreetsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.TarkovStreets;
+    private void DefaultGoonsStreetsSpawnChance() => GoonsStreetsSpawnChance = 0;
+    private List<string> GoonsStreetsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKnight.BossZone.TarkovStreets.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKnight.BossZone.TarkovStreets.Split(',')];
             return listValues;
         }
         set
@@ -1549,41 +1479,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKnight.BossZone.TarkovStreets = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.TarkovStreets);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.TarkovStreets, nameof(GoonsStreetsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKnight.BossZone.TarkovStreets = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.TarkovStreets);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.TarkovStreets, nameof(GoonsStreetsSpawnZones));
             }
         }
     }
-    private void On_Goons_Streets_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnGoonsStreetsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _goons_Streets_SpawnZones = selected.ToList();
+        GoonsStreetsSpawnZones = [.. selected];
     }
-    private void undo_Goons_Streets_SpawnZones() => _goons_Streets_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.TarkovStreets };
-    private void default_Goons_Streets_SpawnZones() => _goons_Streets_SpawnZones = new List<string>();
+    private void UndoGoonsStreetsSpawnZones() => GoonsStreetsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.TarkovStreets];
+    private void DefaultGoonsStreetsSpawnZones() => GoonsStreetsSpawnZones = [];
     #endregion
     #region GoonsWoods
-    private int _goons_Woods_SpawnChance
+    private int GoonsWoodsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKnight.SpawnChance.Woods;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Woods);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Woods, nameof(GoonsWoodsSpawnChance));
             ModConfig.Config.BossConfig.BossKnight.SpawnChance.Woods = value;
         }
     }
-    private void undo_Goons_Woods_SpawnChance() => _goons_Woods_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Woods;
-    private void default_Goons_Woods_SpawnChance() => _goons_Woods_SpawnChance = 30;
-    private List<string> _goons_Woods_SpawnZones
+    private void UndoGoonsWoodsSpawnChance() => GoonsWoodsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Woods;
+    private void DefaultGoonsWoodsSpawnChance() => GoonsWoodsSpawnChance = 30;
+    private List<string> GoonsWoodsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKnight.BossZone.Woods.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKnight.BossZone.Woods.Split(',')];
             return listValues;
         }
         set
@@ -1591,41 +1521,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKnight.BossZone.Woods = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Woods);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Woods, nameof(GoonsWoodsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKnight.BossZone.Woods = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Woods);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Woods, nameof(GoonsWoodsSpawnZones));
             }
         }
     }
-    private void On_Goons_Woods_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnGoonsWoodsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _goons_Woods_SpawnZones = selected.ToList();
+        GoonsWoodsSpawnZones = [.. selected];
     }
-    private void undo_Goons_Woods_SpawnZones() => _goons_Woods_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Woods };
-    private void default_Goons_Woods_SpawnZones() => _goons_Woods_SpawnZones = new List<string> { "ZoneScavBase2" };
+    private void UndoGoonsWoodsSpawnZones() => GoonsWoodsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Woods];
+    private void DefaultGoonsWoodsSpawnZones() => GoonsWoodsSpawnZones = ["ZoneScavBase2"];
     #endregion
     #region GoonsLabyrinth
-    private int _goons_Labyrinth_SpawnChance
+    private int GoonsLabyrinthSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossKnight.SpawnChance.Labyrinth;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Labyrinth);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Labyrinth, nameof(GoonsLabyrinthSpawnChance));
             ModConfig.Config.BossConfig.BossKnight.SpawnChance.Labyrinth = value;
         }
     }
-    private void undo_Goons_Labyrinth_SpawnChance() => _goons_Labyrinth_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Labyrinth;
-    private void default_Goons_Labyrinth_SpawnChance() => _goons_Labyrinth_SpawnChance = 0;
-    private List<string> _goons_Labyrinth_SpawnZones
+    private void UndoGoonsLabyrinthSpawnChance() => GoonsLabyrinthSpawnChance = ModConfig.OriginalConfig.BossConfig.BossKnight.SpawnChance.Labyrinth;
+    private void DefaultGoonsLabyrinthSpawnChance() => GoonsLabyrinthSpawnChance = 0;
+    private List<string> GoonsLabyrinthSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossKnight.BossZone.Labyrinth.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossKnight.BossZone.Labyrinth.Split(',')];
             return listValues;
         }
         set
@@ -1633,23 +1563,23 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossKnight.BossZone.Labyrinth = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Labyrinth);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Labyrinth, nameof(GoonsLabyrinthSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossKnight.BossZone.Labyrinth = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Labyrinth);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Labyrinth, nameof(GoonsLabyrinthSpawnZones));
             }
         }
     }
-    private void On_Goons_Labyrinth_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnGoonsLabyrinthSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _goons_Labyrinth_SpawnZones = selected.ToList();
+        GoonsLabyrinthSpawnZones = [.. selected];
     }
-    private void undo_Goons_Labyrinth_SpawnZones() => _goons_Labyrinth_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Labyrinth };
-    private void default_Goons_Labyrinth_SpawnZones() => _goons_Labyrinth_SpawnZones = new List<string>();
+    private void UndoGoonsLabyrinthSpawnZones() => GoonsLabyrinthSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossKnight.BossZone.Labyrinth];
+    private void DefaultGoonsLabyrinthSpawnZones() => GoonsLabyrinthSpawnZones = [];
     #endregion
     #endregion
 

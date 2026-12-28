@@ -1,200 +1,158 @@
-﻿@using BotPlacementSystemServer.Models.Enums
+﻿@using System.Security.Cryptography
+@using BotPlacementSystemServer.Service
+@inject WebBackgroundService WebBackground
+@using BotPlacementSystemServer.Models.Enums
 @inherits LayoutComponentBase
+@implements IDisposable
+@inject NavigationManager Navigation
 @inject ISnackbar Snackbar
 @inject IDialogService DialogService
 @inject AuthenticationStateProvider AuthenticationStateProvider
 @inject IAuthorizationService AuthorizationService
 
 <HeadContent>
-    <link href="/acidphantasm-botplacementsystem/css/app.css" rel="stylesheet" />
+    <link href="@_editorStylesheet" rel="stylesheet"/>
     <meta name="robots" content="noindex, nofollow">
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;family=Roboto:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200;300;400;600;700&display=swap"
+        rel="stylesheet">
 </HeadContent>
 
 <MudThemeProvider Theme="@_abpsThemeAdjustments" IsDarkMode/>
 <MudPopoverProvider/>
-<MudSnackbarProvider />
-<MudDialogProvider />
+<MudSnackbarProvider/>
+<MudDialogProvider/>
 
-<div class="no-highlight">
-    <MudLayout>
-        <MudAppBar Dense Elevation="1">
-            <MudButton Variant="Variant.Filled" StartIcon="@Icons.Material.Filled.MenuOpen" Color="Color.Inherit" OnClick="@((e) => DrawerToggle())">Menu</MudButton>
-            <MudSpacer/>
-            <MudSpacer/>
-            <AuthorizeView Policy="Administrator">
-                <Authorized>
-                    <MudButton Variant="Variant.Filled" StartIcon="@Icons.Material.Filled.Refresh" Color="Color.Inherit" OnClick="@((e) => RefreshData())" Disabled="_isReloading">Reload Config</MudButton>
-                    <MudButton Variant="Variant.Filled" StartIcon="@Icons.Material.Filled.Save" Color="Color.Inherit" OnClick="@((e) => SaveData())" Disabled="_isSaving">Save Config</MudButton>
-                </Authorized>
-                <NotAuthorized>
-                    <MudButton Variant="Variant.Filled" StartIcon="@Icons.Material.Filled.Refresh" Color="Color.Inherit" Disabled="true">Reload Config</MudButton>
-                    <MudButton Variant="Variant.Filled" StartIcon="@Icons.Material.Filled.Save" Color="Color.Inherit" Disabled="true">Save Config</MudButton>
-                </NotAuthorized>
-            </AuthorizeView>
-        </MudAppBar>
-        <MudDrawer @bind-Open="_drawerOpen" Elevation="2" ClipMode="DrawerClipMode.Always" Variant="@DrawerVariant.Temporary" Breakpoint="Breakpoint.None">
-            <MudDrawerHeader>
-                <MudText Typo="Typo.h5" Class="mt-1">SETTINGS</MudText>
-            </MudDrawerHeader>
-            <NavMenu/>
-        </MudDrawer>
-        <MudMainContent Class="pt-3">
-            <CascadingValue Value="this">
-                @if (_appDisableAnimations)
-                {
-                    <div class="no-animation-content">
-                        @Body
-                    </div>
-                }
-                else
-                {
-                    <div class="content">
-                        @Body
-                    </div>
-                }
-            </CascadingValue>
-        </MudMainContent>
+<div class="@(AppDisableAnimations ? "abps-shell abps-reduced-motion" : "abps-shell")" style="@BackgroundStyle">
+    <header class="abps-topbar">
+        <div class="abps-brand">
+            <MudButton Class="abps-menu-toggle" Variant="Variant.Outlined" Color="Color.Inherit"
+                       StartIcon="@Icons.Material.Filled.Menu" OnClick="@(_ => DrawerToggle())"
+                       aria-controls="abps-navigation" aria-expanded="@_drawerOpen.ToString().ToLowerInvariant()">Menu
+            </MudButton>
+            <a href="/botplacementsystem" class="abps-brand-link" aria-label="ABPS Overview">
+                <span class="abps-brand-mark">ABPS</span>
+                <span class="abps-brand-title">Web Config</span>
+            </a>
+        </div>
         <AuthorizeView Policy="Administrator">
-            <MudAppBar Dense Elevation="1" Bottom>
-                <MudCheckBox @bind-Value="_appUndoButtonToggle" Label="Show Undo Button"/>
-                <MudCheckBox @bind-Value="_appDefaultButtonToggle" Label="Show Default Button"/>
-                <MudCheckBox @bind-Value="_appDisableAnimations" Label="Disable Animations"/>
-                <MudCheckBox @bind-Value="_appAllowUpdateChecks" Label="Enable Update Checks"/>
-                <MudSpacer/>
-                @if (pendingChanges.Count > 0)
-                {
-                    <MudButton Variant="Variant.Filled" Color="Color.Secondary" OnClick="ShowPendingChanges">@pendingChanges.Count.ToString() Unsaved changes</MudButton>
-                }
-                @if (pendingChanges.Count == 0)
-                {
-                    <MudButton Variant="Variant.Outlined" Color="Color.Inherit">@pendingChanges.Count.ToString() Unsaved Changes</MudButton>
-                }
-            </MudAppBar>
+            <div class="abps-topbar-actions" role="group" aria-label="Configuration actions">
+                <MudButton Class="abps-reset-button" Variant="Variant.Text" StartIcon="@Icons.Material.Filled.Refresh"
+                           title="Restore the saved configuration"
+                           Color="Color.Inherit" OnClick="@(_ => RefreshData())" Disabled="@(_isReloading || _isSaving)">Reset
+                </MudButton>
+                <MudButton Class="abps-save-button" Variant="Variant.Filled" StartIcon="@Icons.Material.Filled.Save" Color="Color.Primary"
+                           OnClick="@(_ => SaveData())" Disabled="@(_isSaving || _isReloading)">Save
+                </MudButton>
+            </div>
         </AuthorizeView>
-    </MudLayout>
+    </header>
+    <div class="abps-workspace">
+        <aside id="abps-navigation" class="@(_drawerOpen ? "abps-sidebar abps-sidebar-open" : "abps-sidebar")">
+            <nav aria-label="ABPS editor">
+                <NavMenu/>
+            </nav>
+        </aside>
+        <div class="abps-editor">
+            <div class="abps-content">
+                <CascadingValue Value="this">
+                    @Body
+                </CascadingValue>
+            </div>
+        </div>
+    </div>
+    <footer class="abps-footer">
+        <AuthorizeView Policy="Administrator">
+            <fieldset class="abps-preferences">
+                <legend>Preferences</legend>
+                <MudCheckBox T="bool" @bind-Value="AppUndoButtonToggle" Label="Show Undo"/>
+                <MudCheckBox T="bool" @bind-Value="AppDefaultButtonToggle" Label="Show Default"/>
+                <MudCheckBox T="bool" @bind-Value="AppAllowUpdateChecks" Label="Enable update checks"/>
+                <MudCheckBox T="bool" @bind-Value="AppDisableAnimations" Label="Reduce animation"/>
+            </fieldset>
+        </AuthorizeView>
+        <div class="abps-save-status" aria-live="polite">
+            @if (PendingChanges.Count > 0)
+            {
+                <MudButton Variant="Variant.Outlined" Color="Color.Inherit" OnClick="ShowPendingChanges">
+                    @PendingChanges.Count.ToString() unsaved @(PendingChanges.Count == 1 ? "change" : "changes")
+                </MudButton>
+            }
+            else
+            {
+                <span>No unsaved changes</span>
+            }
+        </div>
+    </footer>
 </div>
 
-<style>    
-    html body .mud-button-outlined-warning:hover {
-        box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35), 0 4px 12px rgba(251, 191, 36, 0.12) !important;
-        background-color: rgba(251, 191, 36, 0.06) !important;
-    }
-
-    html body .mud-button-outlined-warning {
-        border-width: 1px !important;
-    }
-    
-    html body .mud-slider-value-label {
-        color: #0b0e14 !important;
-        -webkit-text-fill-color: #0b0e14 !important;
-        font-weight: 600 !important;
-        font-size: 0.75rem !important;
-    }
-    html body .mud-expand-panel-text {
-        font-size: 0.9rem !important;
-        font-weight: 700 !important;
-        letter-spacing: 0.07em !important;
-        text-transform: uppercase !important;
-        color: #6366f1 !important;
-        -webkit-text-fill-color: #6366f1 !important;
-    }
-
-    html body .mud-expand-panel-header .mud-icon-button {
-        color: #9ca3af !important;
-    }
-
-    html body .mud-expand-panel-content {
-        padding: 8px 16px 16px 16px !important;
-    }
-
-    html body .mud-expand-panel.mud-expand-panel-expanded {
-        border-left: 2px solid #6366f1 !important;
-        transition: border-left 0.2s ease;
-    }
-
-    html body .mud-expand-panel:not(.mud-expand-panel-expanded) {
-        border-left: 2px solid transparent !important;
-        transition: border-left 0.2s ease;
-    }
-
-    html body .mud-expansion-panels-borders {
-        border: 1px solid rgba(255, 255, 255, 0.05) !important;
-    }
-
-    html body .mud-appbar {
-        border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
-        box-shadow: none !important;
-    }
-
-    html body .mud-appbar-bottom {
-        border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
-        border-bottom: none !important;
-        box-shadow: none !important;
-    }
-
-    html body .mud-drawer {
-        border-right: 1px solid rgba(255, 255, 255, 0.06) !important;
-        box-shadow: none !important;
-    }
-
-    html body .mud-button-filled-primary:hover {
-        box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.35), 0 4px 12px rgba(99, 102, 241, 0.15) !important;
-    }
-
-    html body .mud-nav-link.active {
-        border-left: 2px solid #6366f1 !important;
-        background-color: rgba(99, 102, 241, 0.08) !important;
-    }
-</style>
-
-
 @code {
-    bool _drawerOpen = false;
-    static bool _unsavedChanges = false;
+    private string? BackgroundStyle
+    {
+        get => WebBackground.ImageUrl is {} url ? $"--abps-background-image: url('{url}');" : null;
+    }
+
+    private readonly string _editorStylesheet = GetEditorStylesheet();
+
+    private static string GetEditorStylesheet()
+    {
+        const string stylesheetUrl = "/acidphantasm-botplacementsystem/css/app.css";
+        var stylesheetPath = Path.Combine(ModConfig._modPath!, "wwwroot", "css", "app.css");
+
+        try
+        {
+            using var stylesheet = File.OpenRead(stylesheetPath);
+            var hash = Convert.ToHexString(SHA256.HashData(stylesheet));
+            return $"{stylesheetUrl}?v={hash}";
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return stylesheetUrl;
+        }
+    }
+
+    bool _drawerOpen;
+    static bool _unsavedChanges;
     
-    private static bool _isSaving = false;
-    private static bool _isReloading = false;
-    public static bool AlreadyCheckedForUpdate = false;
+    private static bool _isSaving;
+    private static bool _isReloading;
+    public static DateTimeOffset? LastUpdateCheck { get; set; }
+    public static string? LatestReleaseVersion { get; set; }
     public static bool UpdateAvailable = false;
     
-    public static bool _appUndoButtonToggle
+    public static bool AppUndoButtonToggle
     {
         get => ModConfig.Config.ConfigAppSettings.ShowUndo; 
         set { 
             ModConfig.Config.ConfigAppSettings.ShowUndo = value;
-            if (!pendingChanges.Contains("_appUndoButtonToggle")) pendingChanges.Add("_appUndoButtonToggle");
-            else pendingChanges.Remove("_appUndoButtonToggle");
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ConfigAppSettings.ShowUndo, nameof(AppUndoButtonToggle));
         }
     }
-    public static bool _appDefaultButtonToggle
+    public static bool AppDefaultButtonToggle
     {
         get => ModConfig.Config.ConfigAppSettings.ShowDefault;
         set
         {
             ModConfig.Config.ConfigAppSettings.ShowDefault = value;
-            if (!pendingChanges.Contains("_appDefaultButtonToggle")) pendingChanges.Add("_appDefaultButtonToggle");
-            else pendingChanges.Remove("_appDefaultButtonToggle");
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ConfigAppSettings.ShowDefault, nameof(AppDefaultButtonToggle));
         }
     }
-    public static bool _appDisableAnimations
+    public static bool AppDisableAnimations
     {
         get => ModConfig.Config.ConfigAppSettings.DisableAnimations;
         set
         {
             ModConfig.Config.ConfigAppSettings.DisableAnimations = value;
-            if (!pendingChanges.Contains("_appDisableAnimations")) pendingChanges.Add("_appDisableAnimations");
-            else pendingChanges.Remove("_appDisableAnimations");
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ConfigAppSettings.DisableAnimations, nameof(AppDisableAnimations));
         }
     }
-    public static bool _appAllowUpdateChecks
+    public static bool AppAllowUpdateChecks
     {
         get => ModConfig.Config.ConfigAppSettings.AllowUpdateChecks;
         set
         {
             ModConfig.Config.ConfigAppSettings.AllowUpdateChecks = value;
-            if (!pendingChanges.Contains("_appAllowUpdateChecks")) pendingChanges.Add("_appAllowUpdateChecks");
-            else pendingChanges.Remove("_appAllowUpdateChecks");
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ConfigAppSettings.AllowUpdateChecks, nameof(AppAllowUpdateChecks));
         }
     }
     
@@ -202,53 +160,55 @@
     {
         PaletteDark = new PaletteDark()
         {
-            Primary = "#6366f1",
-            PrimaryDarken = "#4338ca",
-            PrimaryLighten = "#a5b4fc",
+            Primary = "#83b5df",
+            PrimaryContrastText = "#0c0f13",
+            SecondaryContrastText = "#0a0d11",
+            PrimaryDarken = "#559fdb",
+            PrimaryLighten = "#b8dfff",
 
-            Secondary = "#22d3ee",
-            SecondaryDarken = "#0e7490",
-            SecondaryLighten = "#67e8f9",
+            Secondary = "#f4bb72",
+            SecondaryDarken = "#cc9047",
+            SecondaryLighten = "#ffdaa7",
 
-            Tertiary = "#c084fc",
-            TertiaryDarken = "#9333ea",
-            TertiaryLighten = "#e9d5ff",
+            Tertiary = "#adc0f1",
+            TertiaryDarken = "#839bd3",
+            TertiaryLighten = "#d3dffa",
 
-            Background = "#0b0e14",
-            Surface = "#11151c",
+            Background = "#0c0f13",
+            Surface = "#11151a",
 
-            ActionDisabled = "#4b5563",
-            ActionDisabledBackground = "#1e2330",
+            ActionDisabled = "#79838e",
+            ActionDisabledBackground = "#2b323a",
 
-            AppbarBackground = "#090b10",
-            DrawerBackground = "#090b10",
+            AppbarBackground = "#0a0d11",
+            DrawerBackground = "#0a0d11",
 
-            TextPrimary = "#f1f0ee",
-            TextSecondary = "#9ca3af",
+            TextPrimary = "#e9edf1",
+            TextSecondary = "#aeb7c1",
 
-            ActionDefault = "#6b7280",
-            Divider = "#1e2330",
-            TableLines = "#1e2330",
-            LinesDefault = "#1e2330",
+            ActionDefault = "#a2acb7",
+            Divider = "#2b323a",
+            TableLines = "#2b323a",
+            LinesDefault = "#2b323a",
 
-            Info = "#0284c7",
-            Success = "#16a34a",
-            Warning = "#d97706",
-            Error = "#dc2626",
+            Info = "#659fcf",
+            Success = "#419e72",
+            Warning = "#f4bb72",
+            Error = "#ff9396",
 
-            DrawerIcon = "#9ca3af",
-            DrawerText = "#d1d5db",
+            DrawerIcon = "#aeb7c1",
+            DrawerText = "#d5dbe1",
         },
         Typography = new Typography()
         {
             Default = new DefaultTypography()
             {
-                FontFamily = new[] { "Open Sans", "Roboto", "sans-serif" }
+                FontFamily = ["Titillium Web", "sans-serif"]
             }
         }
     };
 
-    public static List<string> pendingChanges = new List<string>();
+    public static HashSet<string> PendingChanges = new HashSet<string>();
 
     private static MainLayout? _app;
 
@@ -266,6 +226,23 @@
     public static void TriggerUIRefresh()
     {
         _app?.StateHasChanged();
+    }
+
+    protected override void OnInitialized()
+    {
+        Navigation.LocationChanged += OnLocationChanged;
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs args)
+    {
+        _drawerOpen = false;
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        Navigation.LocationChanged -= OnLocationChanged;
+        if (_app == this) _app = null;
     }
 
     void DrawerToggle()
@@ -294,7 +271,7 @@
             {
                 case ConfigOperationResult.Success:
                     Snackbar.Add("Config saved successfully.", Severity.Info, config => { config.ShowCloseIcon = false; });
-                    pendingChanges.Clear();
+                    PendingChanges.Clear();
                     Utils.callerList.Clear();
                     _unsavedChanges = false;
                     break;
@@ -322,25 +299,26 @@
     {
         if (!await IsAdministrator()) return;
 
-        if (_unsavedChanges || pendingChanges.Count > 0)
+        if (_unsavedChanges || PendingChanges.Count > 0)
         {
-            var changeCount = pendingChanges.Count switch
+            var changeCount = PendingChanges.Count switch
             {
-                > 1 => $"{pendingChanges.Count} unsaved changes",
+                > 1 => $"{PendingChanges.Count} unsaved changes",
                 1 => "1 unsaved change",
                 _ => "unsaved changes"
             };
 
             var parameters = new DialogParameters<RefreshWarningDialog>
             {
-                { x => x.ChangeList, pendingChanges },
-                { x => x.ButtonText, "Reload Anyway" },
-                { x => x.Color, Color.Secondary }
+                { x => x.ChangeList, PendingChanges.ToList() },
+                { x => x.ContentText, "Reset restores the last saved configuration and discards the changes below." },
+                { x => x.ButtonText, "Reset" },
+                { x => x.Color, Color.Primary }
             };
 
             var options = new DialogOptions { MaxWidth = MaxWidth.Medium, BackgroundClass = "custom-blur-background" };
 
-            var dialog = await DialogService.ShowAsync<RefreshWarningDialog>($"You have {changeCount}.", parameters, options);
+            var dialog = await DialogService.ShowAsync<RefreshWarningDialog>($"Discard {changeCount}?", parameters, options);
             var result = await dialog.Result;
 
             if (result is not null && !result.Canceled)
@@ -362,7 +340,7 @@
                 case ConfigOperationResult.Success:
                     Snackbar.Add("Config reloaded successfully.", Severity.Info, cfg => cfg.ShowCloseIcon = false);
                     _unsavedChanges = false;
-                    pendingChanges.Clear();
+                    PendingChanges.Clear();
                     Utils.callerList.Clear();
                     break;
                 case ConfigOperationResult.ActiveProcess:
@@ -387,32 +365,32 @@
 
     private async Task ShowPendingChanges()
     {
-        var changeCount = pendingChanges.Count switch
+        var changeCount = PendingChanges.Count switch
         {
-            > 1 => $"{pendingChanges.Count} changes",
+            > 1 => $"{PendingChanges.Count} changes",
             1 => "1 change",
             _ => "changes"
         };
         var parameters = new DialogParameters<RefreshWarningDialog>
             {
-                { x => x.ChangeList, pendingChanges },
+                { x => x.ChangeList, PendingChanges.ToList() },
                 { x => x.ButtonText, "OK" },
-                { x => x.showCancel, false },
-                { x => x.Color, Color.Default }
+                { x => x.ShowCancel, false },
+                { x => x.Color, Color.Primary }
             };
 
         var options = new DialogOptions() { MaxWidth = MaxWidth.Medium, BackgroundClass = "custom-blur-background" };
 
-        await DialogService.ShowAsync<RefreshWarningDialog>($"You have {changeCount}.", parameters, options);
+        await DialogService.ShowAsync<RefreshWarningDialog>($"Pending changes ({changeCount})", parameters, options);
     }
 
     private async Task DiscardChangesAndReload()
     {
         if (!await IsAdministrator()) return;
 
-        var changeCount = pendingChanges.Count switch
+        var changeCount = PendingChanges.Count switch
         {
-            > 1 => $"{pendingChanges.Count} changes",
+            > 1 => $"{PendingChanges.Count} changes",
             1 => "1 change",
             _ => "changes"
         };
@@ -428,7 +406,7 @@
             {
                 case ConfigOperationResult.Success:
                     Snackbar.Add($"{changeCount} discarded and config reloaded.", Severity.Warning, cfg => cfg.ShowCloseIcon = false);
-                    pendingChanges.Clear();
+                    PendingChanges.Clear();
                     Utils.callerList.Clear();
                     _unsavedChanges = false;
                     break;

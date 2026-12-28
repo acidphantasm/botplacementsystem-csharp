@@ -1,154 +1,144 @@
 ﻿@page "/botplacementsystem/bossconfig/raider"
-@layout MainLayout
+@layout BossLayout
 @attribute [Authorize(Policy = "Administrator")]
 
-<style>
-    .mud-divider {
-    border-width: 2.5px;
-    }
-</style>
-
+<h1 class="abps-page-title">Raiders</h1>
 <MudMainContent>
-    <MudContainer Class="mb-20">
-        <MudExpansionPanels MultiExpansion="true">
-            <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Text="Enable/Disable" Expanded=true>
+    <MudContainer>
+        <MudTabs Class="abps-tabs abps-section-tabs" TabHeaderClass="abps-section-tab-header" MinimumTabWidth="auto" KeepPanelsAlive="true" LazyLoadPanels="true">
+            <MudTabPanel Text="Enable/Disable" PanelClass="abps-section-panel">
+                <MudPaper Class="abps-panel" Elevation="0">
                 <MudGrid>
-                    <MudItem xs="1" />
-                    <MudItem xs="4">
-                        <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                            <MudTooltip Text="Allows Raiders to spawn if enabled, they will never spawn if disabled." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                <MudText>Enable Raiders</MudText>
-                            </MudTooltip>
-                        </MudPaper>
-                    </MudItem>
-                    <MudItem xs="6">
-                        <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                            <MudSwitch T="bool" @bind-Value="_Raider_Enabled" Color="Color.Success" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@_Raider_Enabled</MudSwitch>
-                        </MudPaper>
-                    </MudItem>
-                    <MudItem xs="1">
-                        @if (MainLayout._appUndoButtonToggle &&
-                        MainLayout.pendingChanges.Contains("_Raider_Enabled"))
-                        {
-                            <MudButton @onclick="undo_Raiders_Enable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                        }
-                        else if (MainLayout._appDefaultButtonToggle &&
-                        _Raider_Enabled != true)
-                        {
-                            <MudButton @onclick="default_Raiders_Enable" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                        }
-                    </MudItem>
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Enable Raiders</div>
+                            <div class="abps-setting-description">Allows Raiders to spawn if enabled, they will never spawn if disabled.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
+                                <MudSwitch T="bool" @bind-Value="RaiderEnabled" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@RaiderEnabled</MudSwitch>
+                            </MudPaper>
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle &&
+                            MainLayout.PendingChanges.Contains(nameof(RaiderEnabled)))
+                            {
+                                <MudButton @onclick="UndoRaidersEnable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle &&
+                            RaiderEnabled != true)
+                            {
+                                <MudButton @onclick="DefaultRaidersEnable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
                 </MudGrid>
-            </MudExpansionPanel>
-            @if (_Raider_Enabled)
+                </MudPaper>
+            </MudTabPanel>
+            @if (RaiderEnabled)
             {
-                <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Text="General" Expanded=true>
+                <MudTabPanel Text="General" PanelClass="abps-section-panel">
+                    <MudPaper Class="abps-panel" Elevation="0">
                     <MudGrid>
-                        <MudItem xs="1" />
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Disables the bosses followers (if any). They will spawn alone." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Disable Followers</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="6">
-                            <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                                <MudSwitch T="bool" @bind-Value="_raider_DisableFollowers" Color="Color.Success" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@_raider_DisableFollowers</MudSwitch>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_raider_DisableFollowers"))
-                            {
-                                <MudButton @onclick="undo_Raiders_DisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _raider_DisableFollowers != false)
-                            {
-                                <MudButton @onclick="default_Raiders_DisableFollowers" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Disable Followers</div>
+                                <div class="abps-setting-description">Disables the bosses followers (if any). They will spawn alone.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
+                                    <MudSwitch T="bool" @bind-Value="RaiderDisableFollowers" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@RaiderDisableFollowers</MudSwitch>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RaiderDisableFollowers)))
+                                {
+                                    <MudButton @onclick="UndoRaidersDisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RaiderDisableFollowers != false)
+                                {
+                                    <MudButton @onclick="DefaultRaidersDisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
-                        <MudItem xs="1" />
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Adds additional spawns that you configure below per map." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Add Extra Spawns</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="6">
-                            <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                                <MudSwitch T="bool?" @bind-Value="_raiders_AddExtraSpawns" Color="Color.Success" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@_raiders_AddExtraSpawns</MudSwitch>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                           MainLayout.pendingChanges.Contains("_raiders_AddExtraSpawns"))
-                            {
-                                <MudButton @onclick="undo_Raiders_AddExtraSpawns" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                            _raiders_AddExtraSpawns != true)
-                            {
-                                <MudButton @onclick="default_Raiders_AddExtraSpawns" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1" />
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Enabling this will remove the vanilla Raider spawns from maps, if you still want raiders - enable 'Add Extra Spawns' and set the spawns below." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Remove Vanilla Spawns</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="6">
-                            <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                                <MudSwitch T="bool?" @bind-Value="_raiders_DisableVanillaSpawns" Color="Color.Success" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@_raiders_DisableVanillaSpawns</MudSwitch>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                           MainLayout.pendingChanges.Contains("_raiders_DisableVanillaSpawns"))
-                            {
-                                <MudButton @onclick="undo_Raiders_DisableVanillaSpawns" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                            _raiders_DisableVanillaSpawns != false)
-                            {
-                                <MudButton @onclick="default_Raiders_DisableVanillaSpawns" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How much time must pass before the spawn is triggered, in seconds. -1 is immediate." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Timer</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Raider_Time</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Raider_Time" ValueLabel="true" Min="-1" Max="3600" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Raider_Time"))
-                            {
-                                <MudButton @onclick="undo_Raiders_Time" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Raider_Time != -1)
-                            {
-                                <MudButton @onclick="default_Raiders_Time" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Add Extra Spawns</div>
+                                <div class="abps-setting-description">Adds additional spawns that you configure below per map.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
+                                    <MudSwitch T="bool?" @bind-Value="RaidersAddExtraSpawns" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@RaidersAddExtraSpawns</MudSwitch>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                 @if (MainLayout.AppUndoButtonToggle &&
+                                MainLayout.PendingChanges.Contains(nameof(RaidersAddExtraSpawns)))
+                                 {
+                                     <MudButton @onclick="UndoRaidersAddExtraSpawns" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                 }
+                                 else if (MainLayout.AppDefaultButtonToggle &&
+                                 RaidersAddExtraSpawns != true)
+                                 {
+                                     <MudButton @onclick="DefaultRaidersAddExtraSpawns" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                 }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Remove Vanilla Spawns</div>
+                                <div class="abps-setting-description">Enabling this will remove the vanilla Raider spawns from maps, if you still want raiders - enable 'Add Extra Spawns' and set the spawns below.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
+                                    <MudSwitch T="bool?" @bind-Value="RaidersDisableVanillaSpawns" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@RaidersDisableVanillaSpawns</MudSwitch>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                 @if (MainLayout.AppUndoButtonToggle &&
+                                MainLayout.PendingChanges.Contains(nameof(RaidersDisableVanillaSpawns)))
+                                 {
+                                     <MudButton @onclick="UndoRaidersDisableVanillaSpawns" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                 }
+                                 else if (MainLayout.AppDefaultButtonToggle &&
+                                 RaidersDisableVanillaSpawns != false)
+                                 {
+                                     <MudButton @onclick="DefaultRaidersDisableVanillaSpawns" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                 }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Timer</div>
+                                <div class="abps-setting-description">How much time must pass before the spawn is triggered, in seconds. -1 is immediate.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@RaiderTime</span>
+
+
+                                <MudSlider @bind-Value="RaiderTime" ValueLabel="true" Min="-1" Max="3600" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RaiderTime)))
+                                {
+                                    <MudButton @onclick="UndoRaidersTime" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RaiderTime != -1)
+                                {
+                                    <MudButton @onclick="DefaultRaidersTime" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
                     </MudGrid>
-                </MudExpansionPanel>
-                <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Style="padding-bottom:25px" Text="Spawn Chances & Zones" Expanded=true>
+                    </MudPaper>
+                </MudTabPanel>
+                <MudTabPanel Text="Spawn Chances & Zones" PanelClass="abps-section-panel">
+                    <MudPaper Class="abps-panel" Elevation="0">
                     <MudGrid>
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -156,69 +146,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Raider_Customs_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Raider_Customs_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Raider_Customs_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Raiders_Customs_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Raider_Customs_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Raiders_Customs_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Raider_Customs_SpawnZones"
-                                           SelectedValuesChanged="On_Raiders_Customs_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Raider_Customs_SpawnChance == 0">
-                                    @foreach (var name in CustomsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Raider_Customs_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Raiders_Customs_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_Raider_Customs_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Raiders_Customs_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@RaiderCustomsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="RaiderCustomsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RaiderCustomsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoRaidersCustomsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RaiderCustomsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultRaidersCustomsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="RaiderCustomsSpawnZones"
+                                               SelectedValuesChanged="OnRaidersCustomsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="RaiderCustomsSpawnChance == 0">
+                                        @foreach (var name in _customsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RaiderCustomsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoRaidersCustomsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !RaiderCustomsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultRaidersCustomsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -226,70 +211,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Raider_FactoryDay_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Raider_FactoryDay_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Raider_FactoryDay_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Raiders_FactoryDay_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Raider_FactoryDay_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Raiders_FactoryDay_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Raider_FactoryDay_SpawnZones"
-                                           SelectedValuesChanged="On_Raiders_FactoryDay_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Raider_FactoryDay_SpawnChance == 0">
-                                    @foreach (var name in FactorySpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Raider_FactoryDay_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Raiders_FactoryDay_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_Raider_FactoryDay_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Raiders_FactoryDay_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@RaiderFactoryDaySpawnChance</span>
+
+
+                                <MudSlider @bind-Value="RaiderFactoryDaySpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RaiderFactoryDaySpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoRaidersFactoryDaySpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RaiderFactoryDaySpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultRaidersFactoryDaySpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="RaiderFactoryDaySpawnZones"
+                                               SelectedValuesChanged="OnRaidersFactoryDaySpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="RaiderFactoryDaySpawnChance == 0">
+                                        @foreach (var name in _factorySpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RaiderFactoryDaySpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoRaidersFactoryDaySpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !RaiderFactoryDaySpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultRaidersFactoryDaySpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -297,70 +277,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Raider_FactoryNight_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Raider_FactoryNight_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Raider_FactoryNight_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Raiders_FactoryNight_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Raider_FactoryNight_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Raiders_FactoryNight_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Raider_FactoryNight_SpawnZones"
-                                           SelectedValuesChanged="On_Raiders_FactoryNight_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Raider_FactoryNight_SpawnChance == 0">
-                                    @foreach (var name in FactorySpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Raider_FactoryNight_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Raiders_FactoryNight_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_Raider_FactoryNight_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Raiders_FactoryNight_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@RaiderFactoryNightSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="RaiderFactoryNightSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RaiderFactoryNightSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoRaidersFactoryNightSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RaiderFactoryNightSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultRaidersFactoryNightSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="RaiderFactoryNightSpawnZones"
+                                               SelectedValuesChanged="OnRaidersFactoryNightSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="RaiderFactoryNightSpawnChance == 0">
+                                        @foreach (var name in _factorySpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RaiderFactoryNightSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoRaidersFactoryNightSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !RaiderFactoryNightSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultRaidersFactoryNightSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -368,71 +343,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Raider_Interchange_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Raider_Interchange_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Raider_Interchange_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Raiders_Interchange_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Raider_Interchange_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Raiders_Interchange_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Raider_Interchange_SpawnZones"
-                                           SelectedValuesChanged="On_Raiders_Interchange_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Raider_Interchange_SpawnChance == 0">
-                                    @foreach (var name in InterchangeSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Raider_Interchange_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Raiders_Interchange_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Raider_Interchange_SpawnZones.Count != 1 ||
-                                     !_Raider_Interchange_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Raiders_Interchange_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@RaiderInterchangeSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="RaiderInterchangeSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RaiderInterchangeSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoRaidersInterchangeSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RaiderInterchangeSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultRaidersInterchangeSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="RaiderInterchangeSpawnZones"
+                                               SelectedValuesChanged="OnRaidersInterchangeSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="RaiderInterchangeSpawnChance == 0">
+                                        @foreach (var name in _interchangeSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RaiderInterchangeSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoRaidersInterchangeSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RaiderInterchangeSpawnZones.Count != 1 ||
+                                         !RaiderInterchangeSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultRaidersInterchangeSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -440,74 +410,69 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Raider_Labs_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Raider_Labs_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Raider_Labs_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Raiders_Labs_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Raider_Labs_SpawnChance != 40)
-                            {
-                                <MudButton @onclick="default_Raiders_Labs_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Raider_Labs_SpawnZones"
-                                           SelectedValuesChanged="On_Raiders_Labs_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Raider_Labs_SpawnChance == 0">
-                                    @foreach (var name in LabsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Raider_Labs_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Raiders_Labs_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Raider_Labs_SpawnZones.Count != 3 ||
-                                     !_Raider_Labs_SpawnZones.Contains("BotZoneBasement") ||
-                                     !_Raider_Labs_SpawnZones.Contains("BotZoneFloor1") ||
-                                     !_Raider_Labs_SpawnZones.Contains("BotZoneFloor2") ||
-                                     _Raider_Labs_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Raiders_Labs_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@RaiderLabsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="RaiderLabsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RaiderLabsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoRaidersLabsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RaiderLabsSpawnChance != 40)
+                                {
+                                    <MudButton @onclick="DefaultRaidersLabsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="RaiderLabsSpawnZones"
+                                               SelectedValuesChanged="OnRaidersLabsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="RaiderLabsSpawnChance == 0">
+                                        @foreach (var name in _labsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RaiderLabsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoRaidersLabsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RaiderLabsSpawnZones.Count != 3 ||
+                                         !RaiderLabsSpawnZones.Contains("BotZoneBasement") ||
+                                         !RaiderLabsSpawnZones.Contains("BotZoneFloor1") ||
+                                         !RaiderLabsSpawnZones.Contains("BotZoneFloor2") ||
+                                         RaiderLabsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultRaidersLabsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -515,69 +480,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Raider_Lighthouse_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Raider_Lighthouse_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Raider_Lighthouse_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Raiders_Lighthouse_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Raider_Lighthouse_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Raiders_Lighthouse_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Raider_Lighthouse_SpawnZones"
-                                           SelectedValuesChanged="On_Raiders_Lighthouse_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Raider_Lighthouse_SpawnChance == 0">
-                                    @foreach (var name in LighthouseSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Raider_Lighthouse_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Raiders_Lighthouse_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_Raider_Lighthouse_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Raiders_Lighthouse_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@RaiderLighthouseSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="RaiderLighthouseSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RaiderLighthouseSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoRaidersLighthouseSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RaiderLighthouseSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultRaidersLighthouseSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="RaiderLighthouseSpawnZones"
+                                               SelectedValuesChanged="OnRaidersLighthouseSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="RaiderLighthouseSpawnChance == 0">
+                                        @foreach (var name in _lighthouseSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RaiderLighthouseSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoRaidersLighthouseSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !RaiderLighthouseSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultRaidersLighthouseSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -585,71 +545,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Raider_Reserve_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Raider_Reserve_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Raider_Reserve_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Raiders_Reserve_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Raider_Reserve_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Raiders_Reserve_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Raider_Reserve_SpawnZones"
-                                           SelectedValuesChanged="On_Raiders_Reserve_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Raider_Reserve_SpawnChance == 0">
-                                    @foreach (var name in ReserveSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Raider_Reserve_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Raiders_Reserve_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Raider_Reserve_SpawnZones.Count != 1 ||
-                                     !_Raider_Reserve_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Raiders_Reserve_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@RaiderReserveSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="RaiderReserveSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RaiderReserveSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoRaidersReserveSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RaiderReserveSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultRaidersReserveSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="RaiderReserveSpawnZones"
+                                               SelectedValuesChanged="OnRaidersReserveSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="RaiderReserveSpawnChance == 0">
+                                        @foreach (var name in _reserveSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RaiderReserveSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoRaidersReserveSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RaiderReserveSpawnZones.Count != 1 ||
+                                         !RaiderReserveSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultRaidersReserveSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -657,71 +612,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Raider_GroundZero_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Raider_GroundZero_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Raider_GroundZero_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Raiders_GroundZero_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Raider_GroundZero_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Raiders_GroundZero_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Raider_GroundZero_SpawnZones"
-                                           SelectedValuesChanged="On_Raiders_GroundZero_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Raider_GroundZero_SpawnChance == 0">
-                                    @foreach (var name in GroundZeroSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Raider_GroundZero_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Raiders_GroundZero_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Raider_GroundZero_SpawnZones.Count != 1 ||
-                                     !_Raider_GroundZero_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Raiders_GroundZero_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@RaiderGroundZeroSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="RaiderGroundZeroSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RaiderGroundZeroSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoRaidersGroundZeroSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RaiderGroundZeroSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultRaidersGroundZeroSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="RaiderGroundZeroSpawnZones"
+                                               SelectedValuesChanged="OnRaidersGroundZeroSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="RaiderGroundZeroSpawnChance == 0">
+                                        @foreach (var name in _groundZeroSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RaiderGroundZeroSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoRaidersGroundZeroSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RaiderGroundZeroSpawnZones.Count != 1 ||
+                                         !RaiderGroundZeroSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultRaidersGroundZeroSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -729,71 +679,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Raider_GroundZeroHigh_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Raider_GroundZeroHigh_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Raider_GroundZeroHigh_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Raiders_GroundZeroHigh_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Raider_GroundZeroHigh_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Raiders_GroundZeroHigh_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Raider_GroundZeroHigh_SpawnZones"
-                                           SelectedValuesChanged="On_Raiders_GroundZeroHigh_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Raider_GroundZeroHigh_SpawnChance == 0">
-                                    @foreach (var name in GroundZeroSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Raider_GroundZeroHigh_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Raiders_GroundZeroHigh_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Raider_GroundZeroHigh_SpawnZones.Count != 1 ||
-                                     !_Raider_GroundZeroHigh_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Raiders_GroundZeroHigh_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@RaiderGroundZeroHighSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="RaiderGroundZeroHighSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RaiderGroundZeroHighSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoRaidersGroundZeroHighSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RaiderGroundZeroHighSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultRaidersGroundZeroHighSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="RaiderGroundZeroHighSpawnZones"
+                                               SelectedValuesChanged="OnRaidersGroundZeroHighSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="RaiderGroundZeroHighSpawnChance == 0">
+                                        @foreach (var name in _groundZeroSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RaiderGroundZeroHighSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoRaidersGroundZeroHighSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RaiderGroundZeroHighSpawnZones.Count != 1 ||
+                                         !RaiderGroundZeroHighSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultRaidersGroundZeroHighSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -801,69 +746,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Raider_Shoreline_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Raider_Shoreline_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Raider_Shoreline_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Raiders_Shoreline_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Raider_Shoreline_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Raiders_Shoreline_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Raider_Shoreline_SpawnZones"
-                                           SelectedValuesChanged="On_Raiders_Shoreline_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Raider_Shoreline_SpawnChance == 0">
-                                    @foreach (var name in ShorelineSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Raider_Shoreline_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Raiders_Shoreline_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_Raider_Shoreline_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Raiders_Shoreline_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@RaiderShorelineSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="RaiderShorelineSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RaiderShorelineSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoRaidersShorelineSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RaiderShorelineSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultRaidersShorelineSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="RaiderShorelineSpawnZones"
+                                               SelectedValuesChanged="OnRaidersShorelineSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="RaiderShorelineSpawnChance == 0">
+                                        @foreach (var name in _shorelineSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RaiderShorelineSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoRaidersShorelineSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !RaiderShorelineSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultRaidersShorelineSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -871,71 +811,66 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Raider_Streets_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Raider_Streets_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Raider_Streets_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Raiders_Streets_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Raider_Streets_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Raiders_Streets_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Raider_Streets_SpawnZones"
-                                           SelectedValuesChanged="On_Raiders_Streets_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Raider_Streets_SpawnChance == 0">
-                                    @foreach (var name in StreetsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Raider_Streets_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Raiders_Streets_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Raider_Streets_SpawnZones.Count != 1 ||
-                                     !_Raider_Streets_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Raiders_Streets_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@RaiderStreetsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="RaiderStreetsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RaiderStreetsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoRaidersStreetsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RaiderStreetsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultRaidersStreetsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="RaiderStreetsSpawnZones"
+                                               SelectedValuesChanged="OnRaidersStreetsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="RaiderStreetsSpawnChance == 0">
+                                        @foreach (var name in _streetsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RaiderStreetsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoRaidersStreetsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RaiderStreetsSpawnZones.Count != 1 ||
+                                         !RaiderStreetsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultRaidersStreetsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -943,69 +878,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Raider_Woods_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Raider_Woods_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Raider_Woods_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Raiders_Woods_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Raider_Woods_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Raiders_Woods_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Raider_Woods_SpawnZones"
-                                           SelectedValuesChanged="On_Raiders_Woods_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Raider_Woods_SpawnChance == 0">
-                                    @foreach (var name in WoodsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Raider_Woods_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Raiders_Woods_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_Raider_Woods_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Raiders_Woods_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@RaiderWoodsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="RaiderWoodsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RaiderWoodsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoRaidersWoodsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RaiderWoodsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultRaidersWoodsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="RaiderWoodsSpawnZones"
+                                               SelectedValuesChanged="OnRaidersWoodsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="RaiderWoodsSpawnChance == 0">
+                                        @foreach (var name in _woodsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RaiderWoodsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoRaidersWoodsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !RaiderWoodsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultRaidersWoodsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -1013,217 +943,213 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_Raider_Labyrinth_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_Raider_Labyrinth_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Raider_Labyrinth_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Raiders_Labyrinth_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _Raider_Labyrinth_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Raiders_Labyrinth_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_Raider_Labyrinth_SpawnZones"
-                                           SelectedValuesChanged="On_Raiders_Labyrinth_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_Raider_Labyrinth_SpawnChance == 0">
-                                    @foreach (var name in LabyrinthSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_Raider_Labyrinth_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Raiders_Labyrinth_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_Raider_Labyrinth_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Raiders_Labyrinth_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@RaiderLabyrinthSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="RaiderLabyrinthSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RaiderLabyrinthSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoRaidersLabyrinthSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         RaiderLabyrinthSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultRaidersLabyrinthSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="RaiderLabyrinthSpawnZones"
+                                               SelectedValuesChanged="OnRaidersLabyrinthSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="RaiderLabyrinthSpawnChance == 0">
+                                        @foreach (var name in _labyrinthSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(RaiderLabyrinthSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoRaidersLabyrinthSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !RaiderLabyrinthSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultRaidersLabyrinthSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
                     </MudGrid>
-                </MudExpansionPanel>
+                    </MudPaper>
+                </MudTabPanel>
             }
-        </MudExpansionPanels>
+        </MudTabs>
     </MudContainer>
 </MudMainContent>
 
 @code {
     #region LocationZones
-    private string[] CustomsSpawnZones =
-    {
+    private readonly string[] _customsSpawnZones =
+    [
         "ZoneBrige","ZoneCrossRoad","ZoneDormitory","ZoneGasStation","ZoneFactoryCenter","ZoneFactorySide","ZoneOldAZS","ZoneBlockPost","ZoneTankSquare","ZoneWade","ZoneCustoms","ZoneScavBase"
-    };
-    private string[] FactorySpawnZones =
-    {
+    ];
+    private readonly string[] _factorySpawnZones =
+    [
         "BotZone"
-    };
-    private string[] InterchangeSpawnZones =
-    {
+    ];
+    private readonly string[] _interchangeSpawnZones =
+    [
         "ZoneCenterBot","ZoneIDEA","ZoneCenter","ZoneIDEAPark",
         "ZoneTrucks","ZoneRoad","ZoneOLI","ZoneGoshan",
         "ZoneOLIPark","ZonePowerStation"
-    };
-    private string[] LabsSpawnZones =
-    {
+    ];
+    private readonly string[] _labsSpawnZones =
+    [
         "BotZoneBasement","BotZoneFloor1","BotZoneFloor2","BotZoneGate1",
         "BotZoneGate2"
-    };
-    private string[] LighthouseSpawnZones =
-    {
+    ];
+    private readonly string[] _lighthouseSpawnZones =
+    [
         "Zone_Containers","Zone_Rocks","Zone_Chalet","Zone_Village",
         "Zone_Bridge","Zone_OldHouse","Zone_LongRoad","Zone_RoofBeach",
         "Zone_DestroyedHouse","Zone_RoofContainers","Zone_Blockpost","Zone_RoofRocks",
         "Zone_TreatmentRocks","Zone_TreatmentContainers","Zone_TreatmentBeach","Zone_Hellicopter",
         "Zone_SniperPeak","Zone_Island"
-    };
-    private string[] ReserveSpawnZones =
-    {
+    ];
+    private readonly string[] _reserveSpawnZones =
+    [
         "ZoneRailStrorage","ZonePTOR1","ZonePTOR2","ZoneBarrack",
         "ZoneBunkerStorage","ZoneSubStorage","ZoneSubCommand"
-    };
-    private string[] GroundZeroSpawnZones =
-    {
+    ];
+    private readonly string[] _groundZeroSpawnZones =
+    [
         "ZoneSandbox"
-    };
-    private string[] ShorelineSpawnZones =
-    {
+    ];
+    private readonly string[] _shorelineSpawnZones =
+    [
         "ZoneGreenHouses","ZoneIsland","ZoneForestGasStation","ZoneGasStation",
         "ZonePowerStation","ZoneBunker","ZoneBusStation","ZonePort",
         "ZoneForestTruck","ZoneForestSpawn","ZoneSanatorium1","ZoneSanatorium2",
         "ZoneStartVillage","ZoneMeteoStation","ZoneRailWays","ZoneSmuglers",
         "ZonePassClose","ZoneTunnel"
-    };
-    private string[] StreetsSpawnZones =
-    {
+    ];
+    private readonly string[] _streetsSpawnZones =
+    [
         "ZoneSW01","ZoneConstruction","ZoneCarShowroom","ZoneCinema",
         "ZoneFactory","ZoneHotel_1","ZoneHotel_2","ZoneConcordia_1",
         "ZoneConcordiaParking","ZoneColumn","ZoneSW00","ZoneStilo",
         "ZoneCard1","ZoneMvd","ZoneClimova"
-    };
-    private string[] WoodsSpawnZones =
-    {
+    ];
+    private readonly string[] _woodsSpawnZones =
+    [
         "ZoneWoodCutter","ZoneHouse","ZoneBigRocks","ZoneRoad",
         "ZoneHighRocks","ZoneMiniHouse","ZoneRedHouse","ZoneScavBase2",
         "ZoneClearVill","ZoneBrokenVill","ZoneUsecBase","ZoneStoneBunker",
         "ZoneDepo"
-    };
-    private string[] LabyrinthSpawnZones =
-    {
+    ];
+    private readonly string[] _labyrinthSpawnZones =
+    [
         ""
-    };
+    ];
     #endregion
 
     #region RaidersGlobalConfig
-    private bool _Raider_Enabled
+    private bool RaiderEnabled
     {
         get => ModConfig.Config.BossConfig.PmcBot.Enable;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.Enable);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.Enable, nameof(RaiderEnabled));
             ModConfig.Config.BossConfig.PmcBot.Enable = value;
         }
     }
-    private void undo_Raiders_Enable() => _Raider_Enabled = ModConfig.OriginalConfig.BossConfig.PmcBot.Enable;
-    private void default_Raiders_Enable() => _Raider_Enabled = true;
-    private bool _raider_DisableFollowers
+    private void UndoRaidersEnable() => RaiderEnabled = ModConfig.OriginalConfig.BossConfig.PmcBot.Enable;
+    private void DefaultRaidersEnable() => RaiderEnabled = true;
+    private bool RaiderDisableFollowers
     {
         get => ModConfig.Config.BossConfig.PmcBot.DisableFollowers;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.DisableFollowers);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.DisableFollowers, nameof(RaiderDisableFollowers));
             ModConfig.Config.BossConfig.PmcBot.DisableFollowers = value;
         }
     }
-    private void undo_Raiders_DisableFollowers() => _raider_DisableFollowers = ModConfig.OriginalConfig.BossConfig.PmcBot.DisableFollowers;
-    private void default_Raiders_DisableFollowers() => _raider_DisableFollowers = false;
-    private bool? _raiders_AddExtraSpawns
+    private void UndoRaidersDisableFollowers() => RaiderDisableFollowers = ModConfig.OriginalConfig.BossConfig.PmcBot.DisableFollowers;
+    private void DefaultRaidersDisableFollowers() => RaiderDisableFollowers = false;
+    private bool? RaidersAddExtraSpawns
     {
         get => ModConfig.Config.BossConfig.PmcBot.AddExtraSpawns;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.AddExtraSpawns);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.AddExtraSpawns, nameof(RaidersAddExtraSpawns));
             ModConfig.Config.BossConfig.PmcBot.AddExtraSpawns = value;
         }
     }
-    private void undo_Raiders_AddExtraSpawns() => _raiders_AddExtraSpawns = ModConfig.OriginalConfig.BossConfig.PmcBot.AddExtraSpawns;
-    private void default_Raiders_AddExtraSpawns() => _raiders_AddExtraSpawns = true;
-    private bool? _raiders_DisableVanillaSpawns
+    private void UndoRaidersAddExtraSpawns() => RaidersAddExtraSpawns = ModConfig.OriginalConfig.BossConfig.PmcBot.AddExtraSpawns;
+    private void DefaultRaidersAddExtraSpawns() => RaidersAddExtraSpawns = true;
+    private bool? RaidersDisableVanillaSpawns
     {
         get => ModConfig.Config.BossConfig.PmcBot.DisableVanillaSpawns;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.DisableVanillaSpawns);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.DisableVanillaSpawns, nameof(RaidersDisableVanillaSpawns));
             ModConfig.Config.BossConfig.PmcBot.DisableVanillaSpawns = value;
         }
     }
-    private void undo_Raiders_DisableVanillaSpawns() => _raiders_DisableVanillaSpawns = ModConfig.OriginalConfig.BossConfig.PmcBot.DisableVanillaSpawns;
-    private void default_Raiders_DisableVanillaSpawns() => _raiders_DisableVanillaSpawns = false;
-    private long _Raider_Time
+    private void UndoRaidersDisableVanillaSpawns() => RaidersDisableVanillaSpawns = ModConfig.OriginalConfig.BossConfig.PmcBot.DisableVanillaSpawns;
+    private void DefaultRaidersDisableVanillaSpawns() => RaidersDisableVanillaSpawns = false;
+    private long RaiderTime
     {
         get => ModConfig.Config.BossConfig.PmcBot.Time;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.Time);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.Time, nameof(RaiderTime));
             ModConfig.Config.BossConfig.PmcBot.Time = value;
         }
     }
-    private void undo_Raiders_Time() => _Raider_Time = ModConfig.OriginalConfig.BossConfig.PmcBot.Time;
-    private void default_Raiders_Time() => _Raider_Time = -1;
+    private void UndoRaidersTime() => RaiderTime = ModConfig.OriginalConfig.BossConfig.PmcBot.Time;
+    private void DefaultRaidersTime() => RaiderTime = -1;
     #endregion
     #region RaidersSpawnConfig
     #region RaidersCustoms
-    private int _Raider_Customs_SpawnChance
+    private int RaiderCustomsSpawnChance
     {
         get => ModConfig.Config.BossConfig.PmcBot.SpawnChance.Customs;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Customs);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Customs, nameof(RaiderCustomsSpawnChance));
             ModConfig.Config.BossConfig.PmcBot.SpawnChance.Customs = value;
         }
     }
-    private void undo_Raiders_Customs_SpawnChance() => _Raider_Customs_SpawnChance = ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Customs;
-    private void default_Raiders_Customs_SpawnChance() => _Raider_Customs_SpawnChance = 0;
-    private List<string> _Raider_Customs_SpawnZones
+    private void UndoRaidersCustomsSpawnChance() => RaiderCustomsSpawnChance = ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Customs;
+    private void DefaultRaidersCustomsSpawnChance() => RaiderCustomsSpawnChance = 0;
+    private List<string> RaiderCustomsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.PmcBot.BossZone.Customs.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.PmcBot.BossZone.Customs.Split(',')];
             return listValues;
         }
         set 
@@ -1231,41 +1157,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.PmcBot.BossZone.Customs = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Customs);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Customs, nameof(RaiderCustomsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.PmcBot.BossZone.Customs = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Customs);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Customs, nameof(RaiderCustomsSpawnZones));
             }
         }
     }
-    private void On_Raiders_Customs_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnRaidersCustomsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Raider_Customs_SpawnZones = selected.ToList();
+        RaiderCustomsSpawnZones = [.. selected];
     }
-    private void undo_Raiders_Customs_SpawnZones() => _Raider_Customs_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Customs };
-    private void default_Raiders_Customs_SpawnZones() => _Raider_Customs_SpawnZones = new List<string>();
+    private void UndoRaidersCustomsSpawnZones() => RaiderCustomsSpawnZones = [ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Customs];
+    private void DefaultRaidersCustomsSpawnZones() => RaiderCustomsSpawnZones = [];
     #endregion
     #region RaidersFactory
-    private int _Raider_FactoryDay_SpawnChance
+    private int RaiderFactoryDaySpawnChance
     {
         get => ModConfig.Config.BossConfig.PmcBot.SpawnChance.Factory4Day;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Factory4Day);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Factory4Day, nameof(RaiderFactoryDaySpawnChance));
             ModConfig.Config.BossConfig.PmcBot.SpawnChance.Factory4Day = value;
         }
     }
-    private void undo_Raiders_FactoryDay_SpawnChance() => _Raider_FactoryDay_SpawnChance = ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Factory4Day;
-    private void default_Raiders_FactoryDay_SpawnChance() => _Raider_FactoryDay_SpawnChance = 0;
-    private List<string> _Raider_FactoryDay_SpawnZones
+    private void UndoRaidersFactoryDaySpawnChance() => RaiderFactoryDaySpawnChance = ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Factory4Day;
+    private void DefaultRaidersFactoryDaySpawnChance() => RaiderFactoryDaySpawnChance = 0;
+    private List<string> RaiderFactoryDaySpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.PmcBot.BossZone.Factory4Day.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.PmcBot.BossZone.Factory4Day.Split(',')];
             return listValues;
         }
         set
@@ -1273,39 +1199,39 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.PmcBot.BossZone.Factory4Day = string.Empty;
-                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Factory4Day);
+                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Factory4Day, nameof(RaiderFactoryDaySpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.PmcBot.BossZone.Factory4Day = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Factory4Day);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Factory4Day, nameof(RaiderFactoryDaySpawnZones));
             }
         }
     }
-    private void On_Raiders_FactoryDay_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnRaidersFactoryDaySpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Raider_FactoryDay_SpawnZones = selected.ToList();
+        RaiderFactoryDaySpawnZones = [.. selected];
     }
-    private void undo_Raiders_FactoryDay_SpawnZones() => _Raider_FactoryDay_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Factory4Day };
-    private void default_Raiders_FactoryDay_SpawnZones() => _Raider_FactoryDay_SpawnZones = new List<string>();
-    private int _Raider_FactoryNight_SpawnChance
+    private void UndoRaidersFactoryDaySpawnZones() => RaiderFactoryDaySpawnZones = [ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Factory4Day];
+    private void DefaultRaidersFactoryDaySpawnZones() => RaiderFactoryDaySpawnZones = [];
+    private int RaiderFactoryNightSpawnChance
     {
         get => ModConfig.Config.BossConfig.PmcBot.SpawnChance.Factory4Night;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Factory4Night);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Factory4Night, nameof(RaiderFactoryNightSpawnChance));
             ModConfig.Config.BossConfig.PmcBot.SpawnChance.Factory4Night = value;
         }
     }
-    private void undo_Raiders_FactoryNight_SpawnChance() => _Raider_FactoryNight_SpawnChance = ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Factory4Night;
-    private void default_Raiders_FactoryNight_SpawnChance() => _Raider_FactoryNight_SpawnChance = 0;
-    private List<string> _Raider_FactoryNight_SpawnZones
+    private void UndoRaidersFactoryNightSpawnChance() => RaiderFactoryNightSpawnChance = ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Factory4Night;
+    private void DefaultRaidersFactoryNightSpawnChance() => RaiderFactoryNightSpawnChance = 0;
+    private List<string> RaiderFactoryNightSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.PmcBot.BossZone.Factory4Night.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.PmcBot.BossZone.Factory4Night.Split(',')];
             return listValues;
         }
         set
@@ -1313,41 +1239,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.PmcBot.BossZone.Factory4Night = string.Empty;
-                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Factory4Night);
+                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Factory4Night, nameof(RaiderFactoryNightSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.PmcBot.BossZone.Factory4Night = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Factory4Night);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Factory4Night, nameof(RaiderFactoryNightSpawnZones));
             }
         }
     }
-    private void On_Raiders_FactoryNight_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnRaidersFactoryNightSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Raider_FactoryNight_SpawnZones = selected.ToList();
+        RaiderFactoryNightSpawnZones = [.. selected];
     }
-    private void undo_Raiders_FactoryNight_SpawnZones() => _Raider_FactoryNight_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Factory4Night };
-    private void default_Raiders_FactoryNight_SpawnZones() => _Raider_FactoryNight_SpawnZones = new List<string>();
+    private void UndoRaidersFactoryNightSpawnZones() => RaiderFactoryNightSpawnZones = [ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Factory4Night];
+    private void DefaultRaidersFactoryNightSpawnZones() => RaiderFactoryNightSpawnZones = [];
     #endregion
     #region RaidersInterchange
-    private int _Raider_Interchange_SpawnChance
+    private int RaiderInterchangeSpawnChance
     {
         get => ModConfig.Config.BossConfig.PmcBot.SpawnChance.Interchange;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Interchange);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Interchange, nameof(RaiderInterchangeSpawnChance));
             ModConfig.Config.BossConfig.PmcBot.SpawnChance.Interchange = value;
         }
     }
-    private void undo_Raiders_Interchange_SpawnChance() => _Raider_Interchange_SpawnChance = ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Interchange;
-    private void default_Raiders_Interchange_SpawnChance() => _Raider_Interchange_SpawnChance = 0;
-    private List<string> _Raider_Interchange_SpawnZones
+    private void UndoRaidersInterchangeSpawnChance() => RaiderInterchangeSpawnChance = ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Interchange;
+    private void DefaultRaidersInterchangeSpawnChance() => RaiderInterchangeSpawnChance = 0;
+    private List<string> RaiderInterchangeSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.PmcBot.BossZone.Interchange.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.PmcBot.BossZone.Interchange.Split(',')];
             return listValues;
         }
         set
@@ -1355,41 +1281,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.PmcBot.BossZone.Interchange = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Interchange);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Interchange, nameof(RaiderInterchangeSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.PmcBot.BossZone.Interchange = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Interchange);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Interchange, nameof(RaiderInterchangeSpawnZones));
             }
         }
     }
-    private void On_Raiders_Interchange_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnRaidersInterchangeSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Raider_Interchange_SpawnZones = selected.ToList();
+        RaiderInterchangeSpawnZones = [.. selected];
     }
-    private void undo_Raiders_Interchange_SpawnZones() => _Raider_Interchange_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Interchange };
-    private void default_Raiders_Interchange_SpawnZones() => _Raider_Interchange_SpawnZones = new List<string>();
+    private void UndoRaidersInterchangeSpawnZones() => RaiderInterchangeSpawnZones = [ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Interchange];
+    private void DefaultRaidersInterchangeSpawnZones() => RaiderInterchangeSpawnZones = [];
     #endregion
     #region RaidersLabs
-    private int _Raider_Labs_SpawnChance
+    private int RaiderLabsSpawnChance
     {
         get => ModConfig.Config.BossConfig.PmcBot.SpawnChance.Laboratory;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Laboratory);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Laboratory, nameof(RaiderLabsSpawnChance));
             ModConfig.Config.BossConfig.PmcBot.SpawnChance.Laboratory = value;
         }
     }
-    private void undo_Raiders_Labs_SpawnChance() => _Raider_Labs_SpawnChance = ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Laboratory;
-    private void default_Raiders_Labs_SpawnChance() => _Raider_Labs_SpawnChance = 40;
-    private List<string> _Raider_Labs_SpawnZones
+    private void UndoRaidersLabsSpawnChance() => RaiderLabsSpawnChance = ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Laboratory;
+    private void DefaultRaidersLabsSpawnChance() => RaiderLabsSpawnChance = 40;
+    private List<string> RaiderLabsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.PmcBot.BossZone.Laboratory.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.PmcBot.BossZone.Laboratory.Split(',')];
             return listValues;
         }
         set
@@ -1397,41 +1323,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.PmcBot.BossZone.Laboratory = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Laboratory);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Laboratory, nameof(RaiderLabsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.PmcBot.BossZone.Laboratory = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Laboratory);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Laboratory, nameof(RaiderLabsSpawnZones));
             }
         }
     }
-    private void On_Raiders_Labs_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnRaidersLabsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Raider_Labs_SpawnZones = selected.ToList();
+        RaiderLabsSpawnZones = [.. selected];
     }
-    private void undo_Raiders_Labs_SpawnZones() => _Raider_Labs_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Laboratory };
-    private void default_Raiders_Labs_SpawnZones() => _Raider_Labs_SpawnZones = new List<string> { "BotZoneBasement,BotZoneFloor1,BotZoneFloor2" };
+    private void UndoRaidersLabsSpawnZones() => RaiderLabsSpawnZones = [ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Laboratory];
+    private void DefaultRaidersLabsSpawnZones() => RaiderLabsSpawnZones = ["BotZoneBasement,BotZoneFloor1,BotZoneFloor2"];
     #endregion
     #region RaidersLighthouse
-    private int _Raider_Lighthouse_SpawnChance
+    private int RaiderLighthouseSpawnChance
     {
         get => ModConfig.Config.BossConfig.PmcBot.SpawnChance.Lighthouse;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Lighthouse);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Lighthouse, nameof(RaiderLighthouseSpawnChance));
             ModConfig.Config.BossConfig.PmcBot.SpawnChance.Lighthouse = value;
         }
     }
-    private void undo_Raiders_Lighthouse_SpawnChance() => _Raider_Lighthouse_SpawnChance = ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Lighthouse;
-    private void default_Raiders_Lighthouse_SpawnChance() => _Raider_Lighthouse_SpawnChance = 0;
-    private List<string> _Raider_Lighthouse_SpawnZones
+    private void UndoRaidersLighthouseSpawnChance() => RaiderLighthouseSpawnChance = ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Lighthouse;
+    private void DefaultRaidersLighthouseSpawnChance() => RaiderLighthouseSpawnChance = 0;
+    private List<string> RaiderLighthouseSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.PmcBot.BossZone.Lighthouse.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.PmcBot.BossZone.Lighthouse.Split(',')];
             return listValues;
         }
         set
@@ -1439,41 +1365,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.PmcBot.BossZone.Lighthouse = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Lighthouse);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Lighthouse, nameof(RaiderLighthouseSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.PmcBot.BossZone.Lighthouse = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Lighthouse);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Lighthouse, nameof(RaiderLighthouseSpawnZones));
             }
         }
     }
-    private void On_Raiders_Lighthouse_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnRaidersLighthouseSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Raider_Lighthouse_SpawnZones = selected.ToList();
+        RaiderLighthouseSpawnZones = [.. selected];
     }
-    private void undo_Raiders_Lighthouse_SpawnZones() => _Raider_Lighthouse_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Lighthouse };
-    private void default_Raiders_Lighthouse_SpawnZones() => _Raider_Lighthouse_SpawnZones = new List<string>();
+    private void UndoRaidersLighthouseSpawnZones() => RaiderLighthouseSpawnZones = [ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Lighthouse];
+    private void DefaultRaidersLighthouseSpawnZones() => RaiderLighthouseSpawnZones = [];
     #endregion
     #region RaidersReserve
-    private int _Raider_Reserve_SpawnChance
+    private int RaiderReserveSpawnChance
     {
         get => ModConfig.Config.BossConfig.PmcBot.SpawnChance.Reserve;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Reserve);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Reserve, nameof(RaiderReserveSpawnChance));
             ModConfig.Config.BossConfig.PmcBot.SpawnChance.Reserve = value;
         }
     }
-    private void undo_Raiders_Reserve_SpawnChance() => _Raider_Reserve_SpawnChance = ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Reserve;
-    private void default_Raiders_Reserve_SpawnChance() => _Raider_Reserve_SpawnChance = 0;
-    private List<string> _Raider_Reserve_SpawnZones
+    private void UndoRaidersReserveSpawnChance() => RaiderReserveSpawnChance = ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Reserve;
+    private void DefaultRaidersReserveSpawnChance() => RaiderReserveSpawnChance = 0;
+    private List<string> RaiderReserveSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.PmcBot.BossZone.Reserve.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.PmcBot.BossZone.Reserve.Split(',')];
             return listValues;
         }
         set
@@ -1481,41 +1407,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.PmcBot.BossZone.Reserve = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Reserve);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Reserve, nameof(RaiderReserveSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.PmcBot.BossZone.Reserve = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Reserve);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Reserve, nameof(RaiderReserveSpawnZones));
             }
         }
     }
-    private void On_Raiders_Reserve_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnRaidersReserveSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Raider_Reserve_SpawnZones = selected.ToList();
+        RaiderReserveSpawnZones = [.. selected];
     }
-    private void undo_Raiders_Reserve_SpawnZones() => _Raider_Reserve_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Reserve };
-    private void default_Raiders_Reserve_SpawnZones() => _Raider_Reserve_SpawnZones = new List<string>();
+    private void UndoRaidersReserveSpawnZones() => RaiderReserveSpawnZones = [ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Reserve];
+    private void DefaultRaidersReserveSpawnZones() => RaiderReserveSpawnZones = [];
     #endregion
     #region RaidersGroundZero
-    private int _Raider_GroundZero_SpawnChance
+    private int RaiderGroundZeroSpawnChance
     {
         get => ModConfig.Config.BossConfig.PmcBot.SpawnChance.GroundZero;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.GroundZero);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.GroundZero, nameof(RaiderGroundZeroSpawnChance));
             ModConfig.Config.BossConfig.PmcBot.SpawnChance.GroundZero = value;
         }
     }
-    private void undo_Raiders_GroundZero_SpawnChance() => _Raider_GroundZero_SpawnChance = ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.GroundZero;
-    private void default_Raiders_GroundZero_SpawnChance() => _Raider_GroundZero_SpawnChance = 0;
-    private List<string> _Raider_GroundZero_SpawnZones
+    private void UndoRaidersGroundZeroSpawnChance() => RaiderGroundZeroSpawnChance = ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.GroundZero;
+    private void DefaultRaidersGroundZeroSpawnChance() => RaiderGroundZeroSpawnChance = 0;
+    private List<string> RaiderGroundZeroSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.PmcBot.BossZone.GroundZero.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.PmcBot.BossZone.GroundZero.Split(',')];
             return listValues;
         }
         set
@@ -1523,39 +1449,39 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.PmcBot.BossZone.GroundZero = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.GroundZero);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.GroundZero, nameof(RaiderGroundZeroSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.PmcBot.BossZone.GroundZero = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.GroundZero);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.GroundZero, nameof(RaiderGroundZeroSpawnZones));
             }
         }
     }
-    private void On_Raiders_GroundZero_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnRaidersGroundZeroSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Raider_GroundZero_SpawnZones = selected.ToList();
+        RaiderGroundZeroSpawnZones = [.. selected];
     }
-    private void undo_Raiders_GroundZero_SpawnZones() => _Raider_GroundZero_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.GroundZero };
-    private void default_Raiders_GroundZero_SpawnZones() => _Raider_GroundZero_SpawnZones = new List<string>();
-    private int _Raider_GroundZeroHigh_SpawnChance
+    private void UndoRaidersGroundZeroSpawnZones() => RaiderGroundZeroSpawnZones = [ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.GroundZero];
+    private void DefaultRaidersGroundZeroSpawnZones() => RaiderGroundZeroSpawnZones = [];
+    private int RaiderGroundZeroHighSpawnChance
     {
         get => ModConfig.Config.BossConfig.PmcBot.SpawnChance.GroundZeroHigh;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.GroundZeroHigh);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.GroundZeroHigh, nameof(RaiderGroundZeroHighSpawnChance));
             ModConfig.Config.BossConfig.PmcBot.SpawnChance.GroundZeroHigh = value;
         }
     }
-    private void undo_Raiders_GroundZeroHigh_SpawnChance() => _Raider_GroundZeroHigh_SpawnChance = ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.GroundZeroHigh;
-    private void default_Raiders_GroundZeroHigh_SpawnChance() => _Raider_GroundZeroHigh_SpawnChance = 0;
-    private List<string> _Raider_GroundZeroHigh_SpawnZones
+    private void UndoRaidersGroundZeroHighSpawnChance() => RaiderGroundZeroHighSpawnChance = ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.GroundZeroHigh;
+    private void DefaultRaidersGroundZeroHighSpawnChance() => RaiderGroundZeroHighSpawnChance = 0;
+    private List<string> RaiderGroundZeroHighSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.PmcBot.BossZone.GroundZeroHigh.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.PmcBot.BossZone.GroundZeroHigh.Split(',')];
             return listValues;
         }
         set
@@ -1563,41 +1489,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.PmcBot.BossZone.GroundZeroHigh = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.GroundZeroHigh);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.GroundZeroHigh, nameof(RaiderGroundZeroHighSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.PmcBot.BossZone.GroundZeroHigh = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.GroundZeroHigh);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.GroundZeroHigh, nameof(RaiderGroundZeroHighSpawnZones));
             }
         }
     }
-    private void On_Raiders_GroundZeroHigh_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnRaidersGroundZeroHighSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Raider_GroundZeroHigh_SpawnZones = selected.ToList();
+        RaiderGroundZeroHighSpawnZones = [.. selected];
     }
-    private void undo_Raiders_GroundZeroHigh_SpawnZones() => _Raider_GroundZeroHigh_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.GroundZeroHigh };
-    private void default_Raiders_GroundZeroHigh_SpawnZones() => _Raider_GroundZeroHigh_SpawnZones = new List<string>();
+    private void UndoRaidersGroundZeroHighSpawnZones() => RaiderGroundZeroHighSpawnZones = [ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.GroundZeroHigh];
+    private void DefaultRaidersGroundZeroHighSpawnZones() => RaiderGroundZeroHighSpawnZones = [];
     #endregion
     #region RaidersShoreline
-    private int _Raider_Shoreline_SpawnChance
+    private int RaiderShorelineSpawnChance
     {
         get => ModConfig.Config.BossConfig.PmcBot.SpawnChance.Shoreline;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Shoreline);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Shoreline, nameof(RaiderShorelineSpawnChance));
             ModConfig.Config.BossConfig.PmcBot.SpawnChance.Shoreline = value;
         }
     }
-    private void undo_Raiders_Shoreline_SpawnChance() => _Raider_Shoreline_SpawnChance = ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Shoreline;
-    private void default_Raiders_Shoreline_SpawnChance() => _Raider_Shoreline_SpawnChance = 0;
-    private List<string> _Raider_Shoreline_SpawnZones
+    private void UndoRaidersShorelineSpawnChance() => RaiderShorelineSpawnChance = ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Shoreline;
+    private void DefaultRaidersShorelineSpawnChance() => RaiderShorelineSpawnChance = 0;
+    private List<string> RaiderShorelineSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.PmcBot.BossZone.Shoreline.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.PmcBot.BossZone.Shoreline.Split(',')];
             return listValues;
         }
         set
@@ -1605,41 +1531,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.PmcBot.BossZone.Shoreline = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Shoreline);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Shoreline, nameof(RaiderShorelineSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.PmcBot.BossZone.Shoreline = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Shoreline);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Shoreline, nameof(RaiderShorelineSpawnZones));
             }
         }
     }
-    private void On_Raiders_Shoreline_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnRaidersShorelineSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Raider_Shoreline_SpawnZones = selected.ToList();
+        RaiderShorelineSpawnZones = [.. selected];
     }
-    private void undo_Raiders_Shoreline_SpawnZones() => _Raider_Shoreline_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Shoreline };
-    private void default_Raiders_Shoreline_SpawnZones() => _Raider_Shoreline_SpawnZones = new List<string>();
+    private void UndoRaidersShorelineSpawnZones() => RaiderShorelineSpawnZones = [ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Shoreline];
+    private void DefaultRaidersShorelineSpawnZones() => RaiderShorelineSpawnZones = [];
     #endregion
     #region RaidersStreets
-    private int _Raider_Streets_SpawnChance
+    private int RaiderStreetsSpawnChance
     {
         get => ModConfig.Config.BossConfig.PmcBot.SpawnChance.TarkovStreets;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.TarkovStreets);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.TarkovStreets, nameof(RaiderStreetsSpawnChance));
             ModConfig.Config.BossConfig.PmcBot.SpawnChance.TarkovStreets = value;
         }
     }
-    private void undo_Raiders_Streets_SpawnChance() => _Raider_Streets_SpawnChance = ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.TarkovStreets;
-    private void default_Raiders_Streets_SpawnChance() => _Raider_Streets_SpawnChance = 0;
-    private List<string> _Raider_Streets_SpawnZones
+    private void UndoRaidersStreetsSpawnChance() => RaiderStreetsSpawnChance = ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.TarkovStreets;
+    private void DefaultRaidersStreetsSpawnChance() => RaiderStreetsSpawnChance = 0;
+    private List<string> RaiderStreetsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.PmcBot.BossZone.TarkovStreets.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.PmcBot.BossZone.TarkovStreets.Split(',')];
             return listValues;
         }
         set
@@ -1647,41 +1573,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.PmcBot.BossZone.TarkovStreets = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.TarkovStreets);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.TarkovStreets, nameof(RaiderStreetsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.PmcBot.BossZone.TarkovStreets = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.TarkovStreets);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.TarkovStreets, nameof(RaiderStreetsSpawnZones));
             }
         }
     }
-    private void On_Raiders_Streets_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnRaidersStreetsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Raider_Streets_SpawnZones = selected.ToList();
+        RaiderStreetsSpawnZones = [.. selected];
     }
-    private void undo_Raiders_Streets_SpawnZones() => _Raider_Streets_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.TarkovStreets };
-    private void default_Raiders_Streets_SpawnZones() => _Raider_Streets_SpawnZones = new List<string>();
+    private void UndoRaidersStreetsSpawnZones() => RaiderStreetsSpawnZones = [ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.TarkovStreets];
+    private void DefaultRaidersStreetsSpawnZones() => RaiderStreetsSpawnZones = [];
     #endregion
     #region RaidersWoods
-    private int _Raider_Woods_SpawnChance
+    private int RaiderWoodsSpawnChance
     {
         get => ModConfig.Config.BossConfig.PmcBot.SpawnChance.Woods;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Woods);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Woods, nameof(RaiderWoodsSpawnChance));
             ModConfig.Config.BossConfig.PmcBot.SpawnChance.Woods = value;
         }
     }
-    private void undo_Raiders_Woods_SpawnChance() => _Raider_Woods_SpawnChance = ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Woods;
-    private void default_Raiders_Woods_SpawnChance() => _Raider_Woods_SpawnChance = 0;
-    private List<string> _Raider_Woods_SpawnZones
+    private void UndoRaidersWoodsSpawnChance() => RaiderWoodsSpawnChance = ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Woods;
+    private void DefaultRaidersWoodsSpawnChance() => RaiderWoodsSpawnChance = 0;
+    private List<string> RaiderWoodsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.PmcBot.BossZone.Woods.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.PmcBot.BossZone.Woods.Split(',')];
             return listValues;
         }
         set
@@ -1689,41 +1615,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.PmcBot.BossZone.Woods = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Woods);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Woods, nameof(RaiderWoodsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.PmcBot.BossZone.Woods = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Woods);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Woods, nameof(RaiderWoodsSpawnZones));
             }
         }
     }
-    private void On_Raiders_Woods_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnRaidersWoodsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Raider_Woods_SpawnZones = selected.ToList();
+        RaiderWoodsSpawnZones = [.. selected];
     }
-    private void undo_Raiders_Woods_SpawnZones() => _Raider_Woods_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Woods };
-    private void default_Raiders_Woods_SpawnZones() => _Raider_Woods_SpawnZones = new List<string>();
+    private void UndoRaidersWoodsSpawnZones() => RaiderWoodsSpawnZones = [ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Woods];
+    private void DefaultRaidersWoodsSpawnZones() => RaiderWoodsSpawnZones = [];
     #endregion
     #region RaidersLabyrinth
-    private int _Raider_Labyrinth_SpawnChance
+    private int RaiderLabyrinthSpawnChance
     {
         get => ModConfig.Config.BossConfig.PmcBot.SpawnChance.Labyrinth;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Labyrinth);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Labyrinth, nameof(RaiderLabyrinthSpawnChance));
             ModConfig.Config.BossConfig.PmcBot.SpawnChance.Labyrinth = value;
         }
     }
-    private void undo_Raiders_Labyrinth_SpawnChance() => _Raider_Labyrinth_SpawnChance = ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Labyrinth;
-    private void default_Raiders_Labyrinth_SpawnChance() => _Raider_Labyrinth_SpawnChance = 0;
-    private List<string> _Raider_Labyrinth_SpawnZones
+    private void UndoRaidersLabyrinthSpawnChance() => RaiderLabyrinthSpawnChance = ModConfig.OriginalConfig.BossConfig.PmcBot.SpawnChance.Labyrinth;
+    private void DefaultRaidersLabyrinthSpawnChance() => RaiderLabyrinthSpawnChance = 0;
+    private List<string> RaiderLabyrinthSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.PmcBot.BossZone.Labyrinth.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.PmcBot.BossZone.Labyrinth.Split(',')];
             return listValues;
         }
         set
@@ -1731,23 +1657,23 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.PmcBot.BossZone.Labyrinth = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Labyrinth);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Labyrinth, nameof(RaiderLabyrinthSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.PmcBot.BossZone.Labyrinth = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Labyrinth);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Labyrinth, nameof(RaiderLabyrinthSpawnZones));
             }
         }
     }
-    private void On_Raiders_Labyrinth_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnRaidersLabyrinthSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _Raider_Labyrinth_SpawnZones = selected.ToList();
+        RaiderLabyrinthSpawnZones = [.. selected];
     }
-    private void undo_Raiders_Labyrinth_SpawnZones() => _Raider_Labyrinth_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Labyrinth };
-    private void default_Raiders_Labyrinth_SpawnZones() => _Raider_Labyrinth_SpawnZones = new List<string>();
+    private void UndoRaidersLabyrinthSpawnZones() => RaiderLabyrinthSpawnZones = [ModConfig.OriginalConfig.BossConfig.PmcBot.BossZone.Labyrinth];
+    private void DefaultRaidersLabyrinthSpawnZones() => RaiderLabyrinthSpawnZones = [];
     #endregion
     #endregion
 

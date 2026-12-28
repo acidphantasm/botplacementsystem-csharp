@@ -1,104 +1,98 @@
 ﻿@page "/botplacementsystem/bossconfig/reshala"
-@layout MainLayout
+@layout BossLayout
 @attribute [Authorize(Policy = "Administrator")]
 
-<style>
-    .mud-divider {
-    border-width: 2.5px;
-    }
-</style>
-
+<h1 class="abps-page-title">Reshala</h1>
 <MudMainContent>
-    <MudContainer Class="mb-20">
-        <MudExpansionPanels MultiExpansion="true">
-            <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Text="Enable/Disable" Expanded=true>
+    <MudContainer>
+        <MudTabs Class="abps-tabs abps-section-tabs" TabHeaderClass="abps-section-tab-header" MinimumTabWidth="auto" KeepPanelsAlive="true" LazyLoadPanels="true">
+            <MudTabPanel Text="Enable/Disable" PanelClass="abps-section-panel">
+                <MudPaper Class="abps-panel" Elevation="0">
                 <MudGrid>
-                    <MudItem xs="1" />
-                    <MudItem xs="4">
-                        <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                            <MudTooltip Text="Allows Reshala to spawn if enabled, they will never spawn if disabled." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                <MudText>Enable Reshala</MudText>
-                            </MudTooltip>
-                        </MudPaper>
-                    </MudItem>
-                    <MudItem xs="6">
-                        <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                            <MudSwitch T="bool" @bind-Value="_reshala_Enabled" Color="Color.Success" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@_reshala_Enabled</MudSwitch>
-                        </MudPaper>
-                    </MudItem>
-                    <MudItem xs="1">
-                        @if (MainLayout._appUndoButtonToggle &&
-                        MainLayout.pendingChanges.Contains("_reshala_Enabled"))
-                        {
-                            <MudButton @onclick="undo_Reshala_Enable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                        }
-                        else if (MainLayout._appDefaultButtonToggle &&
-                        _reshala_Enabled != true)
-                        {
-                            <MudButton @onclick="default_Reshala_Enable" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                        }
-                    </MudItem>
-                </MudGrid>
-            </MudExpansionPanel>
-            @if (_reshala_Enabled)
-            {
-                <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Text="General" Expanded=true>
-                    <MudGrid>
-                        <MudItem xs="1" />
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Disables the bosses followers (if any). They will spawn alone." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Disable Followers</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="6">
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Enable Reshala</div>
+                            <div class="abps-setting-description">Allows Reshala to spawn if enabled, they will never spawn if disabled.</div>
+                        </div>
+                        <div class="abps-setting-control">
                             <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                                <MudSwitch T="bool" @bind-Value="_reshala_DisableFollowers" Color="Color.Success" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@_reshala_DisableFollowers</MudSwitch>
+                                <MudSwitch T="bool" @bind-Value="ReshalaEnabled" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@ReshalaEnabled</MudSwitch>
                             </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_reshala_DisableFollowers"))
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle &&
+                            MainLayout.PendingChanges.Contains(nameof(ReshalaEnabled)))
                             {
-                                <MudButton @onclick="undo_Reshala_DisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                <MudButton @onclick="UndoReshalaEnable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _reshala_DisableFollowers != false)
+                            else if (MainLayout.AppDefaultButtonToggle &&
+                            ReshalaEnabled != true)
                             {
-                                <MudButton @onclick="default_Reshala_DisableFollowers" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
+                                <MudButton @onclick="DefaultReshalaEnable" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
-                        </MudItem>
+                        </div>
+                    </div>
+                </MudGrid>
+                </MudPaper>
+            </MudTabPanel>
+            @if (ReshalaEnabled)
+            {
+                <MudTabPanel Text="General" PanelClass="abps-section-panel">
+                    <MudPaper Class="abps-panel" Elevation="0">
+                    <MudGrid>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Disable Followers</div>
+                                <div class="abps-setting-description">Disables the bosses followers (if any). They will spawn alone.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
+                                    <MudSwitch T="bool" @bind-Value="ReshalaDisableFollowers" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@ReshalaDisableFollowers</MudSwitch>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ReshalaDisableFollowers)))
+                                {
+                                    <MudButton @onclick="UndoReshalaDisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ReshalaDisableFollowers != false)
+                                {
+                                    <MudButton @onclick="DefaultReshalaDisableFollowers" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How much time must pass before the spawn is triggered, in seconds. -1 is immediate." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Timer</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_reshala_Time</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_reshala_Time" ValueLabel="true" Min="-1" Max="3600" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_reshala_Time"))
-                            {
-                                <MudButton @onclick="undo_Reshala_Time" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _reshala_Time != -1)
-                            {
-                                <MudButton @onclick="default_Reshala_Time" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Timer</div>
+                                <div class="abps-setting-description">How much time must pass before the spawn is triggered, in seconds. -1 is immediate.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ReshalaTime</span>
+
+
+                                <MudSlider @bind-Value="ReshalaTime" ValueLabel="true" Min="-1" Max="3600" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ReshalaTime)))
+                                {
+                                    <MudButton @onclick="UndoReshalaTime" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ReshalaTime != -1)
+                                {
+                                    <MudButton @onclick="DefaultReshalaTime" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
                     </MudGrid>
-                </MudExpansionPanel>
-                <MudExpansionPanel Class="mud-expansion-panels-borders ma-3 pa-5" Style="padding-bottom:25px" Text="Spawn Chances & Zones" Expanded=true>
+                    </MudPaper>
+                </MudTabPanel>
+                <MudTabPanel Text="Spawn Chances & Zones" PanelClass="abps-section-panel">
+                    <MudPaper Class="abps-panel" Elevation="0">
                     <MudGrid>
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -106,74 +100,69 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_reshala_Customs_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_reshala_Customs_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_reshala_Customs_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Reshala_Customs_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _reshala_Customs_SpawnChance != 30)
-                            {
-                                <MudButton @onclick="default_Reshala_Customs_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_reshala_Customs_SpawnZones"
-                                           SelectedValuesChanged="On_Reshala_Customs_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_reshala_Customs_SpawnChance == 0">
-                                    @foreach (var name in CustomsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_reshala_Customs_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Reshala_Customs_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _reshala_Customs_SpawnZones.Count != 3 ||
-                                     !_reshala_Customs_SpawnZones.Contains("ZoneDormitory") ||
-                                     !_reshala_Customs_SpawnZones.Contains("ZoneGasStation") ||
-                                     !_reshala_Customs_SpawnZones.Contains("ZoneScavBase") ||
-                                     _reshala_Customs_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Reshala_Customs_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ReshalaCustomsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ReshalaCustomsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ReshalaCustomsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoReshalaCustomsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ReshalaCustomsSpawnChance != 30)
+                                {
+                                    <MudButton @onclick="DefaultReshalaCustomsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ReshalaCustomsSpawnZones"
+                                               SelectedValuesChanged="OnReshalaCustomsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ReshalaCustomsSpawnChance == 0">
+                                        @foreach (var name in _customsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ReshalaCustomsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoReshalaCustomsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ReshalaCustomsSpawnZones.Count != 3 ||
+                                         !ReshalaCustomsSpawnZones.Contains("ZoneDormitory") ||
+                                         !ReshalaCustomsSpawnZones.Contains("ZoneGasStation") ||
+                                         !ReshalaCustomsSpawnZones.Contains("ZoneScavBase") ||
+                                         ReshalaCustomsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultReshalaCustomsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -181,70 +170,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_reshala_FactoryDay_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_reshala_FactoryDay_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_reshala_FactoryDay_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Reshala_FactoryDay_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _reshala_FactoryDay_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Reshala_FactoryDay_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_reshala_FactoryDay_SpawnZones"
-                                           SelectedValuesChanged="On_Reshala_FactoryDay_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_reshala_FactoryDay_SpawnChance == 0">
-                                    @foreach (var name in FactorySpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_reshala_FactoryDay_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Reshala_FactoryDay_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_reshala_FactoryDay_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Reshala_FactoryDay_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ReshalaFactoryDaySpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ReshalaFactoryDaySpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ReshalaFactoryDaySpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoReshalaFactoryDaySpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ReshalaFactoryDaySpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultReshalaFactoryDaySpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ReshalaFactoryDaySpawnZones"
+                                               SelectedValuesChanged="OnReshalaFactoryDaySpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ReshalaFactoryDaySpawnChance == 0">
+                                        @foreach (var name in _factorySpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ReshalaFactoryDaySpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoReshalaFactoryDaySpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !ReshalaFactoryDaySpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultReshalaFactoryDaySpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -252,69 +236,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_reshala_FactoryNight_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_reshala_FactoryNight_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_reshala_FactoryNight_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Reshala_FactoryNight_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _reshala_FactoryNight_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Reshala_FactoryNight_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_reshala_FactoryNight_SpawnZones"
-                                           SelectedValuesChanged="On_Reshala_FactoryNight_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_reshala_FactoryNight_SpawnChance == 0">
-                                    @foreach (var name in FactorySpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_reshala_FactoryNight_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Reshala_FactoryNight_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_reshala_FactoryNight_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Reshala_FactoryNight_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ReshalaFactoryNightSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ReshalaFactoryNightSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ReshalaFactoryNightSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoReshalaFactoryNightSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ReshalaFactoryNightSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultReshalaFactoryNightSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ReshalaFactoryNightSpawnZones"
+                                               SelectedValuesChanged="OnReshalaFactoryNightSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ReshalaFactoryNightSpawnChance == 0">
+                                        @foreach (var name in _factorySpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ReshalaFactoryNightSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoReshalaFactoryNightSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !ReshalaFactoryNightSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultReshalaFactoryNightSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -322,69 +301,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_reshala_Interchange_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_reshala_Interchange_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_reshala_Interchange_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Reshala_Interchange_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _reshala_Interchange_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Reshala_Interchange_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_reshala_Interchange_SpawnZones"
-                                           SelectedValuesChanged="On_Reshala_Interchange_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_reshala_Interchange_SpawnChance == 0">
-                                    @foreach (var name in InterchangeSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_reshala_Interchange_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Reshala_Interchange_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_reshala_Interchange_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Reshala_Interchange_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ReshalaInterchangeSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ReshalaInterchangeSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ReshalaInterchangeSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoReshalaInterchangeSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ReshalaInterchangeSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultReshalaInterchangeSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ReshalaInterchangeSpawnZones"
+                                               SelectedValuesChanged="OnReshalaInterchangeSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ReshalaInterchangeSpawnChance == 0">
+                                        @foreach (var name in _interchangeSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ReshalaInterchangeSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoReshalaInterchangeSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !ReshalaInterchangeSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultReshalaInterchangeSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -392,70 +366,65 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_reshala_Labs_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_reshala_Labs_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_reshala_Labs_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Reshala_Labs_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _reshala_Labs_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Reshala_Labs_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_reshala_Labs_SpawnZones"
-                                           SelectedValuesChanged="On_Reshala_Labs_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_reshala_Labs_SpawnChance == 0">
-                                    @foreach (var name in LabsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_reshala_Labs_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Reshala_Labs_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     !_reshala_Labs_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Reshala_Labs_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ReshalaLabsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ReshalaLabsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ReshalaLabsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoReshalaLabsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ReshalaLabsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultReshalaLabsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ReshalaLabsSpawnZones"
+                                               SelectedValuesChanged="OnReshalaLabsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ReshalaLabsSpawnChance == 0">
+                                        @foreach (var name in _labsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ReshalaLabsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoReshalaLabsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         !ReshalaLabsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultReshalaLabsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -463,69 +432,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_reshala_Lighthouse_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_reshala_Lighthouse_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_reshala_Lighthouse_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Reshala_Lighthouse_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _reshala_Lighthouse_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Reshala_Lighthouse_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_reshala_Lighthouse_SpawnZones"
-                                           SelectedValuesChanged="On_Reshala_Lighthouse_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_reshala_Lighthouse_SpawnChance == 0">
-                                    @foreach (var name in LighthouseSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_reshala_Lighthouse_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Reshala_Lighthouse_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_reshala_Lighthouse_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Reshala_Lighthouse_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ReshalaLighthouseSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ReshalaLighthouseSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ReshalaLighthouseSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoReshalaLighthouseSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ReshalaLighthouseSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultReshalaLighthouseSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ReshalaLighthouseSpawnZones"
+                                               SelectedValuesChanged="OnReshalaLighthouseSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ReshalaLighthouseSpawnChance == 0">
+                                        @foreach (var name in _lighthouseSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ReshalaLighthouseSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoReshalaLighthouseSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !ReshalaLighthouseSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultReshalaLighthouseSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -533,69 +497,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_reshala_Reserve_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_reshala_Reserve_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_reshala_Reserve_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Reshala_Reserve_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _reshala_Reserve_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Reshala_Reserve_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_reshala_Reserve_SpawnZones"
-                                           SelectedValuesChanged="On_Reshala_Reserve_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_reshala_Reserve_SpawnChance == 0">
-                                    @foreach (var name in ReserveSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_reshala_Reserve_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Reshala_Reserve_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_reshala_Reserve_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Reshala_Reserve_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ReshalaReserveSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ReshalaReserveSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ReshalaReserveSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoReshalaReserveSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ReshalaReserveSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultReshalaReserveSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ReshalaReserveSpawnZones"
+                                               SelectedValuesChanged="OnReshalaReserveSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ReshalaReserveSpawnChance == 0">
+                                        @foreach (var name in _reserveSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ReshalaReserveSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoReshalaReserveSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !ReshalaReserveSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultReshalaReserveSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -603,69 +562,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_reshala_GroundZero_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_reshala_GroundZero_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_reshala_GroundZero_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Reshala_GroundZero_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _reshala_GroundZero_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Reshala_GroundZero_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_reshala_GroundZero_SpawnZones"
-                                           SelectedValuesChanged="On_Reshala_GroundZero_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_reshala_GroundZero_SpawnChance == 0">
-                                    @foreach (var name in GroundZeroSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_reshala_GroundZero_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Reshala_GroundZero_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_reshala_GroundZero_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Reshala_GroundZero_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ReshalaGroundZeroSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ReshalaGroundZeroSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ReshalaGroundZeroSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoReshalaGroundZeroSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ReshalaGroundZeroSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultReshalaGroundZeroSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ReshalaGroundZeroSpawnZones"
+                                               SelectedValuesChanged="OnReshalaGroundZeroSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ReshalaGroundZeroSpawnChance == 0">
+                                        @foreach (var name in _groundZeroSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ReshalaGroundZeroSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoReshalaGroundZeroSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !ReshalaGroundZeroSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultReshalaGroundZeroSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -673,69 +627,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_reshala_GroundZeroHigh_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_reshala_GroundZeroHigh_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_reshala_GroundZeroHigh_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Reshala_GroundZeroHigh_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _reshala_GroundZeroHigh_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Reshala_GroundZeroHigh_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_reshala_GroundZeroHigh_SpawnZones"
-                                           SelectedValuesChanged="On_Reshala_GroundZeroHigh_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_reshala_GroundZeroHigh_SpawnChance == 0">
-                                    @foreach (var name in GroundZeroSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_reshala_GroundZeroHigh_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Reshala_GroundZeroHigh_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_reshala_GroundZeroHigh_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Reshala_GroundZeroHigh_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ReshalaGroundZeroHighSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ReshalaGroundZeroHighSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ReshalaGroundZeroHighSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoReshalaGroundZeroHighSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ReshalaGroundZeroHighSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultReshalaGroundZeroHighSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ReshalaGroundZeroHighSpawnZones"
+                                               SelectedValuesChanged="OnReshalaGroundZeroHighSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ReshalaGroundZeroHighSpawnChance == 0">
+                                        @foreach (var name in _groundZeroSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ReshalaGroundZeroHighSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoReshalaGroundZeroHighSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !ReshalaGroundZeroHighSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultReshalaGroundZeroHighSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -743,69 +692,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_reshala_Shoreline_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_reshala_Shoreline_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_reshala_Shoreline_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Reshala_Shoreline_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _reshala_Shoreline_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Reshala_Shoreline_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_reshala_Shoreline_SpawnZones"
-                                           SelectedValuesChanged="On_Reshala_Shoreline_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_reshala_Shoreline_SpawnChance == 0">
-                                    @foreach (var name in ShorelineSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_reshala_Shoreline_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Reshala_Shoreline_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_reshala_Shoreline_SpawnZones.Contains(String.Empty))
-                            {
-                                <MudButton @onclick="default_Reshala_Shoreline_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ReshalaShorelineSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ReshalaShorelineSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ReshalaShorelineSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoReshalaShorelineSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ReshalaShorelineSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultReshalaShorelineSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ReshalaShorelineSpawnZones"
+                                               SelectedValuesChanged="OnReshalaShorelineSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ReshalaShorelineSpawnChance == 0">
+                                        @foreach (var name in _shorelineSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ReshalaShorelineSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoReshalaShorelineSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !ReshalaShorelineSpawnZones.Contains(String.Empty))
+                                {
+                                    <MudButton @onclick="DefaultReshalaShorelineSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -813,69 +757,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_reshala_Streets_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_reshala_Streets_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_reshala_Streets_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Reshala_Streets_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _reshala_Streets_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Reshala_Streets_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_reshala_Streets_SpawnZones"
-                                           SelectedValuesChanged="On_Reshala_Streets_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_reshala_Streets_SpawnChance == 0">
-                                    @foreach (var name in StreetsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_reshala_Streets_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Reshala_Streets_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_reshala_Streets_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Reshala_Streets_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ReshalaStreetsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ReshalaStreetsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ReshalaStreetsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoReshalaStreetsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ReshalaStreetsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultReshalaStreetsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ReshalaStreetsSpawnZones"
+                                               SelectedValuesChanged="OnReshalaStreetsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ReshalaStreetsSpawnChance == 0">
+                                        @foreach (var name in _streetsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ReshalaStreetsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoReshalaStreetsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !ReshalaStreetsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultReshalaStreetsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -883,69 +822,64 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_reshala_Woods_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_reshala_Woods_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_reshala_Woods_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Reshala_Woods_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle &&
-                                     _reshala_Woods_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Reshala_Woods_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_reshala_Woods_SpawnZones"
-                                           SelectedValuesChanged="On_Reshala_Woods_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_reshala_Woods_SpawnChance == 0">
-                                    @foreach (var name in WoodsSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_reshala_Woods_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Reshala_Woods_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_reshala_Woods_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Reshala_Woods_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ReshalaWoodsSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ReshalaWoodsSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ReshalaWoodsSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoReshalaWoodsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle &&
+                                         ReshalaWoodsSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultReshalaWoodsSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ReshalaWoodsSpawnZones"
+                                               SelectedValuesChanged="OnReshalaWoodsSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ReshalaWoodsSpawnChance == 0">
+                                        @foreach (var name in _woodsSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ReshalaWoodsSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoReshalaWoodsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !ReshalaWoodsSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultReshalaWoodsSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
 
                         <MudItem xs="12">
                             <MudPaper Class="align-center mud-width-full ma-1" Elevation="0">
@@ -953,194 +887,190 @@
                                 <MudDivider/>
                             </MudPaper>
                         </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="How likely the boss is to spawn." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Chance</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            <MudButton Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">@_reshala_Labyrinth_SpawnChance</MudButton>
-                        </MudItem>
-                        <MudItem xs="5">
-                            <MudSlider @bind-Value="_reshala_Labyrinth_SpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_reshala_Labyrinth_SpawnChance"))
-                            {
-                                <MudButton @onclick="undo_Reshala_Labyrinth_SpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && _reshala_Labyrinth_SpawnChance != 0)
-                            {
-                                <MudButton @onclick="default_Reshala_Labyrinth_SpawnChance" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="4">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudTooltip Text="Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere." Color="Color.Primary" Placement="Placement.Right" Arrow="true">
-                                    <MudText>Spawn Zones</MudText>
-                                </MudTooltip>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1"/>
-                        <MudItem xs="5">
-                            <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
-                                <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
-                                           MultiSelection="true"
-                                           SelectedValues="_reshala_Labyrinth_SpawnZones"
-                                           SelectedValuesChanged="On_Reshala_Labyrinth_SpawnZonesChanged"
-                                           Variant="Variant.Filled"
-                                           AnchorOrigin="Origin.CenterLeft"
-                                           Dense Clearable ShrinkLabel
-                                           Disabled="_reshala_Labyrinth_SpawnChance == 0">
-                                    @foreach (var name in LabyrinthSpawnZones)
-                                    {
-                                        <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
-                                    }
-                                </MudSelect>
-                            </MudPaper>
-                        </MudItem>
-                        <MudItem xs="1">
-                            @if (MainLayout._appUndoButtonToggle &&
-                                 MainLayout.pendingChanges.Contains("_reshala_Labyrinth_SpawnZones"))
-                            {
-                                <MudButton @onclick="undo_Reshala_Labyrinth_SpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout._appDefaultButtonToggle && !_reshala_Labyrinth_SpawnZones.Contains(string.Empty))
-                            {
-                                <MudButton @onclick="default_Reshala_Labyrinth_SpawnZones" Variant="Variant.Filled" Color="Color.Dark" Size="Size.Small">Default</MudButton>
-                            }
-                        </MudItem>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Chance</div>
+                                <div class="abps-setting-description">How likely the boss is to spawn.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ReshalaLabyrinthSpawnChance</span>
+
+
+                                <MudSlider @bind-Value="ReshalaLabyrinthSpawnChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ReshalaLabyrinthSpawnChance)))
+                                {
+                                    <MudButton @onclick="UndoReshalaLabyrinthSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && ReshalaLabyrinthSpawnChance != 0)
+                                {
+                                    <MudButton @onclick="DefaultReshalaLabyrinthSpawnChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Spawn Zones</div>
+                                <div class="abps-setting-description">Possible zones the boss will spawn in, select as many as you want - or none and they will spawn literally anywhere.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="d-flex align-center mud-width-full ma-1" Elevation="0">
+                                    <MudSelect T="string" Style="margin-top: -15px;" Label="Spawn Zones"
+                                               MultiSelection="true"
+                                               SelectedValues="ReshalaLabyrinthSpawnZones"
+                                               SelectedValuesChanged="OnReshalaLabyrinthSpawnZonesChanged"
+                                               Variant="Variant.Filled"
+                                               AnchorOrigin="Origin.CenterLeft"
+                                               Dense Clearable ShrinkLabel
+                                               Disabled="ReshalaLabyrinthSpawnChance == 0">
+                                        @foreach (var name in _labyrinthSpawnZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@name">@name</MudSelectItem>
+                                        }
+                                    </MudSelect>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle &&
+                                     MainLayout.PendingChanges.Contains(nameof(ReshalaLabyrinthSpawnZones)))
+                                {
+                                    <MudButton @onclick="UndoReshalaLabyrinthSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !ReshalaLabyrinthSpawnZones.Contains(string.Empty))
+                                {
+                                    <MudButton @onclick="DefaultReshalaLabyrinthSpawnZones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
                     </MudGrid>
-                </MudExpansionPanel>
+                    </MudPaper>
+                </MudTabPanel>
             }
-        </MudExpansionPanels>
+        </MudTabs>
     </MudContainer>
 </MudMainContent>
 
 @code {
     #region LocationZones
-    private string[] CustomsSpawnZones =
-    {
+    private readonly string[] _customsSpawnZones =
+    [
         "ZoneBrige","ZoneCrossRoad","ZoneDormitory","ZoneGasStation","ZoneFactoryCenter","ZoneFactorySide","ZoneOldAZS","ZoneBlockPost","ZoneTankSquare","ZoneWade","ZoneCustoms","ZoneScavBase"
-    };
-    private string[] FactorySpawnZones =
-    {
+    ];
+    private readonly string[] _factorySpawnZones =
+    [
         "BotZone"
-    };
-    private string[] InterchangeSpawnZones =
-    {
+    ];
+    private readonly string[] _interchangeSpawnZones =
+    [
         "ZoneCenterBot","ZoneIDEA","ZoneCenter","ZoneIDEAPark",
         "ZoneTrucks","ZoneRoad","ZoneOLI","ZoneGoshan",
         "ZoneOLIPark","ZonePowerStation"
-    };
-    private string[] LabsSpawnZones =
-    {
+    ];
+    private readonly string[] _labsSpawnZones =
+    [
         "BotZoneBasement","BotZoneFloor1","BotZoneFloor2","BotZoneGate1",
         "BotZoneGate2"
-    };
-    private string[] LighthouseSpawnZones =
-    {
+    ];
+    private readonly string[] _lighthouseSpawnZones =
+    [
         "Zone_Containers","Zone_Rocks","Zone_Chalet","Zone_Village",
         "Zone_Bridge","Zone_OldHouse","Zone_LongRoad","Zone_RoofBeach",
         "Zone_DestroyedHouse","Zone_RoofContainers","Zone_Blockpost","Zone_RoofRocks",
         "Zone_TreatmentRocks","Zone_TreatmentContainers","Zone_TreatmentBeach","Zone_Hellicopter",
         "Zone_SniperPeak","Zone_Island"
-    };
-    private string[] ReserveSpawnZones =
-    {
+    ];
+    private readonly string[] _reserveSpawnZones =
+    [
         "ZoneRailStrorage","ZonePTOR1","ZonePTOR2","ZoneBarrack",
         "ZoneBunkerStorage","ZoneSubStorage","ZoneSubCommand"
-    };
-    private string[] GroundZeroSpawnZones =
-    {
+    ];
+    private readonly string[] _groundZeroSpawnZones =
+    [
         "ZoneSandbox"
-    };
-    private string[] ShorelineSpawnZones =
-    {
+    ];
+    private readonly string[] _shorelineSpawnZones =
+    [
         "ZoneGreenHouses","ZoneIsland","ZoneForestGasStation","ZoneGasStation",
         "ZonePowerStation","ZoneBunker","ZoneBusStation","ZonePort",
         "ZoneForestTruck","ZoneForestSpawn","ZoneSanatorium1","ZoneSanatorium2",
         "ZoneStartVillage","ZoneMeteoStation","ZoneRailWays","ZoneSmuglers",
         "ZonePassClose","ZoneTunnel"
-    };
-    private string[] StreetsSpawnZones =
-    {
+    ];
+    private readonly string[] _streetsSpawnZones =
+    [
         "ZoneSW01","ZoneConstruction","ZoneCarShowroom","ZoneCinema",
         "ZoneFactory","ZoneHotel_1","ZoneHotel_2","ZoneConcordia_1",
         "ZoneConcordiaParking","ZoneColumn","ZoneSW00","ZoneStilo",
         "ZoneCard1","ZoneMvd","ZoneClimova"
-    };
-    private string[] WoodsSpawnZones =
-    {
+    ];
+    private readonly string[] _woodsSpawnZones =
+    [
         "ZoneWoodCutter","ZoneHouse","ZoneBigRocks","ZoneRoad",
         "ZoneHighRocks","ZoneMiniHouse","ZoneRedHouse","ZoneScavBase2",
         "ZoneClearVill","ZoneBrokenVill","ZoneUsecBase","ZoneStoneBunker",
         "ZoneDepo"
-    };
-    private string[] LabyrinthSpawnZones =
-    {
+    ];
+    private readonly string[] _labyrinthSpawnZones =
+    [
         ""
-    };
+    ];
     #endregion
 
     #region ReshalaGlobalConfig
-    private bool _reshala_Enabled
+    private bool ReshalaEnabled
     {
         get => ModConfig.Config.BossConfig.BossBully.Enable;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.Enable);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.Enable, nameof(ReshalaEnabled));
             ModConfig.Config.BossConfig.BossBully.Enable = value;
         }
     }
-    private void undo_Reshala_Enable() => _reshala_Enabled = ModConfig.OriginalConfig.BossConfig.BossBully.Enable;
-    private void default_Reshala_Enable() => _reshala_Enabled = true;
-    private bool _reshala_DisableFollowers
+    private void UndoReshalaEnable() => ReshalaEnabled = ModConfig.OriginalConfig.BossConfig.BossBully.Enable;
+    private void DefaultReshalaEnable() => ReshalaEnabled = true;
+    private bool ReshalaDisableFollowers
     {
         get => ModConfig.Config.BossConfig.BossBully.DisableFollowers;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.DisableFollowers);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.DisableFollowers, nameof(ReshalaDisableFollowers));
             ModConfig.Config.BossConfig.BossBully.DisableFollowers = value;
         }
     }
-    private void undo_Reshala_DisableFollowers() => _reshala_DisableFollowers = ModConfig.OriginalConfig.BossConfig.BossBully.DisableFollowers;
-    private void default_Reshala_DisableFollowers() => _reshala_DisableFollowers = false;
-    private long _reshala_Time
+    private void UndoReshalaDisableFollowers() => ReshalaDisableFollowers = ModConfig.OriginalConfig.BossConfig.BossBully.DisableFollowers;
+    private void DefaultReshalaDisableFollowers() => ReshalaDisableFollowers = false;
+    private long ReshalaTime
     {
         get => ModConfig.Config.BossConfig.BossBully.Time;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.Time);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.Time, nameof(ReshalaTime));
             ModConfig.Config.BossConfig.BossBully.Time = value;
         }
     }
-    private void undo_Reshala_Time() => _reshala_Time = ModConfig.OriginalConfig.BossConfig.BossBully.Time;
-    private void default_Reshala_Time() => _reshala_Time = -1;
+    private void UndoReshalaTime() => ReshalaTime = ModConfig.OriginalConfig.BossConfig.BossBully.Time;
+    private void DefaultReshalaTime() => ReshalaTime = -1;
     #endregion
     #region ReshalaSpawnConfig
     #region ReshalaCustoms
-    private int _reshala_Customs_SpawnChance
+    private int ReshalaCustomsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossBully.SpawnChance.Customs;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Customs);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Customs, nameof(ReshalaCustomsSpawnChance));
             ModConfig.Config.BossConfig.BossBully.SpawnChance.Customs = value;
         }
     }
-    private void undo_Reshala_Customs_SpawnChance() => _reshala_Customs_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Customs;
-    private void default_Reshala_Customs_SpawnChance() => _reshala_Customs_SpawnChance = 30;
-    private List<string> _reshala_Customs_SpawnZones
+    private void UndoReshalaCustomsSpawnChance() => ReshalaCustomsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Customs;
+    private void DefaultReshalaCustomsSpawnChance() => ReshalaCustomsSpawnChance = 30;
+    private List<string> ReshalaCustomsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossBully.BossZone.Customs.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossBully.BossZone.Customs.Split(',')];
             return listValues;
         }
         set 
@@ -1148,41 +1078,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossBully.BossZone.Customs = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Customs);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Customs, nameof(ReshalaCustomsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossBully.BossZone.Customs = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Customs);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Customs, nameof(ReshalaCustomsSpawnZones));
             }
         }
     }
-    private void On_Reshala_Customs_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnReshalaCustomsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _reshala_Customs_SpawnZones = selected.ToList();
+        ReshalaCustomsSpawnZones = [.. selected];
     }
-    private void undo_Reshala_Customs_SpawnZones() => _reshala_Customs_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Customs };
-    private void default_Reshala_Customs_SpawnZones() => _reshala_Customs_SpawnZones = new List<string> { "ZoneDormitory,ZoneGasStation,ZoneScavBase" };
+    private void UndoReshalaCustomsSpawnZones() => ReshalaCustomsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Customs];
+    private void DefaultReshalaCustomsSpawnZones() => ReshalaCustomsSpawnZones = ["ZoneDormitory,ZoneGasStation,ZoneScavBase"];
     #endregion
     #region ReshalaFactory
-    private int _reshala_FactoryDay_SpawnChance
+    private int ReshalaFactoryDaySpawnChance
     {
         get => ModConfig.Config.BossConfig.BossBully.SpawnChance.Factory4Day;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Factory4Day);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Factory4Day, nameof(ReshalaFactoryDaySpawnChance));
             ModConfig.Config.BossConfig.BossBully.SpawnChance.Factory4Day = value;
         }
     }
-    private void undo_Reshala_FactoryDay_SpawnChance() => _reshala_FactoryDay_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Factory4Day;
-    private void default_Reshala_FactoryDay_SpawnChance() => _reshala_FactoryDay_SpawnChance = 0;
-    private List<string> _reshala_FactoryDay_SpawnZones
+    private void UndoReshalaFactoryDaySpawnChance() => ReshalaFactoryDaySpawnChance = ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Factory4Day;
+    private void DefaultReshalaFactoryDaySpawnChance() => ReshalaFactoryDaySpawnChance = 0;
+    private List<string> ReshalaFactoryDaySpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossBully.BossZone.Factory4Day.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossBully.BossZone.Factory4Day.Split(',')];
             return listValues;
         }
         set
@@ -1190,39 +1120,39 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossBully.BossZone.Factory4Day = string.Empty;
-                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Factory4Day);
+                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Factory4Day, nameof(ReshalaFactoryDaySpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossBully.BossZone.Factory4Day = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Factory4Day);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Factory4Day, nameof(ReshalaFactoryDaySpawnZones));
             }
         }
     }
-    private void On_Reshala_FactoryDay_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnReshalaFactoryDaySpawnZonesChanged(IEnumerable<string> selected)
     {
-        _reshala_FactoryDay_SpawnZones = selected.ToList();
+        ReshalaFactoryDaySpawnZones = [.. selected];
     }
-    private void undo_Reshala_FactoryDay_SpawnZones() => _reshala_FactoryDay_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Factory4Day };
-    private void default_Reshala_FactoryDay_SpawnZones() => _reshala_FactoryDay_SpawnZones = new List<string>();
-    private int _reshala_FactoryNight_SpawnChance
+    private void UndoReshalaFactoryDaySpawnZones() => ReshalaFactoryDaySpawnZones = [ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Factory4Day];
+    private void DefaultReshalaFactoryDaySpawnZones() => ReshalaFactoryDaySpawnZones = [];
+    private int ReshalaFactoryNightSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossBully.SpawnChance.Factory4Night;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Factory4Night);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Factory4Night, nameof(ReshalaFactoryNightSpawnChance));
             ModConfig.Config.BossConfig.BossBully.SpawnChance.Factory4Night = value;
         }
     }
-    private void undo_Reshala_FactoryNight_SpawnChance() => _reshala_FactoryNight_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Factory4Night;
-    private void default_Reshala_FactoryNight_SpawnChance() => _reshala_FactoryNight_SpawnChance = 0;
-    private List<string> _reshala_FactoryNight_SpawnZones
+    private void UndoReshalaFactoryNightSpawnChance() => ReshalaFactoryNightSpawnChance = ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Factory4Night;
+    private void DefaultReshalaFactoryNightSpawnChance() => ReshalaFactoryNightSpawnChance = 0;
+    private List<string> ReshalaFactoryNightSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossBully.BossZone.Factory4Night.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossBully.BossZone.Factory4Night.Split(',')];
             return listValues;
         }
         set
@@ -1230,41 +1160,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossBully.BossZone.Factory4Night = string.Empty;
-                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Factory4Night);
+                Utils.UpdateView(string.Empty, ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Factory4Night, nameof(ReshalaFactoryNightSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossBully.BossZone.Factory4Night = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Factory4Night);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Factory4Night, nameof(ReshalaFactoryNightSpawnZones));
             }
         }
     }
-    private void On_Reshala_FactoryNight_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnReshalaFactoryNightSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _reshala_FactoryNight_SpawnZones = selected.ToList();
+        ReshalaFactoryNightSpawnZones = [.. selected];
     }
-    private void undo_Reshala_FactoryNight_SpawnZones() => _reshala_FactoryNight_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Factory4Night };
-    private void default_Reshala_FactoryNight_SpawnZones() => _reshala_FactoryNight_SpawnZones = new List<string>();
+    private void UndoReshalaFactoryNightSpawnZones() => ReshalaFactoryNightSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Factory4Night];
+    private void DefaultReshalaFactoryNightSpawnZones() => ReshalaFactoryNightSpawnZones = [];
     #endregion
     #region ReshalaInterchange
-    private int _reshala_Interchange_SpawnChance
+    private int ReshalaInterchangeSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossBully.SpawnChance.Interchange;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Interchange);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Interchange, nameof(ReshalaInterchangeSpawnChance));
             ModConfig.Config.BossConfig.BossBully.SpawnChance.Interchange = value;
         }
     }
-    private void undo_Reshala_Interchange_SpawnChance() => _reshala_Interchange_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Interchange;
-    private void default_Reshala_Interchange_SpawnChance() => _reshala_Interchange_SpawnChance = 0;
-    private List<string> _reshala_Interchange_SpawnZones
+    private void UndoReshalaInterchangeSpawnChance() => ReshalaInterchangeSpawnChance = ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Interchange;
+    private void DefaultReshalaInterchangeSpawnChance() => ReshalaInterchangeSpawnChance = 0;
+    private List<string> ReshalaInterchangeSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossBully.BossZone.Interchange.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossBully.BossZone.Interchange.Split(',')];
             return listValues;
         }
         set
@@ -1272,41 +1202,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossBully.BossZone.Interchange = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Interchange);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Interchange, nameof(ReshalaInterchangeSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossBully.BossZone.Interchange = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Interchange);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Interchange, nameof(ReshalaInterchangeSpawnZones));
             }
         }
     }
-    private void On_Reshala_Interchange_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnReshalaInterchangeSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _reshala_Interchange_SpawnZones = selected.ToList();
+        ReshalaInterchangeSpawnZones = [.. selected];
     }
-    private void undo_Reshala_Interchange_SpawnZones() => _reshala_Interchange_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Interchange };
-    private void default_Reshala_Interchange_SpawnZones() => _reshala_Interchange_SpawnZones = new List<string>();
+    private void UndoReshalaInterchangeSpawnZones() => ReshalaInterchangeSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Interchange];
+    private void DefaultReshalaInterchangeSpawnZones() => ReshalaInterchangeSpawnZones = [];
     #endregion
     #region ReshalaLabs
-    private int _reshala_Labs_SpawnChance
+    private int ReshalaLabsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossBully.SpawnChance.Laboratory;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Laboratory);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Laboratory, nameof(ReshalaLabsSpawnChance));
             ModConfig.Config.BossConfig.BossBully.SpawnChance.Laboratory = value;
         }
     }
-    private void undo_Reshala_Labs_SpawnChance() => _reshala_Labs_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Laboratory;
-    private void default_Reshala_Labs_SpawnChance() => _reshala_Labs_SpawnChance = 0;
-    private List<string> _reshala_Labs_SpawnZones
+    private void UndoReshalaLabsSpawnChance() => ReshalaLabsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Laboratory;
+    private void DefaultReshalaLabsSpawnChance() => ReshalaLabsSpawnChance = 0;
+    private List<string> ReshalaLabsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossBully.BossZone.Laboratory.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossBully.BossZone.Laboratory.Split(',')];
             return listValues;
         }
         set
@@ -1314,41 +1244,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossBully.BossZone.Laboratory = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Laboratory);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Laboratory, nameof(ReshalaLabsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossBully.BossZone.Laboratory = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Laboratory);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Laboratory, nameof(ReshalaLabsSpawnZones));
             }
         }
     }
-    private void On_Reshala_Labs_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnReshalaLabsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _reshala_Labs_SpawnZones = selected.ToList();
+        ReshalaLabsSpawnZones = [.. selected];
     }
-    private void undo_Reshala_Labs_SpawnZones() => _reshala_Labs_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Laboratory };
-    private void default_Reshala_Labs_SpawnZones() => _reshala_Labs_SpawnZones = new List<string>();
+    private void UndoReshalaLabsSpawnZones() => ReshalaLabsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Laboratory];
+    private void DefaultReshalaLabsSpawnZones() => ReshalaLabsSpawnZones = [];
     #endregion
     #region ReshalaLighthouse
-    private int _reshala_Lighthouse_SpawnChance
+    private int ReshalaLighthouseSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossBully.SpawnChance.Lighthouse;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Lighthouse);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Lighthouse, nameof(ReshalaLighthouseSpawnChance));
             ModConfig.Config.BossConfig.BossBully.SpawnChance.Lighthouse = value;
         }
     }
-    private void undo_Reshala_Lighthouse_SpawnChance() => _reshala_Lighthouse_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Lighthouse;
-    private void default_Reshala_Lighthouse_SpawnChance() => _reshala_Lighthouse_SpawnChance = 0;
-    private List<string> _reshala_Lighthouse_SpawnZones
+    private void UndoReshalaLighthouseSpawnChance() => ReshalaLighthouseSpawnChance = ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Lighthouse;
+    private void DefaultReshalaLighthouseSpawnChance() => ReshalaLighthouseSpawnChance = 0;
+    private List<string> ReshalaLighthouseSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossBully.BossZone.Lighthouse.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossBully.BossZone.Lighthouse.Split(',')];
             return listValues;
         }
         set
@@ -1356,41 +1286,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossBully.BossZone.Lighthouse = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Lighthouse);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Lighthouse, nameof(ReshalaLighthouseSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossBully.BossZone.Lighthouse = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Lighthouse);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Lighthouse, nameof(ReshalaLighthouseSpawnZones));
             }
         }
     }
-    private void On_Reshala_Lighthouse_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnReshalaLighthouseSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _reshala_Lighthouse_SpawnZones = selected.ToList();
+        ReshalaLighthouseSpawnZones = [.. selected];
     }
-    private void undo_Reshala_Lighthouse_SpawnZones() => _reshala_Lighthouse_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Lighthouse };
-    private void default_Reshala_Lighthouse_SpawnZones() => _reshala_Lighthouse_SpawnZones = new List<string>();
+    private void UndoReshalaLighthouseSpawnZones() => ReshalaLighthouseSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Lighthouse];
+    private void DefaultReshalaLighthouseSpawnZones() => ReshalaLighthouseSpawnZones = [];
     #endregion
     #region ReshalaReserve
-    private int _reshala_Reserve_SpawnChance
+    private int ReshalaReserveSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossBully.SpawnChance.Reserve;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Reserve);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Reserve, nameof(ReshalaReserveSpawnChance));
             ModConfig.Config.BossConfig.BossBully.SpawnChance.Reserve = value;
         }
     }
-    private void undo_Reshala_Reserve_SpawnChance() => _reshala_Reserve_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Reserve;
-    private void default_Reshala_Reserve_SpawnChance() => _reshala_Reserve_SpawnChance = 0;
-    private List<string> _reshala_Reserve_SpawnZones
+    private void UndoReshalaReserveSpawnChance() => ReshalaReserveSpawnChance = ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Reserve;
+    private void DefaultReshalaReserveSpawnChance() => ReshalaReserveSpawnChance = 0;
+    private List<string> ReshalaReserveSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossBully.BossZone.Reserve.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossBully.BossZone.Reserve.Split(',')];
             return listValues;
         }
         set
@@ -1398,41 +1328,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossBully.BossZone.Reserve = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Reserve);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Reserve, nameof(ReshalaReserveSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossBully.BossZone.Reserve = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Reserve);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Reserve, nameof(ReshalaReserveSpawnZones));
             }
         }
     }
-    private void On_Reshala_Reserve_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnReshalaReserveSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _reshala_Reserve_SpawnZones = selected.ToList();
+        ReshalaReserveSpawnZones = [.. selected];
     }
-    private void undo_Reshala_Reserve_SpawnZones() => _reshala_Reserve_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Reserve };
-    private void default_Reshala_Reserve_SpawnZones() => _reshala_Reserve_SpawnZones = new List<string>();
+    private void UndoReshalaReserveSpawnZones() => ReshalaReserveSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Reserve];
+    private void DefaultReshalaReserveSpawnZones() => ReshalaReserveSpawnZones = [];
     #endregion
     #region ReshalaGroundZero
-    private int _reshala_GroundZero_SpawnChance
+    private int ReshalaGroundZeroSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossBully.SpawnChance.GroundZero;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.GroundZero);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.GroundZero, nameof(ReshalaGroundZeroSpawnChance));
             ModConfig.Config.BossConfig.BossBully.SpawnChance.GroundZero = value;
         }
     }
-    private void undo_Reshala_GroundZero_SpawnChance() => _reshala_GroundZero_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.GroundZero;
-    private void default_Reshala_GroundZero_SpawnChance() => _reshala_GroundZero_SpawnChance = 0;
-    private List<string> _reshala_GroundZero_SpawnZones
+    private void UndoReshalaGroundZeroSpawnChance() => ReshalaGroundZeroSpawnChance = ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.GroundZero;
+    private void DefaultReshalaGroundZeroSpawnChance() => ReshalaGroundZeroSpawnChance = 0;
+    private List<string> ReshalaGroundZeroSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossBully.BossZone.GroundZero.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossBully.BossZone.GroundZero.Split(',')];
             return listValues;
         }
         set
@@ -1440,39 +1370,39 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossBully.BossZone.GroundZero = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.GroundZero);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.GroundZero, nameof(ReshalaGroundZeroSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossBully.BossZone.GroundZero = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.GroundZero);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.GroundZero, nameof(ReshalaGroundZeroSpawnZones));
             }
         }
     }
-    private void On_Reshala_GroundZero_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnReshalaGroundZeroSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _reshala_GroundZero_SpawnZones = selected.ToList();
+        ReshalaGroundZeroSpawnZones = [.. selected];
     }
-    private void undo_Reshala_GroundZero_SpawnZones() => _reshala_GroundZero_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.GroundZero };
-    private void default_Reshala_GroundZero_SpawnZones() => _reshala_GroundZero_SpawnZones = new List<string>();
-    private int _reshala_GroundZeroHigh_SpawnChance
+    private void UndoReshalaGroundZeroSpawnZones() => ReshalaGroundZeroSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.GroundZero];
+    private void DefaultReshalaGroundZeroSpawnZones() => ReshalaGroundZeroSpawnZones = [];
+    private int ReshalaGroundZeroHighSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossBully.SpawnChance.GroundZeroHigh;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.GroundZeroHigh);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.GroundZeroHigh, nameof(ReshalaGroundZeroHighSpawnChance));
             ModConfig.Config.BossConfig.BossBully.SpawnChance.GroundZeroHigh = value;
         }
     }
-    private void undo_Reshala_GroundZeroHigh_SpawnChance() => _reshala_GroundZeroHigh_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.GroundZeroHigh;
-    private void default_Reshala_GroundZeroHigh_SpawnChance() => _reshala_GroundZeroHigh_SpawnChance = 0;
-    private List<string> _reshala_GroundZeroHigh_SpawnZones
+    private void UndoReshalaGroundZeroHighSpawnChance() => ReshalaGroundZeroHighSpawnChance = ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.GroundZeroHigh;
+    private void DefaultReshalaGroundZeroHighSpawnChance() => ReshalaGroundZeroHighSpawnChance = 0;
+    private List<string> ReshalaGroundZeroHighSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossBully.BossZone.GroundZeroHigh.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossBully.BossZone.GroundZeroHigh.Split(',')];
             return listValues;
         }
         set
@@ -1480,41 +1410,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossBully.BossZone.GroundZeroHigh = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.GroundZeroHigh);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.GroundZeroHigh, nameof(ReshalaGroundZeroHighSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossBully.BossZone.GroundZeroHigh = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.GroundZeroHigh);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.GroundZeroHigh, nameof(ReshalaGroundZeroHighSpawnZones));
             }
         }
     }
-    private void On_Reshala_GroundZeroHigh_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnReshalaGroundZeroHighSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _reshala_GroundZeroHigh_SpawnZones = selected.ToList();
+        ReshalaGroundZeroHighSpawnZones = [.. selected];
     }
-    private void undo_Reshala_GroundZeroHigh_SpawnZones() => _reshala_GroundZeroHigh_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.GroundZeroHigh };
-    private void default_Reshala_GroundZeroHigh_SpawnZones() => _reshala_GroundZeroHigh_SpawnZones = new List<string>();
+    private void UndoReshalaGroundZeroHighSpawnZones() => ReshalaGroundZeroHighSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.GroundZeroHigh];
+    private void DefaultReshalaGroundZeroHighSpawnZones() => ReshalaGroundZeroHighSpawnZones = [];
     #endregion
     #region ReshalaShoreline
-    private int _reshala_Shoreline_SpawnChance
+    private int ReshalaShorelineSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossBully.SpawnChance.Shoreline;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Shoreline);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Shoreline, nameof(ReshalaShorelineSpawnChance));
             ModConfig.Config.BossConfig.BossBully.SpawnChance.Shoreline = value;
         }
     }
-    private void undo_Reshala_Shoreline_SpawnChance() => _reshala_Shoreline_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Shoreline;
-    private void default_Reshala_Shoreline_SpawnChance() => _reshala_Shoreline_SpawnChance = 0;
-    private List<string> _reshala_Shoreline_SpawnZones
+    private void UndoReshalaShorelineSpawnChance() => ReshalaShorelineSpawnChance = ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Shoreline;
+    private void DefaultReshalaShorelineSpawnChance() => ReshalaShorelineSpawnChance = 0;
+    private List<string> ReshalaShorelineSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossBully.BossZone.Shoreline.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossBully.BossZone.Shoreline.Split(',')];
             return listValues;
         }
         set
@@ -1522,41 +1452,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossBully.BossZone.Shoreline = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Shoreline);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Shoreline, nameof(ReshalaShorelineSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossBully.BossZone.Shoreline = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Shoreline);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Shoreline, nameof(ReshalaShorelineSpawnZones));
             }
         }
     }
-    private void On_Reshala_Shoreline_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnReshalaShorelineSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _reshala_Shoreline_SpawnZones = selected.ToList();
+        ReshalaShorelineSpawnZones = [.. selected];
     }
-    private void undo_Reshala_Shoreline_SpawnZones() => _reshala_Shoreline_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Shoreline };
-    private void default_Reshala_Shoreline_SpawnZones() => _reshala_Shoreline_SpawnZones = new List<string>();
+    private void UndoReshalaShorelineSpawnZones() => ReshalaShorelineSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Shoreline];
+    private void DefaultReshalaShorelineSpawnZones() => ReshalaShorelineSpawnZones = [];
     #endregion
     #region ReshalaStreets
-    private int _reshala_Streets_SpawnChance
+    private int ReshalaStreetsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossBully.SpawnChance.TarkovStreets;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.TarkovStreets);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.TarkovStreets, nameof(ReshalaStreetsSpawnChance));
             ModConfig.Config.BossConfig.BossBully.SpawnChance.TarkovStreets = value;
         }
     }
-    private void undo_Reshala_Streets_SpawnChance() => _reshala_Streets_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.TarkovStreets;
-    private void default_Reshala_Streets_SpawnChance() => _reshala_Streets_SpawnChance = 0;
-    private List<string> _reshala_Streets_SpawnZones
+    private void UndoReshalaStreetsSpawnChance() => ReshalaStreetsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.TarkovStreets;
+    private void DefaultReshalaStreetsSpawnChance() => ReshalaStreetsSpawnChance = 0;
+    private List<string> ReshalaStreetsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossBully.BossZone.TarkovStreets.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossBully.BossZone.TarkovStreets.Split(',')];
             return listValues;
         }
         set
@@ -1564,41 +1494,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossBully.BossZone.TarkovStreets = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.TarkovStreets);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.TarkovStreets, nameof(ReshalaStreetsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossBully.BossZone.TarkovStreets = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.TarkovStreets);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.TarkovStreets, nameof(ReshalaStreetsSpawnZones));
             }
         }
     }
-    private void On_Reshala_Streets_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnReshalaStreetsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _reshala_Streets_SpawnZones = selected.ToList();
+        ReshalaStreetsSpawnZones = [.. selected];
     }
-    private void undo_Reshala_Streets_SpawnZones() => _reshala_Streets_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.TarkovStreets };
-    private void default_Reshala_Streets_SpawnZones() => _reshala_Streets_SpawnZones = new List<string>();
+    private void UndoReshalaStreetsSpawnZones() => ReshalaStreetsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.TarkovStreets];
+    private void DefaultReshalaStreetsSpawnZones() => ReshalaStreetsSpawnZones = [];
     #endregion
     #region ReshalaWoods
-    private int _reshala_Woods_SpawnChance
+    private int ReshalaWoodsSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossBully.SpawnChance.Woods;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Woods);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Woods, nameof(ReshalaWoodsSpawnChance));
             ModConfig.Config.BossConfig.BossBully.SpawnChance.Woods = value;
         }
     }
-    private void undo_Reshala_Woods_SpawnChance() => _reshala_Woods_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Woods;
-    private void default_Reshala_Woods_SpawnChance() => _reshala_Woods_SpawnChance = 0;
-    private List<string> _reshala_Woods_SpawnZones
+    private void UndoReshalaWoodsSpawnChance() => ReshalaWoodsSpawnChance = ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Woods;
+    private void DefaultReshalaWoodsSpawnChance() => ReshalaWoodsSpawnChance = 0;
+    private List<string> ReshalaWoodsSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossBully.BossZone.Woods.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossBully.BossZone.Woods.Split(',')];
             return listValues;
         }
         set
@@ -1606,41 +1536,41 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossBully.BossZone.Woods = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Woods);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Woods, nameof(ReshalaWoodsSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossBully.BossZone.Woods = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Woods);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Woods, nameof(ReshalaWoodsSpawnZones));
             }
         }
     }
-    private void On_Reshala_Woods_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnReshalaWoodsSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _reshala_Woods_SpawnZones = selected.ToList();
+        ReshalaWoodsSpawnZones = [.. selected];
     }
-    private void undo_Reshala_Woods_SpawnZones() => _reshala_Woods_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Woods };
-    private void default_Reshala_Woods_SpawnZones() => _reshala_Woods_SpawnZones = new List<string>();
+    private void UndoReshalaWoodsSpawnZones() => ReshalaWoodsSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Woods];
+    private void DefaultReshalaWoodsSpawnZones() => ReshalaWoodsSpawnZones = [];
     #endregion
     #region ReshalaLabyrinth
-    private int _reshala_Labyrinth_SpawnChance
+    private int ReshalaLabyrinthSpawnChance
     {
         get => ModConfig.Config.BossConfig.BossBully.SpawnChance.Labyrinth;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Labyrinth);
+            Utils.UpdateView(value, ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Labyrinth, nameof(ReshalaLabyrinthSpawnChance));
             ModConfig.Config.BossConfig.BossBully.SpawnChance.Labyrinth = value;
         }
     }
-    private void undo_Reshala_Labyrinth_SpawnChance() => _reshala_Labyrinth_SpawnChance = ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Labyrinth;
-    private void default_Reshala_Labyrinth_SpawnChance() => _reshala_Labyrinth_SpawnChance = 0;
-    private List<string> _reshala_Labyrinth_SpawnZones
+    private void UndoReshalaLabyrinthSpawnChance() => ReshalaLabyrinthSpawnChance = ModConfig.OriginalConfig.BossConfig.BossBully.SpawnChance.Labyrinth;
+    private void DefaultReshalaLabyrinthSpawnChance() => ReshalaLabyrinthSpawnChance = 0;
+    private List<string> ReshalaLabyrinthSpawnZones
     {
         get
         {
-            List<string> listValues = ModConfig.Config.BossConfig.BossBully.BossZone.Labyrinth.Split(',').ToList();
+            List<string> listValues = [.. ModConfig.Config.BossConfig.BossBully.BossZone.Labyrinth.Split(',')];
             return listValues;
         }
         set
@@ -1648,23 +1578,23 @@
             if (!value.Any())
             {
                 ModConfig.Config.BossConfig.BossBully.BossZone.Labyrinth = "";
-                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Labyrinth);
+                Utils.UpdateView("", ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Labyrinth, nameof(ReshalaLabyrinthSpawnZones));
             }
             else
             {
                 string listConverted = string.Join(',', value).TrimStart(',');
 
                 ModConfig.Config.BossConfig.BossBully.BossZone.Labyrinth = listConverted;
-                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Labyrinth);
+                Utils.UpdateView(listConverted, ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Labyrinth, nameof(ReshalaLabyrinthSpawnZones));
             }
         }
     }
-    private void On_Reshala_Labyrinth_SpawnZonesChanged(IEnumerable<string> selected)
+    private void OnReshalaLabyrinthSpawnZonesChanged(IEnumerable<string> selected)
     {
-        _reshala_Labyrinth_SpawnZones = selected.ToList();
+        ReshalaLabyrinthSpawnZones = [.. selected];
     }
-    private void undo_Reshala_Labyrinth_SpawnZones() => _reshala_Labyrinth_SpawnZones = new List<string> { ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Labyrinth };
-    private void default_Reshala_Labyrinth_SpawnZones() => _reshala_Labyrinth_SpawnZones = new List<string>();
+    private void UndoReshalaLabyrinthSpawnZones() => ReshalaLabyrinthSpawnZones = [ModConfig.OriginalConfig.BossConfig.BossBully.BossZone.Labyrinth];
+    private void DefaultReshalaLabyrinthSpawnZones() => ReshalaLabyrinthSpawnZones = [];
     #endregion
     #endregion
 
