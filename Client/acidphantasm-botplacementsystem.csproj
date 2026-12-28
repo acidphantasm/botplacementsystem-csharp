@@ -49,7 +49,7 @@
       <OutputDLL Include="$(TargetPath)" />
       <License Include="$(ProjectDir)LICENSE" Condition="Exists('$(ProjectDir)LICENSE')" />
         <ServerComponents Include="$(ProjectDir)../Server/bin/$(Configuration)/$(ProjectName)/*.*" />
-        <Defaults Include="$(ProjectDir)../Server/bin/$(Configuration)/$(ProjectName)/Defaults/*.*" />
+        <Defaults Include="$(ProjectDir)../Server/bin/$(Configuration)/$(ProjectName)/Defaults/**/*.*" />
         <WebAssets Include="$(ProjectDir)../Server/bin/$(Configuration)/$(ProjectName)/wwwroot/**/*.*" />
     </ItemGroup>
 

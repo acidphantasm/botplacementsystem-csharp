@@ -5,13 +5,21 @@
 <div class="abps-encounter">
     <strong>@BossSpawns.DisplayName(Wave.BossName!)</strong>
     <MudNumericField T="double?" Value="@(Edit.Chance ?? Wave.BossChance)" ValueChanged="SetChance" Label="Chance (%)" Min="0" Max="100" Margin="Margin.Dense" Variant="Variant.Filled" HideSpinButtons="true"/>
-    <MudTextField T="string" Value="@(Edit.Zone ?? Wave.BossZone)" ValueChanged="SetZone" Label="Spawn zones" Placeholder="Any zone" Margin="Margin.Dense" Variant="Variant.Filled"/>
+    <details class="abps-more">
+        <summary>Spawn zones - @(SelectedZones.Length == 0 ? "Any zone" : string.Join(", ", SelectedZones.Distinct()))</summary>
+        @foreach (var zone in Zones.Concat(NativeZones).Concat(SelectedZones).Distinct().Order(StringComparer.Ordinal))
+        {
+            var selected = SelectedZones.Contains(zone);
+            <button type="button" class="abps-zone-chip" aria-pressed="@(selected ? "true" : "false")" @onclick="() => ToggleZone(zone)">@zone</button>
+        }
+    </details>
     <MudNumericField T="double?" Value="@(Edit.Time ?? Wave.Time)" ValueChanged="SetTime" Label="Spawn time (s)" Min="-1" Margin="Margin.Dense" Variant="Variant.Filled" HideSpinButtons="true"/>
     <MudSwitch T="bool" Value="@Edit.DisableFollowers" ValueChanged="SetFollowers" Color="Color.Primary" Label="Disable followers"/>
     <MudButton Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small" OnClick="@(() => Remove.InvokeAsync())">Remove</MudButton>
 </div>
 
 @code {
+    [Parameter] public string[] Zones { get; set; } = [];
     [Parameter] public BossLocationSpawn Wave { get; set; } = null!;
     [Parameter] public BossEncounterEdit Edit { get; set; } = null!;
     [Parameter] public EventCallback<BossEncounterEdit> Changed { get; set; }
@@ -27,10 +35,29 @@
         return Changed.InvokeAsync(Edit with { Chance = value == Wave.BossChance ? null : value });
     }
 
-    private Task SetZone(string? value)
+    private string[] NativeZones => SplitZones(Wave.BossZone);
+    private string[] SelectedZones => SplitZones(Edit.Zone ?? Wave.BossZone);
+
+    private static string[] SplitZones(string? value)
     {
-        var zone = value?.Trim() ?? "";
-        return Changed.InvokeAsync(Edit with { Zone = zone == Wave.BossZone ? null : zone });
+        return value?.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries) ?? [];
+    }
+
+    private Task ToggleZone(string zone)
+    {
+        var selected = SelectedZones.ToList();
+        if (selected.Contains(zone))
+        {
+            selected.RemoveAll(name => name == zone);
+        }
+        else
+        {
+            var count = Math.Max(1, NativeZones.Count(name => name == zone));
+            selected.AddRange(Enumerable.Repeat(zone, count));
+        }
+
+        var restored = selected.Order(StringComparer.Ordinal).SequenceEqual(NativeZones.Order(StringComparer.Ordinal));
+        return Changed.InvokeAsync(Edit with { Zone = restored ? null : string.Join(",", selected) });
     }
 
     private Task SetTime(double? value)

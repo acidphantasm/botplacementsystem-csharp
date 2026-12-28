@@ -1,5 +1,9 @@
 ﻿using System;
 using BepInEx.Configuration;
+using BotPlacementSystemClient.Utils;
+using Comfort.Common;
+using EFT;
+using UnityEngine;
 
 namespace BotPlacementSystemClient;
 
@@ -68,6 +72,7 @@ internal static class AbpsConfig
         
     private const string DebugConfig = "6. Debug Settings";
     private static ConfigEntry<bool> _enableDebug;
+    internal static ConfigEntry<bool> ShowSpawnPoints { get; private set; }
     private static ConfigEntry<double> _connectedPlayerTimeout;
     private static ConfigEntry<int> _connectedPlayerCheckTimer;
 
@@ -564,6 +569,31 @@ internal static class AbpsConfig
         _despawnTimer.SettingChanged += ABPS_SettingChanged;
             
         // Debug
+        ShowSpawnPoints = config.Bind(
+            DebugConfig,
+            "Show Spawn Points",
+            false,
+            new ConfigDescription("Show spawn point markers and labels in the current raid.",
+                null,
+                new ConfigurationManagerAttributes { IsAdvanced = true, Order = _loadOrder-- }));
+        ShowSpawnPoints.SettingChanged += (sender, args) =>
+        {
+            var world = Singleton<GameWorld>.Instance;
+            var overlay = world != null ? world.GetComponent<SpawnPointGetter>() : null;
+            if (overlay != null)
+            {
+                overlay.enabled = ShowSpawnPoints.Value;
+            }
+        };
+
+        config.Bind(
+            DebugConfig,
+            "Dump Boss Zones",
+            false,
+            new ConfigDescription("Export this raid's assigned and unassigned spawn points, categories, sides and zone markers to the BossZones folder beside the ABPS plugin DLL.",
+                null,
+                new ConfigurationManagerAttributes { IsAdvanced = true, Order = _loadOrder--, CustomDrawer = DrawDumpBossZones }));
+
         _enableDebug = config.Bind(
             DebugConfig,
             "Enable Debug Logging",
@@ -594,6 +624,20 @@ internal static class AbpsConfig
         Plugin.ConnectedPlayerCheckTimer = _connectedPlayerCheckTimer.Value;
         _connectedPlayerCheckTimer.SettingChanged += ABPS_SettingChanged;
     }
+    private static void DrawDumpBossZones(ConfigEntryBase entry)
+    {
+        var world = Singleton<GameWorld>.Instance;
+        var overlay = world != null ? world.GetComponent<SpawnPointGetter>() : null;
+        if (overlay == null)
+        {
+            GUILayout.Label("Available in raid");
+        }
+        else if (GUILayout.Button("Dump boss zones"))
+        {
+            overlay.DumpBossZones();
+        }
+    }
+
     private static void ABPS_SettingChanged(object sender, EventArgs e)
     {
         Plugin.DespawnFurthest = _despawnFurthest.Value;

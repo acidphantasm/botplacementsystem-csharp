@@ -54,3 +54,15 @@ public record BossSelectionGroup
 }
 
 public record BossLimits(int? MaximumEncounters = null, List<BossSelectionGroup>? Groups = null);
+
+public record BossZoneCatalog
+{
+    [JsonPropertyName("zones")]
+    public required List<BossZoneEntry> Zones { get; init; }
+}
+
+public record BossZoneEntry
+{
+    [JsonPropertyName("name")]
+    public required string Name { get; init; }
+}

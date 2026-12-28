@@ -42,7 +42,7 @@ else
                         var edit = Settings.Overrides.GetValueOrDefault(row.Key) ?? new BossEncounterEdit();
                         @if (!edit.Disabled)
                         {
-                            <BossEncounterEditor @key="row.Key" Wave="row.Wave" Edit="edit"
+                            <BossEncounterEditor Zones="ModConfig.BossZones[MapKey]" @key="row.Key" Wave="row.Wave" Edit="edit"
                                                  Changed="value => EditNative(row.Key, value)"
                                                  Remove="() => EditNative(row.Key, new BossEncounterEdit { Disabled = true })"/>
                         }
@@ -54,7 +54,7 @@ else
                     var edit = Settings.Added[index];
                     @if (Templates.TryGetValue(edit.Role, out var template))
                     {
-                        <BossEncounterEditor Wave="template" Edit="edit" Changed="value => Change(s => s.Added[index] = value)"
+                        <BossEncounterEditor Zones="ModConfig.BossZones[MapKey]" Wave="template" Edit="edit" Changed="value => Change(s => s.Added[index] = value)"
                                              Remove="() => Change(s => s.Added.RemoveAt(index))"/>
                     }
                 }

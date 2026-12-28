@@ -1,0 +1,6449 @@
+{
+  "map": "tarkovstreets",
+  "zones": [
+    {
+      "name": "ZoneCarShowroom",
+      "marker": {
+        "x": 81.4,
+        "y": 2.73099518,
+        "z": 297.38
+      },
+      "pointBounds": {
+        "min": {
+          "x": 58.914,
+          "y": 2.6289978,
+          "z": 266.358
+        },
+        "max": {
+          "x": 101.469,
+          "y": 5.38299561,
+          "z": 348.52
+        }
+      },
+      "spawnPoints": [
+        {
+          "id": "081349b5-3fcc-4d5e-b433-c6ad952f6143",
+          "position": {
+            "x": 85.81,
+            "y": 5.38299561,
+            "z": 348.52
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "15972278-abfe-4dad-a38b-ffe2fea4dabe",
+          "position": {
+            "x": 78.042,
+            "y": 2.80299687,
+            "z": 286.172
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "18694741-2d97-4bec-8366-c83d760c329d",
+          "position": {
+            "x": 58.914,
+            "y": 2.6289978,
+            "z": 324.237
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "2f797aff-1d93-44ce-8886-90629d2b7048",
+          "position": {
+            "x": 76.327,
+            "y": 2.78199768,
+            "z": 288.368
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "41ccb9f8-9842-4e43-8996-5961715d8d3d",
+          "position": {
+            "x": 101.45,
+            "y": 5.03851843,
+            "z": 312.85
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "6f637443-46cd-4e2e-9e94-8854e28dcbab",
+          "position": {
+            "x": 100.996,
+            "y": 2.67999649,
+            "z": 271.171021
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "777ff1b9-aa59-4e99-b12d-0c6dca4951ae",
+          "position": {
+            "x": 81.4,
+            "y": 2.73099518,
+            "z": 297.38
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "7f103790-5a16-4751-bf1b-1744f4ddafda",
+          "position": {
+            "x": 89.824,
+            "y": 2.70902157,
+            "z": 314.917
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "bc1959e4-bb7d-40fd-abe5-2c65c359908f",
+          "position": {
+            "x": 101.469,
+            "y": 2.68346357,
+            "z": 290.25
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "d2dcc4a3-e6c4-4dce-944a-fc8a1fc83e34",
+          "position": {
+            "x": 71.815,
+            "y": 2.67999649,
+            "z": 266.432
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "f8dbfbb1-9144-41fb-8752-f846ef1dc144",
+          "position": {
+            "x": 82.266,
+            "y": 2.78199768,
+            "z": 266.358
+          },
+          "categories": "All",
+          "categoryMask": 71,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "fe6c18ab-eff7-45e1-b54f-fb5625b81c88",
+          "position": {
+            "x": 95.922,
+            "y": 2.67999649,
+            "z": 306.475
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        }
+      ]
+    },
+    {
+      "name": "ZoneCard1",
+      "marker": {
+        "x": 70.99402,
+        "y": -0.125003815,
+        "z": -49.2839966
+      },
+      "pointBounds": {
+        "min": {
+          "x": 38.52002,
+          "y": -1.68806839,
+          "z": -70.25
+        },
+        "max": {
+          "x": 144.930008,
+          "y": 0.3289299,
+          "z": -27.66
+        }
+      },
+      "spawnPoints": [
+        {
+          "id": "55982457-63e0-42f3-abd0-33005748688d",
+          "position": {
+            "x": 137.993011,
+            "y": -1.451004,
+            "z": -55.086
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "6492643f-4ffd-4be7-bf20-0a867d464261",
+          "position": {
+            "x": 143.030014,
+            "y": -1.451004,
+            "z": -36.03
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "72a76d7e-73f9-4656-b02e-c6ee5244819a",
+          "position": {
+            "x": 57.3770142,
+            "y": 0.3289299,
+            "z": -55.4929962
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "745084e5-6a00-43c3-806e-ec7170b54727",
+          "position": {
+            "x": 44.8300171,
+            "y": 0.293602,
+            "z": -36.85
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "7eeeb458-015c-4f06-82d1-a7d8c446f7e5",
+          "position": {
+            "x": 70.99402,
+            "y": -0.125003815,
+            "z": -49.2839966
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "b0515249-469a-422d-bdfe-21c2b198a66e",
+          "position": {
+            "x": 140.690018,
+            "y": -1.451004,
+            "z": -51.709
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "b8f77c1f-4806-48e2-b805-d3b4aa3cea0f",
+          "position": {
+            "x": 92.2500153,
+            "y": -1.68806839,
+            "z": -70.25
+          },
+          "categories": "Player, BotPmc",
+          "categoryMask": 65,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "c14f7db2-cb0e-4cf1-96d8-8b1d7cc5f857",
+          "position": {
+            "x": 43.5800171,
+            "y": 0.282997131,
+            "z": -43.65
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "cad9bb25-086f-42e2-bad8-8b03d1446b27",
+          "position": {
+            "x": 38.52002,
+            "y": -0.111686707,
+            "z": -46.7979965
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "d0162228-a062-4bf0-b498-9ef43040e47a",
+          "position": {
+            "x": 144.930008,
+            "y": -1.451004,
+            "z": -42.8000031
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "f14e676e-2c6f-4612-b0b9-67db6bf00b5c",
+          "position": {
+            "x": 63.6960144,
+            "y": 0.282997131,
+            "z": -55.2399979
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "fe119408-f97a-4cc9-bacb-ceb52ddd0e1a",
+          "position": {
+            "x": 126.700012,
+            "y": -1.4404335,
+            "z": -27.66
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        }
+      ]
+    },
+    {
+      "name": "ZoneCinema",
+      "marker": {
+        "x": -141.018,
+        "y": 2.36784744,
+        "z": 400.981
+      },
+      "pointBounds": {
+        "min": {
+          "x": -194.21,
+          "y": -0.125003815,
+          "z": 371.84
+        },
+        "max": {
+          "x": -52.284,
+          "y": 8.646996,
+          "z": 451.16
+        }
+      },
+      "spawnPoints": [
+        {
+          "id": "1fdeef67-bb5d-4c19-897c-8b6c4c86b4e8",
+          "position": {
+            "x": -192.37,
+            "y": 8.646996,
+            "z": 421.58
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "2ccb489d-3f78-43b5-880c-1d8fdc58aba3",
+          "position": {
+            "x": -56.59,
+            "y": 2.71755576,
+            "z": 451.16
+          },
+          "categories": "Player, BotPmc",
+          "categoryMask": 65,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "38e7e293-dde3-4531-8351-27e7f49990b1",
+          "position": {
+            "x": -52.284,
+            "y": -0.125003815,
+            "z": 386.267
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "3af34285-cdf9-44f8-84c9-44dc6b344ee4",
+          "position": {
+            "x": -135.905,
+            "y": 2.322998,
+            "z": 395.469
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "3c1d2c05-3f5b-42da-82d0-5a3b0deb3263",
+          "position": {
+            "x": -167.84,
+            "y": 2.322998,
+            "z": 431.86
+          },
+          "categories": "Player, BotPmc",
+          "categoryMask": 65,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "49952e35-7d2d-48a9-90e8-8f206cc54797",
+          "position": {
+            "x": -134.383,
+            "y": 2.322998,
+            "z": 395.888
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "5b31bfba-1439-4b6f-a9c9-2f19d5dae70d",
+          "position": {
+            "x": -141.018,
+            "y": 2.36784744,
+            "z": 400.981
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "5d7789d0-01c3-418b-bb6a-6b9859261c73",
+          "position": {
+            "x": -194.165,
+            "y": 2.322998,
+            "z": 371.84
+          },
+          "categories": "Player, BotPmc",
+          "categoryMask": 65,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "918e0d5b-e13c-42ee-a652-27fdb87eb5e5",
+          "position": {
+            "x": -194.21,
+            "y": 8.646996,
+            "z": 423.09
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "9af2b50d-f5f1-47b2-99be-7854f9d38623",
+          "position": {
+            "x": -191.95,
+            "y": 8.646996,
+            "z": 423.31
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "afa97d1c-4cd9-4bb6-abfd-e78b660f342f",
+          "position": {
+            "x": -189.93,
+            "y": 8.646996,
+            "z": 421.67
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "f212fa95-c124-4a01-9429-600afce1f1dc",
+          "position": {
+            "x": -139.949,
+            "y": 2.36008263,
+            "z": 401.048
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "f91ed63b-59e8-41fc-9382-198d40b6b519",
+          "position": {
+            "x": -135.394,
+            "y": 2.52699661,
+            "z": 399.657
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        }
+      ]
+    },
+    {
+      "name": "ZoneClimova",
+      "marker": {
+        "x": -147.264,
+        "y": 0.6399956,
+        "z": -66.349
+      },
+      "pointBounds": {
+        "min": {
+          "x": -155.72,
+          "y": 0.6399956,
+          "z": -71.29
+        },
+        "max": {
+          "x": -99.55,
+          "y": 5.142527,
+          "z": -15.75
+        }
+      },
+      "spawnPoints": [
+        {
+          "id": "0313dd88-233b-4f77-9aa3-97d9a43236ca",
+          "position": {
+            "x": -155.72,
+            "y": 0.664130151,
+            "z": -58.1299973
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "182c759f-4b90-4acb-a602-0707ea3e350b",
+          "position": {
+            "x": -99.55,
+            "y": 0.6480122,
+            "z": -15.75
+          },
+          "categories": "Player, BotPmc",
+          "categoryMask": 65,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "277c0b4d-1c01-4f73-84c6-cfef2a5a2299",
+          "position": {
+            "x": -123.55,
+            "y": 5.12799454,
+            "z": -31.5099983
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "9aee4217-271f-452f-b63c-d0548dc8762e",
+          "position": {
+            "x": -147.264,
+            "y": 0.6399956,
+            "z": -66.349
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "9b1217ee-cff4-4f6b-8181-b3bd127c6275",
+          "position": {
+            "x": -153.62,
+            "y": 0.6758954,
+            "z": -64.64
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "d5352882-94d6-4711-8720-ce2a6e250fa5",
+          "position": {
+            "x": -149.47,
+            "y": 5.142527,
+            "z": -65.26
+          },
+          "categories": "Player, BotPmc",
+          "categoryMask": 65,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "ee3275f8-88ea-458e-8e62-751a8945702c",
+          "position": {
+            "x": -136.07,
+            "y": 0.6399956,
+            "z": -71.29
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        }
+      ]
+    },
+    {
+      "name": "ZoneColumn",
+      "marker": {
+        "x": -12.53,
+        "y": 2.640181,
+        "z": 231.915
+      },
+      "pointBounds": {
+        "min": {
+          "x": -16.872,
+          "y": 2.16999817,
+          "z": 194.976
+        },
+        "max": {
+          "x": 39.257,
+          "y": 2.85346437,
+          "z": 253.572
+        }
+      },
+      "spawnPoints": [
+        {
+          "id": "3584b358-58a1-4659-97d0-a0e64d21cedc",
+          "position": {
+            "x": 39.257,
+            "y": 2.85346437,
+            "z": 200.375
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "3d6b9421-4e4a-4b8e-9c96-a2a574c87983",
+          "position": {
+            "x": -16.872,
+            "y": 2.65515852,
+            "z": 242.265
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "3efcf650-3fea-4e60-9609-56a890f0f4e9",
+          "position": {
+            "x": 38.39,
+            "y": 2.16999817,
+            "z": 194.976
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "412a2dc3-51cc-48c0-8679-71df58bd5ebe",
+          "position": {
+            "x": -12.53,
+            "y": 2.640181,
+            "z": 231.915
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "6cee2a35-28a7-4930-89c0-fea1d4e3a669",
+          "position": {
+            "x": -16.71,
+            "y": 2.6289978,
+            "z": 238.5
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "850c3dc6-0337-4e4b-b2cb-6f3391fb1d84",
+          "position": {
+            "x": 39.037,
+            "y": 2.83299637,
+            "z": 203.36
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "97670a7f-b2f6-40a5-b12d-462ba49b52c4",
+          "position": {
+            "x": -15.846,
+            "y": 2.65308118,
+            "z": 232.6
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "a03eae3a-1528-4540-a209-9ee1fb30ae73",
+          "position": {
+            "x": -16.204,
+            "y": 2.6289978,
+            "z": 253.572
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "c50d8d22-ecc5-4dd0-984f-6deb535e3b11",
+          "position": {
+            "x": 38.27,
+            "y": 2.16999817,
+            "z": 196.95
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "e8c577b9-a736-463d-b361-4ce382fd16bb",
+          "position": {
+            "x": -16.387,
+            "y": 2.64872646,
+            "z": 231.312
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        }
+      ]
+    },
+    {
+      "name": "ZoneConcordiaParking",
+      "marker": {
+        "x": 256.02,
+        "y": -1.196003,
+        "z": 357.65
+      },
+      "pointBounds": {
+        "min": {
+          "x": 203.155,
+          "y": -1.24700546,
+          "z": 350.13
+        },
+        "max": {
+          "x": 273.069,
+          "y": 3.41534066,
+          "z": 405.033
+        }
+      },
+      "spawnPoints": [
+        {
+          "id": "00eb887b-1633-4fd1-ada3-ca02915ec343",
+          "position": {
+            "x": 269.852,
+            "y": -1.24700546,
+            "z": 381.269
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "20afae38-7dbc-42ef-935d-7a64884be599",
+          "position": {
+            "x": 263.089,
+            "y": 3.41534066,
+            "z": 380.04
+          },
+          "categories": "Player, BotPmc",
+          "categoryMask": 65,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "2daf54e8-5002-4928-8a9f-2ab85c2a844d",
+          "position": {
+            "x": 212.68,
+            "y": -1.19600677,
+            "z": 350.13
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "62bf027f-8940-4232-8158-b92ee56540bf",
+          "position": {
+            "x": 258.023,
+            "y": -1.19943142,
+            "z": 357.136
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "6a865500-86d3-4b6e-bd4e-d563fe6de5c0",
+          "position": {
+            "x": 256.02,
+            "y": -1.196003,
+            "z": 357.65
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "77fdf415-e75b-46aa-9e6d-f6f677289d93",
+          "position": {
+            "x": 257.73,
+            "y": -1.1375947,
+            "z": 359.39
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "827d76f2-f67f-4b66-846f-3d4f962cb1bd",
+          "position": {
+            "x": 203.155,
+            "y": -1.23552358,
+            "z": 405.033
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "8ad540b2-ecc5-4b9c-80cb-dfca3f016a55",
+          "position": {
+            "x": 269.506,
+            "y": -1.19600677,
+            "z": 379.56
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "96132897-eb81-4c0e-bfe0-2b2e95bb8053",
+          "position": {
+            "x": 271.591,
+            "y": -1.24700546,
+            "z": 379.893
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "abd34489-df23-454a-9f7a-f16e147cd948",
+          "position": {
+            "x": 208.592,
+            "y": -1.24700546,
+            "z": 350.427
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "b283a8f4-a17b-465b-83fa-ab32cc1a5510",
+          "position": {
+            "x": 210.91,
+            "y": -1.22183192,
+            "z": 350.161
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "b70cbd9c-6ac7-4acb-9a2c-ea622ad1f302",
+          "position": {
+            "x": 271.213,
+            "y": -1.24308836,
+            "z": 378.527
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "bc05ea9f-5e31-4916-a418-23dff06ce421",
+          "position": {
+            "x": 259.267,
+            "y": -1.196003,
+            "z": 358.498
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "cfda1654-b96a-46b2-a049-b9d6eeb901af",
+          "position": {
+            "x": 210.467,
+            "y": -1.2280792,
+            "z": 351.635
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "f2c787ea-30f6-492b-bad9-58790d571756",
+          "position": {
+            "x": 273.069,
+            "y": -1.21542537,
+            "z": 375.708
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        }
+      ]
+    },
+    {
+      "name": "ZoneConcordia_1",
+      "marker": {
+        "x": 201.178,
+        "y": 3.461463,
+        "z": 401.783
+      },
+      "pointBounds": {
+        "min": {
+          "x": 142.39,
+          "y": 3.39399719,
+          "z": 357.876
+        },
+        "max": {
+          "x": 271.827,
+          "y": 6.50499725,
+          "z": 405.031
+        }
+      },
+      "spawnPoints": [
+        {
+          "id": "1921b09c-30fc-4066-905a-ec9e6e8a3eae",
+          "position": {
+            "x": 142.39,
+            "y": 3.49599457,
+            "z": 361.571
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "3b06b1dd-cfd4-4d19-8db6-832a051205b9",
+          "position": {
+            "x": 142.932,
+            "y": 6.50499725,
+            "z": 361.238
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "5790ea92-646d-44e0-b652-914ec4964dc8",
+          "position": {
+            "x": 142.866,
+            "y": 3.49599457,
+            "z": 363.484
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "5b2a70e4-beba-49bd-be63-43ea5a77ce1d",
+          "position": {
+            "x": 271.007,
+            "y": 3.39399719,
+            "z": 371.175
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "77f6f219-efbe-4d06-8097-7824b26d4cf7",
+          "position": {
+            "x": 207.76,
+            "y": 3.39399719,
+            "z": 404.55
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "81f55f54-a2a1-456a-9481-c98f70d95c10",
+          "position": {
+            "x": 202.85,
+            "y": 3.40036,
+            "z": 402.46
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "89ab4ffa-412e-4f9c-8ec6-720db2c9992e",
+          "position": {
+            "x": 147.22,
+            "y": 3.49599457,
+            "z": 358
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "8dafce8b-e618-44f6-9ff8-0fc661688a86",
+          "position": {
+            "x": 201.178,
+            "y": 3.461463,
+            "z": 401.783
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "903d326a-3a39-41ad-b958-f97f832137ef",
+          "position": {
+            "x": 271.1,
+            "y": 3.39399719,
+            "z": 374.04
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "9b065048-5949-47d7-b19d-ee83f91a6330",
+          "position": {
+            "x": 142.932,
+            "y": 3.49599457,
+            "z": 357.98
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "b71a5c9d-01d5-4864-900a-30a9088ea165",
+          "position": {
+            "x": 204.66,
+            "y": 3.39399719,
+            "z": 404.31
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "bc4d3e73-ae4b-4314-a444-dd5be44c2bf9",
+          "position": {
+            "x": 200.801,
+            "y": 3.42616725,
+            "z": 405.031
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "c6d5b084-06b6-409a-8686-8583298a6aa1",
+          "position": {
+            "x": 143.03,
+            "y": 3.49599457,
+            "z": 359.66
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "d29c735a-5796-4720-9432-628450111a26",
+          "position": {
+            "x": 271.827,
+            "y": 3.42888546,
+            "z": 369.477
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "ffd0df73-4795-4124-9477-37504e0252dd",
+          "position": {
+            "x": 144.582,
+            "y": 3.49599457,
+            "z": 357.876
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        }
+      ]
+    },
+    {
+      "name": "ZoneConstruction",
+      "marker": {
+        "x": 204.5,
+        "y": 3.96891475,
+        "z": 297.93
+      },
+      "pointBounds": {
+        "min": {
+          "x": 158.93,
+          "y": 2.877663,
+          "z": 232.28
+        },
+        "max": {
+          "x": 215.331,
+          "y": 6.977217,
+          "z": 331.588
+        }
+      },
+      "spawnPoints": [
+        {
+          "id": "0824ab3a-08e6-474d-88ac-f0db1bae113b",
+          "position": {
+            "x": 204.5,
+            "y": 3.96891475,
+            "z": 297.93
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "1db1842d-aadd-4915-9872-2b0d69ca48c3",
+          "position": {
+            "x": 205.234,
+            "y": 6.940625,
+            "z": 302.412
+          },
+          "categories": "Player, BotPmc",
+          "categoryMask": 65,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "27997c67-a1f3-4605-af40-814f6fcf0fba",
+          "position": {
+            "x": 214.818,
+            "y": 3.31174421,
+            "z": 329.919
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "76f293b8-ab04-406c-975e-b3a90f3314b9",
+          "position": {
+            "x": 215.331,
+            "y": 3.34299469,
+            "z": 331.588
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "78a61682-849a-4fc2-b514-46378fdfecaa",
+          "position": {
+            "x": 207.14,
+            "y": 3.99754238,
+            "z": 298.55
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "7e326e31-f7db-4c1b-94c1-dc156cea7389",
+          "position": {
+            "x": 159.049988,
+            "y": 2.877663,
+            "z": 232.28
+          },
+          "categories": "Player, BotPmc",
+          "categoryMask": 65,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "9a940965-7645-40dc-b8be-93d5e4c77a36",
+          "position": {
+            "x": 158.93,
+            "y": 2.97088647,
+            "z": 233.74
+          },
+          "categories": "Player, BotPmc",
+          "categoryMask": 65,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "b333600e-73ad-4ed6-b03a-3b71411815c8",
+          "position": {
+            "x": 184.84,
+            "y": 3.39399719,
+            "z": 328.16
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "c3268f2c-6c1b-4940-919f-2168c38e56f4",
+          "position": {
+            "x": 206.164,
+            "y": 6.977217,
+            "z": 299.283
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "dae6a57e-3e0b-4e68-8fad-e1b3d4044cd8",
+          "position": {
+            "x": 204.58,
+            "y": 6.88707256,
+            "z": 297.1
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "de2d4c18-ac9b-444f-92cc-fd278e5181d8",
+          "position": {
+            "x": 209.379,
+            "y": 3.954998,
+            "z": 298.748
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "f087f534-33dd-4ec5-9d4f-3a124d8332dc",
+          "position": {
+            "x": 215.231,
+            "y": 3.3269875,
+            "z": 330.802
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        }
+      ]
+    },
+    {
+      "name": "ZoneFactory",
+      "marker": {
+        "x": -162,
+        "y": 2.22099686,
+        "z": 289.52
+      },
+      "pointBounds": {
+        "min": {
+          "x": -220.037,
+          "y": 2.22099686,
+          "z": 267.041016
+        },
+        "max": {
+          "x": -100.35,
+          "y": 2.26665854,
+          "z": 291.57
+        }
+      },
+      "spawnPoints": [
+        {
+          "id": "438fc340-8b22-499d-8796-64a084f9e39f",
+          "position": {
+            "x": -162,
+            "y": 2.22099686,
+            "z": 289.52
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "49fa0e66-86f7-40b6-9c8f-447af57b819e",
+          "position": {
+            "x": -171.35,
+            "y": 2.26665854,
+            "z": 285.08
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "4d830324-e344-4f5a-9965-d9081a3920ae",
+          "position": {
+            "x": -220.037,
+            "y": 2.22099686,
+            "z": 276.614
+          },
+          "categories": "Player, BotPmc",
+          "categoryMask": 65,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "64145c02-d085-4612-95db-81d0ced97198",
+          "position": {
+            "x": -103.881,
+            "y": 2.22099686,
+            "z": 267.981018
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "68f814e0-a592-4fdc-be18-2ed411bec610",
+          "position": {
+            "x": -170.34,
+            "y": 2.22099686,
+            "z": 287.44
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "ba7acf25-ecf4-415c-94e5-5d9f2fa7a149",
+          "position": {
+            "x": -100.35,
+            "y": 2.22099686,
+            "z": 268.45
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "e1bc2bbb-6105-478f-ac0b-55de989969f5",
+          "position": {
+            "x": -101.15,
+            "y": 2.23428273,
+            "z": 269.47
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "e93ab744-6c94-4803-930b-b1e21bc52090",
+          "position": {
+            "x": -164.56,
+            "y": 2.22099686,
+            "z": 291.57
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "f64343b3-ee41-4407-829c-eb8d45aff4a5",
+          "position": {
+            "x": -105.041,
+            "y": 2.2469058,
+            "z": 267.041016
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        }
+      ]
+    },
+    {
+      "name": "ZoneHotel_1",
+      "marker": {
+        "x": -69.316,
+        "y": 1.45599747,
+        "z": 156.097
+      },
+      "pointBounds": {
+        "min": {
+          "x": -87.68,
+          "y": 1.404995,
+          "z": 152.372009
+        },
+        "max": {
+          "x": -35.53,
+          "y": 1.484183,
+          "z": 178.29599
+        }
+      },
+      "spawnPoints": [
+        {
+          "id": "0c4555f8-51fc-42a5-ac1b-97079cb32c5a",
+          "position": {
+            "x": -86.032,
+            "y": 1.45599747,
+            "z": 178.024
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "1c536c14-dc5e-4274-ad56-f19a8fe809b1",
+          "position": {
+            "x": -35.53,
+            "y": 1.404995,
+            "z": 156.55
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "47ebe208-9082-44cd-98d5-fbcd2ace87ce",
+          "position": {
+            "x": -69.316,
+            "y": 1.45599747,
+            "z": 156.097
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "4fd873a9-9fa0-484b-b4f2-07c1550586d6",
+          "position": {
+            "x": -87.68,
+            "y": 1.45599747,
+            "z": 178.29599
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "6905451a-bf8f-4dbe-bc4e-4c9914229a26",
+          "position": {
+            "x": -84.273,
+            "y": 1.45599747,
+            "z": 177.886
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "7c605cf1-11dd-497f-aada-2cef2c771f78",
+          "position": {
+            "x": -70.471,
+            "y": 1.45599747,
+            "z": 152.372009
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "a0bfd738-da12-467c-b5b9-cca2f874bb42",
+          "position": {
+            "x": -84.9,
+            "y": 1.45599747,
+            "z": 175.6
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "cc9703cd-0766-425d-a5d9-54203ab2f2b6",
+          "position": {
+            "x": -70.735,
+            "y": 1.484183,
+            "z": 154.221008
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "d2ce215b-0cdf-4d10-88fb-f0e6bb655f4f",
+          "position": {
+            "x": -71.95,
+            "y": 1.45599747,
+            "z": 154.769989
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        }
+      ]
+    },
+    {
+      "name": "ZoneHotel_2",
+      "marker": {
+        "x": -98.32,
+        "y": 0.945995331,
+        "z": 86.31
+      },
+      "pointBounds": {
+        "min": {
+          "x": -249.92,
+          "y": 0.792995453,
+          "z": 73.128
+        },
+        "max": {
+          "x": -74.66,
+          "y": 3.42445445,
+          "z": 232.53
+        }
+      },
+      "spawnPoints": [
+        {
+          "id": "1a20ece6-7279-4f19-bf3c-586364ab41a2",
+          "position": {
+            "x": -96.61,
+            "y": 0.8015166,
+            "z": 83.2299957
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "260495e2-2fec-45b2-adf2-553f55ab02c7",
+          "position": {
+            "x": -175.038,
+            "y": 1.163815,
+            "z": 105.134
+          },
+          "categories": "Player, BotPmc",
+          "categoryMask": 65,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "38e29e7e-579c-4af0-883f-89dd499e5a19",
+          "position": {
+            "x": -249.92,
+            "y": 2.31151557,
+            "z": 232.53
+          },
+          "categories": "Player, BotPmc",
+          "categoryMask": 65,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "5b8c5b46-6c5a-40f4-afbc-79df7f0ce667",
+          "position": {
+            "x": -93.88,
+            "y": 0.9621054,
+            "z": 86.85
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "640645c6-f51f-40d5-bb48-f10968ac4f15",
+          "position": {
+            "x": -77.38,
+            "y": 0.805749834,
+            "z": 75.04
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "64a3107c-51dc-44c4-ae13-d12a921a7a9f",
+          "position": {
+            "x": -109.617,
+            "y": 1.30299759,
+            "z": 73.128
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "7ca812f2-3fcd-4136-89af-c675d4fe992a",
+          "position": {
+            "x": -98.32,
+            "y": 0.945995331,
+            "z": 86.31
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "7f882621-8af0-47f7-8df1-a4f99358a949",
+          "position": {
+            "x": -162.725,
+            "y": 3.13899612,
+            "z": 180.074
+          },
+          "categories": "Player, BotPmc",
+          "categoryMask": 65,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "8172b92f-5eee-4a3f-ae41-f9a6a3565fee",
+          "position": {
+            "x": -80.18,
+            "y": 0.945995331,
+            "z": 74.08
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "a8cf022c-4f81-4e59-907a-c673c1f241e1",
+          "position": {
+            "x": -96.1,
+            "y": 0.978087,
+            "z": 87
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "ac4f34b0-cfff-4395-b85e-7483fbb69ada",
+          "position": {
+            "x": -208.552,
+            "y": 3.42445445,
+            "z": 187.376
+          },
+          "categories": "Player, BotPmc",
+          "categoryMask": 65,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "bb402c6b-7a82-4c91-a30e-b3704e405bf2",
+          "position": {
+            "x": -76.42,
+            "y": 0.792995453,
+            "z": 76.47
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "f7b30b89-42c3-4881-8f7f-5c3b8ba9d620",
+          "position": {
+            "x": -74.66,
+            "y": 0.824150264,
+            "z": 75.15
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        }
+      ]
+    },
+    {
+      "name": "ZoneMvd",
+      "marker": {
+        "x": -258.28,
+        "y": 2.31656575,
+        "z": 140.75
+      },
+      "pointBounds": {
+        "min": {
+          "x": -258.28,
+          "y": 2.31656575,
+          "z": 125.359993
+        },
+        "max": {
+          "x": -253.98999,
+          "y": 2.98599625,
+          "z": 149.62999
+        }
+      },
+      "spawnPoints": [
+        {
+          "id": "8e5e7254-fec9-4ae5-979e-134d791910c4",
+          "position": {
+            "x": -254.2,
+            "y": 2.98599625,
+            "z": 149.62999
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "afcc5584-21c3-41c3-8e3c-c62f480213ae",
+          "position": {
+            "x": -253.98999,
+            "y": 2.98599625,
+            "z": 125.359993
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "b6aa7793-31c2-4713-86da-a284f5fc09bb",
+          "position": {
+            "x": -258.28,
+            "y": 2.31656575,
+            "z": 140.75
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        }
+      ]
+    },
+    {
+      "name": "ZoneSW00",
+      "marker": {
+        "x": 165.540009,
+        "y": -1.309227,
+        "z": 106.77
+      },
+      "pointBounds": {
+        "min": {
+          "x": 153.430023,
+          "y": -5.6720314,
+          "z": -64.16
+        },
+        "max": {
+          "x": 260.210022,
+          "y": 1.56852722,
+          "z": 221.81
+        }
+      },
+      "spawnPoints": [
+        {
+          "id": "0e2c027b-50d4-4da3-9292-d8b1bf7cdfce",
+          "position": {
+            "x": 235.6,
+            "y": 0.4588127,
+            "z": 213.8
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "0fa85dfc-c78c-46ed-8480-a8e84dab0b21",
+          "position": {
+            "x": 164.554016,
+            "y": 0.60338974,
+            "z": 138.12
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "183d7c34-eb24-4121-bfdf-528f36e84078",
+          "position": {
+            "x": 171.993011,
+            "y": 0.5811157,
+            "z": 153.186
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "1c4a2053-c50e-4ca3-a9ca-5d718dbdac7a",
+          "position": {
+            "x": 226.77002,
+            "y": 0.5095291,
+            "z": 218.89
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "1d7e6d7d-67a0-4e3f-bda6-3e58d406522e",
+          "position": {
+            "x": 189.16,
+            "y": 1.56852722,
+            "z": 206.87
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "2b0af0cf-5e72-409d-9d08-76a19cdca274",
+          "position": {
+            "x": 195.240021,
+            "y": 0.980934143,
+            "z": 221.27
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "2f6596ef-8e34-4a3b-a74b-bf5069b386b6",
+          "position": {
+            "x": 226.470016,
+            "y": 0.435997,
+            "z": 183.6
+          },
+          "categories": "Player, BotPmc",
+          "categoryMask": 65,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "36646328-38db-4071-80a2-34b90ff82e41",
+          "position": {
+            "x": 164.554016,
+            "y": 0.60338974,
+            "z": 138.12
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "410aaad6-ac6e-4af3-90d3-9290194fcb4a",
+          "position": {
+            "x": 164.280014,
+            "y": 0.5776901,
+            "z": 136.68
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "45caa8c6-f923-4045-af93-fbf93b9a1bc4",
+          "position": {
+            "x": 216.150009,
+            "y": -4.5195694,
+            "z": 30.71
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "4772ecb2-8dde-4b20-80d1-c674d9c350de",
+          "position": {
+            "x": 236.810013,
+            "y": 0.4869957,
+            "z": 216.9
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "53c76ef3-4b69-4491-8fd6-a14e764397bc",
+          "position": {
+            "x": 186.52002,
+            "y": -4.34766769,
+            "z": 30.82
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "59067977-7bf9-4dd1-9478-db55a0a2962e",
+          "position": {
+            "x": 251.740021,
+            "y": -1.46109009,
+            "z": 148.39
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "5f12254d-01a3-4bde-953c-5e2077ff0b2f",
+          "position": {
+            "x": 173.77002,
+            "y": -1.38365173,
+            "z": 56.25
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "62f447e1-2332-4be9-97e4-673089e6e91b",
+          "position": {
+            "x": 224.480011,
+            "y": 0.435997,
+            "z": 182.29
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "64f6fd4e-3efd-46f3-8063-e3fbeec15d4a",
+          "position": {
+            "x": 251.63,
+            "y": -1.43819427,
+            "z": 145.41
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "6ca7b4a4-fa13-4bdb-a24e-705685ebb6d4",
+          "position": {
+            "x": 260.210022,
+            "y": -1.48973846,
+            "z": 130.040009
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "70e44401-4935-4cc6-ab9e-8cd20cba3e82",
+          "position": {
+            "x": 243.63,
+            "y": -5.34557724,
+            "z": 29.31
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "723b5d68-d2c3-4786-9f28-1e516a8187ac",
+          "position": {
+            "x": 246.13,
+            "y": -3.65000916,
+            "z": -32.15
+          },
+          "categories": "Player, BotPmc",
+          "categoryMask": 65,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "73a17425-7606-4d5e-bea0-6dea1b6cf834",
+          "position": {
+            "x": 172.87001,
+            "y": 0.563964844,
+            "z": 154.790009
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "77ff7195-e8ca-420d-b61a-fef720cd0246",
+          "position": {
+            "x": 165.540009,
+            "y": -1.309227,
+            "z": 106.77
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "7e973ca6-bae8-4c48-b1f0-715b14c66aa5",
+          "position": {
+            "x": 207.360016,
+            "y": 0.462509155,
+            "z": 190.41
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "81d56e62-c337-434f-9492-67e4c7764fbe",
+          "position": {
+            "x": 173.44,
+            "y": -1.35466385,
+            "z": 57.7399979
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "919e207b-82b0-4108-8962-583dd8ead7d2",
+          "position": {
+            "x": 259.068024,
+            "y": -5.378006,
+            "z": 76.575
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "986da7df-3025-420f-8171-c25e48711786",
+          "position": {
+            "x": 188.930023,
+            "y": 0.58234024,
+            "z": 195.19
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "9df92986-74b0-4d6a-8dd6-de14c3b1b89d",
+          "position": {
+            "x": 187.990021,
+            "y": 1.55799484,
+            "z": 191.28
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "a0bfdbea-0af7-47be-be81-db5f8b256a8e",
+          "position": {
+            "x": 170.02002,
+            "y": -3.77633286,
+            "z": 30.06
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "a26dd70d-999d-49e1-8b2f-2af228996891",
+          "position": {
+            "x": 184.840012,
+            "y": -4.339775,
+            "z": 30.2
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "acaf369b-2c7b-46dd-846c-a4c352f4dc80",
+          "position": {
+            "x": 214.87001,
+            "y": -4.59096527,
+            "z": 30.41
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "ae58ff7b-af54-4d76-8b58-bb75137fd3fc",
+          "position": {
+            "x": 165.540009,
+            "y": -1.309227,
+            "z": 106.77
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "af6d79da-6bc0-4654-b631-448b50cc6e12",
+          "position": {
+            "x": 153.430023,
+            "y": -1.451004,
+            "z": -64.16
+          },
+          "categories": "Player, BotPmc",
+          "categoryMask": 65,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "bb272b70-7c78-49f7-888b-e0ba3345dfe7",
+          "position": {
+            "x": 167.700012,
+            "y": -3.7460022,
+            "z": 29.57
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "bc470181-6ea4-4419-ac90-6983762510f0",
+          "position": {
+            "x": 192.330017,
+            "y": 1.04799652,
+            "z": 221.81
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "bdd58a2f-458b-48bc-9800-7a298daa0ea3",
+          "position": {
+            "x": 245.6,
+            "y": -5.6720314,
+            "z": 24.8699989
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "c2892583-5f7b-40ac-9528-1143d68784b3",
+          "position": {
+            "x": 258.721,
+            "y": -5.3749733,
+            "z": 77.856
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "c6f50f89-16b7-4e36-b154-24e431da3d09",
+          "position": {
+            "x": 224.400009,
+            "y": 0.551895142,
+            "z": 219.96
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "c8b6a31e-adc6-40ce-b897-9af00c2079e4",
+          "position": {
+            "x": 256.91,
+            "y": -5.366226,
+            "z": 77.06
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "d1450f06-e780-4b5e-a2de-941e68fd724a",
+          "position": {
+            "x": 234.572021,
+            "y": 0.4775505,
+            "z": 215.794
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "d6059afb-930b-42d1-be74-c51a79f22f56",
+          "position": {
+            "x": 244.650009,
+            "y": -5.372505,
+            "z": 28.72
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "d9a17e79-2e7e-4abd-9e3f-6092d6fd587b",
+          "position": {
+            "x": 222.497009,
+            "y": 0.435997,
+            "z": 182.676
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "e4d7f8e5-efa2-40fd-a0ce-aea084e9e5d7",
+          "position": {
+            "x": 164.554016,
+            "y": 0.60338974,
+            "z": 138.12
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "e85bcfe3-8c66-47e0-9c0a-a5c713ab4ff6",
+          "position": {
+            "x": 225.53801,
+            "y": -4.542404,
+            "z": 54.123
+          },
+          "categories": "Player, BotPmc",
+          "categoryMask": 65,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "fd99c7f1-336d-4da7-b188-0396c9d2e379",
+          "position": {
+            "x": 203.780014,
+            "y": 0.4662285,
+            "z": 190.65
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        }
+      ]
+    },
+    {
+      "name": "ZoneSW01",
+      "marker": {
+        "x": 81.32602,
+        "y": 0.7583885,
+        "z": 163.591
+      },
+      "pointBounds": {
+        "min": {
+          "x": -65.32999,
+          "y": -1.82797623,
+          "z": -121.539993
+        },
+        "max": {
+          "x": 205.178009,
+          "y": 2.23174667,
+          "z": 347.53
+        }
+      },
+      "spawnPoints": [
+        {
+          "id": "0a6d7bd3-1192-4cc7-8f4e-83a73f53027b",
+          "position": {
+            "x": 79.89801,
+            "y": 0.8953247,
+            "z": 165.156
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "11ab9cad-909e-4143-bdc0-4140999375b6",
+          "position": {
+            "x": 76.42502,
+            "y": -0.799873352,
+            "z": 86.182
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "1f215849-c64f-4196-bf76-37f561690b9e",
+          "position": {
+            "x": -32.8799744,
+            "y": 2.23174667,
+            "z": 347.53
+          },
+          "categories": "Season01",
+          "categoryMask": 128,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "2caf0b23-87a3-4ac0-9d98-720fba413d67",
+          "position": {
+            "x": 81.32602,
+            "y": 0.7583885,
+            "z": 163.591
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "48f506bb-56cb-4b88-a648-5fd28b8f3ebe",
+          "position": {
+            "x": 205.178009,
+            "y": -1.24700546,
+            "z": 342.77
+          },
+          "categories": "Season01",
+          "categoryMask": 128,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "5cf51b3a-7c9e-4c51-9ea3-98e83ca39949",
+          "position": {
+            "x": 92.17001,
+            "y": 1.02829742,
+            "z": 181.11
+          },
+          "categories": "Season01",
+          "categoryMask": 128,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "5def1ad7-0bec-4a5b-9b04-a4f112f80d21",
+          "position": {
+            "x": 117.27002,
+            "y": 0.559227,
+            "z": 188.66
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "842cab94-935f-42b5-941d-7e4a55219669",
+          "position": {
+            "x": 77.91002,
+            "y": 0.739582062,
+            "z": 165.45
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "910dce7c-3663-49a5-83f8-6f5a5ffd0706",
+          "position": {
+            "x": -7.30999756,
+            "y": 1.56722641,
+            "z": -78.05
+          },
+          "categories": "Season01",
+          "categoryMask": 128,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "9db4ab54-f716-42c4-9e72-53698db55d17",
+          "position": {
+            "x": 75.3500061,
+            "y": -0.6773186,
+            "z": 90.2299957
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "9f7a44f6-9d6e-4126-ae03-a77f551d515e",
+          "position": {
+            "x": 114.480011,
+            "y": 0.7243004,
+            "z": 189.07
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "a2048bb1-dd86-4e89-b45f-5039486b19cb",
+          "position": {
+            "x": -65.32999,
+            "y": 0.9826164,
+            "z": 93.61
+          },
+          "categories": "Season01",
+          "categoryMask": 128,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "b18ecac3-516c-4b75-ad04-96aee31ea2ba",
+          "position": {
+            "x": 114.210007,
+            "y": 1.11228561,
+            "z": 192.06
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "da5870d5-23af-4f4f-afee-6dc3760777b6",
+          "position": {
+            "x": 76.02602,
+            "y": -0.7658005,
+            "z": 88.469
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "e3954d5f-85f9-4781-9f77-2313eb64fefd",
+          "position": {
+            "x": 75.18001,
+            "y": -0.6959648,
+            "z": 92.28
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "ed8ba1c6-5e3b-4356-b114-4d6fc2822005",
+          "position": {
+            "x": 60.7000122,
+            "y": 0.5633774,
+            "z": 169.49
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "ef82482f-becb-4d2a-ab60-b779fc38c427",
+          "position": {
+            "x": 116.700012,
+            "y": -1.82797623,
+            "z": -121.539993
+          },
+          "categories": "Season01",
+          "categoryMask": 128,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "f0d419ab-3e90-4e98-b6c9-fbdde935a709",
+          "position": {
+            "x": 75.69002,
+            "y": 0.5886116,
+            "z": 165.33
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        }
+      ]
+    },
+    {
+      "name": "ZoneSnipeBuilding",
+      "marker": {
+        "x": -24.67,
+        "y": 21.1419945,
+        "z": 228.13
+      },
+      "pointBounds": {
+        "min": {
+          "x": -24.67,
+          "y": 21.1419945,
+          "z": 228.13
+        },
+        "max": {
+          "x": -24.67,
+          "y": 21.1419945,
+          "z": 228.13
+        }
+      },
+      "spawnPoints": [
+        {
+          "id": "e36c17dd-01a9-44b3-a1ba-647bae21294f",
+          "position": {
+            "x": -24.67,
+            "y": 21.1419945,
+            "z": 228.13
+          },
+          "categories": "Bot",
+          "categoryMask": 2,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        }
+      ]
+    },
+    {
+      "name": "ZoneSnipeCarShowroom",
+      "marker": {
+        "x": 58.61,
+        "y": 11.9109955,
+        "z": 309.91
+      },
+      "pointBounds": {
+        "min": {
+          "x": 55.02,
+          "y": 11.9109955,
+          "z": 297.38
+        },
+        "max": {
+          "x": 58.61,
+          "y": 11.9109955,
+          "z": 309.91
+        }
+      },
+      "spawnPoints": [
+        {
+          "id": "18c3b44c-6020-4c30-92dd-49e4f52ed9fd",
+          "position": {
+            "x": 55.02,
+            "y": 11.9109955,
+            "z": 297.38
+          },
+          "categories": "Bot",
+          "categoryMask": 2,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "2fd11c31-52d5-45f6-a9ce-b1bd7dd2a226",
+          "position": {
+            "x": 58.61,
+            "y": 11.9109955,
+            "z": 309.91
+          },
+          "categories": "Bot",
+          "categoryMask": 2,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        }
+      ]
+    },
+    {
+      "name": "ZoneSnipeCard",
+      "marker": {
+        "x": 43.74,
+        "y": 28.3329964,
+        "z": -17.0099983
+      },
+      "pointBounds": {
+        "min": {
+          "x": 41.18,
+          "y": 28.3329964,
+          "z": -20.71
+        },
+        "max": {
+          "x": 65.73,
+          "y": 28.3329964,
+          "z": -16.0600014
+        }
+      },
+      "spawnPoints": [
+        {
+          "id": "53d52225-5bc1-4ac9-9492-2f4f730c3cd2",
+          "position": {
+            "x": 41.18,
+            "y": 28.3329964,
+            "z": -20.71
+          },
+          "categories": "Bot",
+          "categoryMask": 2,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "77f87402-add0-4577-8d26-f80f8556f4aa",
+          "position": {
+            "x": 43.74,
+            "y": 28.3329964,
+            "z": -17.0099983
+          },
+          "categories": "Bot",
+          "categoryMask": 2,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "c1e8e58c-d332-481f-8612-4bf7fd52a6e0",
+          "position": {
+            "x": 65.73,
+            "y": 28.3329964,
+            "z": -16.0600014
+          },
+          "categories": "Bot",
+          "categoryMask": 2,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        }
+      ]
+    },
+    {
+      "name": "ZoneSnipeCinema",
+      "marker": {
+        "x": -166.03,
+        "y": 23.1819954,
+        "z": 410.85
+      },
+      "pointBounds": {
+        "min": {
+          "x": -166.71,
+          "y": 23.1819954,
+          "z": 390.43
+        },
+        "max": {
+          "x": -166.03,
+          "y": 23.2003231,
+          "z": 410.85
+        }
+      },
+      "spawnPoints": [
+        {
+          "id": "b1464ba9-d565-4bec-b964-8d405d2501ae",
+          "position": {
+            "x": -166.71,
+            "y": 23.2003231,
+            "z": 390.43
+          },
+          "categories": "Bot",
+          "categoryMask": 2,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "b2cafca8-57c5-4e86-a572-c9c3c42e6dc5",
+          "position": {
+            "x": -166.03,
+            "y": 23.1819954,
+            "z": 410.85
+          },
+          "categories": "Bot",
+          "categoryMask": 2,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        }
+      ]
+    },
+    {
+      "name": "ZoneSnipeSW01",
+      "marker": {
+        "x": 89.28,
+        "y": 34.9119949,
+        "z": 101.34
+      },
+      "pointBounds": {
+        "min": {
+          "x": 89.28,
+          "y": 34.9119949,
+          "z": 101.34
+        },
+        "max": {
+          "x": 89.28,
+          "y": 34.9119949,
+          "z": 101.34
+        }
+      },
+      "spawnPoints": [
+        {
+          "id": "fe91dc25-83df-4cf1-8289-1265d6be043a",
+          "position": {
+            "x": 89.28,
+            "y": 34.9119949,
+            "z": 101.34
+          },
+          "categories": "Bot",
+          "categoryMask": 2,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        }
+      ]
+    },
+    {
+      "name": "ZoneSnipeStilo",
+      "marker": {
+        "x": -147.78,
+        "y": 14.2059975,
+        "z": -7.22999954
+      },
+      "pointBounds": {
+        "min": {
+          "x": -161.81,
+          "y": 14.2059975,
+          "z": -12.25
+        },
+        "max": {
+          "x": -119.24,
+          "y": 14.2152195,
+          "z": -4.299999
+        }
+      },
+      "spawnPoints": [
+        {
+          "id": "0ab2b403-a572-4fc6-b2fa-29f94c9a3ef7",
+          "position": {
+            "x": -147.78,
+            "y": 14.2059975,
+            "z": -7.22999954
+          },
+          "categories": "Bot",
+          "categoryMask": 2,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "5004c5a7-7f0b-45a3-afbd-eeb373273288",
+          "position": {
+            "x": -161.81,
+            "y": 14.2152195,
+            "z": -4.299999
+          },
+          "categories": "Bot",
+          "categoryMask": 2,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "987274c6-daae-4ecf-8934-6f8b810bdcd8",
+          "position": {
+            "x": -119.24,
+            "y": 14.2059975,
+            "z": -12.25
+          },
+          "categories": "Bot",
+          "categoryMask": 2,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "dbd8a81d-4bd7-4715-b3be-303e4a4a1c08",
+          "position": {
+            "x": -132.87,
+            "y": 14.2059975,
+            "z": -10.3600006
+          },
+          "categories": "Bot",
+          "categoryMask": 2,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        }
+      ]
+    },
+    {
+      "name": "ZoneStilo",
+      "marker": {
+        "x": -50.196,
+        "y": 5.12799454,
+        "z": -31.695
+      },
+      "pointBounds": {
+        "min": {
+          "x": -159.77,
+          "y": -3.69500351,
+          "z": -70.643
+        },
+        "max": {
+          "x": -1.164,
+          "y": 9.615997,
+          "z": -4.179001
+        }
+      },
+      "spawnPoints": [
+        {
+          "id": "055bad17-1ef8-4290-baf2-80d795f91421",
+          "position": {
+            "x": -25.51,
+            "y": 0.6399956,
+            "z": -70.52
+          },
+          "categories": "Player, BotPmc",
+          "categoryMask": 65,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "11586252-7faa-4b8a-9565-4aafad4d77f4",
+          "position": {
+            "x": -47.515,
+            "y": 0.6508289,
+            "z": -67.681
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "17d82c36-d116-464d-823f-07a530f4a13f",
+          "position": {
+            "x": -50.032,
+            "y": 5.12799454,
+            "z": -62.1
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "232afaf9-ce21-4c67-9f92-5975c36d833c",
+          "position": {
+            "x": -157.899,
+            "y": 9.615997,
+            "z": -25.3429985
+          },
+          "categories": "Player, BotPmc",
+          "categoryMask": 65,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "31849eb7-913a-41fb-b7d0-bce82f513984",
+          "position": {
+            "x": -1.164,
+            "y": -3.69500351,
+            "z": -4.179001
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "34d4ef91-5290-43f7-ba2e-65b444597aa9",
+          "position": {
+            "x": -159.77,
+            "y": 0.6399956,
+            "z": -21.0299988
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "6366e2a8-42aa-4834-ade0-b251b4dd8d4e",
+          "position": {
+            "x": -158.92,
+            "y": 0.652098954,
+            "z": -27.77
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "7376f82a-79ce-4c14-bb24-6af00de8bcc3",
+          "position": {
+            "x": -133.321,
+            "y": 0.6787459,
+            "z": -26.729
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "7ed6dada-bb0c-49f3-b113-b2516d9bace0",
+          "position": {
+            "x": -155.71,
+            "y": 0.6399956,
+            "z": -22.7799988
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "85004bd6-771c-417b-a9d8-a5dafdb42e71",
+          "position": {
+            "x": -30.119,
+            "y": 0.6399956,
+            "z": -63.183
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "86d48d66-6e10-494f-bc31-cbdb494308cd",
+          "position": {
+            "x": -50.974,
+            "y": 5.12799454,
+            "z": -29.5530014
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "a2576a8a-9835-46ad-9e7b-d2e1b1b0d6e3",
+          "position": {
+            "x": -32.96,
+            "y": 0.6399956,
+            "z": -69.863
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "a6d04ddc-f6f9-4812-b39a-906b5e1c7994",
+          "position": {
+            "x": -50.196,
+            "y": 5.12799454,
+            "z": -31.695
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "ac19be2f-a22b-4c8e-afa0-dac9d737ddd9",
+          "position": {
+            "x": -46.111,
+            "y": 0.649521,
+            "z": -67.664
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "b148716f-efb1-46e1-a7d1-ef22e7d74c24",
+          "position": {
+            "x": -31.626,
+            "y": 0.6752472,
+            "z": -59.596
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "d1017118-0f85-4ed8-99f3-a6fba8a6bd31",
+          "position": {
+            "x": -36.052,
+            "y": 5.12799454,
+            "z": -64.392
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "d3f477c5-26b8-43bb-abf2-908277ff2ed4",
+          "position": {
+            "x": -31.45,
+            "y": 0.6399956,
+            "z": -70.643
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "e5809ad1-c92d-4796-8f23-2d7c74c93c0a",
+          "position": {
+            "x": -3.191,
+            "y": -3.69500351,
+            "z": -6.13499832
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "e6c7172f-5f75-4ff2-a1b5-8a00da768aad",
+          "position": {
+            "x": -2.675,
+            "y": -3.69500351,
+            "z": -4.22299957
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "f0b6b401-7448-42a1-b7dd-5241f7a0061f",
+          "position": {
+            "x": -29.7400017,
+            "y": 5.164811,
+            "z": -64.77
+          },
+          "categories": "Player, Bot, Boss",
+          "categoryMask": 7,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        }
+      ]
+    }
+  ],
+  "unassignedSpawnPoints": [
+    {
+      "id": "05381357-3db8-406b-b007-e7290f406ede",
+      "position": {
+        "x": -178.507,
+        "y": 2.451,
+        "z": 415.023
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E6_1"
+    },
+    {
+      "id": "055b9120-abe9-4455-a08b-9841bb1fb1e7",
+      "position": {
+        "x": 184.824,
+        "y": 2.528,
+        "z": 186.987
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "061e1b50-93bb-4d8e-8a78-79c6d4235b83",
+      "position": {
+        "x": 100.71,
+        "y": -1.854,
+        "z": -162.53
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "06e00b7c-c4b2-4b41-9b5f-f185b9caf444",
+      "position": {
+        "x": 53.182,
+        "y": 4.531,
+        "z": -138.587
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "07beeaca-f6b0-4ff1-ae20-dbbe9cfc0ca4",
+      "position": {
+        "x": 53.22,
+        "y": 4.781,
+        "z": -130.649
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "08d42d8a-2c4d-4c8d-b23c-3e06b284df92",
+      "position": {
+        "x": 232.64,
+        "y": 3.49,
+        "z": 409.53
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "0a1cae8d-6b53-40d2-a7e5-91771dc05803",
+      "position": {
+        "x": -134.814,
+        "y": 3.058,
+        "z": 399.605
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E6_1"
+    },
+    {
+      "id": "0a95f5de-4fed-4aab-8381-b537a5415d88",
+      "position": {
+        "x": -163.933,
+        "y": 3.158,
+        "z": 183.069
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E5_6"
+    },
+    {
+      "id": "0afff689-6beb-46a2-aece-4c1380e986fd",
+      "position": {
+        "x": -59.838,
+        "y": 3.202,
+        "z": -147.273
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E4_5"
+    },
+    {
+      "id": "0fc1edd9-6234-49d5-b6f2-fdbca041de7a",
+      "position": {
+        "x": 211.142,
+        "y": -1.221,
+        "z": 341.592
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E2_3"
+    },
+    {
+      "id": "10a75815-d786-43e2-9639-6b94071433f8",
+      "position": {
+        "x": 7.45797729,
+        "y": 1.77900016,
+        "z": 153.593964
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "119b220b-ec7f-41a8-bdb2-eeb831e2c17b",
+      "position": {
+        "x": 12.6679993,
+        "y": 2.538,
+        "z": 456.494
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "12aec958-35b1-4808-810d-3a446152514c",
+      "position": {
+        "x": -231.978,
+        "y": 2.312,
+        "z": 344.996
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E6_1"
+    },
+    {
+      "id": "12bb197b-bc6b-449c-9cf1-54ed289a364b",
+      "position": {
+        "x": 228.885,
+        "y": 4.007,
+        "z": 176.279
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "1642625e-f60d-48fa-a83a-462639772442",
+      "position": {
+        "x": -59.862,
+        "y": 3.737,
+        "z": -148.574
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E4_5"
+    },
+    {
+      "id": "181f7000-df70-4bc7-bff3-a709291c907f",
+      "position": {
+        "x": 5.847992,
+        "y": 1.77900016,
+        "z": 153.694
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "193e004b-47e0-4a83-9346-c042cfdb0e0d",
+      "position": {
+        "x": 208.555,
+        "y": 3.935,
+        "z": 296.639
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E2_3"
+    },
+    {
+      "id": "1a12fe62-5b4c-4569-9442-226daeb537be",
+      "position": {
+        "x": 186.85,
+        "y": 3.529,
+        "z": 460.53
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E2_3"
+    },
+    {
+      "id": "1a739b38-2308-4cdf-9997-ed0a40f835d7",
+      "position": {
+        "x": -44.833,
+        "y": 6.678,
+        "z": -114.215
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E4_5"
+    },
+    {
+      "id": "1ae5dc66-b54c-4584-bc24-174f5b3194ec",
+      "position": {
+        "x": 15.6880035,
+        "y": 2.538,
+        "z": 455.654022
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "1b431641-ac71-49e5-a807-7988e4799d44",
+      "position": {
+        "x": 209.973,
+        "y": -1.221,
+        "z": 341.66
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E2_3"
+    },
+    {
+      "id": "1b65286c-52e8-48ef-a369-e89bfd0ab95e",
+      "position": {
+        "x": -7.321991,
+        "y": 1.658,
+        "z": 149.903992
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "1c5de52e-7857-41a4-8fa6-a0437a1046c1",
+      "position": {
+        "x": -227.329,
+        "y": 5.26,
+        "z": 277.332
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E5_6"
+    },
+    {
+      "id": "1c9382e9-e618-4ebe-9034-f53406add842",
+      "position": {
+        "x": -58.206,
+        "y": 3.214,
+        "z": -146.784
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E4_5"
+    },
+    {
+      "id": "1cb8c71d-cba3-4641-a415-b1832dd587df",
+      "position": {
+        "x": -16.305,
+        "y": 2.763,
+        "z": -133.662
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "1da69ad5-800f-4c52-a49c-83ad83567849",
+      "position": {
+        "x": -136.856,
+        "y": 2.565,
+        "z": 399.57
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E6_1"
+    },
+    {
+      "id": "1fa87642-c899-4952-b848-2401a677f05d",
+      "position": {
+        "x": 227.794,
+        "y": 3.945,
+        "z": 174.694
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "205c1c16-f3d6-4504-a1f0-5916e08fe58b",
+      "position": {
+        "x": 232.682,
+        "y": -2.049,
+        "z": -103.148
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "20a712ad-fd79-4983-89e4-5234075c9638",
+      "position": {
+        "x": 221.598,
+        "y": 3.94900012,
+        "z": 175.266
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "222800ad-50c8-4c75-b94b-ff1ec3d807d0",
+      "position": {
+        "x": 12.2680054,
+        "y": 2.538,
+        "z": 449.444
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "27a58c7b-bbe4-450f-b7fc-9232111ac811",
+      "position": {
+        "x": -134.489,
+        "y": 2.515,
+        "z": 399.622
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E6_1"
+    },
+    {
+      "id": "2860e2ed-22f6-4163-b8e2-d64fcd051a7e",
+      "position": {
+        "x": -176.75,
+        "y": 1.218,
+        "z": 105.23
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E5_6"
+    },
+    {
+      "id": "287a00e5-afa8-4255-991d-598e2cc0f455",
+      "position": {
+        "x": 231.865,
+        "y": -2.049,
+        "z": -106.136
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "287bf35f-5cdc-44dc-97b6-c035d5054bfa",
+      "position": {
+        "x": 6.354004,
+        "y": 1.77900016,
+        "z": 158.00296
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "2a0f649a-ad74-43ae-a6a9-26dd04f64eb0",
+      "position": {
+        "x": -205.115,
+        "y": 3.367,
+        "z": 182.111
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E5_6"
+    },
+    {
+      "id": "2a63de9c-7537-41ca-9670-de45fba8892c",
+      "position": {
+        "x": 187.061,
+        "y": 1.574,
+        "z": 189.557
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "2e02fd39-ee4a-4c26-bb44-12324b433a02",
+      "position": {
+        "x": -7.441986,
+        "y": 1.65800035,
+        "z": 146.70401
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "2e7b1c7a-a66e-4c90-9937-53a61ca5e7da",
+      "position": {
+        "x": -179.339,
+        "y": 2.451,
+        "z": 416.352
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E6_1"
+    },
+    {
+      "id": "2e904d20-0a47-458c-92e2-6f51d7b600dc",
+      "position": {
+        "x": 261.511,
+        "y": -5.94,
+        "z": 49.977
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "31802d49-5363-437c-86d4-bdf80b7d0e94",
+      "position": {
+        "x": -176.596,
+        "y": 2.455,
+        "z": 466.984
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E6_1"
+    },
+    {
+      "id": "324de29c-ed55-45f0-8b62-5a6f125d89ee",
+      "position": {
+        "x": 271.36,
+        "y": -1.16,
+        "z": 376.28
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E2_3"
+    },
+    {
+      "id": "333d8134-55fa-4556-9214-59703d6fd4cf",
+      "position": {
+        "x": -111.692,
+        "y": 0.659,
+        "z": -28.424
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E4_5"
+    },
+    {
+      "id": "34f4b186-867c-431d-b706-d4114867c969",
+      "position": {
+        "x": -203.631,
+        "y": 3.367,
+        "z": 180.776
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E5_6"
+    },
+    {
+      "id": "3563d32b-aae5-4f04-a95d-36d8455b42f0",
+      "position": {
+        "x": 234.745,
+        "y": -2.049,
+        "z": -103.385
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "35c84f0b-bdc1-4499-814d-f904a9dfe896",
+      "position": {
+        "x": 102.07,
+        "y": -1.854,
+        "z": -158.58
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "35f2a220-0007-455b-ac2d-a79a402ed0e1",
+      "position": {
+        "x": -192.295,
+        "y": 3.137,
+        "z": 345.684
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E6_1"
+    },
+    {
+      "id": "379f1724-3244-4a26-a604-857607bab059",
+      "position": {
+        "x": -150.644,
+        "y": 0.65,
+        "z": -63.383
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E4_5"
+    },
+    {
+      "id": "3928558f-893e-4c30-a981-1a93e4ba9468",
+      "position": {
+        "x": -182.94,
+        "y": 2.41,
+        "z": 413.56
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E6_1"
+    },
+    {
+      "id": "39637b62-6c87-4fee-bc32-446b3e76ad65",
+      "position": {
+        "x": -152.333,
+        "y": 0.736,
+        "z": -66.574
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E4_5"
+    },
+    {
+      "id": "3a49af12-a9d4-44fb-b6e1-241cfd48661f",
+      "position": {
+        "x": 175.964,
+        "y": 3.093,
+        "z": 234.797
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E2_3"
+    },
+    {
+      "id": "3b54601a-2e4b-4991-988e-962f1ee45668",
+      "position": {
+        "x": 1.82800293,
+        "y": 1.77900016,
+        "z": 155.083984
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "3c5202ab-9df1-464d-bceb-f7b0c94978b3",
+      "position": {
+        "x": -192.658,
+        "y": 4.993,
+        "z": 386.326
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E6_1"
+    },
+    {
+      "id": "3d6f0b05-6fa2-414a-8e6a-1c725ee7c98b",
+      "position": {
+        "x": 52.732,
+        "y": 4.531,
+        "z": -135.649
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "3da963bd-5ff6-4d70-ab3c-50dbc5291d93",
+      "position": {
+        "x": -50.879,
+        "y": 0.668,
+        "z": -67.271
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E4_5"
+    },
+    {
+      "id": "3f2579e6-c7a4-46c3-8b3f-c5e46b2f2179",
+      "position": {
+        "x": 185.6,
+        "y": 3.529,
+        "z": 459.37
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E2_3"
+    },
+    {
+      "id": "40456b8a-17a5-48ec-acfc-fcaccffbb369",
+      "position": {
+        "x": -235.154,
+        "y": 2.846,
+        "z": 345.06
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E6_1"
+    },
+    {
+      "id": "415f3cfd-a781-4cce-af45-a6e5e540c2d8",
+      "position": {
+        "x": 99.35,
+        "y": 2.76,
+        "z": 446.78
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "434372f3-b06c-4ff2-bddd-ea5c49e64980",
+      "position": {
+        "x": 155.767,
+        "y": 3.624,
+        "z": 428.614
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "449f9c89-4da0-4cce-a2d1-768eab547d90",
+      "position": {
+        "x": -65.996,
+        "y": 2.699,
+        "z": 459.747
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "4598a010-a486-47b8-8242-fd738fccb250",
+      "position": {
+        "x": 270.52,
+        "y": -4.431,
+        "z": 88.67
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "459dcb35-edf8-4a0f-b8c3-292aed6e54f8",
+      "position": {
+        "x": -242.312,
+        "y": 3.685,
+        "z": 242.94
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E5_6"
+    },
+    {
+      "id": "45ee04b7-c90a-45d9-a774-a2462823e1d9",
+      "position": {
+        "x": 45.792,
+        "y": 2.717,
+        "z": 417.082
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "461b6342-cc1c-4217-8d98-ddd3f56471ba",
+      "position": {
+        "x": 157,
+        "y": 3.624,
+        "z": 430.76
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "489874fa-2e4b-4351-b54a-40785d13404f",
+      "position": {
+        "x": 186.511,
+        "y": 1.574,
+        "z": 188.445
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "4954677b-e5db-40c3-a31a-991cf0078667",
+      "position": {
+        "x": 186.79,
+        "y": 3.529,
+        "z": 454.4
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E2_3"
+    },
+    {
+      "id": "49dbe3ee-602c-41ad-977b-03391cb6ef85",
+      "position": {
+        "x": -106.422,
+        "y": 0.662,
+        "z": -29.223
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E4_5"
+    },
+    {
+      "id": "4a2321cc-5cff-43fb-9fd9-8503c30409b5",
+      "position": {
+        "x": -231.985,
+        "y": 2.196,
+        "z": 342.49
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E6_1"
+    },
+    {
+      "id": "4afab3b8-1bf3-4a60-add4-c35c282330de",
+      "position": {
+        "x": -243.129,
+        "y": 3.43,
+        "z": 240.565
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E5_6"
+    },
+    {
+      "id": "4be30299-8bd5-40a7-8ddb-567fcf24fe8e",
+      "position": {
+        "x": -10.37,
+        "y": 2.763,
+        "z": -135.41
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "4e394534-0f48-48d1-9eea-9f220a71ab7c",
+      "position": {
+        "x": -180.504,
+        "y": 2.451,
+        "z": 419.05
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E6_1"
+    },
+    {
+      "id": "4e6a55b9-afc8-43a5-8829-a975360bdd1d",
+      "position": {
+        "x": 233.368,
+        "y": -2.049,
+        "z": -107.123
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "4e876370-2396-4517-81c1-c535811d18e0",
+      "position": {
+        "x": -2.321991,
+        "y": 1.65800035,
+        "z": 147.134
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "4eac1ca9-b5e9-4152-8a37-1b6a9ceb31c0",
+      "position": {
+        "x": 227.6,
+        "y": 3.351,
+        "z": 410.72
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "4ef9cea7-5a05-48f7-a2f9-ec3d8c293e46",
+      "position": {
+        "x": -175.222,
+        "y": 2.455,
+        "z": 468.656
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E6_1"
+    },
+    {
+      "id": "4f151837-42df-4901-a690-eb2a0e8da35b",
+      "position": {
+        "x": -152.769,
+        "y": 9.669,
+        "z": -26.856
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E4_5"
+    },
+    {
+      "id": "4f682901-0a40-4edf-a6c6-498a55dd3eb0",
+      "position": {
+        "x": -61.464,
+        "y": 2.699,
+        "z": 457.351
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "4f865c11-d533-4fce-9833-fe41a6cb52af",
+      "position": {
+        "x": 7.097992,
+        "y": 1.80700016,
+        "z": 159.374
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "4fa6a8fd-fbae-4fb9-8a46-2fd88ac12e03",
+      "position": {
+        "x": -150.592,
+        "y": 9.644,
+        "z": -23.594
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E4_5"
+    },
+    {
+      "id": "4fb0d413-cf19-4580-8217-b2d6ca431e91",
+      "position": {
+        "x": 7.289978,
+        "y": 1.77900016,
+        "z": 160.726959
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "507e4e1d-a245-4f88-9f2b-6050cd4a6c38",
+      "position": {
+        "x": 231.32,
+        "y": 3.49,
+        "z": 410.43
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "513389c0-537c-4b78-8605-eb3a3bedc851",
+      "position": {
+        "x": -47.652,
+        "y": 0.668,
+        "z": -65.516
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E4_5"
+    },
+    {
+      "id": "51d31613-2013-4a87-911f-5b2fb4d44c25",
+      "position": {
+        "x": 44.472,
+        "y": 2.717,
+        "z": 414.922
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "523ddb61-fa1c-460d-be68-4f7638f6d80d",
+      "position": {
+        "x": 244.71,
+        "y": -3.21,
+        "z": -36.95
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "5419341d-08ed-4bee-bad9-a964af07ac11",
+      "position": {
+        "x": -234.277,
+        "y": 2.196,
+        "z": 342.105
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E6_1"
+    },
+    {
+      "id": "55969eb0-e827-41db-974a-cd045ff773b4",
+      "position": {
+        "x": 175.713,
+        "y": 3.172,
+        "z": 236.73
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E2_3"
+    },
+    {
+      "id": "566d2f6b-240c-47b2-a985-0868f5a20b38",
+      "position": {
+        "x": -48.546,
+        "y": 0.668,
+        "z": -67.733
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E4_5"
+    },
+    {
+      "id": "56ae82fe-7073-45e7-82bf-a94494b5a509",
+      "position": {
+        "x": 179.062,
+        "y": 3.048,
+        "z": 233.031
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E2_3"
+    },
+    {
+      "id": "587f4c37-b43e-4319-a238-f394bf59609d",
+      "position": {
+        "x": -226.569,
+        "y": 5.26,
+        "z": 279.065
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E5_6"
+    },
+    {
+      "id": "5b161871-7fe0-4764-925b-75a5d9320859",
+      "position": {
+        "x": -65.728,
+        "y": 2.699,
+        "z": 457.559
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "5caf5e1b-0113-41fc-9867-007e37ffe906",
+      "position": {
+        "x": 1.6579895,
+        "y": 1.77900016,
+        "z": 153.353973
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "5cfd77db-4ab6-45ec-a4d4-a4a30c9e75ce",
+      "position": {
+        "x": 211.905,
+        "y": -0.33,
+        "z": 343.2
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E2_3"
+    },
+    {
+      "id": "5e92a302-e46c-4acc-adc8-b349b40b5fd7",
+      "position": {
+        "x": 272.018,
+        "y": -1.16,
+        "z": 375.369
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E2_3"
+    },
+    {
+      "id": "60ac962f-60e7-4049-b52b-bbcc48bd2a86",
+      "position": {
+        "x": 257.34,
+        "y": -5.94,
+        "z": 50.955
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "61264e7e-0ca3-42ea-8537-fa9b655df5be",
+      "position": {
+        "x": 170.335,
+        "y": -1.451,
+        "z": -129.286
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "61aba24c-79d9-445f-8a1c-f887b36a8417",
+      "position": {
+        "x": 8.807999,
+        "y": 2.36800027,
+        "z": 455.754
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "6255df32-b929-4e02-8db9-ddf69e716491",
+      "position": {
+        "x": -188.923,
+        "y": 3.137,
+        "z": 340.446
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E6_1"
+    },
+    {
+      "id": "62f5b14d-cb51-4529-b572-f5a8f5815bb5",
+      "position": {
+        "x": 9.936005,
+        "y": 1.80700016,
+        "z": 160.441986
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "6334d0e4-3651-4ed3-ba11-5dcb4a8ac4e6",
+      "position": {
+        "x": -176.32,
+        "y": 1.218,
+        "z": 106.89
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E5_6"
+    },
+    {
+      "id": "6425842e-d951-4538-8b44-ab6fccfae4c4",
+      "position": {
+        "x": 205.631,
+        "y": 3.935,
+        "z": 296.404
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E2_3"
+    },
+    {
+      "id": "65894af8-198d-4e4a-ac91-315d3aaf72d4",
+      "position": {
+        "x": -135.79,
+        "y": 2.34,
+        "z": 401.49
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E6_1"
+    },
+    {
+      "id": "677581fc-5c9f-4e13-913d-e32798dfd61c",
+      "position": {
+        "x": 12.1080017,
+        "y": 2.538,
+        "z": 450.534027
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "699750da-15c5-4b86-9997-7dc18be81b1c",
+      "position": {
+        "x": 209.839,
+        "y": 3.935,
+        "z": 297.28
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E2_3"
+    },
+    {
+      "id": "6c27f4e5-06ad-4932-a056-b0c2c343d498",
+      "position": {
+        "x": 258.622,
+        "y": -5.94,
+        "z": 48.843
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "6c90c26e-cfca-4e75-986b-de60d0c7459c",
+      "position": {
+        "x": 211.97,
+        "y": 0.444,
+        "z": 345.289
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E2_3"
+    },
+    {
+      "id": "6cfbccb6-7a27-4476-897d-049e95a5386b",
+      "position": {
+        "x": 274.053,
+        "y": 4.782,
+        "z": 518.326
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E2_3"
+    },
+    {
+      "id": "6d99aad4-c884-48fe-ac03-6edbbdc51052",
+      "position": {
+        "x": 106.65,
+        "y": -1.854,
+        "z": -162.6
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "6e3ad315-21c1-4816-84f5-e6d5ad0568af",
+      "position": {
+        "x": 10.3880005,
+        "y": 2.538,
+        "z": 457.094025
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "6f685b3e-cf6a-4e34-8a6e-c5fee3b1308d",
+      "position": {
+        "x": -157.981,
+        "y": 9.684,
+        "z": -26.729
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E4_5"
+    },
+    {
+      "id": "6fa19d8b-0a96-4aa3-8441-9d9d66649d3c",
+      "position": {
+        "x": -195.373,
+        "y": 4.992,
+        "z": 384.652
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E6_1"
+    },
+    {
+      "id": "71098951-d846-4225-a9bc-6b418505bdcc",
+      "position": {
+        "x": 177.294,
+        "y": 3.093,
+        "z": 234.762
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E2_3"
+    },
+    {
+      "id": "7358f6b2-61ea-47db-8b99-e8ed4df5f93c",
+      "position": {
+        "x": -161.686,
+        "y": 3.221,
+        "z": 180.655
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E5_6"
+    },
+    {
+      "id": "7433262f-ef82-43b6-b06e-a8c77ba35fd8",
+      "position": {
+        "x": 211.022,
+        "y": 0.465,
+        "z": 346.075
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E2_3"
+    },
+    {
+      "id": "7476377d-3918-48b1-9a1c-e5b54b54b1ef",
+      "position": {
+        "x": -225.555,
+        "y": 5.226,
+        "z": 282.178
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E5_6"
+    },
+    {
+      "id": "74effe05-4c97-43b5-aabe-7d21e692d290",
+      "position": {
+        "x": -243.08,
+        "y": 3.685,
+        "z": 243.479
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E5_6"
+    },
+    {
+      "id": "751ed8cb-d9c5-4c3a-ad31-7ae979f66316",
+      "position": {
+        "x": -4.18898,
+        "y": 1.79799974,
+        "z": 148.65
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "75be936b-36ee-4cc4-8172-ef1298934a7d",
+      "position": {
+        "x": -14.886,
+        "y": 2.763,
+        "z": -139.338
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "75ce069c-ef5a-4ae0-b129-7242d1464303",
+      "position": {
+        "x": -162.757,
+        "y": 3.221,
+        "z": 177.965
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E5_6"
+    },
+    {
+      "id": "7676ad3f-03fb-4038-8496-aa2de51085ba",
+      "position": {
+        "x": -178.03,
+        "y": 1.218,
+        "z": 107.92
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E5_6"
+    },
+    {
+      "id": "783ff352-0728-4169-8f1e-42c2695ae52c",
+      "position": {
+        "x": 158.33,
+        "y": 3.624,
+        "z": 428.53
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "7869473c-17c2-4db8-ab57-c5a0546d5a69",
+      "position": {
+        "x": -155.781,
+        "y": 9.671,
+        "z": -26.933
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E4_5"
+    },
+    {
+      "id": "789e2418-ed73-40b7-be6c-e3ed899e1a40",
+      "position": {
+        "x": 244.86,
+        "y": -3.21,
+        "z": -40.06
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "796cca85-8415-45d3-833c-c3fa8ca9bddb",
+      "position": {
+        "x": -52.407,
+        "y": 0.668,
+        "z": -66.38
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E4_5"
+    },
+    {
+      "id": "79a51362-4e5f-47ba-afaf-290b94f9cf9e",
+      "position": {
+        "x": -206.343,
+        "y": 3.367,
+        "z": 180.998
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E5_6"
+    },
+    {
+      "id": "7da44254-8e5b-4118-ac6a-abcc0ae75548",
+      "position": {
+        "x": -190.088,
+        "y": 3.137,
+        "z": 338.111
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E6_1"
+    },
+    {
+      "id": "7f644e0e-ba02-4107-a625-f38c4c31f714",
+      "position": {
+        "x": 166.96,
+        "y": -1.451,
+        "z": -132.76
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "8246f7ef-a3d2-40e1-ba24-1388d889f5f6",
+      "position": {
+        "x": -65.706,
+        "y": 2.699,
+        "z": 461.359
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "8285cec6-97d0-431f-82ff-e57d864866ca",
+      "position": {
+        "x": -77.602,
+        "y": 3.235,
+        "z": 336.713
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "8464e389-d91c-45d4-9e99-5b61d5bcdc69",
+      "position": {
+        "x": -4.34199524,
+        "y": 1.65800035,
+        "z": 151.643982
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "84983058-e647-4955-a40a-1efe6c6b959b",
+      "position": {
+        "x": 245.03,
+        "y": -3.21,
+        "z": -38.56
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "882227cc-5a26-41d8-9cb9-a0d8d10b8444",
+      "position": {
+        "x": -227.27,
+        "y": 5.226,
+        "z": 282.533
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E5_6"
+    },
+    {
+      "id": "89342b83-2833-4b91-8ec9-5657095bd0b0",
+      "position": {
+        "x": -191.392,
+        "y": 3.137,
+        "z": 344.702
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E6_1"
+    },
+    {
+      "id": "89d6c4f6-9c38-4163-b3ac-ac926bf47b6f",
+      "position": {
+        "x": -165.629,
+        "y": 3.158,
+        "z": 183.074
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E5_6"
+    },
+    {
+      "id": "8b0b1cf1-f045-4a53-bf61-6f14adc71f75",
+      "position": {
+        "x": -151.106,
+        "y": 0.736,
+        "z": -66.902
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E4_5"
+    },
+    {
+      "id": "8b2329e2-3502-4c63-b744-6f3065ff3530",
+      "position": {
+        "x": -58.333,
+        "y": 3.214,
+        "z": -145.348
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E4_5"
+    },
+    {
+      "id": "8b301a0d-e694-4f24-b938-32329a5084f5",
+      "position": {
+        "x": 11.1879883,
+        "y": 1.78800011,
+        "z": 159.064
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "8cec45df-ee6b-47bf-84f3-c3c4d38088a2",
+      "position": {
+        "x": -61.886,
+        "y": 2.699,
+        "z": 461.654
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "8e8fd66a-db92-49fd-9c82-2cd7a7ff1d5e",
+      "position": {
+        "x": -136.26,
+        "y": 2.34,
+        "z": 402.74
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E6_1"
+    },
+    {
+      "id": "8eb7065a-df86-48c9-ace7-bc6e59372ad3",
+      "position": {
+        "x": 214.21,
+        "y": 3.99899983,
+        "z": 172.474
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "8ee254ee-954f-4f9f-b04d-23abb8cecf7e",
+      "position": {
+        "x": -81.37,
+        "y": 3.296,
+        "z": 338.106
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "8f1d72e8-8dee-4a6b-b86c-412a0cca080c",
+      "position": {
+        "x": 234.399,
+        "y": -2.049,
+        "z": -105.547
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "8faf7e0f-ba4a-4b7b-9ed7-642d84db17d2",
+      "position": {
+        "x": -43.209,
+        "y": 6.7,
+        "z": -114.198
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E4_5"
+    },
+    {
+      "id": "906d71d5-db71-47c1-8a58-0f48f58daea1",
+      "position": {
+        "x": -78.998,
+        "y": 3.308,
+        "z": 336.759
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "91635471-4f27-4156-9801-9dbdf80f2970",
+      "position": {
+        "x": -226.153,
+        "y": 5.226,
+        "z": 280.783
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E5_6"
+    },
+    {
+      "id": "93427305-4f03-44d6-8690-7c24dbbb4128",
+      "position": {
+        "x": -4.271988,
+        "y": 1.65800035,
+        "z": 153.023987
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "934cdbef-b43f-4690-aa4a-b34dc193abd0",
+      "position": {
+        "x": 99.03,
+        "y": -1.854,
+        "z": -158.78
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "95453f5c-5ca5-405f-8872-ea088ca155c3",
+      "position": {
+        "x": -81.293,
+        "y": 3.301,
+        "z": 336.31
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "97185451-3b24-4e74-baa1-6a706f09c520",
+      "position": {
+        "x": 4.9119873,
+        "y": 1.77900016,
+        "z": 160.613983
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "97513a7b-d467-454a-8232-2e77f3e386ef",
+      "position": {
+        "x": 9.087997,
+        "y": 2.568,
+        "z": 452.543976
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "999c413b-05eb-4c30-a4ef-4e0c95c838ef",
+      "position": {
+        "x": 18.5980072,
+        "y": 2.36800027,
+        "z": 456.764
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "9a479113-f5ac-433e-aa4b-b6f6c6b8d5e4",
+      "position": {
+        "x": -106.95,
+        "y": 0.662,
+        "z": -30.759
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E4_5"
+    },
+    {
+      "id": "9b4cc2e1-662c-4f96-af4f-f022527d9868",
+      "position": {
+        "x": 167.909988,
+        "y": -1.451,
+        "z": -128.53
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "9c57887e-d1c9-4e0f-94e6-558d49b96faf",
+      "position": {
+        "x": 229.38,
+        "y": 3.37,
+        "z": 410.74
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "9dd4bcc0-062e-45a4-9346-2b488ed4ad72",
+      "position": {
+        "x": 10.3280029,
+        "y": 1.78800011,
+        "z": 156.053986
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "9e3be350-92e3-434b-befc-b12ccbb2af45",
+      "position": {
+        "x": -244.442,
+        "y": 2.193,
+        "z": 237.972
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E5_6"
+    },
+    {
+      "id": "9f6cbe96-7d68-45bf-8f4b-4ccac2550961",
+      "position": {
+        "x": 14.9980011,
+        "y": 2.568,
+        "z": 453.814
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "a0bca4c5-ae22-462c-9aa1-290ba3023b84",
+      "position": {
+        "x": -230.641,
+        "y": 2.196,
+        "z": 342.45
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E6_1"
+    },
+    {
+      "id": "a2afda58-3556-4186-aad7-72c7f34a1334",
+      "position": {
+        "x": 211.085,
+        "y": 3.935,
+        "z": 297.4
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E2_3"
+    },
+    {
+      "id": "a3ab1bc5-47c5-4b00-a364-770d046ce559",
+      "position": {
+        "x": -108.95,
+        "y": 0.662,
+        "z": -28.307
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E4_5"
+    },
+    {
+      "id": "a6ac7812-b011-4b25-9b74-9743e79ad4ee",
+      "position": {
+        "x": -111.445,
+        "y": 0.668,
+        "z": -30.917
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E4_5"
+    },
+    {
+      "id": "a6b0f695-68d1-480c-8f64-996725d71036",
+      "position": {
+        "x": 168.3,
+        "y": -1.451,
+        "z": -130.72
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "a9bd8162-167c-40e5-9027-20a2fe5b6ef9",
+      "position": {
+        "x": -195.641,
+        "y": 4.992,
+        "z": 387.005
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E6_1"
+    },
+    {
+      "id": "a9dffad6-bc0d-48ae-a314-acd62b128fd8",
+      "position": {
+        "x": 45.106,
+        "y": 2.717,
+        "z": 413.596
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "aa9222f5-c4ee-4569-8e5e-7689d4bad545",
+      "position": {
+        "x": 93.93,
+        "y": 2.579,
+        "z": 451.26
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "ac155f80-d9a7-431b-8608-0e6e74287afd",
+      "position": {
+        "x": 273.3,
+        "y": -1.16,
+        "z": 377.25
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E2_3"
+    },
+    {
+      "id": "ad71c83a-8552-468e-9bbb-7530d53b1cb0",
+      "position": {
+        "x": 104.25,
+        "y": -1.854,
+        "z": -162.48
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "adce64c7-8895-4530-bbd2-16644a35224a",
+      "position": {
+        "x": 185.35,
+        "y": 3.529,
+        "z": 451.26
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E2_3"
+    },
+    {
+      "id": "ade8885f-b41b-4e5f-a31d-4a5ff0aef1e7",
+      "position": {
+        "x": -162.386,
+        "y": 3.158,
+        "z": 182.139
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E5_6"
+    },
+    {
+      "id": "aea27585-1f8c-49dc-9524-88fe4e9f0bdd",
+      "position": {
+        "x": 46.174,
+        "y": 2.717,
+        "z": 415.754
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "aeab5681-09ec-47fb-87d5-571b6e33522f",
+      "position": {
+        "x": -181.525,
+        "y": 2.451,
+        "z": 415.068
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E6_1"
+    },
+    {
+      "id": "aeb13e1b-ba7b-4f2c-92a8-3d7120b32dbe",
+      "position": {
+        "x": -50.789,
+        "y": 0.668,
+        "z": -65.073
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E4_5"
+    },
+    {
+      "id": "af2c001e-a978-4c68-9acc-eac8709cdc7c",
+      "position": {
+        "x": 177.514,
+        "y": 3.093,
+        "z": 236.545
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E2_3"
+    },
+    {
+      "id": "b0126d65-ba76-45ad-b25e-32f4f3509904",
+      "position": {
+        "x": 7.85800171,
+        "y": 1.81900012,
+        "z": 161.583984
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "b049c6f8-afb9-42f9-9591-2f265fef2097",
+      "position": {
+        "x": 5.34100342,
+        "y": 1.77900016,
+        "z": 156.336975
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "b14d74dc-3024-493a-bc59-2f3fc244a185",
+      "position": {
+        "x": 275.666,
+        "y": -4.431,
+        "z": 88.001
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "b375b2e4-d13f-4e81-9b58-672da90131f0",
+      "position": {
+        "x": -152.382,
+        "y": 0.663,
+        "z": -62.95
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E4_5"
+    },
+    {
+      "id": "b96df3dc-23f2-4e1d-8a9a-9fbe05a94f47",
+      "position": {
+        "x": 8.007996,
+        "y": 1.80700016,
+        "z": 157.963959
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "bb776772-5164-40f4-984b-67ce81dc2e4b",
+      "position": {
+        "x": 206.924,
+        "y": 3.935,
+        "z": 295.835
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E2_3"
+    },
+    {
+      "id": "bdf5a017-bab7-4abe-be10-4a1879de7662",
+      "position": {
+        "x": -175.044,
+        "y": 2.455,
+        "z": 466.141
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E6_1"
+    },
+    {
+      "id": "c0247ccc-9087-47fc-8260-2d23ac5bbb5b",
+      "position": {
+        "x": 259.911,
+        "y": -5.94,
+        "z": 52.289
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "c1e6eaa9-74de-4da9-ac49-62faf320c4ab",
+      "position": {
+        "x": 185.446,
+        "y": 3.529,
+        "z": 456.849
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E2_3"
+    },
+    {
+      "id": "c2477145-0481-4d79-a1cb-5e13f6454478",
+      "position": {
+        "x": -176.05,
+        "y": 1.218,
+        "z": 108.38
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E5_6"
+    },
+    {
+      "id": "c2a3cb3b-a64f-485b-bf2b-c14fc5ec3938",
+      "position": {
+        "x": 50.602,
+        "y": 4.465,
+        "z": -134.514
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "c36b37b1-e654-45b8-a921-4864d1a325a4",
+      "position": {
+        "x": 3.79800415,
+        "y": 1.77900016,
+        "z": 153.68399
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "c736ae69-2631-4d51-b5ac-6a466c7c8dd8",
+      "position": {
+        "x": 185.557,
+        "y": 1.574,
+        "z": 188.963
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "c8a3c9e4-7998-41fa-b311-9e9feb35588c",
+      "position": {
+        "x": -204.056,
+        "y": 3.367,
+        "z": 179.404
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E5_6"
+    },
+    {
+      "id": "c8b04f3f-1f80-49a7-8530-3180b3ff71e9",
+      "position": {
+        "x": 8.957977,
+        "y": 1.78800011,
+        "z": 157.02298
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "cdabcf05-fa38-4640-89a6-294133b99a5c",
+      "position": {
+        "x": -2.40397644,
+        "y": 1.65800035,
+        "z": 149.22
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "cec675dc-0443-44f1-90bb-61b0fc25b2fc",
+      "position": {
+        "x": -2.63198853,
+        "y": 1.65800035,
+        "z": 154.414
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "cf94127f-36e9-4222-80fe-21168a27bee1",
+      "position": {
+        "x": 244.576,
+        "y": -3.21,
+        "z": -41.784
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "cfa21779-49ad-49b5-ae7a-33bc0bd0f620",
+      "position": {
+        "x": 98.71,
+        "y": 2.76,
+        "z": 450.63
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "cfdbef81-7026-4035-af30-b22d33815b18",
+      "position": {
+        "x": -153.903,
+        "y": 0.654,
+        "z": -64.471
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E4_5"
+    },
+    {
+      "id": "d0bcc73b-7a8c-49d4-b715-1841f401cd51",
+      "position": {
+        "x": -59.728,
+        "y": 4.488,
+        "z": -149.696
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E4_5"
+    },
+    {
+      "id": "d193cee0-4e4f-486a-a8cc-26834fd64b1a",
+      "position": {
+        "x": -176.548,
+        "y": 2.455,
+        "z": 468.992
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E6_1"
+    },
+    {
+      "id": "d4125c7a-6690-405b-ad08-ab66c3aa6d85",
+      "position": {
+        "x": -42.942,
+        "y": 6.67,
+        "z": -115.674
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E4_5"
+    },
+    {
+      "id": "d4dcb5bb-9231-4404-b0ba-3544e0f5f240",
+      "position": {
+        "x": -13.868,
+        "y": 2.763,
+        "z": -132.861
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "d7b6bcfb-eaeb-42e0-a63f-69cf5c2f9d33",
+      "position": {
+        "x": 53.22,
+        "y": 4.531,
+        "z": -132.52
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "d7f21299-b53b-48e4-984e-6aa9f81a5a88",
+      "position": {
+        "x": -193.63,
+        "y": 3.137,
+        "z": 346.516
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E6_1"
+    },
+    {
+      "id": "d86d8ead-2302-4817-858e-74fa428a244e",
+      "position": {
+        "x": 216.25,
+        "y": 3.97299981,
+        "z": 174.019
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "d87780be-c25b-44b0-8340-27714ea6d4d0",
+      "position": {
+        "x": -174.294,
+        "y": 1.218,
+        "z": 107.643
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E5_6"
+    },
+    {
+      "id": "da0cccb8-0123-4e04-b765-f31434dc56a6",
+      "position": {
+        "x": -195.947,
+        "y": 4.993,
+        "z": 389.306
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E6_1"
+    },
+    {
+      "id": "daaa4a02-1f51-460b-bdf8-29b3bd2c838b",
+      "position": {
+        "x": 2.25097656,
+        "y": 1.82900012,
+        "z": 158.871979
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "dae85c43-6039-4755-bfe0-c0a3de2a9f3b",
+      "position": {
+        "x": 272,
+        "y": -1.16,
+        "z": 374.65
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E2_3"
+    },
+    {
+      "id": "db356917-3655-4cb0-8e01-47eb593510e0",
+      "position": {
+        "x": -149.896,
+        "y": 9.669,
+        "z": -27.344
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E4_5"
+    },
+    {
+      "id": "dbdc91e7-8a95-4cb6-abf0-9d5de4ee1da0",
+      "position": {
+        "x": 226.23,
+        "y": 3.351,
+        "z": 410.5
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "dd8b106c-8f50-4e33-bb3b-39388c0eab41",
+      "position": {
+        "x": 43.754,
+        "y": 2.717,
+        "z": 416.533
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "ddca1267-6caa-4986-bd13-0ed29a81e6d2",
+      "position": {
+        "x": 10.1600037,
+        "y": 1.78800011,
+        "z": 158.207977
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "de0cd670-1399-475e-afca-036ff914ad5c",
+      "position": {
+        "x": 268.66,
+        "y": -4.431,
+        "z": 88.95
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "df295b85-971d-4e9e-8239-018033690b5b",
+      "position": {
+        "x": 274.105,
+        "y": -1.16,
+        "z": 376.208
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E2_3"
+    },
+    {
+      "id": "df949703-1471-4367-a395-3afa78fcf886",
+      "position": {
+        "x": 0.79800415,
+        "y": 1.65800035,
+        "z": 155.874
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "e3b84d57-bdd7-4e38-ac5f-62dad937e572",
+      "position": {
+        "x": -193.902,
+        "y": 4.993,
+        "z": 389.207
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E6_1"
+    },
+    {
+      "id": "e401a964-689a-464e-8b66-c485933f9c0d",
+      "position": {
+        "x": 226.23,
+        "y": 3.351,
+        "z": 410.5
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "e5c87107-42a5-4019-a437-ef8f6d703122",
+      "position": {
+        "x": 273.202,
+        "y": 4.781,
+        "z": 516.697
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E2_3"
+    },
+    {
+      "id": "e5da63fb-4d33-4ebb-a621-dd414deecab5",
+      "position": {
+        "x": 14.447998,
+        "y": 2.568,
+        "z": 455.404022
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "e5e1d18b-da5b-4d2d-a445-54bd9117eee7",
+      "position": {
+        "x": -203.697,
+        "y": 3.367,
+        "z": 182.271
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E5_6"
+    },
+    {
+      "id": "e6509e2d-3b03-4079-8904-c499dc2efba4",
+      "position": {
+        "x": 274.738,
+        "y": 4.782,
+        "z": 517.334
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E2_3"
+    },
+    {
+      "id": "e751b2f9-4919-40d1-8877-b9c4bcbf5435",
+      "position": {
+        "x": 275.417,
+        "y": 4.782,
+        "z": 516.126
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E2_3"
+    },
+    {
+      "id": "e8b8754b-c2a7-4563-be0f-74bc4b34cdee",
+      "position": {
+        "x": 277.164,
+        "y": -4.431,
+        "z": 87.967
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "ea574eed-cdcd-4448-801b-a8398cc6b8df",
+      "position": {
+        "x": 154.142,
+        "y": 3.624,
+        "z": 428.129
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "eb9c6017-661e-409c-9bb6-ec997683109d",
+      "position": {
+        "x": -173.311,
+        "y": 2.455,
+        "z": 467.431
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E6_1"
+    },
+    {
+      "id": "ecafbe6f-9432-4728-b829-4a2f6530364d",
+      "position": {
+        "x": 272.043,
+        "y": 4.773,
+        "z": 516.173
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E2_3"
+    },
+    {
+      "id": "edd5229f-7229-4ef0-9093-daaac227f875",
+      "position": {
+        "x": 272.319,
+        "y": -4.493,
+        "z": 87.688
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "ef5737c8-b0f7-4db9-a986-4206aea8fbb1",
+      "position": {
+        "x": -42.919,
+        "y": 6.677,
+        "z": -117.171
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E4_5"
+    },
+    {
+      "id": "f0113a3b-12cd-4801-ad39-c5ebc9578d38",
+      "position": {
+        "x": -2.44697571,
+        "y": 1.65800035,
+        "z": 151.275
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "f2e231e6-a45f-4f2a-a220-eb2fb3acd888",
+      "position": {
+        "x": 91.666,
+        "y": 2.579,
+        "z": 450.023
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "f2f4ba88-575b-41f9-b1e4-7f611a152dd9",
+      "position": {
+        "x": -10.48,
+        "y": 2.763,
+        "z": -137.96
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "f3b6a67b-2630-487a-aec0-56062d52e87e",
+      "position": {
+        "x": 186.308,
+        "y": 1.65,
+        "z": 186.469
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "f61dc8f4-8ab8-4a1b-9771-8c4d26568769",
+      "position": {
+        "x": 9.347992,
+        "y": 1.77900016,
+        "z": 153.493988
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "f6b9cd44-6c11-4c17-ac58-897b2af338ac",
+      "position": {
+        "x": 155.154,
+        "y": 3.624,
+        "z": 430.339
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "f6cc8fe9-efc2-4b01-bd68-87565e068436",
+      "position": {
+        "x": -76.262,
+        "y": 3.337,
+        "z": 336.625
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "fb27922a-bde1-4d4e-8d54-2bebcc0985d4",
+      "position": {
+        "x": 95.66,
+        "y": 2.65,
+        "z": 448.81
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E1_2"
+    },
+    {
+      "id": "fc8c0d11-fecf-4e65-9b95-ec8afe78073d",
+      "position": {
+        "x": 244.69,
+        "y": -3.21,
+        "z": -35.49
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "fd538d06-6c39-4b38-8386-c45d0ed446b1",
+      "position": {
+        "x": -46.121,
+        "y": 6.062,
+        "z": -114.006
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E4_5"
+    },
+    {
+      "id": "fd6734ed-6ba8-423b-8a7b-2943f31c6527",
+      "position": {
+        "x": 3.097992,
+        "y": 1.77900016,
+        "z": 155.593964
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "fe07dac4-1e9e-4ec8-9a4a-aef4c2fbe6aa",
+      "position": {
+        "x": -242.591,
+        "y": 3.685,
+        "z": 242.089
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E5_6"
+    },
+    {
+      "id": "fe111b2d-c512-47e8-b233-8b34d46d4595",
+      "position": {
+        "x": 260.742,
+        "y": -5.94,
+        "z": 48.666
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    },
+    {
+      "id": "fe3633fa-5a3d-46f1-9c56-8f30c2b61cc1",
+      "position": {
+        "x": 170.078,
+        "y": -1.451,
+        "z": -132.837
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "E3_4"
+    }
+  ]
+}

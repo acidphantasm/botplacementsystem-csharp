@@ -255,6 +255,23 @@
     gap: .5rem 1rem;
 }
 
+.abps-zone-chip {
+    margin: 0.2rem 0.2rem 0 0;
+    padding: 0.15rem 0.55rem;
+    border: 1px solid var(--abps-border);
+    border-radius: 1rem;
+    background: var(--abps-inset);
+    color: var(--abps-muted);
+    font: inherit;
+    cursor: pointer;
+}
+
+.abps-zone-chip[aria-pressed="true"] {
+    border-color: var(--abps-accent);
+    background: var(--abps-raised);
+    color: var(--abps-accent);
+}
+
 .abps-encounter {
     display: grid;
     grid-template-columns: minmax(8rem, 1fr) 6rem minmax(10rem, 2fr) 7rem auto auto;

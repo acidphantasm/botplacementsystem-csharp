@@ -2,7 +2,9 @@
 using BepInEx.Logging;
 using BepInEx.Unity.IL2CPP;
 using BotPlacementSystemClient.Patches;
+using BotPlacementSystemClient.Utils;
 using EFT;
+using Il2CppInterop.Runtime.Injection;
 
 namespace BotPlacementSystemClient;
 
@@ -79,10 +81,8 @@ public class Plugin : BasePlugin
     {
         LogSource = Log;
 
-        /*
-         * This patch is only for development purposes in specific scenarios (or it would be in IFDEBUG)
-         */
-        //new GameworldOnStartedPatch().Enable();
+        ClassInjector.RegisterTypeInIl2Cpp<SpawnPointGetter>();
+        new GameworldOnStartedPatch().Enable();
 
         new BossSpawnScenarioStopPatch().Enable();
         new BotOwnerCreationPatch().Enable();

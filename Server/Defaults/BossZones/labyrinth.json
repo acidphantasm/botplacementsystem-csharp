@@ -1,0 +1,276 @@
+{
+  "map": "labyrinth",
+  "zones": [
+    {
+      "name": "BotZone",
+      "marker": {
+        "x": -14.304,
+        "y": 0.0834973752,
+        "z": 31.324
+      },
+      "pointBounds": {
+        "min": {
+          "x": -32.99,
+          "y": 0.0615844727,
+          "z": -27.37
+        },
+        "max": {
+          "x": 20.38,
+          "y": 0.5115843,
+          "z": 56
+        }
+      },
+      "spawnPoints": [
+        {
+          "id": "07c074ca-3ea0-4958-b1a1-aec5e42c0000",
+          "position": {
+            "x": -10.91,
+            "y": 0.0615844727,
+            "z": 6.08
+          },
+          "categories": "Bot, Boss",
+          "categoryMask": 6,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "299f1188-a0f0-4208-a554-06b7647ba5fc",
+          "position": {
+            "x": -10.17,
+            "y": 0.1085542,
+            "z": 56
+          },
+          "categories": "BotPmc",
+          "categoryMask": 64,
+          "sides": "All",
+          "sideMask": 7,
+          "infiltration": "Factory"
+        },
+        {
+          "id": "36ea4649-1bf1-4e5c-82d5-4c90a88cbed6",
+          "position": {
+            "x": 10.974,
+            "y": 0.296110421,
+            "z": 43.039
+          },
+          "categories": "Bot, Boss",
+          "categoryMask": 6,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "4ab3534b-c622-403a-8e91-18043a916100",
+          "position": {
+            "x": 20.38,
+            "y": 0.0756597444,
+            "z": 40.2
+          },
+          "categories": "BotPmc",
+          "categoryMask": 64,
+          "sides": "All",
+          "sideMask": 7,
+          "infiltration": "Factory"
+        },
+        {
+          "id": "8fe1062e-2ed2-40bf-a337-7b0861a24c7e",
+          "position": {
+            "x": -10.53,
+            "y": 0.5115843,
+            "z": -27.37
+          },
+          "categories": "BotPmc",
+          "categoryMask": 64,
+          "sides": "All",
+          "sideMask": 7,
+          "infiltration": "Factory"
+        },
+        {
+          "id": "9bf79bda-5f0b-411c-9d8d-adbfe0d9fa2c",
+          "position": {
+            "x": -11.18,
+            "y": 0.158857375,
+            "z": 35.7
+          },
+          "categories": "Bot, Boss",
+          "categoryMask": 6,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "9c10df47-93cc-4f74-9277-17c2312bbc0b",
+          "position": {
+            "x": 19,
+            "y": 0.122738421,
+            "z": 10.91
+          },
+          "categories": "Bot, Boss",
+          "categoryMask": 6,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "a4cfe45b-845d-46f1-8cea-d22a50a3a905",
+          "position": {
+            "x": -14.304,
+            "y": 0.0834973752,
+            "z": 31.324
+          },
+          "categories": "Bot, Boss",
+          "categoryMask": 6,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "ab92d8b8-83e8-4390-9961-a5b1f3308252",
+          "position": {
+            "x": 5.92,
+            "y": 0.0615844727,
+            "z": 20.22
+          },
+          "categories": "Bot, Boss",
+          "categoryMask": 6,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "b9a75cf6-7dbc-43b1-84f9-d0a2ccde82b9",
+          "position": {
+            "x": -26.54,
+            "y": 0.105476193,
+            "z": -12.29
+          },
+          "categories": "BotPmc",
+          "categoryMask": 64,
+          "sides": "All",
+          "sideMask": 7,
+          "infiltration": "Factory"
+        },
+        {
+          "id": "cf7af424-a6bb-4855-9438-700e9ec00a74",
+          "position": {
+            "x": -23.83,
+            "y": 0.109949507,
+            "z": 20.08
+          },
+          "categories": "Bot, Boss",
+          "categoryMask": 6,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "d1bce082-98d1-470e-af64-f37ad348d023",
+          "position": {
+            "x": 15.23,
+            "y": 0.0995927453,
+            "z": 27.16
+          },
+          "categories": "Bot, Boss",
+          "categoryMask": 6,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "d9670f86-849a-4fe9-bf33-df3fab2e81d7",
+          "position": {
+            "x": -24.785,
+            "y": 0.0935477838,
+            "z": 32.32
+          },
+          "categories": "Bot, Boss",
+          "categoryMask": 6,
+          "sides": "Savage",
+          "sideMask": 4,
+          "infiltration": ""
+        },
+        {
+          "id": "e83536ba-e9e2-4876-b047-3fc223df95f5",
+          "position": {
+            "x": -32.99,
+            "y": 0.09136377,
+            "z": 41.9
+          },
+          "categories": "BotPmc",
+          "categoryMask": 64,
+          "sides": "All",
+          "sideMask": 7,
+          "infiltration": "Factory"
+        }
+      ]
+    }
+  ],
+  "unassignedSpawnPoints": [
+    {
+      "id": "503cf951-8e80-4ca0-aa2d-993f71a6a4a6",
+      "position": {
+        "x": 23.366436,
+        "y": 0.0740000457,
+        "z": 51.8831444
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "Factory"
+    },
+    {
+      "id": "57254982-c470-440d-911a-e8854f42398a",
+      "position": {
+        "x": 5.97543669,
+        "y": 0.567000031,
+        "z": -33.4708557
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "Factory"
+    },
+    {
+      "id": "867576c4-1152-48ad-80bf-a802d7318379",
+      "position": {
+        "x": -50.2755623,
+        "y": 0.594000041,
+        "z": -15.8988571
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "Factory"
+    },
+    {
+      "id": "adee9078-b5a3-4f9e-b384-e984cbea15fc",
+      "position": {
+        "x": 42.8534355,
+        "y": -0.133999944,
+        "z": 31.4581432
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "Factory"
+    },
+    {
+      "id": "b776e3ed-a02d-4141-8eba-35d4746547ca",
+      "position": {
+        "x": -37.4425621,
+        "y": 0.5400001,
+        "z": 73.79514
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "Factory"
+    }
+  ]
+}

@@ -29,6 +29,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Content Update="Defaults\BossZones\*.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Update="Defaults\Bosses.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

@@ -19,6 +19,7 @@ public class ModConfig : IOnLoad
     private static ISptLogger<ModConfig> _logger = null!;
     
     public static MapZoneDefaults? MapZoneDefaults { get; private set; }
+    public static Dictionary<string, string[]> BossZones { get; } = [];
     public static BossWaveDefaults? BossWaveDefaults { get; private set; }
     public static MapBossSpawnDefaults? MapBossSpawnDefaults { get; private set; }
     public static PmcDefaults? PmcDefaults { get; private set; }
@@ -71,6 +72,12 @@ public class ModConfig : IOnLoad
         MapZoneDefaults = await _jsonUtil.DeserializeFromFileAsync<MapZoneDefaults>(Path.Combine(_modPath, "Defaults", "MapZones.json"), token) ?? throw new ArgumentNullException();
         BossWaveDefaults = await _jsonUtil.DeserializeFromFileAsync<BossWaveDefaults>(Path.Combine(_modPath, "Defaults", "Bosses.json"), token) ?? throw new ArgumentNullException();
         MapBossSpawnDefaults = await _jsonUtil.DeserializeFromFileAsync<MapBossSpawnDefaults>(Path.Combine(_modPath, "Defaults", "MapBossSpawns.json"), token) ?? throw new ArgumentNullException();
+        foreach (var map in Controllers.BossSpawns.Maps.Keys)
+        {
+            var catalog = await _jsonUtil.DeserializeFromFileAsync<BossZoneCatalog>(Path.Combine(_modPath, "Defaults", "BossZones", $"{map}.json"), token) ?? throw new ArgumentNullException();
+            BossZones[map] = catalog.Zones.Select(zone => zone.Name).ToArray();
+        }
+
         PmcDefaults = await _jsonUtil.DeserializeFromFileAsync<PmcDefaults>(Path.Combine(_modPath, "Defaults", "PMCs.json"), token) ?? throw new ArgumentNullException();
         ScavDefaults = await _jsonUtil.DeserializeFromFileAsync<ScavDefaults>(Path.Combine(_modPath, "Defaults", "Scavs.json"), token) ?? throw new ArgumentNullException();
         HostilityDefaults = await _jsonUtil.DeserializeFromFileAsync<HostilityDefaults>(Path.Combine(_modPath, "Defaults", "Hostility.json"), token) ?? throw new ArgumentNullException();

@@ -21,7 +21,6 @@ internal class GameworldOnStartedPatch : ModulePatch
             return;
         }
 
-        //__instance.GetOrAddComponent<BotZoneVisualizer>();
-        __instance.GetOrAddComponent<SpawnPointGetter>();
+        __instance.GetOrAddComponent<SpawnPointGetter>().enabled = AbpsConfig.ShowSpawnPoints.Value;
     }
 }
