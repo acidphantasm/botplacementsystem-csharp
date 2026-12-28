@@ -1,212 +1,220 @@
 ﻿@page "/botplacementsystem/bossconfig"
+@page "/botplacementsystem/bossconfig/{Map}"
 @layout BossLayout
 @attribute [Authorize(Policy = "Administrator")]
+@using System.Text.Json
+@using BotPlacementSystemServer.Controllers
+@using BotPlacementSystemServer.Models
+@inject BossSpawns BossSpawnsService
 
-<h1 class="abps-page-title">General Boss Settings</h1>
-<MudMainContent>
-    <MudContainer>
-        <MudTabs Class="abps-tabs abps-section-tabs" TabHeaderClass="abps-section-tab-header" MinimumTabWidth="auto" KeepPanelsAlive="true" LazyLoadPanels="true">
-            <MudTabPanel Text="General" PanelClass="abps-section-panel">
-                <MudPaper Class="abps-panel" Elevation="0">
-                <MudGrid>
-                    <div class="abps-setting">
-                        <div class="abps-setting-copy">
-                            <div class="abps-setting-label">Enable Weekly Bosses</div>
-                            <div class="abps-setting-description">Allows you to use the SPT Weekly Boss logic to force a single boss to be 100% chance.</div>
-                            <details class="abps-more"><summary>Details</summary><MudText Typo="Typo.caption">This will set the boss to be 100% chance on every single map YOU have given the boss a chance to spawn on.</MudText></details>
-                        </div>
-                        <div class="abps-setting-control">
-                            <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                                <MudSwitch T="bool" @bind-Value="EnableWeeklyBosses" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@EnableWeeklyBosses</MudSwitch>
-                            </MudPaper>
-                        </div>
-                        <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle &&
-                                 MainLayout.PendingChanges.Contains(nameof(EnableWeeklyBosses)))
+@if (!BossSpawns.Maps.TryGetValue(MapKey, out var title))
+{
+    <h1 class="abps-page-title">Map unavailable</h1>
+    <p>Select a supported map to edit its boss settings.</p>
+}
+else
+{
+    <h1 class="abps-page-title">@title Boss Settings</h1>
+    <MudMainContent>
+        <MudContainer>
+            <MudPaper Class="abps-panel abps-map-bosses" Elevation="0">
+                <div class="abps-boss-actions">
+                    <MudButton Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small" OnClick="ClearRegular">Clear regular encounters</MudButton>
+                    <MudButton Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small" OnClick="Restore">Restore SPT defaults</MudButton>
+                    @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(ChangeName))
+                    {
+                        <MudButton Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small" OnClick="Undo">Undo map changes</MudButton>
+                    }
+                </div>
+                <MudSwitch T="bool" Value="@Settings.AllowTriggers" ValueChanged="SetTriggers" Color="Color.Primary" Label="Allow trigger-based spawns"/>
+                <details class="abps-more">
+                    <summary>Trigger-based encounters (@Native.Count(row => BossSpawns.IsTrigger(row.Wave)))</summary>
+                    @foreach (var row in Native.Where(row => BossSpawns.IsTrigger(row.Wave)))
+                    {
+                        <p>@BossSpawns.DisplayName(row.Wave.BossName!) · @row.Wave.BossChance% · @row.Wave.TriggerName @row.Wave.TriggerId</p>
+                    }
+                </details>
+                <h2 class="abps-section-title">Regular encounters</h2>
+                @if (!Settings.ClearRegular)
+                {
+                    @foreach (var row in Native.Where(row => !BossSpawns.IsTrigger(row.Wave)))
+                    {
+                        var edit = Settings.Overrides.GetValueOrDefault(row.Key) ?? new BossEncounterEdit();
+                        @if (!edit.Disabled)
+                        {
+                            <BossEncounterEditor @key="row.Key" Wave="row.Wave" Edit="edit"
+                                                 Changed="value => EditNative(row.Key, value)"
+                                                 Remove="() => EditNative(row.Key, new BossEncounterEdit { Disabled = true })"/>
+                        }
+                    }
+                }
+                @for (var i = 0; i < Settings.Added.Count; i++)
+                {
+                    var index = i;
+                    var edit = Settings.Added[index];
+                    @if (Templates.TryGetValue(edit.Role, out var template))
+                    {
+                        <BossEncounterEditor Wave="template" Edit="edit" Changed="value => Change(s => s.Added[index] = value)"
+                                             Remove="() => Change(s => s.Added.RemoveAt(index))"/>
+                    }
+                }
+                <div class="abps-boss-actions">
+                    <MudSelect T="string" Label="Bot to add" @bind-Value="_role" Margin="Margin.Dense" Variant="Variant.Filled">
+                        @foreach (var role in Templates.Keys.OrderBy(BossSpawns.DisplayName))
+                        {
+                            <MudSelectItem Value="@role">@BossSpawns.DisplayName(role)</MudSelectItem>
+                        }
+                    </MudSelect>
+                    <MudButton Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small" OnClick="AddEncounter">Add encounter</MudButton>
+                    <MudButton Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small" OnClick="AddMissingRoles">Add all missing bots</MudButton>
+                </div>
+                <h2 class="abps-section-title">Encounter limits</h2>
+                <p>Leave the maximum blank for independent rolls. A group shares one limit across its selected bot types. Triggered spawns and followers do not use a slot.</p>
+                <MudNumericField T="int?" Value="@Settings.MaximumEncounters" ValueChanged="SetMaximum" Label="Maximum regular encounters per raid"
+                                 Min="0" Placeholder="Unlimited" Margin="Margin.Dense" Variant="Variant.Filled" HideSpinButtons="true"/>
+                @foreach (var group in Settings.Groups)
+                {
+                    <div class="abps-selection-group">
+                        <MudNumericField T="int?" Value="@group.Maximum" ValueChanged="value => SetGroupMaximum(group, value)" Label="Group maximum"
+                                         Min="0" Margin="Margin.Dense" Variant="Variant.Filled" HideSpinButtons="true"/>
+                        <MudButton Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small" OnClick="@(() => Change(s => s.Groups.Remove(group)))">Remove group</MudButton>
+                        <div class="abps-boss-actions">
+                            @foreach (var role in Templates.Keys.OrderBy(BossSpawns.DisplayName))
                             {
-                                <MudButton @onclick="UndoWeeklyBosses" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout.AppDefaultButtonToggle &&
-                                     EnableWeeklyBosses != false)
-                            {
-                                <MudButton @onclick="DefaultWeeklyBosses" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
-                            }
-                        </div>
-                    </div>
-                </MudGrid>
-                </MudPaper>
-            </MudTabPanel>
-            <MudTabPanel Text="Difficulty Settings" PanelClass="abps-section-panel">
-                <MudPaper Class="abps-panel" Elevation="0">
-                <MudGrid>
-                    <div class="abps-setting">
-                        <div class="abps-setting-copy">
-                            <div class="abps-setting-label">Easy Difficulty Weight</div>
-                            <div class="abps-setting-description">Weight of Boss Difficulty. Lower is less common, higher is more common.</div>
-                        </div>
-                        <div class="abps-setting-control">
-                            <span class="abps-slider-value">@BossEasyDifficulty</span>
-
-
-                            <MudSlider @bind-Value="BossEasyDifficulty" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium" />
-                        </div>
-                        <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle &&
-                                 MainLayout.PendingChanges.Contains(nameof(BossEasyDifficulty)))
-                            {
-                                <MudButton Style="margin-top: -20px;" @onclick="UndoBossEasy" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout.AppDefaultButtonToggle &&
-                                     BossEasyDifficulty != 0)
-                            {
-                                <MudButton Style="margin-top: -20px;" @onclick="DefaultBossEasy" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
-                            }
-                        </div>
-                    </div>
-
-                    <div class="abps-setting">
-                        <div class="abps-setting-copy">
-                            <div class="abps-setting-label">Normal Difficulty Weight</div>
-                            <div class="abps-setting-description">Weight of Boss Difficulty. Lower is less common, higher is more common.</div>
-                        </div>
-                        <div class="abps-setting-control">
-                            <span class="abps-slider-value">@BossNormalDifficulty</span>
-
-
-                            <MudSlider @bind-Value="BossNormalDifficulty" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium" />
-                        </div>
-                        <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle &&
-                                 MainLayout.PendingChanges.Contains(nameof(BossNormalDifficulty)))
-                            {
-                                <MudButton Style="margin-top: -20px;" @onclick="UndoBossNormal" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout.AppDefaultButtonToggle &&
-                                     BossNormalDifficulty != 60)
-                            {
-                                <MudButton Style="margin-top: -20px;" @onclick="DefaultBossNormal" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                <MudCheckBox T="bool" Value="@group.Roles.Contains(role)" Label="@BossSpawns.DisplayName(role)"
+                                             Disabled="@Settings.Groups.Any(other => other != group && other.Roles.Contains(role))"
+                                             ValueChanged="value => SetMember(group, role, value)"/>
                             }
                         </div>
                     </div>
-
-                    <div class="abps-setting">
-                        <div class="abps-setting-copy">
-                            <div class="abps-setting-label">Hard Difficulty Weight</div>
-                            <div class="abps-setting-description">Weight of Boss Difficulty. Lower is less common, higher is more common.</div>
-                        </div>
-                        <div class="abps-setting-control">
-                            <span class="abps-slider-value">@BossHardDifficulty</span>
-
-
-                            <MudSlider @bind-Value="BossHardDifficulty" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </div>
-                        <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle &&
-                                 MainLayout.PendingChanges.Contains(nameof(BossHardDifficulty)))
-                            {
-                                <MudButton Style="margin-top: -20px;" @onclick="UndoBossHard" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout.AppDefaultButtonToggle &&
-                                     BossHardDifficulty != 30)
-                            {
-                                <MudButton Style="margin-top: -20px;" @onclick="DefaultBossHard" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
-                            }
-                        </div>
-                    </div>
-
-                    <div class="abps-setting">
-                        <div class="abps-setting-copy">
-                            <div class="abps-setting-label">Impossible Difficulty Weight</div>
-                            <div class="abps-setting-description">Weight of Boss Difficulty. Lower is less common, higher is more common.</div>
-                        </div>
-                        <div class="abps-setting-control">
-                            <span class="abps-slider-value">@BossImpossibleDifficulty</span>
-
-
-                            <MudSlider @bind-Value="BossImpossibleDifficulty" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
-                        </div>
-                        <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle &&
-                                 MainLayout.PendingChanges.Contains(nameof(BossImpossibleDifficulty)))
-                            {
-                                <MudButton Style="margin-top: -20px;" @onclick="UndoBossImpossible" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout.AppDefaultButtonToggle &&
-                                     BossImpossibleDifficulty != 10)
-                            {
-                                <MudButton Style="margin-top: -20px;" @onclick="DefaultBossImpossible" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
-                            }
-                        </div>
-                    </div>
-                </MudGrid>
-                </MudPaper>
-            </MudTabPanel>
-        </MudTabs>
-    </MudContainer>
-</MudMainContent>
+                }
+                <MudButton Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small" OnClick="@(() => Change(s => s.Groups.Add(new BossSelectionGroup())))">Add selection group</MudButton>
+            </MudPaper>
+        </MudContainer>
+    </MudMainContent>
+}
 
 @code {
+    [Parameter] public string? Map { get; set; }
+    private string MapKey => Map?.ToLowerInvariant() ?? "bigmap";
+    private string ChangeName => $"{BossSpawns.Maps[MapKey]} boss settings";
+    private BossMapSettings Settings => ModConfig.Config.BossMaps.GetValueOrDefault(MapKey) ?? new();
+    private BossWaveDefaults Templates => ModConfig.BossWaveDefaults!;
+    private IReadOnlyList<(string Key, SPTarkov.Server.Core.Models.Eft.Common.BossLocationSpawn Wave)> Native => BossSpawnsService.Native(MapKey);
+    private string _role = "bossBully";
 
-    private bool EnableWeeklyBosses
+    private void Change(Action<BossMapSettings> change)
     {
-        get => ModConfig.Config.WeeklyBoss.Enable;
-        set
-        {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.WeeklyBoss.Enable, nameof(EnableWeeklyBosses));
-            ModConfig.Config.WeeklyBoss.Enable = value;
-        }
+        var settings = Settings;
+        change(settings);
+        ModConfig.Config.BossMaps[MapKey] = settings;
+        Track();
     }
-    private void UndoWeeklyBosses() => EnableWeeklyBosses = ModConfig.OriginalConfig.WeeklyBoss.Enable;
-    private void DefaultWeeklyBosses() => EnableWeeklyBosses = false;
-    
-    #region BossDifficulty
-    private double BossEasyDifficulty
-    {
-        get => ModConfig.Config.BossDifficulty["easy"];
-        set
-        {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossDifficulty["easy"], nameof(BossEasyDifficulty));
-            ModConfig.Config.BossDifficulty["easy"] = value;
-        }
-    }
-    private void UndoBossEasy() => BossEasyDifficulty = ModConfig.OriginalConfig.BossDifficulty["easy"];
-    private void DefaultBossEasy() => BossEasyDifficulty = 0;
-    private double BossNormalDifficulty
-    {
-        get => ModConfig.Config.BossDifficulty["normal"];
-        set
-        {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossDifficulty["normal"], nameof(BossNormalDifficulty));
-            ModConfig.Config.BossDifficulty["normal"] = value;
-        }
-    }
-    private void UndoBossNormal() => BossNormalDifficulty = ModConfig.OriginalConfig.BossDifficulty["normal"];
-    private void DefaultBossNormal() => BossNormalDifficulty = 60;
-    private double BossHardDifficulty
-    {
-        get => ModConfig.Config.BossDifficulty["hard"];
-        set
-        {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossDifficulty["hard"], nameof(BossHardDifficulty));
-            ModConfig.Config.BossDifficulty["hard"] = value;
-        }
-    }
-    private void UndoBossHard() => BossHardDifficulty = ModConfig.OriginalConfig.BossDifficulty["hard"];
-    private void DefaultBossHard() => BossHardDifficulty = 30;
-    private double BossImpossibleDifficulty
-    {
-        get => ModConfig.Config.BossDifficulty["impossible"];
-        set
-        {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.BossDifficulty["impossible"], nameof(BossImpossibleDifficulty));
-            ModConfig.Config.BossDifficulty["impossible"] = value;
-        }
-    }
-    private void UndoBossImpossible() => BossImpossibleDifficulty = ModConfig.OriginalConfig.BossDifficulty["impossible"];
-    private void DefaultBossImpossible() => BossImpossibleDifficulty = 10;
-    #endregion
 
-    #region CASCADING PARAMETERS
-    [CascadingParameter] public MainLayout? Layout { get; set; }
-    #endregion
+    private void Track()
+    {
+        var saved = ModConfig.OriginalConfig.BossMaps.GetValueOrDefault(MapKey) ?? new();
+        var current = JsonSerializer.Serialize(Settings);
+        if (current == JsonSerializer.Serialize(new BossMapSettings()))
+        {
+            ModConfig.Config.BossMaps.Remove(MapKey);
+        }
+        Utils.UpdateView(current, JsonSerializer.Serialize(saved), ChangeName);
+    }
+
+    private void EditNative(string key, BossEncounterEdit edit)
+    {
+        Change(s =>
+        {
+            if (edit == new BossEncounterEdit())
+            {
+                s.Overrides.Remove(key);
+            }
+            else
+            {
+                s.Overrides[key] = edit;
+            }
+        });
+    }
+
+    private void ClearRegular() => Change(s =>
+    {
+        s.ClearRegular = true;
+        s.Overrides.Clear();
+        s.Added.Clear();
+    });
+
+    private void Restore()
+    {
+        ModConfig.Config.BossMaps.Remove(MapKey);
+        Track();
+    }
+
+    private void Undo()
+    {
+        if (ModConfig.OriginalConfig.BossMaps.TryGetValue(MapKey, out var saved))
+        {
+            ModConfig.Config.BossMaps[MapKey] = JsonSerializer.Deserialize<BossMapSettings>(JsonSerializer.Serialize(saved))!;
+        }
+        else
+        {
+            ModConfig.Config.BossMaps.Remove(MapKey);
+        }
+        Track();
+    }
+
+    private void AddEncounter() => Change(s => s.Added.Add(new BossEncounterEdit { Role = _role }));
+    private void AddMissingRoles()
+    {
+        Change(s =>
+        {
+            var roles = s.Added.Select(row => row.Role).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            if (!s.ClearRegular)
+            {
+                foreach (var row in Native)
+                {
+                    if (!BossSpawns.IsTrigger(row.Wave) && s.Overrides.GetValueOrDefault(row.Key)?.Disabled != true)
+                    {
+                        roles.Add(row.Wave.BossName!);
+                    }
+                }
+            }
+            foreach (var role in Templates.Keys.Where(role => !roles.Contains(role)))
+            {
+                s.Added.Add(new BossEncounterEdit { Role = role });
+            }
+        });
+    }
+    private void SetTriggers(bool value) => Change(s => s.AllowTriggers = value);
+
+    private void SetMaximum(int? maximum)
+    {
+        if (maximum is null or >= 0)
+        {
+            Change(s => s.MaximumEncounters = maximum);
+        }
+    }
+
+    private void SetGroupMaximum(BossSelectionGroup group, int? maximum)
+    {
+        if (maximum >= 0)
+        {
+            Change(s => group.Maximum = maximum.Value);
+        }
+    }
+
+    private void SetMember(BossSelectionGroup group, string role, bool value)
+    {
+        Change(s =>
+        {
+            if (value)
+            {
+                group.Roles.Add(role);
+            }
+            else
+            {
+                group.Roles.Remove(role);
+            }
+        });
+    }
 }

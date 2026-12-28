@@ -1,4 +1,4 @@
-﻿.custom-blur-background {
+﻿ï»¿.custom-blur-background {
     backdrop-filter: blur(7px);
 }
 
@@ -243,6 +243,33 @@
     display: none;
 }
 
+.abps-map-bosses {
+    display: grid;
+    gap: 1rem;
+}
+
+.abps-boss-actions, .abps-selection-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+}
+
+.abps-encounter {
+    display: grid;
+    grid-template-columns: minmax(8rem, 1fr) 6rem minmax(10rem, 2fr) 7rem auto auto;
+    align-items: center;
+    gap: .75rem;
+    padding-block: .75rem;
+    border-bottom: 1px solid var(--abps-border);
+}
+
+@container (max-width: 68rem) {
+    .abps-encounter {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 .abps-footer {
     padding: .3rem var(--abps-gutter);
     border-top: 1px solid var(--abps-border);
@@ -266,6 +293,7 @@
 
 .abps-topbar-actions .mud-button,
 .abps-setting-actions .mud-button,
+.abps-map-bosses .mud-button,
 .abps-save-status .mud-button,
 .abps-footer .mud-button {
     font-family: inherit;

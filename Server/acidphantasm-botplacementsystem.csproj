@@ -32,6 +32,9 @@
     <Content Update="Defaults\Bosses.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Update="Defaults\MapBossSpawns.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Update="Defaults\Hostility.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

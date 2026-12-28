@@ -1,6 +1,7 @@
 ﻿using System.Collections.Concurrent;
 using SPTarkov.Common.Models.Logging;
 using BotPlacementSystemServer.Globals;
+using BotPlacementSystemServer.Models;
 using BotPlacementSystemServer.Service;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
@@ -27,30 +28,19 @@ public class MapSpawns(
         get => ModConfig.Config.MaxTimedWaves;
     }
 
-    private readonly List<string> _validMaps =
-    [
-        "bigmap",
-        "factory4_day",
-        "factory4_night",
-        "interchange",
-        "laboratory",
-        "lighthouse",
-        "rezervbase",
-        "sandbox",
-        "sandbox_high",
-        "shoreline",
-        "tarkovstreets",
-        "woods",
-        "labyrinth"
-    ];
+    private readonly List<string> _validMaps = [.. BossSpawns.Maps.Keys];
 
-    private readonly Dictionary<string, List<BossLocationSpawn>> _botMapCache = new();
-    private readonly Dictionary<string, List<Wave>> _scavMapCache = new();
-    private readonly ConcurrentDictionary<string, (List<BossLocationSpawn> Bots, List<Wave> Scavs)> _raidWaves = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Lock _rebuildLock = new();
+    private readonly ConcurrentDictionary<string, (List<BossLocationSpawn> Bots, List<Wave> Scavs, BossLimits Limits)> _raidWaves = new(StringComparer.OrdinalIgnoreCase);
+    private readonly System.Runtime.CompilerServices.ConditionalWeakTable<LocationBase, BossLimits> _raidLimits = new();
+    public Dictionary<string, BossLimits> GetMapLimits() => _raidWaves.ToDictionary(x => x.Key, x => x.Value.Limits);
+    public BossLimits GetRaidLimits(LocationBase location) => _raidLimits.TryGetValue(location, out var limits) ? limits : new();
+
     private Dictionary<string, Location> _locationData = new();
     
     public Task OnLoadAsync(CancellationToken token)
     {
+        bossSpawns.LoadDefaults();
         ConfigureInitialData();
         
         ModConfig.ConfigChanged += ConfigureInitialData;
@@ -66,9 +56,6 @@ public class MapSpawns(
         foreach (var map in _validMaps)
         {
             var actualKey = locationTable.GetMappedKey(map);
-            _locationData[actualKey].Base.BossLocationSpawn = [];
-            _botMapCache[map] = [];
-            _scavMapCache[map] = [];
             switch (ModConfig.Config.ScavConfig.Waves.Enable)
             {
                 case true when ModConfig.Config.ScavConfig.StartingScavs.Enable:
@@ -92,139 +79,29 @@ public class MapSpawns(
 
         vanillaAdjustments.CheckAndAddScavBrainTypes();
         vanillaAdjustments.DisableVanillaSettings();
-        BuildInitialCache();
-    }
-
-    private void BuildInitialCache()
-    {
-        BuildBossWaves();
-        BuildPmcWaves();
-        BuildStartingScavs();
-        ReplaceOriginalLocations();
-    }
-
-    private void BuildBossWaves()
-    {
         foreach (var map in _validMaps)
         {
-            var actualKey = locationTable.GetMappedKey(map);
-            
-            var mapData =
-                bossSpawns.GetCustomMapData(map, _locationData[actualKey].Base.EscapeTimeLimit);
-
-            if (mapData.Count == 0)
-            {
-                continue;
-            }
-            
-            foreach (var spawn in mapData)
-            {
-                _botMapCache[map].Add(spawn);
-            }
-        }
-    }
-
-    private void BuildPmcWaves()
-    {
-        foreach (var map in _validMaps)
-        {
-            var actualKey = locationTable.GetMappedKey(map);
-            
-            var mapData = pmcSpawns.GetCustomMapData(map,
-                _locationData[actualKey].Base.EscapeTimeLimit
-            );
-
-            if (mapData.Count == 0)
-            {
-                continue;
-            }
-            
-            foreach (var spawn in mapData)
-            {
-                _botMapCache[map].Add(spawn);
-            }
-        }
-    }
-
-    private void BuildStartingScavs()
-    {
-        foreach (var map in _validMaps)
-        {
-            if ((map == "laboratory" && !ModConfig.Config.ScavConfig.Waves.AllowScavsOnLaboratory) || 
-                (map == "labyrinth" && !ModConfig.Config.ScavConfig.Waves.AllowScavsOnLabyrinth)) continue;
-            
-            var mapData = scavSpawns.GetCustomMapData(map);
-
-            if (mapData.Count == 0)
-            {
-                continue;
-            }
-            
-            foreach (var spawn in mapData)
-            {
-                _scavMapCache[map].Add(spawn);
-            }
-        }
-    }
-
-    private void ReplaceOriginalLocations()
-    {
-        foreach (var map in _validMaps)
-        {
-            ReplaceOriginalLocationForMap(map);
+            RebuildMap(map);
         }
     }
 
     private void RebuildMap(string location)
     {
         if (!_validMaps.Contains(location)) return;
-    
-        _botMapCache[location] = [];
-        _scavMapCache[location] = [];
 
-        BuildBossWavesForMap(location);
-        BuildPmcWavesForMap(location);
-        BuildStartingScavsForMap(location);
-        ReplaceOriginalLocationForMap(location);
-    }
-    
-    private void BuildBossWavesForMap(string location)
-    {
-        var actualKey = locationTable.GetMappedKey(location);
-        var mapData = bossSpawns.GetCustomMapData(location, _locationData[actualKey].Base.EscapeTimeLimit);
-        foreach (var spawn in mapData)
+        lock (_rebuildLock)
         {
-            _botMapCache[location].Add(spawn);
-        }
-    }
+            var map = _locationData[locationTable.GetMappedKey(location)].Base;
+            var settings = ModConfig.OriginalConfig.BossMaps.GetValueOrDefault(location) ?? new BossMapSettings();
+            var bots = bossSpawns.GetCustomMapData(location, settings);
+            bots.AddRange(pmcSpawns.GetCustomMapData(location, map.EscapeTimeLimit));
 
-    private void BuildPmcWavesForMap(string location)
-    {
-        var actualKey = locationTable.GetMappedKey(location);
-        var mapData = pmcSpawns.GetCustomMapData(location, _locationData[actualKey].Base.EscapeTimeLimit);
-        foreach (var spawn in mapData)
-        {
-            _botMapCache[location].Add(spawn);
+            var scavSettings = ModConfig.Config.ScavConfig.Waves;
+            var allowScavs = (location != "laboratory" || scavSettings.AllowScavsOnLaboratory) && (location != "labyrinth" || scavSettings.AllowScavsOnLabyrinth);
+            var scavs = allowScavs ? scavSpawns.GetCustomMapData(location) : [];
+            _raidWaves[location] = (bots, scavs, new BossLimits(settings.MaximumEncounters, settings.Groups));
+            ApplyRaidWaves(location, map, false);
         }
-    }
-
-    private void BuildStartingScavsForMap(string location)
-    {
-        if ((location == "laboratory" && !ModConfig.Config.ScavConfig.Waves.AllowScavsOnLaboratory) || (location == "labyrinth" && !ModConfig.Config.ScavConfig.Waves.AllowScavsOnLabyrinth)) 
-            return;
-        
-        var mapData = scavSpawns.GetCustomMapData(location);
-        foreach (var spawn in mapData)
-        {
-            _scavMapCache[location].Add(spawn);
-        }
-    }
-
-    private void ReplaceOriginalLocationForMap(string location)
-    {
-        var actualKey = locationTable.GetMappedKey(location);
-        _raidWaves[location] = (_botMapCache[location], _scavMapCache[location]);
-        ApplyRaidWaves(location, _locationData[actualKey].Base, false);
     }
 
     public bool ApplyRaidWaves(string location, LocationBase locationBase, bool logRaid = true)
@@ -238,6 +115,7 @@ public class MapSpawns(
         locationBase.Waves = cloner.Clone(waves.Scavs)!;
         if (logRaid)
         {
+            _raidLimits.AddOrUpdate(locationBase, waves.Limits);
             logger.Info($"[ABPS] {location} raid | Starting scav waves={locationBase.Waves.Count} | Old spawn={locationBase.OldSpawn}/{locationBase.OfflineOldSpawn} | New spawn={locationBase.NewSpawn}/{locationBase.OfflineNewSpawn} | Spawn window={locationBase.BotStart}-{locationBase.BotStop}s");
         }
         return true;

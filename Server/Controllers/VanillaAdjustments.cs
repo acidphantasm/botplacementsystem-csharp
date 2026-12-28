@@ -56,10 +56,7 @@ public class VanillaAdjustments(
         locationBase.OfflineNewSpawn = true;
         locationBase.OldSpawn = true;
         locationBase.OfflineOldSpawn = true;
-        if (locationBase.NonWaveGroupScenario is not null)
-        {
-            locationBase.NonWaveGroupScenario.Chance = 0;
-        }
+        locationBase.NonWaveGroupScenario.Chance = 0;
     }
 
     public void DisableAllSpawnSystems(LocationBase locationBase)
@@ -131,25 +128,25 @@ public class VanillaAdjustments(
     {
         if (!botConfig.PlayerScavBrainType.ContainsKey("labyrinth"))
         {
-            botConfig.PlayerScavBrainType["labyrinth"] = cloner.Clone(botConfig.PlayerScavBrainType["laboratory"]);
+            botConfig.PlayerScavBrainType["labyrinth"] = cloner.Clone(botConfig.PlayerScavBrainType["laboratory"])!;
         }
         
         if (!botConfig.AssaultBrainType.ContainsKey("labyrinth"))
         {
-            botConfig.AssaultBrainType["labyrinth"] = cloner.Clone(botConfig.AssaultBrainType["laboratory"]);
+            botConfig.AssaultBrainType["labyrinth"] = cloner.Clone(botConfig.AssaultBrainType["laboratory"])!;
         }
     }
 
     public void FixPmcHostility(LocationBase locationBase)
     {
-        if (locationBase.BotLocationModifier?.AdditionalHostilitySettings is { } settings)
+        if (locationBase.BotLocationModifier.AdditionalHostilitySettings is { } settings)
         {
             var hostility = settings.ToList();
             for (var bot = 0; bot < hostility.Count; bot++)
             {
                 if (hostility[bot].BotRole == "pmcUSEC" || hostility[bot].BotRole == "pmcBEAR")
                 {
-                    var newHostilitySettings = cloner.Clone(ModConfig.HostilityDefaults);
+                    var newHostilitySettings = cloner.Clone(ModConfig.HostilityDefaults)!;
                     newHostilitySettings.BotRole = hostility[bot].BotRole;
                     hostility[bot] = newHostilitySettings;
                 }
@@ -161,9 +158,9 @@ public class VanillaAdjustments(
         {
             if (bot == "assault" || bot == "marksman")
             {
-                foreach (var dataSet in data.BotDifficulty.Values)
+                foreach (var dataSet in data!.BotDifficulty.Values)
                 {
-                    var enemyBotTypes = dataSet.Mind.EnemyBotTypes ??= new List<WildSpawnType>();
+                    var enemyBotTypes = dataSet.Mind.EnemyBotTypes ??= [];
                     if (!enemyBotTypes.Contains(WildSpawnType.pmcUSEC))
                     {
                         enemyBotTypes.Add(WildSpawnType.pmcUSEC);
@@ -189,7 +186,7 @@ public class VanillaAdjustments(
             data.UsecEnemyChance = 100;
             data.SavagePlayerBehaviour = "AlwaysEnemies";
 
-            foreach (var chancedEnemy in data.ChancedEnemies)
+            foreach (var chancedEnemy in data.ChancedEnemies!)
             {
                 chancedEnemy.EnemyChance = 100;
             }

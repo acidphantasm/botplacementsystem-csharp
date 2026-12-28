@@ -1,229 +1,123 @@
 ﻿using BotPlacementSystemServer.Globals;
+using BotPlacementSystemServer.Models;
 using SPTarkov.DI.Annotations;
-using SPTarkov.Server.Core.Extensions;
-using SPTarkov.Server.Core.Helpers;
 using SPTarkov.Server.Core.Models.Eft.Common;
-using SPTarkov.Server.Core.Models.Spt.Config;
-using SPTarkov.Server.Core.Utils;
-using SPTarkov.Server.Core.Utils.Cloners;
 
 namespace BotPlacementSystemServer.Controllers;
 
-using SPTarkov.Common.Models.Logging;
+using System.Globalization;
 
-[Injectable]
-public class BossSpawns(
-    ISptLogger<BossSpawns> logger,
-    ICloner cloner,
-    WeightedRandomHelper weightedRandomHelper,
-    RandomUtil randomUtil,
-    BotConfig botConfig)
+[Injectable(InjectionType = InjectionType.Singleton)]
+public class BossSpawns
 {
-    public List<BossLocationSpawn> GetCustomMapData(string location, double escapeTimeLimit)
+    public static readonly Dictionary<string, string> Maps = new()
     {
-        return GetConfigValueForLocation(location, escapeTimeLimit);
+        ["bigmap"] = "Customs",
+        ["factory4_day"] = "Factory Day",
+        ["factory4_night"] = "Factory Night",
+        ["sandbox"] = "Ground Zero",
+        ["sandbox_high"] = "Ground Zero High",
+        ["interchange"] = "Interchange",
+        ["laboratory"] = "Labs",
+        ["labyrinth"] = "Labyrinth",
+        ["lighthouse"] = "Lighthouse",
+        ["rezervbase"] = "Reserve",
+        ["shoreline"] = "Shoreline",
+        ["tarkovstreets"] = "Streets",
+        ["woods"] = "Woods"
+    };
+
+    private readonly Dictionary<string, List<(string Key, BossLocationSpawn Wave)>> _native = [];
+
+    public static string DisplayName(string role) => role switch
+    {
+        "bossBully" => "Reshala",
+        "bossKnight" => "Goons",
+        "bossBoar" => "Kaban",
+        "bossGluhar" => "Glukhar",
+        "bossKojaniy" => "Shturman",
+        "sectantPriest" => "Cultists",
+        "arenaFighterEvent" => "Smugglers",
+        "pmcBot" => "Raiders",
+        "exUsec" => "Rogues",
+        "gifter" => "Santa",
+        "tagillaHelperAgro" => "TagillaHelperAgro",
+        _ => role.StartsWith("boss", StringComparison.Ordinal) ? role[4..] : role
+    };
+
+    public static bool IsTrigger(BossLocationSpawn wave)
+    {
+        return !string.IsNullOrWhiteSpace(wave.TriggerId) ||
+               (!string.IsNullOrWhiteSpace(wave.TriggerName) && !string.Equals(wave.TriggerName, "none", StringComparison.OrdinalIgnoreCase));
     }
 
-    private List<BossLocationSpawn> GetConfigValueForLocation(string location, double escapeTimeLimit)
+    public void LoadDefaults()
     {
-        var bossesForMap = new List<BossLocationSpawn>();
-
-        foreach (var (boss, bossData) in ModConfig.Config.BossConfig)
+        foreach (var map in Maps.Keys)
         {
-            var bossDefaultData = cloner.Clone(GetDefaultValuesForBoss(boss, location));
-            var difficultyWeights = ModConfig.Config.BossDifficulty;
-
-            if (!bossData.Enable) continue;
-            if (bossDefaultData is null) continue;
-            if (bossData.DisableFollowers)
+            var entries = new List<(string, BossLocationSpawn)>();
+            var occurrences = new Dictionary<string, int>();
+            foreach (var wave in ModConfig.MapBossSpawnDefaults![map])
             {
-                bossDefaultData[0].BossEscortAmount = "0";
-                bossDefaultData[0].BossEscortType = bossDefaultData[0].BossName;
-                bossDefaultData[0].Supports = null!;
+                var key = $"{wave.BossName}/{wave.BossZone}/{wave.TriggerId}/{wave.Time?.ToString(CultureInfo.InvariantCulture)}";
+                var index = occurrences.GetValueOrDefault(key);
+                occurrences[key] = index + 1;
+                entries.Add(($"{key}/{index}", wave));
             }
-            
-            if (boss == "exUsec" && !(bossData.DisableVanillaSpawns ?? false) && location == "lighthouse" ||
-                boss == "pmcBot" && !(bossData.DisableVanillaSpawns ?? false) && (location == "laboratory" || location == "rezervbase") ||
-                boss == "tagillaHelperAgro" && !(bossData.DisableVanillaSpawns ?? false) && location == "labyrinth")
+            _native[map] = entries;
+        }
+    }
+
+    public IReadOnlyList<(string Key, BossLocationSpawn Wave)> Native(string map) => _native[map];
+
+    public List<BossLocationSpawn> GetCustomMapData(string map, BossMapSettings settings)
+    {
+        var waves = new List<BossLocationSpawn>();
+        foreach (var (key, wave) in Native(map))
+        {
+            if (IsTrigger(wave))
             {
-                foreach (var bossSpawn in bossDefaultData)
+                if (settings.AllowTriggers)
                 {
-                    bossDefaultData[0].BossDifficulty = weightedRandomHelper.GetWeightedValue(difficultyWeights);
-                    bossesForMap.Add(bossSpawn);
+                    waves.Add(wave);
                 }
-                if (!(bossData.AddExtraSpawns ?? false)) continue;
-            }
-
-            if (bossData.SpawnChance[location] == 0) continue;
-
-            if (location.Contains("factory")) bossData.BossZone[location] = "BotZone";
-            if (location.Contains("labyrinth")) bossData.BossZone[location] = "";
-            if ((boss == "pmcBot") && (bossData.AddExtraSpawns ?? false))
-            {
-                bossesForMap.AddRange(GenerateBossWaves(location, escapeTimeLimit));
                 continue;
             }
-
-            if (!Enum.TryParse<WildSpawnType>(boss, ignoreCase: true, out var bossType))
+            if (settings.ClearRegular)
             {
-                logger.Warning($"Boss: {boss} is not a valid WildSpawnType. Report this.");
-                bossDefaultData[0].BossChance = bossData.SpawnChance[location];
+                continue;
             }
-            else
+            var edit = settings.Overrides.GetValueOrDefault(key);
+            if (edit?.Disabled != true)
             {
-                if (ModConfig.Config.WeeklyBoss.Enable)
-                {
-                    var isWeeklyBoss = IsWeeklyBoss(bossType);
-                    if (isWeeklyBoss)
-                    {
-                        logger.Warning($"Weekly Boss: {boss} | 100% Chance on {location}");
-                        bossDefaultData[0].ShowOnTarkovMap = true;
-                        bossDefaultData[0].ShowOnTarkovMapPvE = true;
-                        bossDefaultData[0].BossChance = 100;
-                    }
-                    else bossDefaultData[0].BossChance = bossData.SpawnChance[location];
-                }
-                else bossDefaultData[0].BossChance = bossData.SpawnChance[location];
+                waves.Add(Apply(wave, edit));
             }
-
-            bossDefaultData[0].BossZone = (string?)bossData.BossZone[location];
-            bossDefaultData[0].BossDifficulty = weightedRandomHelper.GetWeightedValue(difficultyWeights);
-            bossDefaultData[0].BossEscortDifficulty = weightedRandomHelper.GetWeightedValue(difficultyWeights);
-            bossDefaultData[0].Time = bossData.Time;
-            bossesForMap.Add(bossDefaultData[0]);
         }
-
-        return bossesForMap;
-    }
-
-    private bool IsWeeklyBoss(WildSpawnType bossType)
-    {
-        var bossList = botConfig.WeeklyBoss.BossPool;
-        var startOfWeek = DateTime.Today.GetMostRecentPreviousDay(DayOfWeek.Monday);
-
-        var seed = startOfWeek.Year * 1000 + startOfWeek.DayOfYear;
-        var random =  new Random(seed);
-
-        var boss = bossList[random.Next(0, bossList.Count)];
-
-        return boss == bossType;
-    }
-
-    private List<BossLocationSpawn> GenerateBossWaves(string location, double escapeTimeLimit)
-    {
-        var pmcWaveSpawnInfo = new List<BossLocationSpawn>();
-
-        var difficultyWeights = ModConfig.Config.BossDifficulty;
-        var waveMaxBotCount = location != "laboratory" ? 4 : 10;
-        var waveGroupLimit = 3;
-        var waveGroupSize = 2;
-        var waveGroupChance = 100;
-        var waveTimer = 450;
-        var endWavesAtRemainingTime = 600;
-        var waveCount = Math.Min(MapSpawns.MaxTimedWaves, Math.Floor(((escapeTimeLimit * 60) - endWavesAtRemainingTime) / waveTimer));
-        var currentWaveTime = waveTimer;
-        var bossConfigData = ModConfig.Config.BossConfig["pmcBot"];
-
-        for (var i = 1; i <= waveCount; i++)
+        foreach (var edit in settings.Added)
         {
-            if (i == 1) currentWaveTime = -1;
-
-            var currentBotCount = 0;
-            var groupCount = 0;
-            while (currentBotCount < waveMaxBotCount)
+            if (!edit.Disabled && ModConfig.BossWaveDefaults!.TryGetValue(edit.Role, out var template))
             {
-                if (groupCount >= waveGroupLimit) break;
-                var groupSize = 0;
-                var remainingSpots = waveMaxBotCount - currentBotCount;
-                var isAGroup = remainingSpots > 1 && randomUtil.GetChance100(waveGroupChance);
-                if (isAGroup)
-                {
-                    groupSize = Math.Min(remainingSpots - 1, randomUtil.GetInt(1, waveGroupSize));
-                }
-
-                var bossDefaultData = cloner.Clone(GetDefaultValuesForBoss("pmcBot", ""));
-
-                if (bossDefaultData is null)
-                {
-                    return pmcWaveSpawnInfo;
-                }
-                
-                bossDefaultData[0].BossChance = bossConfigData.SpawnChance[location];
-                bossDefaultData[0].BossZone = bossConfigData.BossZone[location];
-                bossDefaultData[0].BossEscortAmount = groupSize.ToString();
-                bossDefaultData[0].BossDifficulty = weightedRandomHelper.GetWeightedValue(difficultyWeights);
-                bossDefaultData[0].BossEscortDifficulty = weightedRandomHelper.GetWeightedValue(difficultyWeights);
-                bossDefaultData[0].IgnoreMaxBots = false;
-                bossDefaultData[0].Time = currentWaveTime;
-                currentBotCount += groupSize + 1;
-                groupCount++;
-                
-                if (bossConfigData.DisableFollowers)
-                {
-                    bossDefaultData[0].BossEscortAmount = "0";
-                    bossDefaultData[0].BossEscortType = bossDefaultData[0].BossName;
-                    bossDefaultData[0].Supports = null!;
-                }
-                
-                pmcWaveSpawnInfo.Add(bossDefaultData[0]);
+                waves.Add(Apply(template, edit));
             }
-            
-            currentWaveTime += waveTimer;
         }
-
-        return pmcWaveSpawnInfo;
+        return waves;
     }
 
-    private List<BossLocationSpawn> GetDefaultValuesForBoss(string boss, string location)
+    private static BossLocationSpawn Apply(BossLocationSpawn wave, BossEncounterEdit? edit)
     {
-        switch (boss)
+        if (edit == null)
         {
-            case "bossKnight":
-                return ModConfig.BossWaveDefaults["bossKnightData"];
-            case "bossBully":
-                return ModConfig.BossWaveDefaults["bossBullyData"];
-            case "bossTagilla":
-                return ModConfig.BossWaveDefaults["bossTagillaData"];
-            case "bossKilla":
-                return ModConfig.BossWaveDefaults["bossKillaData"];
-            case "bossZryachiy":
-                return ModConfig.BossWaveDefaults["bossZryachiyData"];
-            case "bossGluhar":
-                return ModConfig.BossWaveDefaults["bossGluharData"];
-            case "bossSanitar":
-                return ModConfig.BossWaveDefaults["bossSanitarData"];
-            case "bossKolontay":
-                return ModConfig.BossWaveDefaults["bossKolontayData"];
-            case "bossBoar":
-                return ModConfig.BossWaveDefaults["bossBoarData"];
-            case "bossKojaniy":
-                return ModConfig.BossWaveDefaults["bossKojaniyData"];
-            case "bossTagillaAgro":
-                return ModConfig.BossWaveDefaults["bossTagillaAgroData"];
-            case "bossKillaAgro":
-                return location == "labyrinth" ? ModConfig.BossWaveDefaults["bossKillaAgroData"] : ModConfig.BossWaveDefaults["bossKillaAgroNonLabyData"];
-            case "tagillaHelperAgro":
-                return location == "labyrinth" ? ModConfig.BossWaveDefaults["tagillaHelperAgroData"] : ModConfig.BossWaveDefaults["tagillaHelperAgroNonLabyData"];
-            case "bossPartisan":
-                return ModConfig.BossWaveDefaults["bossPartisanData"];
-            case "sectantPriest":
-                return ModConfig.BossWaveDefaults["sectantPriestData"];
-            case "arenaFighterEvent":
-                return ModConfig.BossWaveDefaults["arenaFighterEventData"];
-            case "pmcBot": // Requires Triggers + Has Multiple Zones
-                return location switch
-                {
-                    "rezervbase" => ModConfig.BossWaveDefaults["pmcBotReserveData"],
-                    "laboratory" => ModConfig.BossWaveDefaults["pmcBotLaboratoryData"],
-                    _ => ModConfig.BossWaveDefaults["pmcBotData"]
-                };
-            case "exUsec": // Has Multiple Zones
-                return ModConfig.BossWaveDefaults["exUsecData"];
-            case "gifter":
-                return ModConfig.BossWaveDefaults["gifterData"];
-            default:
-                logger.Error($"[ABPS] Boss not found in config {boss}");
-                return null;
+            return wave;
         }
+        return wave with
+        {
+            BossChance = Math.Clamp(edit.Chance ?? wave.BossChance ?? 0, 0, 100),
+            BossZone = edit.Zone ?? wave.BossZone,
+            Time = edit.Time ?? wave.Time,
+            IsRandomTimeSpawn = edit.Time.HasValue ? false : wave.IsRandomTimeSpawn,
+            BossEscortAmount = edit.DisableFollowers ? "0" : wave.BossEscortAmount,
+            BossEscortType = edit.DisableFollowers ? wave.BossName : wave.BossEscortType,
+            Supports = edit.DisableFollowers ? null! : wave.Supports
+        };
     }
 }

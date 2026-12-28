@@ -56,15 +56,15 @@ public class AdjustWavesPatch : AbstractPatch
         var remainingSpawns = new List<BossLocationSpawn>();
         foreach (var spawn in mapBase.BossLocationSpawn)
         {
-            if (remainingSeconds <= 0)
-            {
-                break;
-            }
-
             var time = spawn.Time ?? -1;
-            if (!string.IsNullOrEmpty(spawn.TriggerName) && !string.Equals(spawn.TriggerName, "none", StringComparison.OrdinalIgnoreCase))
+            if (BossSpawns.IsTrigger(spawn))
             {
                 remainingSpawns.Add(spawn);
+                continue;
+            }
+
+            if (remainingSeconds <= 0)
+            {
                 continue;
             }
 

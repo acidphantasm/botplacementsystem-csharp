@@ -92,6 +92,7 @@ public class Plugin : BasePlugin
         new LocalRaidStartedPatch().Enable();
         new SetMaxBotCountPatch().Enable();
         new BossSpawnScenarioSpawnProgressPatch().Enable();
+        new BossSelectionPatch().Enable();
         new BossProgressiveRegressivePatch().Enable();
         new PmcSpawnHookPatch().Enable();
         new AssaultGroupPatch().Enable();

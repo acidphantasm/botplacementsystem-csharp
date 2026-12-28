@@ -102,27 +102,15 @@ public class PmcSpawns(
 
                 currentPmcCount += groupSize + 1;
                 pmcWaveSpawnInfo.Add(bossDefaultData[0]);
-
-                //logger.Info($"Location: {location} | Wave {i} | {pmcType} | Escorts: {groupSize} | Time: {FormatRemainingTime(escapeTimeLimit, spawnTime)} remaining");
                 
                 currentSpawnOffset += randomUtil.GetInt(spawnStaggerMin, spawnStaggerMax);
             }
             
-            //logger.Info($"Location: {location} | Wave {i} | Groups: {groupCount} | PMC Spawns: {currentPmcCount} | WaveTime: {FormatRemainingTime(escapeTimeLimit, currentWaveTime)} remaining");
             currentWaveTime += waveTimer;
         }
         
-        //logger.Info($"Location: {location} | Total Waves: {waveCount} | Max PMCs Per Wave: {waveMaxPmcCount}");
 
         return pmcWaveSpawnInfo;
-    }
-    
-    static string FormatRemainingTime(double escapeTimeLimit, double currentTime)
-    {
-        var remaining = (escapeTimeLimit * 60) - currentTime;
-        var minutes = (int)remaining / 60;
-        var seconds = (int)remaining % 60;
-        return $"{minutes}:{seconds:D2}";
     }
 
     private List<BossLocationSpawn> GenerateStartingPmcWaves(string location)
@@ -154,7 +142,6 @@ public class PmcSpawns(
                 groupCount++;
             }
 
-            var isTrue = randomUtil.GetChance100(ModConfig.Config.PmcType.UsecChance);
             var pmcType = randomUtil.GetChance100(ModConfig.Config.PmcType.UsecChance) ? "pmcUSEC" : "pmcBEAR";
             var bossDefaultData = cloner.Clone(this.GetDefaultValuesForBoss(pmcType));
 
@@ -177,9 +164,9 @@ public class PmcSpawns(
         switch (boss)
         {
             case "pmcUSEC":
-                return ModConfig.PmcDefaults.PmcUSEC;
+                return ModConfig.PmcDefaults!.PmcUSEC;
             case "pmcBEAR":
-                return ModConfig.PmcDefaults.PmcBEAR;
+                return ModConfig.PmcDefaults!.PmcBEAR;
             default:
                 logger.Error($"[ABPS] PMC not found in config {boss}");
                 return null;

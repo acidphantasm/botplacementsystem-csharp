@@ -7,6 +7,7 @@ using SPTushonka.Reflection.Patching;
 using SPTushonka.Reflection.Utils;
 using CancellationToken = Il2CppSystem.Threading.CancellationToken;
 using Task = Il2CppSystem.Threading.Tasks.Task;
+// ReSharper disable InconsistentNaming
 
 namespace BotPlacementSystemClient.Patches;
 
@@ -34,6 +35,7 @@ internal class LocalGameMatchingPatch : ModulePatch
         var selected = application.CurrentRaidSettings.SelectedLocation;
         if (selected != null)
         {
+            await BossSelectionPatch.LoadMap(selected.Id);
             var locations = await ClientAppUtils.GetClientApp().GetClientBackEndSession().GetLevelSettings().AsManaged();
             if (locations.locations.TryGetValue(selected._Id, out var current))
             {

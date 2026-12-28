@@ -47,7 +47,7 @@ public class ScavSpawns(
         var scavWaveSpawnInfo = new List<Wave>();
 
 
-        if (!locationTable.GetDictionary().TryGetValue(locationTable.GetMappedKey(location), out var locationData))
+        if (!locationTable.GetDictionary().TryGetValue(locationTable.GetMappedKey(location), out var _))
         {
             logger.Error($"unable to find location: {location}");
             return scavWaveSpawnInfo;
@@ -102,12 +102,12 @@ public class ScavSpawns(
     {
         return location switch
         {
-            "bigmap" => ModConfig.MapZoneDefaults.CustomsSnipeSpawnZones,
-            "lighthouse" => ModConfig.MapZoneDefaults.LighthouseSnipeSpawnZones,
-            "sandbox" or "sandbox_high" => ModConfig.MapZoneDefaults.GroundZeroSnipeSpawnZones,
-            "shoreline" => ModConfig.MapZoneDefaults.ShorelineSnipeSpawnZones,
-            "tarkovstreets" => ModConfig.MapZoneDefaults.StreetsSnipeSpawnZones,
-            "woods" => ModConfig.MapZoneDefaults.WoodsSnipeSpawnZones,
+            "bigmap" => ModConfig.MapZoneDefaults!.CustomsSnipeSpawnZones,
+            "lighthouse" => ModConfig.MapZoneDefaults!.LighthouseSnipeSpawnZones,
+            "sandbox" or "sandbox_high" => ModConfig.MapZoneDefaults!.GroundZeroSnipeSpawnZones,
+            "shoreline" => ModConfig.MapZoneDefaults!.ShorelineSnipeSpawnZones,
+            "tarkovstreets" => ModConfig.MapZoneDefaults!.StreetsSnipeSpawnZones,
+            "woods" => ModConfig.MapZoneDefaults!.WoodsSnipeSpawnZones,
             _ => null
         };
     }
@@ -116,17 +116,17 @@ public class ScavSpawns(
     {
         return location switch
         {
-            "bigmap" => ModConfig.MapZoneDefaults.CustomsSpawnZones,
-            "factory4_day" or "factory4_night" => ModConfig.MapZoneDefaults.FactorySpawnZones,
-            "interchange" => ModConfig.MapZoneDefaults.InterchangeSpawnZones,
-            "laboratory" => ModConfig.MapZoneDefaults.LabsNonGateSpawnZones,
-            "lighthouse" => ModConfig.MapZoneDefaults.LighthouseNonWaterTreatmentSpawnZones,
-            "rezervbase" => ModConfig.MapZoneDefaults.ReserveSpawnZones,
-            "sandbox" or "sandbox_high" => ModConfig.MapZoneDefaults.GroundZeroSpawnZones,
-            "shoreline" => ModConfig.MapZoneDefaults.ShorelineSpawnZones,
-            "tarkovstreets" => ModConfig.MapZoneDefaults.StreetsSpawnZones,
-            "woods" => ModConfig.MapZoneDefaults.WoodsSpawnZones,
-            "labyrinth" => ModConfig.MapZoneDefaults.LabyrinthSpawnZones,
+            "bigmap" => ModConfig.MapZoneDefaults!.CustomsSpawnZones,
+            "factory4_day" or "factory4_night" => ModConfig.MapZoneDefaults!.FactorySpawnZones,
+            "interchange" => ModConfig.MapZoneDefaults!.InterchangeSpawnZones,
+            "laboratory" => ModConfig.MapZoneDefaults!.LabsNonGateSpawnZones,
+            "lighthouse" => ModConfig.MapZoneDefaults!.LighthouseNonWaterTreatmentSpawnZones,
+            "rezervbase" => ModConfig.MapZoneDefaults!.ReserveSpawnZones,
+            "sandbox" or "sandbox_high" => ModConfig.MapZoneDefaults!.GroundZeroSpawnZones,
+            "shoreline" => ModConfig.MapZoneDefaults!.ShorelineSpawnZones,
+            "tarkovstreets" => ModConfig.MapZoneDefaults!.StreetsSpawnZones,
+            "woods" => ModConfig.MapZoneDefaults!.WoodsSpawnZones,
+            "labyrinth" => ModConfig.MapZoneDefaults!.LabyrinthSpawnZones,
             _ => null
         };
     }

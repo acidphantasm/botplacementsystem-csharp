@@ -14,7 +14,7 @@ public static class ConfigHelper
         var defaultKeys = ParseDefaultJson(rawDefaultJson);
 
         var hasMissingKeys = defaultKeys.Any(k => !diskKeys.Contains(k));
-        var hasExtraKeys = diskKeys.Any(k => !defaultKeys.Contains(k));
+        var hasExtraKeys = diskKeys.Any(k => !defaultKeys.Contains(k) && !k.StartsWith("bossMaps.", StringComparison.Ordinal));
         var hasInvalidArrays = RequiredArrayLengths.Any(kvp => diskArrayLengths.TryGetValue(kvp.Key, out var diskLength) && diskLength != kvp.Value);
 
         if (config != null && hasMissingKeys)
@@ -22,8 +22,6 @@ public static class ConfigHelper
             var defaults = new AbpsConfig();
             foreach (var kvp in defaults.PmcDifficulty)
                 config.PmcDifficulty.TryAdd(kvp.Key, kvp.Value);
-            foreach (var kvp in defaults.BossDifficulty)
-                config.BossDifficulty.TryAdd(kvp.Key, kvp.Value);
         }
         
         return hasMissingKeys || hasInvalidArrays || hasExtraKeys;

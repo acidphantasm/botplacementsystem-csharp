@@ -1,15 +1,16 @@
 ﻿using System.Reflection;
 using BotPlacementSystemServer.Models;
+using BotPlacementSystemServer.Controllers;
+using BotPlacementSystemServer.Patches;
 using BotPlacementSystemServer.Service;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
 using SPTarkov.Server.Core.Models.Eft.Match;
 using SPTarkov.Server.Core.Utils;
-
-namespace BotPlacementSystemServer.Routers;
-
 using SPTarkov.Common.Models.Logging;
 using SPTarkov.Server.Core.Helpers.Server;
+
+namespace BotPlacementSystemServer.Routers;
 
 [Injectable(TypePriority = OnLoadOrder.Routers + 1)]
 public class StaticRouters : StaticRouter
@@ -17,7 +18,7 @@ public class StaticRouters : StaticRouter
     private static JsonUtil _jsonUtil = null!;
     private static HttpResponseUtil _httpResponseUtil = null!;
     private static RaidLifecycleService _raidLifecycleService = null!;
-    private static string _modPath = null!;
+    private static MapSpawns _maps = null!;
     private static string _savesPath = null!;
     private static ISptLogger<StaticRouters> _logger = null!;
 
@@ -28,18 +29,20 @@ public class StaticRouters : StaticRouter
         HttpResponseUtil httpResponseUtil,
         ModHelper modHelper,
         RaidLifecycleService raidLifecycleService,
+        MapSpawns maps,
         ISptLogger<StaticRouters> logger
     ) : base(
         jsonUtil,
         GetCustomRoutes()
     )
     {
+        var modPath = modHelper.GetAbsolutePathToModFolder(Assembly.GetExecutingAssembly());;
         _jsonUtil = jsonUtil;
         _httpResponseUtil = httpResponseUtil;
-        _modPath = modHelper.GetAbsolutePathToModFolder(Assembly.GetExecutingAssembly());;
-        _savesPath = Path.Join(_modPath, "Data");
+        _savesPath = Path.Join(modPath, "Data");
         _logger = logger;
         _raidLifecycleService = raidLifecycleService;
+        _maps = maps;
         _ = Load();
     }
 
@@ -49,11 +52,11 @@ public class StaticRouters : StaticRouter
         [
             new RouteAction("/client/match/local/start",
                 async (
-                    url,
+                    _,
                     info,
-                    sessionId,
+                    _,
                     output,
-                    token
+                    _
                 ) =>
                 {
                     var data = (StartLocalRaidRequestData)info;
@@ -76,6 +79,7 @@ public class StaticRouters : StaticRouter
                     {
                         _raidLifecycleService.RaidEnded();
                     }
+                    RaidBossLimitsPatch.Sessions.TryRemove(sessionID, out _);
 
                     return output;
                 },
@@ -83,20 +87,38 @@ public class StaticRouters : StaticRouter
             ),
             new RouteAction<BossTrackingStats>("/botplacementsystem/save",
                 async (
-                    url,
+                    _,
                     info,
-                    sessionID,
-                    output,
-                    token
+                    _,
+                    _,
+                    _
                 ) => await SaveBossTrackingData(info)
+            ),
+            new RouteAction("/botplacementsystem/mapLimits",
+                (
+                    _,
+                    _,
+                    _,
+                    _,
+                    _
+                ) => new ValueTask<object>(_jsonUtil.Serialize(_maps.GetMapLimits()))
+            ),
+            new RouteAction("/botplacementsystem/raidLimits",
+                (
+                    _,
+                    _,
+                    sessionId,
+                    _,
+                    _
+                ) => new ValueTask<object>(_jsonUtil.Serialize(RaidBossLimitsPatch.Sessions.GetValueOrDefault(sessionId)))
             ),
             new RouteAction("/botplacementsystem/load",
                 async (
-                    url,
-                    info,
-                    sessionID,
-                    output,
-                    token
+                    _,
+                    _,
+                    _,
+                    _,
+                    _
                 ) => await new ValueTask<string>(_jsonUtil.Serialize(_bossTrackingData))
             )
         ];

@@ -1,14 +1,9 @@
 ﻿using System.Reflection;
-using System.Text.Json;
-using BotPlacementSystemServer.Controllers;
 using BotPlacementSystemServer.Helpers;
 using BotPlacementSystemServer.Models;
 using BotPlacementSystemServer.Models.Enums;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
-using SPTarkov.Server.Core.Helpers;
-using SPTarkov.Server.Core.Loaders;
-using SPTarkov.Server.Core.Models.Utils;
 using SPTarkov.Server.Core.Utils;
 
 namespace BotPlacementSystemServer.Globals;
@@ -25,6 +20,7 @@ public class ModConfig : IOnLoad
     
     public static MapZoneDefaults? MapZoneDefaults { get; private set; }
     public static BossWaveDefaults? BossWaveDefaults { get; private set; }
+    public static MapBossSpawnDefaults? MapBossSpawnDefaults { get; private set; }
     public static PmcDefaults? PmcDefaults { get; private set; }
     public static ScavDefaults? ScavDefaults { get; private set; }
     public static HostilityDefaults? HostilityDefaults { get; private set; }
@@ -72,11 +68,12 @@ public class ModConfig : IOnLoad
         
         OriginalConfig = DeepClone(Config);
         
-        MapZoneDefaults = await _jsonUtil.DeserializeFromFileAsync<MapZoneDefaults>(_modPath + "/Defaults/MapZones.json", token) ?? throw new ArgumentNullException();
-        BossWaveDefaults = await _jsonUtil.DeserializeFromFileAsync<BossWaveDefaults>(_modPath + "/Defaults/Bosses.json", token) ?? throw new ArgumentNullException();
-        PmcDefaults = await _jsonUtil.DeserializeFromFileAsync<PmcDefaults>(_modPath + "/Defaults/PMCs.json", token) ?? throw new ArgumentNullException();
-        ScavDefaults = await _jsonUtil.DeserializeFromFileAsync<ScavDefaults>(_modPath + "/Defaults/Scavs.json", token) ?? throw new ArgumentNullException();
-        HostilityDefaults = await _jsonUtil.DeserializeFromFileAsync<HostilityDefaults>(_modPath + "/Defaults/Hostility.json", token) ?? throw new ArgumentNullException();
+        MapZoneDefaults = await _jsonUtil.DeserializeFromFileAsync<MapZoneDefaults>(Path.Combine(_modPath, "Defaults", "MapZones.json"), token) ?? throw new ArgumentNullException();
+        BossWaveDefaults = await _jsonUtil.DeserializeFromFileAsync<BossWaveDefaults>(Path.Combine(_modPath, "Defaults", "Bosses.json"), token) ?? throw new ArgumentNullException();
+        MapBossSpawnDefaults = await _jsonUtil.DeserializeFromFileAsync<MapBossSpawnDefaults>(Path.Combine(_modPath, "Defaults", "MapBossSpawns.json"), token) ?? throw new ArgumentNullException();
+        PmcDefaults = await _jsonUtil.DeserializeFromFileAsync<PmcDefaults>(Path.Combine(_modPath, "Defaults", "PMCs.json"), token) ?? throw new ArgumentNullException();
+        ScavDefaults = await _jsonUtil.DeserializeFromFileAsync<ScavDefaults>(Path.Combine(_modPath, "Defaults", "Scavs.json"), token) ?? throw new ArgumentNullException();
+        HostilityDefaults = await _jsonUtil.DeserializeFromFileAsync<HostilityDefaults>(Path.Combine(_modPath, "Defaults", "Hostility.json"), token) ?? throw new ArgumentNullException();
     }
     
     public static async Task<ConfigOperationResult> ReloadConfig(CancellationToken token = default)
@@ -124,10 +121,9 @@ public class ModConfig : IOnLoad
             var writeConfigTask = _fileUtil.WriteFileAsync(configPath, serializedConfigTask.Result!, token);
             await Task.WhenAll(writeConfigTask);
 
-            ConfigChanged?.Invoke();
-            
             // Update 'Original' config stuff since we've saved so the 'Undo' function works
-            OriginalConfig = DeepClone(Config);
+            OriginalConfig = _jsonUtil.Deserialize<AbpsConfig>(serializedConfigTask.Result!)!;
+            ConfigChanged?.Invoke();
 
             return ConfigOperationResult.Success;
         }

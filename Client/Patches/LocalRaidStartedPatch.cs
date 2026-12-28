@@ -4,6 +4,7 @@ using HarmonyLib;
 using JsonType;
 using SPTushonka.Reflection.Il2Cpp;
 using SPTushonka.Reflection.Patching;
+// ReSharper disable InconsistentNaming
 
 namespace BotPlacementSystemClient.Patches;
 
@@ -24,6 +25,11 @@ internal class LocalRaidStartedPatch : ModulePatch
     {
         var result = await request.AsManaged();
         var source = result?.locationLoot;
+        if (source != null)
+        {
+            await BossSelectionPatch.LoadRaid(result.serverId);
+        }
+        
         ApplySpawnSettings(source, settings.selectedLocation);
         return result;
     }

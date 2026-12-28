@@ -22,6 +22,11 @@ internal class BossSpawnScenarioSpawnProgressPatch : ModulePatch
             
         foreach (var wave in bossWaves)
         {
+            if (BossSelectionPatch.IsTrigger(wave) || wave.BossChance <= 0)
+            {
+                continue;
+            }
+            
             var currentBossLocationSpawn = wave;
             var bossName = currentBossLocationSpawn.BossType.ToString();
 
@@ -59,7 +64,7 @@ internal class BossSpawnScenarioSpawnProgressPatch : ModulePatch
 
                 Plugin.LogSource.LogInfo($"Storing {bossName} with existing chance {initialChance}");
 
-                BossSpawnTracking.CustomizedObject values = new BossSpawnTracking.CustomizedObject
+                CustomizedObject values = new CustomizedObject
                 {
                     SpawnedLastRaid = false,
                     Chance = initialChance
