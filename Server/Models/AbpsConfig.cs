@@ -64,9 +64,8 @@ public record AbpsConfig
                 Labyrinth = new PmcCountRange { Min = 0, Max = 0 }
             }
         },
-        Waves = new WaveConfig
+        Waves = new PmcWaveDefaults
         {
-            Enable = false,
             IgnoreMaxBotCaps = false,
             GroupChance = 10,
             MaxFollowerCount = 1,
@@ -109,9 +108,8 @@ public record AbpsConfig
             },
             StartingMarksman = true
         },
-        Waves = new ScavWaveConfig
+        Waves = new ScavWaveDefaults
         {
-            Enable = true,
             StartSpawns = 100,
             StopSpawns = 180,
             ActiveTimeMin = 180,
@@ -562,8 +560,16 @@ public class ValidLocationInt
 }
 
 
-public record WaveConfig
+public record WaveConfig : PmcWaveDefaults
 {
+    public WaveConfig()
+    {
+    }
+
+    public WaveConfig(PmcWaveDefaults defaults) : base(defaults)
+    {
+    }
+
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public List<PmcTimedWave>? Schedule
     {
@@ -574,7 +580,10 @@ public record WaveConfig
     {
         get; set;
     }
+}
 
+public record PmcWaveDefaults
+{
     public bool IgnoreMaxBotCaps
     {
         get; set;
@@ -653,13 +662,24 @@ public record PmcStartingConfig
     }
 }
 
-public record ScavWaveConfig
+public record ScavWaveConfig : ScavWaveDefaults
 {
+    public ScavWaveConfig()
+    {
+    }
+
+    public ScavWaveConfig(ScavWaveDefaults defaults) : base(defaults)
+    {
+    }
+
     public bool Enable
     {
         get; set;
     }
+}
 
+public record ScavWaveDefaults
+{
     public int StartSpawns
     {
         get; set;
@@ -738,12 +758,12 @@ public record ScavConfig
         var enabled = map switch
         {
             "icebreaker" or "terminal" or "labyrinth" or "laboratory" or "laboratory_dark" or "laboratory_event" => false,
-            _ => Waves.Enable
+            _ => true
         };
 
         if (map is "factory4_day" or "factory4_night" or "factory_event" or "labyrinth" or "laboratory" or "laboratory_dark" or "laboratory_event")
         {
-            return Waves with
+            return new ScavWaveConfig(Waves)
             {
                 Enable = enabled,
                 ActiveTimeMin = 45,
@@ -755,7 +775,7 @@ public record ScavConfig
             };
         }
 
-        return Waves with { Enable = enabled };
+        return new ScavWaveConfig(Waves) { Enable = enabled };
     }
 
     public required ScavStartingConfig StartingScavs
@@ -763,7 +783,7 @@ public record ScavConfig
         get; set;
     }
 
-    public required ScavWaveConfig Waves
+    public required ScavWaveDefaults Waves
     {
         get; set;
     }
@@ -784,15 +804,14 @@ public record PmcConfig
         {
             return settings;
         }
-        return Waves with
+        return new WaveConfig(Waves)
         {
-            Enable = Waves.Enable && map is not ("icebreaker" or "terminal" or "labyrinth"),
-            MaxBotsPerWave = map is "factory4_day" or "factory4_night" or "factory_event" or "labyrinth" ? Math.Clamp(Waves.MaxBotsPerWave - 2, 0, 2) : Waves.MaxBotsPerWave,
-            Schedule = null
+            Enable = false,
+            MaxBotsPerWave = map is "factory4_day" or "factory4_night" or "factory_event" or "labyrinth" ? Math.Clamp(Waves.MaxBotsPerWave - 2, 0, 2) : Waves.MaxBotsPerWave
         };
     }
 
-    public required WaveConfig Waves
+    public required PmcWaveDefaults Waves
     {
         get; set;
     }

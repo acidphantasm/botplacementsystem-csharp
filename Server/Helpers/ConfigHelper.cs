@@ -19,7 +19,7 @@ public static class ConfigHelper
         }
     }
 
-    private static bool MatchesDefaults(JsonElement value, JsonElement expected)
+    private static bool MatchesDefaults(JsonElement value, JsonElement expected, string section = "")
     {
         if (expected.ValueKind is JsonValueKind.True or JsonValueKind.False)
         {
@@ -40,7 +40,34 @@ public static class ConfigHelper
             return true;
         }
 
-        return expected.EnumerateObject().All(property => (value.TryGetProperty(property.Name, out var child) ? MatchesDefaults(child, property.Value) : property.Name is "HotzoneSelections" or "ScavWaveAreas" or "ScavSpacingByMap" or "ScavWavesByMap"))
-                    && value.EnumerateObject().All(property => expected.TryGetProperty(property.Name, out _));
+        foreach (var property in expected.EnumerateObject())
+        {
+            if (value.TryGetProperty(property.Name, out var child))
+            {
+                if (!MatchesDefaults(child, property.Value, property.Name))
+                {
+                    return false;
+                }
+            }
+            else if (property.Name is not ("HotzoneSelections" or "ScavWaveAreas" or "ScavSpacingByMap" or "ScavWavesByMap"))
+            {
+                return false;
+            }
+        }
+
+        foreach (var property in value.EnumerateObject())
+        {
+            if (section == "Waves" && property.NameEquals("Enable") && property.Value.ValueKind is JsonValueKind.True or JsonValueKind.False)
+            {
+                continue;
+            }
+
+            if (!expected.TryGetProperty(property.Name, out _))
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 }
