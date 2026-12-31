@@ -67,7 +67,6 @@ public record AbpsConfig
         Waves = new WaveConfig
         {
             Enable = false,
-            AllowPmcsOnLabyrinth = false,
             IgnoreMaxBotCaps = false,
             GroupChance = 10,
             MaxFollowerCount = 1,
@@ -576,11 +575,6 @@ public record WaveConfig
         get; set;
     }
 
-    public bool AllowPmcsOnLabyrinth
-    {
-        get; set;
-    }
-
     public bool IgnoreMaxBotCaps
     {
         get; set;
@@ -792,7 +786,7 @@ public record PmcConfig
         }
         return Waves with
         {
-            Enable = Waves.Enable && map is not ("icebreaker" or "terminal") && (map != "labyrinth" || Waves.AllowPmcsOnLabyrinth),
+            Enable = Waves.Enable && map is not ("icebreaker" or "terminal" or "labyrinth"),
             MaxBotsPerWave = map is "factory4_day" or "factory4_night" or "factory_event" or "labyrinth" ? Math.Clamp(Waves.MaxBotsPerWave - 2, 0, 2) : Waves.MaxBotsPerWave,
             Schedule = null
         };
