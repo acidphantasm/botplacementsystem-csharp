@@ -14,6 +14,7 @@ internal class BotHostilityTracePatch : ModulePatch
 
     private static readonly Dictionary<string, BotIdentity> Bots = [];
     private static readonly Dictionary<(IntPtr Group, string Player), int> Failures = [];
+    private static readonly Dictionary<IntPtr, float> LastRefresh = [];
 
     internal static void Track(BotOwner owner, Player player)
     {
@@ -22,6 +23,7 @@ internal class BotHostilityTracePatch : ModulePatch
 
     internal static void Reset()
     {
+        LastRefresh.Clear();
         foreach (var (key, count) in Failures)
         {
             if (count > 1)
@@ -37,6 +39,26 @@ internal class BotHostilityTracePatch : ModulePatch
     protected override MethodBase GetTargetMethod()
     {
         return AccessTools.Method(typeof(BotGroupHostility), nameof(BotGroupHostility.UpdateHostilityStatusForAllPlayers));
+    }
+
+    [PatchPrefix]
+    private static bool AllowGroupRefresh(BotGroupHostility __instance)
+    {
+        var interval = AbpsConfig.HostilityRefreshInterval.Value;
+        if (interval <= 0f || LocalRaidStartedPatch.UseVanillaSpawns)
+        {
+            return true;
+        }
+
+        var group = __instance.Pointer;
+        var now = Time.time;
+        if (LastRefresh.TryGetValue(group, out var previous) && now >= previous && now - previous < interval)
+        {
+            return false;
+        }
+
+        LastRefresh[group] = now;
+        return true;
     }
 
     [PatchFinalizer]
