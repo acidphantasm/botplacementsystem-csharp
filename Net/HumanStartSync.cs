@@ -22,7 +22,7 @@ public class HumanStartSync
     private IFikaNetworkManager _manager;
     private bool _sent;
     private int _raidGeneration;
-    private static HumanStartSync _active;
+    private bool _checkingOpeningRoster;
 
     static HumanStartSync()
     {
@@ -47,10 +47,6 @@ public class HumanStartSync
             throw new MissingMemberException("Fika NetPeer exposes neither Player nor ProfileId.");
         }
 
-        var harmony = new Harmony("com.acidphantasm.botplacementsystem.humanstarts");
-        harmony.CreateClassProcessor(typeof(WaitForOtherPlayersToLoadPatch)).Patch();
-        
-        _active = this;
         FikaEventDispatcher.SubscribeEvent<FikaNetworkManagerCreatedEvent>(OnManagerCreated);
         FikaEventDispatcher.SubscribeEvent<FikaNetworkManagerDestroyedEvent>(OnManagerDestroyed);
         FikaEventDispatcher.SubscribeEvent<GameWorldStartedEvent>(OnWorldStarted);
@@ -66,35 +62,23 @@ public class HumanStartSync
         _starts.Clear();
         _pendingStarts.Clear();
         _sent = false;
+        _checkingOpeningRoster = false;
         _manager = evt.Manager;
+        HumanRaidRegistration.WaitingForOpeningRoster = _manager is FikaServer;
         if (_manager is FikaServer server)
         {
             server.RegisterPacket<HumanStartPacket, NetPeer>(ReceiveStart);
         }
     }
 
-    internal static Task WaitForHumanStarts(Task fikaReady)
-    {
-        if (_active?._manager is FikaServer server)
-        {
-            return _active.WaitForOpeningRoster(fikaReady, server);
-        }
-
-        return fikaReady;
-    }
-
-    private async Task WaitForOpeningRoster(Task fikaReady, FikaServer server)
+    private async Task WaitForOpeningRoster(FikaServer server)
     {
         var generation = _raidGeneration;
-        await fikaReady;
-
-        if (generation != _raidGeneration)
-        {
-            throw new OperationCanceledException("Raid ended during Fika's loading wait.");
-        }
 
         var peers = new List<NetPeer>();
         server.NetServer.GetConnectedPeers(peers);
+        await Task.Yield();
+
         var placedProfiles = new HashSet<string>();
         var readyProfiles = new HashSet<string>();
         var waiting = false;
@@ -146,20 +130,19 @@ public class HumanStartSync
             if (localReady && readyProfiles.Count > 0 && peers.TrueForAll(peer => peer.ConnectionState != ConnectionState.Connected || readyProfiles.Contains(GetPeerProfileId(peer))))
             {
                 StartingPmcPositions.ResolveHumanStarts();
+                HumanRaidRegistration.WaitingForOpeningRoster = false;
                 BotPlacementSystemClient.Plugin.LogSource.LogInfo($"Opening human starts ready | Placed humans={readyProfiles.Count}");
                 return;
             }
 
             if (!waiting)
             {
-                BotPlacementSystemClient.Plugin.LogSource.LogInfo("Waiting for opening humans to be placed before starting bot scenarios.");
+                BotPlacementSystemClient.Plugin.LogSource.LogInfo("ABPS spawns waiting for opening humans to be placed.");
                 waiting = true;
             }
             
             await Task.Delay(100);
         }
-
-        throw new OperationCanceledException("Raid ended while waiting for opening human starts.");
     }
 
     private void SendStart(string profileId, HumanRaidRegistration.Start start)
@@ -183,6 +166,16 @@ public class HumanStartSync
 
     private void OnWorldStarted(GameWorldStartedEvent evt)
     {
+        if (_manager is FikaServer server)
+        {
+            if (!_checkingOpeningRoster && HumanRaidRegistration.WaitingForOpeningRoster)
+            {
+                _checkingOpeningRoster = true;
+                WaitForOpeningRoster(server).HandleExceptions();
+            }
+            return;
+        }
+
         var player = evt.GameWorld.MainPlayer;
         if (!_sent && _manager is FikaClient && player != null && player.IsYourPlayer && player.Profile?.Info != null && !Utility.IsPlayerHeadless(player))
         {
@@ -260,6 +253,8 @@ public class HumanStartSync
     private void OnRaidEnded(FikaGameEndedEvent evt)
     {
         _raidGeneration++;
+        Utility.StopWaitingForHumanPlayer();
+        HumanRaidRegistration.WaitingForOpeningRoster = false;
         _starts.Clear();
         _pendingStarts.Clear();
         _sent = false;
@@ -270,6 +265,8 @@ public class HumanStartSync
         if (evt.Manager == _manager)
         {
             _raidGeneration++;
+            Utility.StopWaitingForHumanPlayer();
+            HumanRaidRegistration.WaitingForOpeningRoster = false;
             _manager = null;
             _starts.Clear();
             _pendingStarts.Clear();

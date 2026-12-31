@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Reflection;
 using BotPlacementSystemClient.Utils;
+using BotPlacementSystemClient.Spawning;
+using BotPlacementSystemServer.Models;
 using EFT;
 using HarmonyLib;
 using SPTushonka.Reflection.Patching;
@@ -54,6 +56,11 @@ internal class NonWavesSpawnSystemPatch : ModulePatch
         if (!__instance._started)
         {
             return true;
+        }
+
+        if (HumanRaidRegistration.WaitingForOpeningRoster)
+        {
+            return false;
         }
 
         if (__instance._game.PastTime < __instance._location.BotStart || __instance._game.PastTime > __instance._location.BotStop)
@@ -126,13 +133,13 @@ internal class NonWavesSpawnSystemPatch : ModulePatch
             Utility.CurrentMapZones = new(__instance._botsController.BotSpawner._allBotZones);
         }
 
-        var botZone = GetValidBotZone(WildSpawnType.assault, 1, __instance._botsController.BotSpawner._allBotZones, mapName, __instance._botsController);
+        var botZone = GetValidBotZone(WildSpawnType.assault, 1, __instance._botsController.BotSpawner._allBotZones, mapName, __instance._botsController, out var selectedHotzone);
         if (string.IsNullOrEmpty(botZone))
         {
             return false;
         }
 
-        __instance._botsController.ActivateBotsByWave(new SpawnWave
+        var wave = new SpawnWave
         {
             BotsCount = 1,
             Time = Time.time,
@@ -143,14 +150,22 @@ internal class NonWavesSpawnSystemPatch : ModulePatch
             SpawnAreaName = botZone,
             WithCheckMinMax = false,
             ChanceGroup = 0,
-        });
+        };
+        if (BossSpawnScenarioInitPatch.ScavWaveArea?.Enabled == true)
+        {
+            CentralScavWaves.Dispatch(__instance._botsController, wave, selectedHotzone).HandleExceptions();
+            return false;
+        }
+
+        __instance._botsController.ActivateBotsByWave(wave);
         Utility.BotsSpawnedPerPlayer += 1d / Math.Max(1, Utility.CachedConnectedPlayers.Count);
 
         return false;
     }
 
-    private static string GetValidBotZone(WildSpawnType botType, int count, BotZone[] allZones, string location, BotsController _botsController)
+    private static string GetValidBotZone(WildSpawnType botType, int count, BotZone[] allZones, string location, BotsController _botsController, out bool selectedHotzone)
     {
+        selectedHotzone = false;
         if (Utility.CachedNonSnipeZones == null || Utility.CachedNonSnipeZones.Count == 0)
         {
             Utility.CachedNonSnipeZones = [];
@@ -164,15 +179,17 @@ internal class NonWavesSpawnSystemPatch : ModulePatch
         }
 
         var botZones = Utility.InRandomSpawnOrder(Utility.CachedNonSnipeZones);
+        var singleZoneMap = ScavWaveArea.IsSingleZoneMap(location);
         var hotzones = Plugin.RaidSettings.EnableHotzones ? Plugin.RaidSettings.GetHotzones(location) : [];
         var preferHotzone = hotzones.Length > 0 && MyExtensions.IsTrue100(Plugin.RaidSettings.HotzoneScavChance);
         if (preferHotzone)
         {
             foreach (var zone in botZones)
             {
-                if (Array.IndexOf(hotzones, zone.NameZone) >= 0 && Utility.CountScavs(_botsController, zone) < Plugin.RaidSettings.HotzoneScavCap)
+                if (Array.IndexOf(hotzones, zone.NameZone) >= 0 && (singleZoneMap || Utility.CountScavs(_botsController, zone) < Plugin.RaidSettings.HotzoneScavCap))
                 {
                     LogZoneSelection(zone.NameZone, true, "preferred hotzone");
+                    selectedHotzone = true;
                     return zone.NameZone;
                 }
             }
@@ -181,7 +198,7 @@ internal class NonWavesSpawnSystemPatch : ModulePatch
         foreach (var currentZone in botZones)
         {
             var cap = Array.IndexOf(hotzones, currentZone.NameZone) >= 0 ? Plugin.RaidSettings.HotzoneScavCap : Plugin.RaidSettings.ZoneScavCap;
-            if (Utility.CountScavs(_botsController, currentZone) < cap)
+            if (singleZoneMap || BossSpawnScenarioInitPatch.ScavWaveArea?.Enabled == true || Utility.CountScavs(_botsController, currentZone) < cap)
             {
                 LogZoneSelection(currentZone.NameZone, Array.IndexOf(hotzones, currentZone.NameZone) >= 0, "regular selection");
                 return currentZone.NameZone;

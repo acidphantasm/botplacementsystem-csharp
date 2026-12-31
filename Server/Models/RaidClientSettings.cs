@@ -91,13 +91,16 @@ public class RaidClientSettings
     private static readonly Dictionary<string, string[]> DefaultHotzones = new()
     {
         {"rezervbase", ["ZoneSubStorage", "ZoneBarrack"]},
-        {"shoreline", ["ZoneSanatorium1", "ZoneSanatorium2"]},
-        {"lighthouse", ["Zone_LongRoad", "Zone_Chalet", "Zone_Village"]},
-        {"interchange", ["ZoneCenter", "ZoneCenterBot"]},
-        {"bigmap", ["ZoneDormitory", "ZoneScavBase", "ZoneOldAZS", "ZoneGasStation"]}
+        {"shoreline", ["ZonePort", "ZoneSmuglers"]},
+        {"lighthouse", ["Zone_LongRoad"]},
+        {"interchange", ["ZoneCenter"]},
+        {"bigmap", ["ZoneDormitory", "ZoneGasStation", "ZoneOldAZS"]},
+        {"tarkovstreets", ["ZoneConcordia_1"]},
+        {"woods", ["ZoneHouse"]}
     };
 
     public Dictionary<string, string[]> HotzoneSelections { get; set; } = [];
+    public Dictionary<string, ScavWaveArea> ScavWaveAreas { get; set; } = [];
 
     public static string[] GetDefaultHotzones(string map)
     {
@@ -113,7 +116,7 @@ public class RaidClientSettings
 
     public int HotzoneScavCap { get; set; } = 4;
 
-    public int HotzoneScavChance { get; set; } = 20;
+    public int HotzoneScavChance { get; set; } = 35;
 
     public float CustomsScavSpawnDistanceCheck { get; set; } = 40f;
 

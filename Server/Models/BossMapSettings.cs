@@ -95,7 +95,7 @@ public record BossSelectionGroup
     public List<string> Roles { get; set; } = [];
 }
 
-public record BossLimits(int? MaximumEncounters = null, List<BossSelectionGroup>? Groups = null, List<string>? ManagedRoles = null, RaidClientSettings? ClientSettings = null, List<int>? OpeningPmcIndices = null, Dictionary<string, string>? SpawnPointClusters = null, List<string>? MovedSpawnPointIds = null, Dictionary<string, string[]>? ClusterConflicts = null, Dictionary<string, bool>? StartingPoints = null, Helpers.InfiltrationPoint[]? Infiltrations = null, HashSet<string>? ExcludedHumanSpawns = null, HashSet<string>? ExcludedBotSpawns = null, Dictionary<string, SpawnClusterOptions>? SpawnClusterOptions = null, Dictionary<string, string[]>? ClusterApprovals = null, bool UseVanillaSpawns = false, bool UseVanillaScavWaves = false);
+public record BossLimits(int? MaximumEncounters = null, List<BossSelectionGroup>? Groups = null, List<string>? ManagedRoles = null, RaidClientSettings? ClientSettings = null, List<int>? OpeningPmcIndices = null, Dictionary<string, string>? SpawnPointClusters = null, List<string>? MovedSpawnPointIds = null, Dictionary<string, string[]>? ClusterConflicts = null, Dictionary<string, bool>? StartingPoints = null, Helpers.InfiltrationPoint[]? Infiltrations = null, HashSet<string>? ExcludedHumanSpawns = null, HashSet<string>? ExcludedBotSpawns = null, Dictionary<string, SpawnClusterOptions>? SpawnClusterOptions = null, Dictionary<string, string[]>? ClusterApprovals = null, bool UseVanillaSpawns = false, bool UseVanillaScavWaves = false, ScavWaveArea? ScavWaveArea = null);
 
 public record BossZoneCatalog
 {

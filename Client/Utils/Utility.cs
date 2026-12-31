@@ -337,7 +337,7 @@ internal static class Utility
         var warned = false;
         while (!spawner._gameEnd && !token.IsCancellationRequested && _waitingSpawner == spawner)
         {
-            if (RefreshConnectedPlayers())
+            if (!Spawning.HumanRaidRegistration.WaitingForOpeningRoster && RefreshConnectedPlayers())
             {
                 if (AbpsConfig.DebugLogging.Value)
                 {

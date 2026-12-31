@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.Reflection;
 using BotPlacementSystemClient.Utils;
+using BotPlacementSystemClient.Spawning;
+using BotPlacementSystemServer.Models;
 using EFT;
 using EFT.Game.Spawning;
 using HarmonyLib;
@@ -48,9 +50,24 @@ internal class TryToSpawnInZonePatch : ModulePatch
                 return false;
             }
 
+            if (HumanRaidRegistration.WaitingForOpeningRoster &&
+                (data.IsValidSpawnType(WildSpawnType.assault) || data.IsValidSpawnType(WildSpawnType.marksman)) &&
+                (!newWave || withCheckMinMax || !BossSpawnScenarioInitPatch.UseVanillaScavWaves))
+            {
+                var requestedZone = botZone;
+                var requestedPoints = pointsToSpawn;
+                Utility.RunWhenHumanReady(__instance, data, () => __instance.TryToSpawnInZoneAndDelay(requestedZone, data, withCheckMinMax, newWave, requestedPoints, forcedSpawn)).HandleExceptions();
+                return false;
+            }
+
             if (!data.IsValidSpawnType(WildSpawnType.assault) || pointsToSpawn != null)
             {
                 return true;
+            }
+
+            if (newWave && !withCheckMinMax && CentralScavWaves.TryPlace(__instance, botZone, data))
+            {
+                return false;
             }
 
             if (!Utility.RefreshConnectedPlayers())
@@ -79,6 +96,11 @@ internal class TryToSpawnInZonePatch : ModulePatch
 
             pointsToSpawn = GetValidSpawnPoints(botZone, mapName, pmcList, pmcDistance, scavList, scavDistance,
                 botType).ToIl2CppList();
+
+            if (newWave && !withCheckMinMax && ScavWaveArea.IsSingleZoneMap(mapName))
+            {
+                return pointsToSpawn.Count > 0;
+            }
 
             if (!isSmallMap || hotZoneSelected)
             {
@@ -182,7 +204,7 @@ internal class TryToSpawnInZonePatch : ModulePatch
         return validSpawnPoints;
     }
 
-    private static bool IsValid(ISpawnPoint spawnPoint, IReadOnlyCollection<Player> players, float distance)
+    internal static bool IsValid(ISpawnPoint spawnPoint, IReadOnlyCollection<Player> players, float distance)
     {
         if (spawnPoint?.Collider == null)
         {
@@ -225,7 +247,7 @@ internal class TryToSpawnInZonePatch : ModulePatch
         return true;
     }
 
-    private static float GetDistanceForMap(string mapName)
+    internal static float GetDistanceForMap(string mapName)
     {
         var distance = mapName switch
         {

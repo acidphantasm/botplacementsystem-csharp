@@ -23,6 +23,10 @@ internal class BossSpawnScenarioInitPatch : ModulePatch
     {
         get => _limits.UseVanillaSpawns;
     }
+    internal static ScavWaveArea ScavWaveArea
+    {
+        get => _limits.ScavWaveArea;
+    }
     internal static bool UseVanillaScavWaves
     {
         get => _limits.UseVanillaScavWaves;
@@ -30,12 +34,14 @@ internal class BossSpawnScenarioInitPatch : ModulePatch
 
     internal static void ResetRaid()
     {
+        CentralScavWaves.Reset();
         _limits = new Limits();
         StartingPmcPositions.Reset();
     }
 
     internal static async Task LoadRaid(string serverId)
     {
+        CentralScavWaves.Reset();
         var json = await RequestHandler.GetJsonAsync("/botplacementsystem/raidLimits");
         var raid = JsonSerializer.Deserialize<RaidLimits>(json, JsonOptions);
         if (raid == null || raid.ServerId != serverId)
@@ -264,6 +270,7 @@ internal class BossSpawnScenarioInitPatch : ModulePatch
     {
         public bool UseVanillaSpawns { get; set; }
         public bool UseVanillaScavWaves { get; set; }
+        public ScavWaveArea ScavWaveArea { get; set; }
 
         public RaidClientSettings ClientSettings
         {

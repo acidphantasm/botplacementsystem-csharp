@@ -116,7 +116,7 @@ public record AbpsConfig
             EnableCustomTimers = true,
             AllowScavsOnLaboratory = false,
             AllowScavsOnLabyrinth = false,
-            StartSpawns = 180,
+            StartSpawns = 100,
             StopSpawns = 180,
             ActiveTimeMin = 180,
             ActiveTimeMax = 240,

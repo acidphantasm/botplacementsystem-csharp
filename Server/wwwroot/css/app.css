@@ -275,6 +275,37 @@
     transform: scale(var(--map-scale));
 }
 
+.abps-scav-ellipse {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.abps-scav-ellipse ellipse {
+    fill: rgba(115, 184, 230, 0.08);
+    stroke: var(--abps-accent);
+    stroke-width: 2px;
+    vector-effect: non-scaling-stroke;
+}
+
+.abps-scav-ellipse [data-handle] {
+    pointer-events: all;
+    touch-action: none;
+    cursor: grab;
+    fill: var(--abps-accent);
+    stroke: var(--abps-inset);
+    stroke-width: 2px;
+    vector-effect: non-scaling-stroke;
+}
+
+.abps-ground-map .abps-central-point {
+    background: var(--abps-accent);
+    outline: 1px solid white;
+}
+
 .abps-floor-backdrop {
     opacity: .25;
 }
@@ -1084,4 +1115,48 @@ body:has(.abps-reduced-motion) .abps-dialog * {
 
 .abps-change-list li {
     padding: .25rem .15rem;
+}
+.abps-hotzone-hint {
+    display: block;
+    margin: 0.5rem 0;
+}
+
+.abps-wave-area-controls {
+    display: grid;
+    gap: 0.75rem;
+    border-top: 1px solid var(--mud-palette-divider);
+    margin-top: 1rem;
+    padding-top: 1rem;
+}
+
+.abps-wave-area-controls h3,
+.abps-wave-area-controls p {
+    margin: 0;
+}
+
+.abps-wave-area-controls p {
+    color: var(--mud-palette-text-secondary);
+}
+
+.abps-wave-area-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: 0.75rem 1rem;
+}
+
+.abps-wave-area-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.abps-wave-area-actions:not(:empty) {
+    margin-top: 0.75rem;
+}
+.abps-spawn-map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin-top: 0.5rem;
 }

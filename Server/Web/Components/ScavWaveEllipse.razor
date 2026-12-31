@@ -1,0 +1,84 @@
+@using BotPlacementSystemServer.Models
+@using System.Globalization
+@implements IAsyncDisposable
+@inject IJSRuntime Javascript
+
+<svg @ref="_overlay" class="abps-scav-ellipse" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="Central scav wave area">
+    <g transform="@Projection">
+        <g transform="@Transform">
+            <ellipse rx="@Format(Area.LengthRadius)" ry="@Format(Area.WidthRadius)"/>
+            <circle data-handle="center" r="@Format(HandleSize)"><title>Move center</title></circle>
+            <circle data-handle="length" cx="@Format(Area.LengthRadius)" r="@Format(HandleSize)"><title>Resize length</title></circle>
+            <circle data-handle="width" cy="@Format(Area.WidthRadius)" r="@Format(HandleSize)"><title>Resize width</title></circle>
+            <path data-handle="rotation" transform="@RotationHandle" d="M 0 -1 L 1 0 L 0 1 L -1 0 Z"><title>Rotate ellipse</title></path>
+        </g>
+    </g>
+</svg>
+
+@code {
+    [Parameter, EditorRequired]
+    public GroundMapLayer Layer { get; set; } = null!;
+    [Parameter, EditorRequired]
+    public ScavWaveArea Area { get; set; } = null!;
+    [Parameter]
+    public EventCallback<ScavWaveArea> AreaChanged { get; set; }
+
+    private ElementReference _overlay;
+    private DotNetObjectReference<ScavWaveEllipse>? _callback;
+    private IJSObjectReference? _module;
+    private double HandleSize => Math.Max(Layer.MaxX - Layer.MinX, Layer.MaxZ - Layer.MinZ) / 140;
+    private string RotationHandle => FormattableString.Invariant($"translate({-Area.LengthRadius} 0) scale({HandleSize})");
+    private string Transform => FormattableString.Invariant($"translate({Area.CenterX} {Area.CenterZ}) rotate({Area.Rotation})");
+
+    private string Projection
+    {
+        get
+        {
+            var origin = Layer.Project(0, 0);
+            var x = Layer.Project(1, 0);
+            var z = Layer.Project(0, 1);
+            return FormattableString.Invariant($"matrix({x.Left - origin.Left} {x.Top - origin.Top} {z.Left - origin.Left} {z.Top - origin.Top} {origin.Left} {origin.Top})");
+        }
+    }
+
+    private static string Format(double value)
+    {
+        return value.ToString(CultureInfo.InvariantCulture);
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _module = await Javascript.InvokeAsync<IJSObjectReference>("import", "/acidphantasm-botplacementsystem/js/scavWaveEllipse.js");
+            _callback = DotNetObjectReference.Create(this);
+            await _module.InvokeVoidAsync("attach", _overlay, _callback);
+        }
+    }
+
+    [JSInvokable]
+    public Task UpdateEllipse(double centerX, double centerZ, double length, double width, double rotation)
+    {
+        if (!double.IsFinite(centerX) || !double.IsFinite(centerZ) || !double.IsFinite(length) || !double.IsFinite(width) || !double.IsFinite(rotation))
+        {
+            return Task.CompletedTask;
+        }
+        return AreaChanged.InvokeAsync(Area with { CenterX = centerX, CenterZ = centerZ, LengthRadius = Math.Max(1, length), WidthRadius = Math.Max(1, width), Rotation = rotation });
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        _callback?.Dispose();
+        if (_module != null)
+        {
+            try
+            {
+                await _module.DisposeAsync();
+            }
+            catch (JSDisconnectedException)
+            {
+                // The browser has already closed the editor.
+            }
+        }
+    }
+}

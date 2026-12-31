@@ -62,8 +62,12 @@ public class RaidBossLimitsPatch : AbstractPatch
             }
         }
 
+        var map = response.LocationLoot.Id.ToLowerInvariant();
         Sessions[sessionId] = new RaidBossLimits(response.ServerId, limits with
         {
+            ScavWaveArea = BossSpawns.Maps.ContainsKey(map)
+                ? limits.ClientSettings?.ScavWaveAreas.GetValueOrDefault(map) ?? ScavWaveAreaDefaults.ForMap(map)
+                : null,
             OpeningPmcIndices = opening,
             SpawnPointClusters = clusters,
             MovedSpawnPointIds = movedIds,

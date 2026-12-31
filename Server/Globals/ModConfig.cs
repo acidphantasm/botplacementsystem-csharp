@@ -19,6 +19,7 @@ public class ModConfig : IOnLoad
     private static ISptLogger<ModConfig> _logger = null!;
 
     public static Dictionary<string, BotRoleDefinition> BotRoleNames { get; private set; } = [];
+    public static Dictionary<string, ScavWaveArea> DefaultScavWaveAreas { get; private set; } = [];
     public static System.Collections.Concurrent.ConcurrentDictionary<string, List<MapSpawnPoint>> PmcSpawnPoints { get; } = [];
     public static System.Collections.Concurrent.ConcurrentDictionary<string, BossZoneCatalog> BossZones { get; } = [];
     public static BossWaveDefaults? BossWaveDefaults
@@ -66,6 +67,8 @@ public class ModConfig : IOnLoad
     {
         EditorConfig = await ReadConfig(token);
         OriginalConfig = DeepClone(EditorConfig);
+
+        DefaultScavWaveAreas = await _jsonUtil.DeserializeFromFileAsync<Dictionary<string, ScavWaveArea>>(Path.Combine(ModPath, "Defaults", "ScavWaveAreas.json"), token) ?? throw new ArgumentNullException();
 
         var botNames = await _jsonUtil.DeserializeFromFileAsync<Dictionary<string, BotRoleDefinition>>(Path.Combine(ModPath, "Defaults", "BotNames.json"), token) ?? throw new ArgumentNullException();
         BotRoleNames = new(botNames, StringComparer.OrdinalIgnoreCase);

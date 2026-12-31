@@ -15,6 +15,10 @@
     }
     <div class="abps-ground-map" style="@(FormattableString.Invariant($"--map-aspect: {layer.ImageAspectRatio};--map-scale: {layer.ViewportScale}"))">
         <MapFloorImage Ground="ground" Layer="layer" Title="@(BossSpawns.Maps[Map])" />
+        @if (WaveArea is { Enabled: true })
+        {
+            <ScavWaveEllipse Layer="layer" Area="WaveArea" AreaChanged="WaveAreaChanged"/>
+        }
         @foreach (var zone in Zones)
         {
             var isSnipeZone = zone.IsSnipeZone == true;
@@ -38,16 +42,18 @@
                 <span class="abps-point-label abps-zone-name" style="@markerPosition" aria-hidden="true">@zone.Name</span>
             }
         }
-        @if (ShowSpawnPoints)
+        @if (ShowSpawnPoints || WaveArea?.Enabled == true)
         {
             foreach (var (point, fallback) in _debugPoints)
             {
                 var position = layer.Project(point.Position.X, point.Position.Z);
-                <span @key="point.Id" class="abps-zone-spawn-point @(fallback ? "abps-zone-fallback" : null)" aria-hidden="true"
+                var inside = WaveArea is { Enabled: true } && WaveArea.Contains(point.Position.X, point.Position.Z);
+                <span @key="point.Id" class="abps-zone-spawn-point @(fallback ? "abps-zone-fallback" : null) @(inside ? "abps-central-point" : null)" aria-hidden="true"
+                      data-world-x="@point.Position.X.ToString(System.Globalization.CultureInfo.InvariantCulture)" data-world-z="@point.Position.Z.ToString(System.Globalization.CultureInfo.InvariantCulture)"
                       style="@(FormattableString.Invariant($"left:{position.Left:F5}%;top:{position.Top:F5}%"))">
                 </span>
             }
-            if (_pmcCenter is { } center)
+            if (ShowSpawnPoints && _pmcCenter is { } center)
             {
                 var position = layer.Project(center.X, center.Z);
                 <span class="abps-pmc-center" role="img" aria-label="Center of PMC spawn bounds"
@@ -59,11 +65,13 @@
     
     @if (ShowSpawnPoints)
     {
-        <small>@(_debugPoints.Count) spawn points shown. Solid dots show @(BossPoints ? "Boss" : "Bot") category points.@(BossPoints ? " Hollow dots show possible fallback points in zones without a Boss point." : "")</small>
-        @if (_pmcCenter.HasValue)
-        {
-            <small>⊕ Center between the outermost PMC spawn points.</small>
-        }
+        <div class="abps-spawn-map-legend">
+            <small>@(_debugPoints.Count) spawn points shown. Solid dots show @(BossPoints ? "Boss" : "Bot") category points.@(BossPoints ? " Hollow dots show possible fallback points in zones without a Boss point." : "")</small>
+            @if (_pmcCenter.HasValue)
+            {
+                <small>⊕ Center between the outermost PMC spawn points.</small>
+            }
+        </div>
     }
 }
 
@@ -89,6 +97,10 @@
     public bool ShowSpawnPoints { get; set; }
     [Parameter] 
     public bool BossPoints { get; set; }
+    [Parameter]
+    public ScavWaveArea? WaveArea { get; set; }
+    [Parameter]
+    public EventCallback<ScavWaveArea> WaveAreaChanged { get; set; }
 
     private readonly List<(MapSpawnPoint Point, bool Fallback)> _debugPoints = [];
     private string? _previewZone;
@@ -103,7 +115,7 @@
 
         _debugPoints.Clear();
         _pmcCenter = null;
-        if (!ShowSpawnPoints)
+        if (!ShowSpawnPoints && WaveArea?.Enabled != true)
         {
             return;
         }

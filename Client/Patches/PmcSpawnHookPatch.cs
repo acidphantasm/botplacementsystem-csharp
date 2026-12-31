@@ -41,12 +41,14 @@ internal class PmcSpawnHookPatch : ModulePatch
                 return false;
             }
 
-            if (wave.BossType != WildSpawnType.pmcBEAR && wave.BossType != WildSpawnType.pmcUSEC)
+            var isPmc = wave.BossType is WildSpawnType.pmcBEAR or WildSpawnType.pmcUSEC;
+            var waitingForRoster = HumanRaidRegistration.WaitingForOpeningRoster;
+            if (!isPmc && !(waitingForRoster && BossSpawnScenarioInitPatch.CanManage(wave.BossName)))
             {
                 return true;
             }
 
-            if (!Utility.RefreshConnectedPlayers())
+            if (waitingForRoster || !Utility.RefreshConnectedPlayers())
             {
                 Utility.RunWhenHumanReady(__instance._spawner, creationData, () => __instance.Spawn(wave, spawnParams, creationData).HandleExceptions()).HandleExceptions();
                 __result = true;

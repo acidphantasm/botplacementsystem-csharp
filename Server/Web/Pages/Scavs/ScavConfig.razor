@@ -8,7 +8,7 @@
 <div class="abps-boss-layout">
     @if (_activeTab == 0)
     {
-        <nav class="abps-boss-list" aria-label="Scav hotzones map">
+        <nav class="abps-boss-list" aria-label="Scav wave map">
             <div class="abps-boss-list-scroll">
                 @foreach (var map in BotPlacementSystemServer.Controllers.BossSpawns.Maps)
                 {
@@ -22,9 +22,9 @@
     <MudContainer>
         <MudTabs @bind-ActivePanelIndex="_activeTab" Class="abps-tabs abps-section-tabs" TabHeaderClass="abps-section-tab-header" MinimumTabWidth="auto" KeepPanelsAlive="true" LazyLoadPanels="true">
 
-            <MudTabPanel Text="Hotzones" PanelClass="abps-section-panel">
+            <MudTabPanel Text="Hotzones &amp; wave area" PanelClass="abps-section-panel">
                 <MudPaper Class="abps-panel abps-ground-panel" Elevation="0">
-                    <select class="abps-boss-select abps-pmc-select" aria-label="Scav hotzones map" @bind="_map">
+                    <select class="abps-boss-select abps-pmc-select" aria-label="Scav wave map" @bind="_map">
                         @foreach (var map in BossSpawns.Maps)
                         {
                             <option value="@map.Key">@map.Value</option>
@@ -32,18 +32,19 @@
                     </select>
                     <div class="abps-boss-actions">
                         <MudSwitch T="bool" @bind-Value="ScavHotzonesEnabled" Color="Color.Primary" Label="Enable hotzones"/>
+                        <MudSwitch T="bool" Value="WaveArea.Enabled" ValueChanged="value => SetWaveArea(WaveArea with { Enabled = value })" Color="Color.Primary" Label="Prefer central wave spawns"/>
                         <div class="abps-pmc-map-tools">
                             <MudSwitch T="bool" @bind-Value="ShowScavSpawnPoints" Label="Debug" Color="Color.Primary"/>
                         </div>
                     </div>
-                    <SpawnZoneMap @key="_map" Map="@_map" ShowSpawnPoints="ShowScavSpawnPoints" Zones="HotzoneChoices" Selected="SelectedHotzones" ZoneClicked="ToggleHotzone" Disabled="@(!ScavHotzonesEnabled)"/>
+                    <SpawnZoneMap @key="_map" Map="@_map" ShowSpawnPoints="ShowScavSpawnPoints" Zones="HotzoneChoices" Selected="SelectedHotzones" ZoneClicked="ToggleHotzone" Disabled="@(!ScavHotzonesEnabled)" WaveArea="WaveArea" WaveAreaChanged="SetWaveArea"/>
                     @if (!HotzoneChoices.Any())
                     {
-                        <small>No regular scav zones on this map.</small>
+                        <small class="abps-hotzone-hint">No regular scav zones on this map.</small>
                     }
                     else if (ScavHotzonesEnabled)
                     {
-                        <small>Select a zone to add or remove it as a hotzone.</small>
+                        <small class="abps-hotzone-hint">Select a zone to add or remove it as a hotzone.</small>
                         @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(HotzonesChange))
                         {
                             <MudButton OnClick="UndoHotzones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
@@ -53,6 +54,46 @@
                             <MudButton OnClick="DefaultHotzones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                         }
                     }
+                    @if (WaveArea.Enabled)
+                    {
+                        <section class="abps-wave-area-controls" aria-label="Scav wave area">
+                            <h3>Wave area</h3>
+                            <p>Drag the center to move, an axis to resize, or the diamond to rotate. Highlighted points are inside the ellipse.</p>
+                            <div class="abps-wave-area-fields">
+                                @if (!ScavWaveArea.IsSingleZoneMap(_map))
+                                {
+                                    <MudNumericField T="int" Label="Outer scavs per zone" Min="0" Value="WaveArea.OuterZoneCap" ValueChanged="value => SetWaveArea(WaveArea with { OuterZoneCap = value })"/>
+                                }
+                                <MudNumericField T="double" Format="0.##" Step="0.01" Label="Center X (m)" Value="WaveArea.CenterX" ValueChanged="value => SetWaveArea(WaveArea with { CenterX = value })"/>
+                                <MudNumericField T="double" Format="0.##" Step="0.01" Label="Center Z (m)" Value="WaveArea.CenterZ" ValueChanged="value => SetWaveArea(WaveArea with { CenterZ = value })"/>
+                                <MudNumericField T="double" Format="0.##" Step="0.01" Label="Length radius (m)" Min="1" Value="WaveArea.LengthRadius" ValueChanged="value => SetWaveArea(WaveArea with { LengthRadius = value })"/>
+                                <MudNumericField T="double" Format="0.##" Step="0.01" Label="Width radius (m)" Min="1" Value="WaveArea.WidthRadius" ValueChanged="value => SetWaveArea(WaveArea with { WidthRadius = value })"/>
+                                <MudNumericField T="double" Format="0.##" Step="0.01" Label="Rotation (°)" Min="-180" Max="180" Value="WaveArea.Rotation" ValueChanged="value => SetWaveArea(WaveArea with { Rotation = value })"/>
+                            </div>
+                            @if (ScavWaveArea.IsSingleZoneMap(_map))
+                            {
+                                <p>Wave scavs try points inside the ellipse first, then outside. This map uses spawn distances and skips zone caps.</p>
+                            }
+                            else
+                            {
+                                <p>When an outer zone is full, wave scavs try points inside the ellipse. Hotzones use their own cap.</p>
+                            }
+                        </section>
+                    }
+                    <div class="abps-wave-area-actions">
+                        @if (WaveArea.Enabled)
+                        {
+                            <MudButton OnClick="ResetWaveEllipse" Variant="Variant.Filled" Color="Color.Inherit">Reset ellipse</MudButton>
+                        }
+                        @if (MainLayout.AppUndoButtonToggle && WaveArea != SavedWaveArea)
+                        {
+                            <MudButton OnClick="() => SetWaveArea(SavedWaveArea)" Variant="Variant.Filled" Color="Color.Inherit">Undo wave area</MudButton>
+                        }
+                        else if (MainLayout.AppDefaultButtonToggle && WaveArea != DefaultWaveArea)
+                        {
+                            <MudButton OnClick="() => SetWaveArea(DefaultWaveArea)" Variant="Variant.Filled" Color="Color.Inherit">Default wave area</MudButton>
+                        }
+                    </div>
                 </MudPaper>
                 <MudPaper Class="abps-panel" Elevation="0">
                     <div class="abps-setting">
@@ -90,7 +131,7 @@
                             {
                                 <MudButton @onclick="UndoScavHotzoneChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavHotzoneChance != 20)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavHotzoneChance != 35)
                             {
                                 <MudButton @onclick="DefaultScavHotzoneChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -762,7 +803,7 @@
                             {
                                 <MudButton @onclick="UndoScavWaveStartTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavWaveStartTimer != 180)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavWaveStartTimer != 100)
                             {
                                 <MudButton @onclick="DefaultScavWaveStartTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -975,6 +1016,70 @@
 
     private int _activeTab;
     private string _map = "bigmap";
+    private IReadOnlyList<MapSpawnPoint>? _areaPoints;
+    private ScavWaveArea _defaultWaveArea = null!;
+    private ScavWaveArea DefaultWaveArea
+    {
+        get
+        {
+            var points = ModConfig.PmcSpawnPoints[_map];
+            if (!ReferenceEquals(points, _areaPoints))
+            {
+                _defaultWaveArea = ScavWaveAreaDefaults.ForMap(_map);
+                _areaPoints = points;
+            }
+            return _defaultWaveArea;
+        }
+    }
+    private ScavWaveArea WaveArea
+    {
+        get => RoundWaveArea(ModConfig.EditorConfig.ClientSettings.ScavWaveAreas.GetValueOrDefault(_map) ?? DefaultWaveArea);
+    }
+    private ScavWaveArea SavedWaveArea
+    {
+        get => RoundWaveArea(ModConfig.OriginalConfig.ClientSettings.ScavWaveAreas.GetValueOrDefault(_map) ?? DefaultWaveArea);
+    }
+
+    private void ResetWaveEllipse()
+    {
+        SetWaveArea(DefaultWaveArea with { Enabled = WaveArea.Enabled, OuterZoneCap = WaveArea.OuterZoneCap });
+    }
+
+    private static ScavWaveArea RoundWaveArea(ScavWaveArea area)
+    {
+        return area with
+        {
+            CenterX = Math.Round(area.CenterX, 2),
+            CenterZ = Math.Round(area.CenterZ, 2),
+            LengthRadius = Math.Round(area.LengthRadius, 2),
+            WidthRadius = Math.Round(area.WidthRadius, 2),
+            Rotation = Math.Round(area.Rotation, 2)
+        };
+    }
+
+    private void SetWaveArea(ScavWaveArea area)
+    {
+        area = RoundWaveArea(area);
+        var settings = ModConfig.EditorConfig.ClientSettings.ScavWaveAreas;
+        if (area == DefaultWaveArea)
+        {
+            settings.Remove(_map);
+        }
+        else
+        {
+            settings[_map] = area;
+        }
+
+        var original = SavedWaveArea;
+        var name = $"{BossSpawns.Maps[_map]} / Scav wave area";
+        Utils.UpdateView(area.Enabled, original.Enabled, $"{name} / Enabled");
+        Utils.UpdateView(area.OuterZoneCap, original.OuterZoneCap, $"{name} / Outer cap");
+        Utils.UpdateView(area.LengthRadius, original.LengthRadius, $"{name} / Length");
+        Utils.UpdateView(area.WidthRadius, original.WidthRadius, $"{name} / Width");
+        Utils.UpdateView(area.Rotation, original.Rotation, $"{name} / Rotation");
+        Utils.UpdateView(area.CenterX, original.CenterX, $"{name} / Center X");
+        Utils.UpdateView(area.CenterZ, original.CenterZ, $"{name} / Center Z");
+    }
     private IEnumerable<BossZoneEntry> HotzoneChoices
     {
         get => ModConfig.BossZones[_map].Zones.Where(zone => zone is { IsSnipeZone: false, Marker: not null });
@@ -1088,7 +1193,7 @@
 
     private void DefaultScavHotzoneChance()
     {
-        ScavHotzoneChance = 20;
+        ScavHotzoneChance = 35;
     }
 
     #region StartingScavs
@@ -1653,7 +1758,7 @@
 
     private void DefaultScavWaveStartTimer()
     {
-        ScavWaveStartTimer = 180;
+        ScavWaveStartTimer = 100;
     }
 
     private int ScavWaveStopTimer

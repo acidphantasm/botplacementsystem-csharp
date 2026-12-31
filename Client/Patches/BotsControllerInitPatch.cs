@@ -53,6 +53,7 @@ internal class BotsControllerInitPatch : ModulePatch
             }
 
             Utility.InitializeSpawnPoints(__instance.BotSpawner._allBotZones);
+            CentralScavWaves.CacheInsidePoints(__instance.BotSpawner._allBotZones);
         }
 
 
