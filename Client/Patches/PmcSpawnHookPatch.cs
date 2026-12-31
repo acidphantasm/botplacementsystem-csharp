@@ -77,9 +77,10 @@ internal class PmcSpawnHookPatch : ModulePatch
                     StartingPmcPositions.ResolveHumanStarts();
                     var ids = Plugin.RaidSettings.StartingPmcPositions.TryGetValue(location, out var selection) && selection.Enabled
                         ? selection.PointIds : GetAutomaticStartingIds();
+                    
                     validSpawnLocations = StartingPmcPositions.Place(wave, ids, escortPointCount, distance, point =>
                     {
-                        var cluster = BossSelectionPatch.GetSpawnPointCluster(point.Id);
+                        var cluster = BossSpawnScenarioInitPatch.GetSpawnPointCluster(point.Id);
                         return IsValid(point, pmcList, distance, true, cluster) && IsValid(point, scavList, scavDistance, false, cluster);
                     });
                 }
@@ -100,7 +101,7 @@ internal class PmcSpawnHookPatch : ModulePatch
 
                 if (validSpawnLocations.Count >= escortPointCount)
                 {
-                    var cluster = opening ? BossSelectionPatch.GetSpawnPointCluster(validSpawnLocations[0].Id) : null;
+                    var cluster = opening ? BossSpawnScenarioInitPatch.GetSpawnPointCluster(validSpawnLocations[0].Id) : null;
                     if (cluster != null)
                     {
                         StartingPmcPositions.OpeningClusters[creationData.Profiles[0].ProfileId] = cluster;
@@ -151,7 +152,7 @@ internal class PmcSpawnHookPatch : ModulePatch
                     if (AbpsConfig.DebugLogging.Value && StartingPmcPositions.IsOpening(wave))
                     {
                         var point = validSpawnLocations[0];
-                        Plugin.LogSource.LogInfo($"Starting PMC placement | Leader={leaderName} | Cluster={BossSelectionPatch.GetSpawnPointCluster(point.Id) ?? "unassigned"} | Point={point.Id}");
+                        Plugin.LogSource.LogInfo($"Starting PMC placement | Leader={leaderName} | Cluster={BossSpawnScenarioInitPatch.GetSpawnPointCluster(point.Id) ?? "unassigned"} | Point={point.Id}");
                     }
 
                     PmcGroupSpawner.StartSpawnPmcGroup(creationData, wave, spawnParams, followersCount, botZone,
@@ -300,7 +301,7 @@ internal class PmcSpawnHookPatch : ModulePatch
     private static List<string> GetAutomaticStartingIds()
     {
         List<string> ids = [];
-        foreach (var point in BossSelectionPatch.StartingPoints)
+        foreach (var point in BossSpawnScenarioInitPatch.StartingPoints)
         {
             if (point.Value)
             {
@@ -372,7 +373,7 @@ internal class PmcSpawnHookPatch : ModulePatch
             }
 
             var playerDistance = Vector3.Distance(spawnPoint.Position, playerPosition);
-            if (openingCluster != null && !player.IsAI)
+            if (openingCluster != null)
             {
                 var humanCluster = StartingPmcPositions.HumanStartCluster(player.ProfileId);
                 if (StartingPmcPositions.Conflict(openingCluster, humanCluster))
@@ -389,7 +390,7 @@ internal class PmcSpawnHookPatch : ModulePatch
 
             if (playerDistance < distance)
             {
-                if (openingCluster != null && player.IsAI && PmcGroupSpawner.HasApprovedStartingCluster(player.ProfileId, openingCluster, out var otherCluster))
+                if (openingCluster != null && PmcGroupSpawner.HasApprovedStartingCluster(player.ProfileId, openingCluster, out var otherCluster))
                 {
                     StartingPmcPositions.LogSpacingApproval(openingCluster, otherCluster, "active opening PMC", player.ProfileId, playerDistance, distance);
                     continue;

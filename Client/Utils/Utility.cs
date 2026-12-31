@@ -125,12 +125,12 @@ internal static class Utility
         foreach (var point in _allSpawnPoints)
         {
             if ((point.Position - position).sqrMagnitude > 1f || !point.Categories.ContainPlayerCategory() ||
-                !point.Sides.Contain(side) || BossSelectionPatch.ExcludedHumanSpawns.Contains(point.Id))
+                !point.Sides.Contain(side) || BossSpawnScenarioInitPatch.ExcludedHumanSpawns.Contains(point.Id))
             {
                 continue;
             }
 
-            var candidate = BossSelectionPatch.GetSpawnPointCluster(point.Id);
+            var candidate = BossSpawnScenarioInitPatch.GetSpawnPointCluster(point.Id);
             if (matched && !string.Equals(cluster, candidate, StringComparison.OrdinalIgnoreCase))
             {
                 return null;
@@ -175,12 +175,12 @@ internal static class Utility
         foreach (var point in _allSpawnPoints)
         {
             SpawnHeadings.TryAdd(point.Position, point.Rotation.eulerAngles.y);
-            if (BossSelectionPatch.ExcludedBotSpawns.Contains(point.Id))
+            if (BossSpawnScenarioInitPatch.ExcludedBotSpawns.Contains(point.Id))
             {
                 continue;
             }
 
-            var cluster = BossSelectionPatch.GetSpawnPointCluster(point.Id);
+            var cluster = BossSpawnScenarioInitPatch.GetSpawnPointCluster(point.Id);
             var playerPoint = point.Categories.ContainPlayerCategory() && point.Infiltration != null;
             if (playerPoint)
             {
@@ -197,7 +197,7 @@ internal static class Utility
             }
 
             var key = BotPlacementSystemServer.Models.SpawnClusterOptions.Key(cluster, point.Id);
-            if (BossSelectionPatch.ClusterOptions.TryGetValue(key, out var options))
+            if (BossSpawnScenarioInitPatch.ClusterOptions.TryGetValue(key, out var options))
             {
                 if (!options.AllowWaves)
                 {
@@ -280,7 +280,11 @@ internal static class Utility
 
         foreach (var player in gameWorld.AllAlivePlayersList)
         {
-            if (player == null || player.IsAI || player.Profile?.Info == null || IsPlayerHeadless(player) || (!player.IsYourPlayer && player.Profile.Info.Settings?.Role == WildSpawnType.marksman))
+            if (player == null || player.Profile?.Info == null || IsPlayerHeadless(player))
+            {
+                continue;
+            }
+            if (!player.IsYourPlayer && Spawning.HumanRaidRegistration.RemoteStart?.Invoke(player.ProfileId) == null)
             {
                 continue;
             }

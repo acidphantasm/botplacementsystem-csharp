@@ -212,7 +212,7 @@ internal static partial class SpawnPointAuthor
                 var position = DropPositions[index];
                 coordinates = new Coordinates(position.x, position.y, position.z);
                 point = create
-                    ? new Point(Guid.NewGuid(), position, "Player", false, Color.green, true, Patches.BossSelectionPatch.FindInfiltration(position), "", 0, null)
+                    ? new Point(Guid.NewGuid(), position, "Player", false, Color.green, true, Patches.BossSpawnScenarioInitPatch.FindInfiltration(position), "", 0, null)
                     : point with { Position = position };
             }
             

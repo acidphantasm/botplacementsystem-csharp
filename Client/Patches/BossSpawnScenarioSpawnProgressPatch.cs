@@ -30,7 +30,7 @@ internal class BossSpawnScenarioSpawnProgressPatch : ModulePatch
 
         foreach (var wave in bossWaves)
         {
-            if (!BossSelectionPatch.CanManage(wave.BossName) || BossSelectionPatch.IsTrigger(wave) || wave.BossChance <= 0)
+            if (!BossSpawnScenarioInitPatch.CanManage(wave.BossName) || BossSpawnScenarioInitPatch.IsTrigger(wave) || wave.BossChance <= 0)
             {
                 continue;
             }

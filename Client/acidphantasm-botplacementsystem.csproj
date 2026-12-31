@@ -46,9 +46,17 @@
   </ItemGroup>
 
   <!-- Post-Build Actions -->
-  <Target Name="PostBuild" AfterTargets="Build">
+  <Target Name="PostBuild" AfterTargets="Build" Condition="'$(SkipClientPackaging)' != 'true' And '$(BuildingSolutionFile)' != 'true' And '$(CurrentSolutionConfigurationContents)' == ''">
+    <MSBuild Projects="../Net/acidphantasm-botplacementsystem-net.csproj" Targets="Restore;Build" Properties="Configuration=$(Configuration);BuildProjectReferences=false" />
+  </Target>
+
+  <Target Name="PackageMod">
+    <PropertyGroup>
+      <DeployDir Condition="'$(DeployDir)' == ''">$(TarkovDir)</DeployDir>
+    </PropertyGroup>
     <ItemGroup>
       <OutputDLL Include="$(TargetPath)" />
+      <OutputDLL Include="$(CompanionAssembly)" />
       <License Include="$(ProjectDir)LICENSE" Condition="Exists('$(ProjectDir)LICENSE')" />
         <ServerComponents Include="$(ProjectDir)../Server/bin/$(Configuration)/$(ProjectName)/*.*" />
         <Defaults Include="$(ProjectDir)../Server/bin/$(Configuration)/$(ProjectName)/Defaults/**/*.*" />
@@ -56,10 +64,10 @@
     </ItemGroup>
 
     <!-- Copy to Tarkov plugin directory -->
-    <Copy SourceFiles="@(OutputDLL);@(License)" DestinationFolder="$(TarkovDir)BepInEx\plugins\$(ProjectName)\" />
-    <Copy SourceFiles="@(ServerComponents)" DestinationFolder="$(TarkovDir)SPT_Runtime\user\mods\$(ProjectName)\%(RecursiveDir)" />
-    <Copy SourceFiles="@(Defaults)" DestinationFolder="$(TarkovDir)\SPT_Runtime\user\mods\$(ProjectName)\Defaults\%(RecursiveDir)" />
-    <Copy SourceFiles="@(WebAssets)" DestinationFolder="$(TarkovDir)\SPT_Runtime\user\mods\$(ProjectName)\wwwroot\%(RecursiveDir)" />
+    <Copy SourceFiles="@(OutputDLL);@(License)" DestinationFolder="$(DeployDir)BepInEx\plugins\$(ProjectName)\" />
+    <Copy SourceFiles="@(ServerComponents)" DestinationFolder="$(DeployDir)SPT_Runtime\user\mods\$(ProjectName)\%(RecursiveDir)" />
+    <Copy SourceFiles="@(Defaults)" DestinationFolder="$(DeployDir)\SPT_Runtime\user\mods\$(ProjectName)\Defaults\%(RecursiveDir)" />
+    <Copy SourceFiles="@(WebAssets)" DestinationFolder="$(DeployDir)\SPT_Runtime\user\mods\$(ProjectName)\wwwroot\%(RecursiveDir)" />
 
     <!-- Create release ZIP -->
     <RemoveDir Directories="$(ProjectDir)release" />

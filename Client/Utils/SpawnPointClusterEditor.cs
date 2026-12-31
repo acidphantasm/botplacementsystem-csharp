@@ -40,7 +40,7 @@ internal static partial class SpawnPointAuthor
             var names = JsonSerializer.Deserialize<Dictionary<string, string>>(json);
             foreach (var (key, name) in names)
             {
-                var options = BossSelectionPatch.ClusterOptions.GetValueOrDefault(key) ?? DefaultOptions;
+                var options = BossSpawnScenarioInitPatch.ClusterOptions.GetValueOrDefault(key) ?? DefaultOptions;
                 LocalOptions[key] = options with { Name = name };
             }
             
@@ -127,7 +127,7 @@ internal static partial class SpawnPointAuthor
     internal static SpawnClusterOptions OptionsFor(string cluster, Guid point)
     {
         var key = SpawnClusterOptions.Key(cluster, point.ToString());
-        if (LocalOptions.TryGetValue(key, out var options) || BossSelectionPatch.ClusterOptions.TryGetValue(key, out options))
+        if (LocalOptions.TryGetValue(key, out var options) || BossSpawnScenarioInitPatch.ClusterOptions.TryGetValue(key, out options))
         {
             return options;
         }
@@ -145,7 +145,7 @@ internal static partial class SpawnPointAuthor
     {
         return Guid.TryParse(id, out var guid) && (LocalStartingPoints.TryGetValue(guid, out var saved)
         ? saved 
-        : BossSelectionPatch.StartingPoints.TryGetValue(id, out var flagged) && flagged);
+        : BossSpawnScenarioInitPatch.StartingPoints.TryGetValue(id, out var flagged) && flagged);
     }
 
     private static string _lastCluster = "";
@@ -170,7 +170,7 @@ internal static partial class SpawnPointAuthor
 
     internal static string ClusterFor(Guid id)
     {
-        return LocalClusters.GetValueOrDefault(id) ?? BossSelectionPatch.GetSpawnPointCluster(id.ToString()) ?? "";
+        return LocalClusters.GetValueOrDefault(id) ?? BossSpawnScenarioInitPatch.GetSpawnPointCluster(id.ToString()) ?? "";
     }
 
     internal static string[] Links(string cluster, bool approvals = false)
@@ -186,7 +186,7 @@ internal static partial class SpawnPointAuthor
             return edited;
         }
         
-        var graph = approvals ? BossSelectionPatch.ClusterApprovals : BossSelectionPatch.ClusterConflicts;
+        var graph = approvals ? BossSpawnScenarioInitPatch.ClusterApprovals : BossSpawnScenarioInitPatch.ClusterConflicts;
         HashSet<string> links = new(StringComparer.OrdinalIgnoreCase);
         if (graph.TryGetValue(cluster, out var direct))
         {
@@ -211,7 +211,7 @@ internal static partial class SpawnPointAuthor
 
     private static void RefreshClusterList()
     {
-        var assignments = new Dictionary<string, string>(BossSelectionPatch.SpawnPointClusters, StringComparer.OrdinalIgnoreCase);
+        var assignments = new Dictionary<string, string>(BossSpawnScenarioInitPatch.SpawnPointClusters, StringComparer.OrdinalIgnoreCase);
         foreach (var pair in LocalClusters)
         {
             assignments[pair.Key.ToString()] = pair.Value;
@@ -264,7 +264,7 @@ internal static partial class SpawnPointAuthor
         {
             yield break;
         }
-        foreach (var pair in BossSelectionPatch.SpawnPointClusters)
+        foreach (var pair in BossSpawnScenarioInitPatch.SpawnPointClusters)
         {
             if (Guid.TryParse(pair.Key, out var id) && !LocalClusters.ContainsKey(id) && string.Equals(pair.Value, cluster, StringComparison.OrdinalIgnoreCase))
             {
@@ -283,12 +283,12 @@ internal static partial class SpawnPointAuthor
 
     internal static bool AllowsBotSpawns(Guid id)
     {
-        return LocalBotSpawns.TryGetValue(id, out var allowed) ? allowed : !BossSelectionPatch.ExcludedBotSpawns.Contains(id.ToString());
+        return LocalBotSpawns.TryGetValue(id, out var allowed) ? allowed : !BossSpawnScenarioInitPatch.ExcludedBotSpawns.Contains(id.ToString());
     }
 
     internal static bool AllowsHumanSpawns(Guid id)
     {
-        return LocalHumanSpawns.TryGetValue(id, out var allowed) ? allowed : !BossSelectionPatch.ExcludedHumanSpawns.Contains(id.ToString());
+        return LocalHumanSpawns.TryGetValue(id, out var allowed) ? allowed : !BossSpawnScenarioInitPatch.ExcludedHumanSpawns.Contains(id.ToString());
     }
 
     private static void ReadClusterSettings(string cluster)

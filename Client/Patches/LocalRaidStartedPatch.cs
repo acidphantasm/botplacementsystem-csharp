@@ -19,7 +19,7 @@ internal class LocalRaidStartedPatch : ModulePatch
 
     internal static bool IsTutorial { get; private set; }
     internal static bool IsTerminal { get; private set; }
-    internal static bool UseVanillaSpawns => IsTutorial || BossSelectionPatch.UseVanillaSpawns;
+    internal static bool UseVanillaSpawns => IsTutorial || BossSpawnScenarioInitPatch.UseVanillaSpawns;
 
     protected override MethodBase GetTargetMethod()
     {
@@ -50,7 +50,7 @@ internal class LocalRaidStartedPatch : ModulePatch
             IsTerminal = string.Equals(source.Id, "terminal", System.StringComparison.OrdinalIgnoreCase);
             if (IsTutorial)
             {
-                BossSelectionPatch.ResetRaid();
+                BossSpawnScenarioInitPatch.ResetRaid();
                 return result;
             }
 
@@ -60,7 +60,7 @@ internal class LocalRaidStartedPatch : ModulePatch
             }
 
             Utility.SetHalloweenInfection(source.Id);
-            await BossSelectionPatch.LoadRaid(result.serverId);
+            await BossSpawnScenarioInitPatch.LoadRaid(result.serverId);
             if (!UseVanillaSpawns)
             {
                 await BossSpawnTracking.LoadFromServer();

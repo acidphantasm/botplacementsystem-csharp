@@ -23,6 +23,10 @@ public class Plugin : BasePlugin
     public override void Load()
     {
         LogSource = Log;
+        if (IL2CPPChainloader.Instance.Plugins.ContainsKey("com.fika.core"))
+        {
+            EnableFikaRegistration();
+        }
         AbpsConfig.InitAdvancedSettings(Config);
 
         // This is all debug stuff
@@ -41,19 +45,40 @@ public class Plugin : BasePlugin
         new MovedSpawnPointPatch().Enable();
         new HumanSpawnPointPatch().Enable();
         new HumanSpawnRegistrationPatch().Enable();
-        new HumanScavSpawnPointPatch().Enable();
         new SetMaxBotCountPatch().Enable();
         new BossSpawnScenarioSpawnProgressPatch().Enable();
-        new BossSelectionPatch().Enable();
+        new BossSpawnScenarioInitPatch().Enable();
         new BossProgressiveRegressivePatch().Enable();
         new PmcSpawnHookPatch().Enable();
         new AssaultGroupPatch().Enable();
         new NonWavesSpawnSystemPatch().Enable();
         new TryToSpawnInZonePatch().Enable();
         new IsPlayerEnemyPatch().Enable();
-        new PmcAddEnemyPatch().Enable();
+        new PmcHostilityEvaluationPatch().Enable();
+        new PmcPlayerHostilityEvaluationPatch().Enable();
         new BotHostilityTracePatch().Enable();
-        new BossChanceTracePatch().Enable();
         new BotsControllerInitPatch().Enable();
+    }
+
+    private static void EnableFikaRegistration()
+    {
+        var directory = System.IO.Path.GetDirectoryName(typeof(Plugin).Assembly.Location);
+        var path = System.IO.Path.Combine(directory, "acidphantasm-botplacementsystem.net.dll");
+        if (!System.IO.File.Exists(path))
+        {
+            LogSource.LogWarning("Fika is loaded but acidphantasm-botplacementsystem.net.dll is missing. Remote human registration is unavailable.");
+            return;
+        }
+
+        try
+        {
+            var assembly = System.Reflection.Assembly.LoadFrom(path);
+            var sync = assembly.GetType("BotPlacementSystemNet.HumanStartSync", true);
+            sync.GetMethod("Enable").Invoke(System.Activator.CreateInstance(sync), null);
+        }
+        catch (System.Exception exception)
+        {
+            LogSource.LogError($"Unable to enable Fika human registration: {exception}");
+        }
     }
 }

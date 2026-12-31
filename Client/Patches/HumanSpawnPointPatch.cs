@@ -23,9 +23,9 @@ internal class HumanSpawnPointPatch : ModulePatch
     }
 
     [PatchPrefix]
-    private static void PatchPrefix(SpawnSystem __instance, ESpawnCategory category, ref ISpawnPointsCollection __state)
+    private static void PatchPrefix(SpawnSystem __instance, ESpawnCategory category, EPlayerSide side, ref ISpawnPointsCollection __state)
     {
-        if (category != ESpawnCategory.Player || BossSelectionPatch.ExcludedHumanSpawns.Count == 0)
+        if (category != ESpawnCategory.Player || side is not (EPlayerSide.Usec or EPlayerSide.Bear) || BossSpawnScenarioInitPatch.ExcludedHumanSpawns.Count == 0)
         {
             return;
         }
@@ -34,7 +34,7 @@ internal class HumanSpawnPointPatch : ModulePatch
         var points = new Dictionary<ISpawnPoint, SpawnPointMarker>();
         foreach (var pair in original._dictionary)
         {
-            if (!BossSelectionPatch.ExcludedHumanSpawns.Contains(pair.Key.Id))
+            if (!BossSpawnScenarioInitPatch.ExcludedHumanSpawns.Contains(pair.Key.Id))
             {
                 points.Add(pair.Key, pair.Value);
             }
@@ -55,39 +55,6 @@ internal class HumanSpawnPointPatch : ModulePatch
     }
 }
 
-internal class HumanScavSpawnPointPatch : ModulePatch
-{
-    protected override MethodBase GetTargetMethod()
-    {
-        return AccessTools.DeclaredMethod(typeof(SpawnSystem), nameof(SpawnSystem.GetSpawnPoint));
-    }
-
-    [PatchPrefix]
-    private static void PatchPrefix(ref IReadOnlyCollection<ISpawnPoint> zoneSpawnPoints, ref IReadOnlyCollection<ISpawnPoint> allSpawnPoints)
-    {
-        if (BossSelectionPatch.ExcludedHumanSpawns.Count == 0)
-        {
-            return;
-        }
-
-        zoneSpawnPoints = Allowed(zoneSpawnPoints);
-        allSpawnPoints = Allowed(allSpawnPoints);
-    }
-
-    private static IReadOnlyCollection<ISpawnPoint> Allowed(IReadOnlyCollection<ISpawnPoint> source)
-    {
-        var points = new List<ISpawnPoint>();
-        foreach (var point in source)
-        {
-            if (!BossSelectionPatch.ExcludedHumanSpawns.Contains(point.Id))
-            {
-                points.Add(point);
-            }
-        }
-        return points.Cast<IReadOnlyCollection<ISpawnPoint>>();
-    }
-}
-
 internal class HumanSpawnRegistrationPatch : ModulePatch
 {
     protected override MethodBase GetTargetMethod()
@@ -98,14 +65,14 @@ internal class HumanSpawnRegistrationPatch : ModulePatch
     [PatchPostfix]
     private static void PatchPostfix(IPlayer __0)
     {
-        if (!LocalRaidStartedPatch.IsTutorial && __0 is { IsAI: false } && __0.Profile != null)
+        if (!LocalRaidStartedPatch.IsTutorial && __0 is { IsYourPlayer: true } && __0.Profile?.Info != null && !Utils.Utility.IsPlayerHeadless(__0))
         {
-            StartingPmcPositions.RecordHumanStart(__0.Profile.Id, __0.Position);
-            if (AbpsConfig.DebugLogging.Value && __0.Profile.Info != null && !Utils.Utility.IsPlayerHeadless(__0))
+            var pointId = __0.TryCast<Player>()?.SpawnPoint?.Id;
+            HumanRaidRegistration.RegisterLocal(__0.Profile.Id, __0.Position, pointId);
+            if (AbpsConfig.DebugLogging.Value)
             {
-                var pointId = __0.TryCast<Player>()?.SpawnPoint?.Id;
                 var source = pointId == null ? "registration (pending lookup)" : "assigned spawn point";
-                StartingPmcPositions.LogHumanStart(__0.Profile.Id, __0.Profile.Nickname, BossSelectionPatch.GetSpawnPointCluster(pointId), source, pointId);
+                StartingPmcPositions.LogHumanStart(__0.Profile.Id, __0.Profile.Nickname, BossSpawnScenarioInitPatch.GetSpawnPointCluster(pointId), source, pointId);
             }
         }
     }

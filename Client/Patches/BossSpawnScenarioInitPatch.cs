@@ -7,19 +7,26 @@ using EFT;
 using System.Text.Json;
 using System.Threading.Tasks;
 using HarmonyLib;
+using Il2CppInterop.Runtime.InteropTypes.Arrays;
 using SPTushonka.Common.Http;
 using SPTushonka.Reflection.Patching;
 // ReSharper disable InconsistentNaming
 
 namespace BotPlacementSystemClient.Patches;
 
-internal class BossSelectionPatch : ModulePatch
+internal class BossSpawnScenarioInitPatch : ModulePatch
 {
     private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true };
     private static Limits _limits = new();
 
-    internal static bool UseVanillaSpawns => _limits.UseVanillaSpawns;
-    internal static bool UseVanillaScavWaves => _limits.UseVanillaScavWaves;
+    internal static bool UseVanillaSpawns
+    {
+        get => _limits.UseVanillaSpawns;
+    }
+    internal static bool UseVanillaScavWaves
+    {
+        get => _limits.UseVanillaScavWaves;
+    }
 
     internal static void ResetRaid()
     {
@@ -161,6 +168,7 @@ internal class BossSelectionPatch : ModulePatch
 
         if (waves == null || _limits.MaximumEncounters == null && !(_limits.Groups?.Count > 0))
         {
+            LogWaveResults(waves);
             return;
         }
 
@@ -172,8 +180,6 @@ internal class BossSelectionPatch : ModulePatch
                 candidates.Add(wave);
             }
         }
-        var passing = 0;
-        var heldBack = 0;
         var rejected = new HashSet<IntPtr>();
         var random = new Random();
         var remaining = _limits.MaximumEncounters ?? int.MaxValue;
@@ -184,11 +190,6 @@ internal class BossSelectionPatch : ModulePatch
         ordered.Sort((first, second) => (first.Time, first.Tie).CompareTo((second.Time, second.Tie)));
         foreach (var (_, _, wave) in ordered)
         {
-            if (wave.ShallSpawn)
-            {
-                passing++;
-            }
-
             var group = groups.FindIndex(item => item.Roles.Exists(role => string.Equals(role, wave.BossName, StringComparison.OrdinalIgnoreCase)));
             if (group < 0 && _limits.MaximumEncounters == null)
             {
@@ -198,11 +199,6 @@ internal class BossSelectionPatch : ModulePatch
             if (!wave.ShallSpawn || remaining <= 0 || group >= 0 && slots[group] <= 0)
             {
                 rejected.Add(wave.Pointer);
-                if (wave.ShallSpawn)
-                {
-                    heldBack++;
-                }
-
                 continue;
             }
 
@@ -213,10 +209,7 @@ internal class BossSelectionPatch : ModulePatch
             }
         }
 
-        if (AbpsConfig.DebugLogging.Value)
-        {
-            Plugin.LogSource.LogInfo($"Boss limits | Map maximum={_limits.MaximumEncounters?.ToString() ?? "unlimited"} | Groups={groups.Count} | Regular encounters passing chance={passing} | Passing encounters held back by caps={heldBack}");
-        }
+        LogWaveResults(waves, rejected);
 
         if (rejected.Count == 0)
         {
@@ -235,6 +228,35 @@ internal class BossSelectionPatch : ModulePatch
         if (__instance.HaveSectants)
         {
             __instance.HaveSectants = retained.Exists(wave => wave.ShallSpawn && wave.BossType.IsSectant());
+        }
+    }
+
+    private static void LogWaveResults(Il2CppReferenceArray<BossLocationSpawn> waves, HashSet<IntPtr> rejected = null)
+    {
+        if (!AbpsConfig.DebugLogging.Value || waves == null)
+        {
+            return;
+        }
+
+        for (var index = 0; index < waves.Length; index++)
+        {
+            var wave = waves[index];
+            if (wave == null || !CanManage(wave.BossName))
+            {
+                continue;
+            }
+
+            var result = "Allowed to spawn";
+            if (!wave.ShallSpawn)
+            {
+                result = "Failed chance roll";
+            }
+            else if (rejected?.Contains(wave.Pointer) == true)
+            {
+                result = "Held back by cap";
+            }
+
+            Plugin.LogSource.LogInfo($"Boss wave result | Wave={index + 1} | Role={wave.BossName} | Zones={wave.BossZone} | Trigger={wave.TriggerId} | Time={wave.Time} | Chance={wave.BossChance}% | Result={result}");
         }
     }
 

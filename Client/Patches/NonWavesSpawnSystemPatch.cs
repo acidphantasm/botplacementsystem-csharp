@@ -30,7 +30,7 @@ internal class NonWavesSpawnSystemPatch : ModulePatch
             return false;
         }
 
-        if (LocalRaidStartedPatch.UseVanillaSpawns || BossSelectionPatch.UseVanillaScavWaves)
+        if (LocalRaidStartedPatch.UseVanillaSpawns || BossSpawnScenarioInitPatch.UseVanillaScavWaves)
         {
             return true;
         }

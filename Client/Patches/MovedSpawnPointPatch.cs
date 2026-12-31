@@ -16,7 +16,7 @@ internal class MovedSpawnPointPatch : ModulePatch
     [PatchPostfix]
     private static void PatchPostfix(SpawnPointMarker __instance)
     {
-        if (BossSelectionPatch.IsMovedSpawnPoint(__instance.Id))
+        if (BossSpawnScenarioInitPatch.IsMovedSpawnPoint(__instance.Id))
         {
             __instance.transform.SetPositionAndRotation(__instance.SpawnPoint.Position, __instance.SpawnPoint.Rotation);
         }

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>BotPlacementSystemNet</RootNamespace>
+    <AssemblyName>acidphantasm-botplacementsystem.net</AssemblyName>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <TarkovDir Condition=" '$(TarkovDir)' == '' ">D:\SPT 5.0\</TarkovDir>
+    <FikaCorePath Condition=" '$(FikaCorePath)' == '' And Exists('$(TarkovDir)BepInEx\plugins\Fika\Fika.Core.dll') ">$(TarkovDir)BepInEx\plugins\Fika\Fika.Core.dll</FikaCorePath>
+    <FikaCorePath Condition=" '$(FikaCorePath)' == '' ">$(MSBuildProjectDirectory)\References\Fika\Fika.Core.dll</FikaCorePath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Client\acidphantasm-botplacementsystem.csproj" Private="false">
+      <AdditionalProperties Condition="'$(BuildingSolutionFile)' != 'true' And '$(BuildingInsideVisualStudio)' != 'true'">SkipClientPackaging=true</AdditionalProperties>
+    </ProjectReference>
+    <Reference Include="$(FikaCorePath)" Private="false" />
+    <Reference Include="$(TarkovDir)BepInEx\core\0Harmony.dll" Private="false" />
+    <Reference Include="$(TarkovDir)BepInEx\core\BepInEx.Core.dll" Private="false" />
+    <Reference Include="$(TarkovDir)BepInEx\core\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(TarkovDir)BepInEx\interop\*.dll" Private="false" Exclude="$(TarkovDir)BepInEx\interop\__Generated.dll" />
+  </ItemGroup>
+  <Target Name="PackageCompanion" AfterTargets="Build">
+    <MSBuild Projects="../Client/acidphantasm-botplacementsystem.csproj" Targets="PackageMod" Properties="Configuration=$(Configuration);CompanionAssembly=$(TargetPath)" />
+  </Target>
+</Project>

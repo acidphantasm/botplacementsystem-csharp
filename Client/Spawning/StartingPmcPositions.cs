@@ -79,16 +79,25 @@ internal static class StartingPmcPositions
         foreach (var human in Utility.CachedConnectedPlayers)
         {
             var profileId = human.ProfileId;
-            var point = human.SpawnPoint;
-            if (!string.IsNullOrEmpty(point?.Id))
+            var remote = human.IsYourPlayer ? null : HumanRaidRegistration.RemoteStart?.Invoke(profileId);
+            var pointId = human.SpawnPoint?.Id;
+            if (string.IsNullOrEmpty(pointId))
             {
-                HumanStartClusters[profileId] = BossSelectionPatch.GetSpawnPointCluster(point.Id);
-                LogHumanStart(profileId, human.Profile.Nickname, HumanStartClusters[profileId], "assigned spawn point", point.Id);
+                pointId = remote?.PointId;
+            }
+            if (remote != null)
+            {
+                RecordHumanStart(profileId, remote.Position);
+            }
+            if (!string.IsNullOrEmpty(pointId))
+            {
+                HumanStartClusters[profileId] = BossSpawnScenarioInitPatch.GetSpawnPointCluster(pointId);
+                LogHumanStart(profileId, human.Profile.Nickname, HumanStartClusters[profileId], "assigned spawn point", pointId);
             }
             else if (!HumanStartClusters.ContainsKey(profileId) && HumanStartPositions.TryGetValue(profileId, out var position))
             {
                 HumanStartClusters[profileId] = Utility.FindHumanStartCluster(position, human.Profile.Side);
-                LogHumanStart(profileId, human.Profile.Nickname, HumanStartClusters[profileId], "registration position", null);
+                LogHumanStart(profileId, human.Profile.Nickname, HumanStartClusters[profileId], remote == null ? "registration position" : "peer registration position", null);
             }
         }
     }
@@ -105,7 +114,7 @@ internal static class StartingPmcPositions
             return false;
         }
 
-        var graph = BossSelectionPatch.ClusterConflicts;
+        var graph = BossSpawnScenarioInitPatch.ClusterConflicts;
         return string.Equals(a, b, StringComparison.OrdinalIgnoreCase) ||
             graph.TryGetValue(a, out var firstLinks) && Array.Exists(firstLinks, link => string.Equals(link, b, StringComparison.OrdinalIgnoreCase)) ||
             graph.TryGetValue(b, out var secondLinks) && Array.Exists(secondLinks, link => string.Equals(link, a, StringComparison.OrdinalIgnoreCase));
@@ -118,7 +127,7 @@ internal static class StartingPmcPositions
             return false;
         }
 
-        var approvals = BossSelectionPatch.ClusterApprovals;
+        var approvals = BossSpawnScenarioInitPatch.ClusterApprovals;
         return approvals.TryGetValue(first, out var links) && Array.Exists(links, id => string.Equals(id, second, StringComparison.OrdinalIgnoreCase)) ||
             approvals.TryGetValue(second, out links) && Array.Exists(links, id => string.Equals(id, first, StringComparison.OrdinalIgnoreCase));
     }
@@ -151,7 +160,7 @@ internal static class StartingPmcPositions
                 continue;
             }
 
-            var cluster = BossSelectionPatch.GetSpawnPointCluster(point.Id);
+            var cluster = BossSpawnScenarioInitPatch.GetSpawnPointCluster(point.Id);
             if (HasUsedConflict(cluster) || Used.Exists(previous => Vector3.Distance(previous.Position, point.Position) < spacing && !Approved(cluster, previous.Cluster)))
             {
                 continue;
@@ -172,7 +181,7 @@ internal static class StartingPmcPositions
             {
                 var point = points[index];
                 positions[index] = new System.Numerics.Vector3(point.Position.x, point.Position.y, point.Position.z);
-                clusters[index] = BossSelectionPatch.GetSpawnPointCluster(point.Id);
+                clusters[index] = BossSpawnScenarioInitPatch.GetSpawnPointCluster(point.Id);
             }
             
             var plan = PmcPositionPlanner.Plan(positions, Opening.Count - Placed.Count, spacing, out _, Array.Exists(clusters, cluster => cluster != null) ? (a, b) => Conflict(clusters[a], clusters[b]) : null,
@@ -198,7 +207,7 @@ internal static class StartingPmcPositions
 
         var leader = eligible[_planned[0]];
         _planned.RemoveAt(0);
-        var clusterId = BossSelectionPatch.GetSpawnPointCluster(leader.Id);
+        var clusterId = BossSpawnScenarioInitPatch.GetSpawnPointCluster(leader.Id);
         if (clusterId != null)
         {
             UsedClusters.Add(clusterId);
@@ -213,7 +222,7 @@ internal static class StartingPmcPositions
         
         foreach (var point in candidates)
         {
-            if (!eligible.ContainsKey(point.Id) || point.Id == leader.Id || !string.Equals(clusterId, BossSelectionPatch.GetSpawnPointCluster(point.Id), StringComparison.OrdinalIgnoreCase))
+            if (!eligible.ContainsKey(point.Id) || point.Id == leader.Id || !string.Equals(clusterId, BossSpawnScenarioInitPatch.GetSpawnPointCluster(point.Id), StringComparison.OrdinalIgnoreCase))
             {
                 continue;
             }
@@ -223,7 +232,7 @@ internal static class StartingPmcPositions
                 continue;
             }
 
-            if (_planned.Exists(id => Vector3.Distance(point.Position, eligible[id].Position) < spacing && !Approved(clusterId, BossSelectionPatch.GetSpawnPointCluster(id))))
+            if (_planned.Exists(id => Vector3.Distance(point.Position, eligible[id].Position) < spacing && !Approved(clusterId, BossSpawnScenarioInitPatch.GetSpawnPointCluster(id))))
             {
                 continue;
             }

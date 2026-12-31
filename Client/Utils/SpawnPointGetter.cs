@@ -226,7 +226,7 @@ public class SpawnPointGetter : MonoBehaviour
         return new
         {
             id = point.Id,
-            cluster = Patches.BossSelectionPatch.GetSpawnPointCluster(point.Id),
+            cluster = Patches.BossSpawnScenarioInitPatch.GetSpawnPointCluster(point.Id),
             isStartingPoint = SpawnPointAuthor.IsStartingPoint(point.Id),
             corePointId = point.CorePointId,
             botZoneName = string.IsNullOrWhiteSpace(zone) ? null : zone,
@@ -375,7 +375,7 @@ public class SpawnPointGetter : MonoBehaviour
             AppendLabeledValue("Id", spawnPoint.Id, Color.gray, Color.green);
         }
 
-        var cluster = Patches.BossSelectionPatch.GetSpawnPointCluster(id);
+        var cluster = Patches.BossSpawnScenarioInitPatch.GetSpawnPointCluster(id);
         if (cluster != null)
         {
             AppendLabeledValue("Cluster", cluster, Color.gray, Color.green);
