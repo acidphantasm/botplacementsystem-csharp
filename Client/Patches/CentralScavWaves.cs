@@ -15,15 +15,13 @@ internal static class CentralScavWaves
 {
     private sealed record WaveRequest(string Zone, bool SelectedHotzone);
 
-    private const int PointsPerZone = 4;
-    private const int ZonesPerRedirect = 4;
     private static readonly long StageTicks = Math.Max(1, Stopwatch.Frequency / 1000);
     private static readonly long FrameBudgetTicks = StageTicks * 3;
     private static int _searchFrame = -1;
     private static long _remainingFrameTicks;
 
     private static readonly Dictionary<float, WaveRequest> Requests = [];
-    private sealed record ZonePoints(List<ISpawnPoint> Inside, List<ISpawnPoint> Outside);
+    private sealed record ZonePoints(List<ISpawnPoint> All, List<ISpawnPoint> Inside, List<ISpawnPoint> Outside);
     private static readonly Dictionary<string, ZonePoints> PointsByZone = [];
 
     internal static void Reset()
@@ -49,9 +47,10 @@ internal static class CentralScavWaves
                 continue;
             }
 
+            List<ISpawnPoint> all = [.. Utility.GetZoneSpawnPoints(zone)];
             List<ISpawnPoint> inside = [];
             List<ISpawnPoint> outside = [];
-            foreach (var point in Utility.GetZoneSpawnPoints(zone))
+            foreach (var point in all)
             {
                 if (area.Contains(point.Position.x, point.Position.z))
                 {
@@ -62,7 +61,7 @@ internal static class CentralScavWaves
                     outside.Add(point);
                 }
             }
-            PointsByZone[zone.NameZone] = new ZonePoints(inside, outside);
+            PointsByZone[zone.NameZone] = new ZonePoints(all, inside, outside);
         }
     }
 
@@ -207,19 +206,20 @@ internal static class CentralScavWaves
                 }
             }
 
-            var points = insideOnly ? zonePoints.Inside : Utility.GetZoneSpawnPoints(zone);
+            var points = insideOnly ? zonePoints.Inside : zonePoints.All;
             if (singleZoneMap && !insideOnly)
             {
                 points = zonePoints.Outside;
             }
             
-            var firstPoint = UnityEngine.Random.Range(0, points.Count);
             var scavDistance = hotzone ? 10f : smallMap ? 20f : 40f;
-            var pointLimit = Math.Min(points.Count, PointsPerZone);
-            for (var offset = 0; offset < pointLimit && Stopwatch.GetTimestamp() < deadline; offset++)
+            for (var remaining = points.Count; remaining > 0 && Stopwatch.GetTimestamp() < deadline; remaining--)
             {
+                var index = UnityEngine.Random.Range(0, remaining);
+                var point = points[index];
+                points[index] = points[remaining - 1];
+                points[remaining - 1] = point;
                 pointsChecked++;
-                var point = points[(firstPoint + offset) % points.Count];
                 if (!TryToSpawnInZonePatch.IsValid(point, pmcs, pmcDistance))
                 {
                     pmcCheckFailures++;
@@ -276,8 +276,7 @@ internal static class CentralScavWaves
             var deadline = StageDeadline();
             var zones = Utility.CachedNonSnipeZones;
             var firstZone = UnityEngine.Random.Range(0, zones.Count);
-            var attemptedZones = 0;
-            for (var offset = 0; offset < zones.Count && attemptedZones < ZonesPerRedirect; offset++)
+            for (var offset = 0; offset < zones.Count; offset++)
             {
                 if (Stopwatch.GetTimestamp() >= deadline)
                 {
@@ -302,7 +301,6 @@ internal static class CentralScavWaves
                     continue;
                 }
 
-                attemptedZones++;
                 if (Place(zone, insideOnly, deadline))
                 {
                     return true;
