@@ -25,13 +25,11 @@ internal static class CentralScavWaves
     private static readonly Dictionary<float, WaveRequest> Requests = [];
     private sealed record ZonePoints(List<ISpawnPoint> Inside, List<ISpawnPoint> Outside);
     private static readonly Dictionary<string, ZonePoints> PointsByZone = [];
-    private static readonly Dictionary<string, BotZone> PendingPlacements = [];
 
     internal static void Reset()
     {
         Requests.Clear();
         PointsByZone.Clear();
-        PendingPlacements.Clear();
         _searchFrame = -1;
     }
 
@@ -112,7 +110,7 @@ internal static class CentralScavWaves
         var started = Stopwatch.GetTimestamp();
         try
         {
-            PlaceWave(spawner, requestedZone, data, request, started, started + _remainingFrameTicks);
+            PlaceWave(spawner, requestedZone, data, request, started, _remainingFrameTicks);
         }
         catch (Exception exception)
         {
@@ -126,7 +124,7 @@ internal static class CentralScavWaves
         return true;
     }
 
-    private static void PlaceWave(BotSpawner spawner, BotZone requestedZone, BotCreationData data, WaveRequest request, long searchStarted, long frameDeadline)
+    private static void PlaceWave(BotSpawner spawner, BotZone requestedZone, BotCreationData data, WaveRequest request, long placementStarted, long availableSearchTicks)
     {
         if (data.SpawnStopped || data.Count != 1 || !Utility.RefreshConnectedPlayers())
         {
@@ -137,11 +135,6 @@ internal static class CentralScavWaves
         if (Utility.BotsSpawnedPerPlayer >= controller.BotLocationModifier.NonWaveSpawnBotsLimitPerPlayerPvE)
         {
             return;
-        }
-        
-        if (spawner._inSpawnProcess == 0)
-        {
-            PendingPlacements.Clear();
         }
         
         var map = Utility.CurrentLocation;
@@ -157,16 +150,32 @@ internal static class CentralScavWaves
             Utility.GetPlayersForSpawnChecks(false, out pmcs, out scavs);
         }
 
+        var occupancyStarted = Stopwatch.GetTimestamp();
+        if (!singleZoneMap)
+        {
+            Utility.RefreshScavZoneCounts(controller);
+        }
+
+        var searchStarted = Stopwatch.GetTimestamp();
+        var frameDeadline = searchStarted + availableSearchTicks;
         var pointsChecked = 0;
+        var cappedZones = 0;
+        var pmcCheckFailures = 0;
+        var scavCheckFailures = 0;
+        var eftCheckFailures = 0;
+        var delayedPlacements = 0;
         var stageStarted = searchStarted;
         var outerFallback = false;
 
         string SearchTiming()
         {
             var finished = Stopwatch.GetTimestamp();
-            var elapsedMs = (finished - searchStarted) * 1000d / Stopwatch.Frequency;
+            var elapsedMs = (finished - placementStarted) * 1000d / Stopwatch.Frequency;
+            var setupMs = (searchStarted - placementStarted) * 1000d / Stopwatch.Frequency;
+            var occupancyMs = (searchStarted - occupancyStarted) * 1000d / Stopwatch.Frequency;
             var stageMs = (finished - stageStarted) * 1000d / Stopwatch.Frequency;
-            return FormattableString.Invariant($"ElapsedMs={elapsedMs:F3} | StageMs={stageMs:F3}");
+            
+            return FormattableString.Invariant($"ElapsedMs={elapsedMs:F3} | StageMs={stageMs:F3} | SetupMs={setupMs:F3} | OccupancyMs={occupancyMs:F3}");
         }
 
         bool Place(BotZone zone, bool insideOnly, long deadline)
@@ -186,9 +195,10 @@ internal static class CentralScavWaves
                     cap = Math.Min(cap, area.OuterZoneCap);
                 }
 
-                var occupied = OccupiedSlots(controller, zone);
+                var occupied = Utility.CountScavs(controller, zone);
                 if (occupied >= cap)
                 {
+                    cappedZones++;
                     if (zone == requestedZone && AbpsConfig.DebugLogging.Value)
                     {
                         Plugin.LogSource.LogInfo($"Scav zone at cap | Zone={zone.NameZone} | Occupied={occupied} | Cap={cap} | Outside={outside}");
@@ -202,6 +212,7 @@ internal static class CentralScavWaves
             {
                 points = zonePoints.Outside;
             }
+            
             var firstPoint = UnityEngine.Random.Range(0, points.Count);
             var scavDistance = hotzone ? 10f : smallMap ? 20f : 40f;
             var pointLimit = Math.Min(points.Count, PointsPerZone);
@@ -209,9 +220,21 @@ internal static class CentralScavWaves
             {
                 pointsChecked++;
                 var point = points[(firstPoint + offset) % points.Count];
-                if (!TryToSpawnInZonePatch.IsValid(point, pmcs, pmcDistance) || !TryToSpawnInZonePatch.IsValid(point, scavs, scavDistance) ||
-                    !spawner._spawnSystem.IsValidSpawn(point, data, Time.time))
+                if (!TryToSpawnInZonePatch.IsValid(point, pmcs, pmcDistance))
                 {
+                    pmcCheckFailures++;
+                    continue;
+                }
+                
+                if (!TryToSpawnInZonePatch.IsValid(point, scavs, scavDistance))
+                {
+                    scavCheckFailures++;
+                    continue;
+                }
+                
+                if (!spawner._spawnSystem.IsValidSpawn(point, data, Time.time))
+                {
+                    eftCheckFailures++;
                     continue;
                 }
 
@@ -222,13 +245,15 @@ internal static class CentralScavWaves
                 var delay = spawner.TryToSpawnInZoneInner(zone, data, 1, false, true, spawnPoints, false);
                 if (delay != null)
                 {
+                    delayedPlacements++;
                     return false;
                 }
 
                 if (!singleZoneMap)
                 {
-                    PendingPlacements[profileId] = zone;
+                    Utility.ReserveScavZone(profileId, zone);
                 }
+                
                 Utility.BotsSpawnedPerPlayer += 1d / Math.Max(1, Utility.CachedConnectedPlayers.Count);
                 if (AbpsConfig.DebugLogging.Value)
                 {
@@ -313,28 +338,8 @@ internal static class CentralScavWaves
         }
         if (AbpsConfig.DebugLogging.Value)
         {
-            Plugin.LogSource.LogInfo($"Scav wave skipped | Requested={request.Zone} | No placement within search limits | Points checked={pointsChecked} | {SearchTiming()}");
+            Plugin.LogSource.LogInfo($"Scav wave skipped | Requested={request.Zone} | No placement within search limits | Points checked={pointsChecked} | Capped zones={cappedZones} | PMC check failures={pmcCheckFailures} | Scav check failures={scavCheckFailures} | EFT check failures={eftCheckFailures} | Delayed placements={delayedPlacements} | {SearchTiming()}");
         }
     }
 
-    private static int OccupiedSlots(BotsController controller, BotZone zone)
-    {
-        var count = 0;
-        foreach (var bot in controller.Bots.GetListByZone(zone))
-        {
-            if (bot.IsRole(WildSpawnType.assault))
-            {
-                PendingPlacements.Remove(bot.ProfileId);
-                count++;
-            }
-        }
-        foreach (var pendingZone in PendingPlacements.Values)
-        {
-            if (pendingZone == zone)
-            {
-                count++;
-            }
-        }
-        return count;
-    }
 }

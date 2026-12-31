@@ -23,17 +23,64 @@ internal static class Utility
         return order.ConvertAll(entry => candidates[entry.Index]);
     }
 
+    private static readonly Dictionary<string, int> ScavCountsByZone = [];
+    private static readonly Dictionary<string, string> PendingScavZones = [];
+    private static int _scavCountFrame = -1;
+
+    internal static void ReserveScavZone(string profileId, BotZone zone)
+    {
+        PendingScavZones[profileId] = zone.NameZone;
+        _scavCountFrame = -1;
+    }
+
+    internal static void RefreshScavZoneCounts(BotsController controller)
+    {
+        if (_scavCountFrame != Time.frameCount)
+        {
+            ScavCountsByZone.Clear();
+            if (controller.BotSpawner._inSpawnProcess == 0)
+            {
+                PendingScavZones.Clear();
+            }
+
+            foreach (var bot in controller.Bots.BotOwners)
+            {
+                if (bot == null || !bot.IsRole(WildSpawnType.assault))
+                {
+                    continue;
+                }
+
+                var player = bot.GetPlayer;
+                if (player?.HealthController == null)
+                {
+                    continue;
+                }
+
+                PendingScavZones.Remove(bot.ProfileId);
+                if (player.HealthController.IsAlive)
+                {
+                    var currentZone = controller.BotSpawner.GetClosestZone(player.Position, out float _);
+                    if (currentZone != null)
+                    {
+                        var name = currentZone.NameZone;
+                        ScavCountsByZone[name] = ScavCountsByZone.GetValueOrDefault(name) + 1;
+                    }
+                }
+            }
+
+            foreach (var pendingZone in PendingScavZones.Values)
+            {
+                ScavCountsByZone[pendingZone] = ScavCountsByZone.GetValueOrDefault(pendingZone) + 1;
+            }
+            _scavCountFrame = Time.frameCount;
+        }
+
+    }
+
     internal static int CountScavs(BotsController controller, BotZone zone)
     {
-        var count = 0;
-        foreach (var bot in controller.Bots.GetListByZone(zone))
-        {
-            if (bot.IsRole(WildSpawnType.assault))
-            {
-                count++;
-            }
-        }
-        return count;
+        RefreshScavZoneCounts(controller);
+        return ScavCountsByZone.GetValueOrDefault(zone.NameZone);
     }
 
     internal static void GetPlayersForSpawnChecks(bool includeBosses, out List<Player> pmcs, out List<Player> scavs)
@@ -164,6 +211,9 @@ internal static class Utility
         CachedConnectedPlayers.Clear();
 
         CachedZoneSpawnPoints.Clear();
+        PendingScavZones.Clear();
+        ScavCountsByZone.Clear();
+        _scavCountFrame = -1;
 
         BotsSpawnedPerPlayer = 0.0;
 
