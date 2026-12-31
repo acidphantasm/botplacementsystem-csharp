@@ -40,8 +40,8 @@ public record AbpsConfig
             Enable = true,
             IgnoreMaxBotCaps = true,
             GroupChance = 20,
-            MaxGroupSize = 3,
-            MaxGroupCount = 4,
+            MaxFollowerCount = 2,
+            MaxGroupCount = 3,
             MapLimits = new ValidLocationsMinMax
             {
                 Customs = new PmcCountRange { Min = 8, Max = 10 },
@@ -70,7 +70,7 @@ public record AbpsConfig
             AllowPmcsOnLabyrinth = false,
             IgnoreMaxBotCaps = false,
             GroupChance = 10,
-            MaxGroupSize = 1,
+            MaxFollowerCount = 1,
             MaxGroupCount = 2,
             MaxBotsPerWave = 4,
             DelayBeforeFirstWave = 500,
@@ -594,7 +594,7 @@ public record WaveConfig
         get; set;
     }
 
-    public int MaxGroupSize
+    public int MaxFollowerCount
     {
         get; set;
     }
@@ -646,7 +646,7 @@ public record PmcStartingConfig
         get; set;
     }
 
-    public int MaxGroupSize
+    public int MaxFollowerCount
     {
         get; set;
     }

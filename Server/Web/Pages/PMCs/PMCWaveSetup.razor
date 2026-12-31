@@ -82,23 +82,23 @@
 
     <div class="abps-setting">
         <div class="abps-setting-copy">
-            <div class="abps-setting-label">Follower Count Limit</div>
+            <div class="abps-setting-label">Max Follower Count</div>
             <div class="abps-setting-description">Maximum followers per leader. Zero disables optional squads. A required squad still gets one follower.</div>
         </div>
         <div class="abps-setting-control">
-            <span class="abps-slider-value">@PmcWaveFollowerCount</span>
+            <span class="abps-slider-value">@PmcWaveMaxFollowerCount</span>
 
 
-            <MudSlider @bind-Value="PmcWaveFollowerCount" ValueLabel="true" Min="0" Max="5" Color="Color.Info" Size="Size.Medium" Disabled="!PmcWavePmcsEnabled" />
+            <MudSlider @bind-Value="PmcWaveMaxFollowerCount" ValueLabel="true" Min="0" Max="5" Color="Color.Info" Size="Size.Medium" Disabled="!PmcWavePmcsEnabled" />
         </div>
         <div class="abps-setting-actions">
-            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(ChangeName(nameof(PmcWaveFollowerCount))))
+            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(ChangeName(nameof(PmcWaveMaxFollowerCount))))
             {
-                <MudButton @onclick="UndoPmcWaveFollowerCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                <MudButton @onclick="UndoPmcWaveMaxFollowerCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
             }
-            else if (MainLayout.AppDefaultButtonToggle && PmcWaveFollowerCount != 1)
+            else if (MainLayout.AppDefaultButtonToggle && PmcWaveMaxFollowerCount != 1)
             {
-                <MudButton @onclick="DefaultPmcWaveFollowerCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                <MudButton @onclick="DefaultPmcWaveMaxFollowerCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
             }
         </div>
     </div>
@@ -556,24 +556,24 @@
         PmcWaveGroupChance = 10;
     }
 
-    private int PmcWaveFollowerCount
+    private int PmcWaveMaxFollowerCount
     {
-        get => Settings.MaxGroupSize;
+        get => Settings.MaxFollowerCount;
         set
         {
-            Utils.UpdateView(value, Saved.MaxGroupSize, ChangeName(nameof(PmcWaveFollowerCount)));
-            Editable.MaxGroupSize = value;
+            Utils.UpdateView(value, Saved.MaxFollowerCount, ChangeName(nameof(PmcWaveMaxFollowerCount)));
+            Editable.MaxFollowerCount = value;
         }
     }
 
-    private void UndoPmcWaveFollowerCount()
+    private void UndoPmcWaveMaxFollowerCount()
     {
-        PmcWaveFollowerCount = Saved.MaxGroupSize;
+        PmcWaveMaxFollowerCount = Saved.MaxFollowerCount;
     }
 
-    private void DefaultPmcWaveFollowerCount()
+    private void DefaultPmcWaveMaxFollowerCount()
     {
-        PmcWaveFollowerCount = 1;
+        PmcWaveMaxFollowerCount = 1;
     }
 
     private int PmcWaveGroupCount

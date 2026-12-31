@@ -77,23 +77,23 @@
 
                     <div class="abps-setting">
                         <div class="abps-setting-copy">
-                            <div class="abps-setting-label">Follower Count Limit</div>
-                            <div class="abps-setting-description">Leader + Follower Count = Group Size. Set to 0 to have solo PMC groups.</div>
+                            <div class="abps-setting-label">Max Follower Count</div>
+                            <div class="abps-setting-description">Maximum followers per starting PMC leader. Set to 0 for solo PMCs.</div>
                         </div>
                         <div class="abps-setting-control">
-                            <span class="abps-slider-value">@PmcStartingFollowerCount</span>
+                            <span class="abps-slider-value">@PmcStartingMaxFollowerCount</span>
 
 
-                            <MudSlider @bind-Value="PmcStartingFollowerCount" ValueLabel="true" Min="0" Max="5" Color="Color.Info" Size="Size.Medium" Disabled="!PmcStartingPmCsEnabled" />
+                            <MudSlider @bind-Value="PmcStartingMaxFollowerCount" ValueLabel="true" Min="0" Max="5" Color="Color.Info" Size="Size.Medium" Disabled="!PmcStartingPmCsEnabled" />
                         </div>
                         <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcStartingFollowerCount)))
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcStartingMaxFollowerCount)))
                             {
-                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingFollowerCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMaxFollowerCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && PmcStartingFollowerCount != 3)
+                            else if (MainLayout.AppDefaultButtonToggle && PmcStartingMaxFollowerCount != 2)
                             {
-                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingFollowerCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMaxFollowerCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
                         </div>
                     </div>
@@ -115,7 +115,7 @@
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingGroupCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && PmcStartingGroupCount != 4)
+                            else if (MainLayout.AppDefaultButtonToggle && PmcStartingGroupCount != 3)
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingGroupCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -818,24 +818,24 @@
         PmcStartingGroupChance = 20;
     }
 
-    private int PmcStartingFollowerCount
+    private int PmcStartingMaxFollowerCount
     {
-        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MaxGroupSize;
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MaxFollowerCount;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MaxGroupSize, nameof(PmcStartingFollowerCount));
-            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MaxGroupSize = value;
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MaxFollowerCount, nameof(PmcStartingMaxFollowerCount));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MaxFollowerCount = value;
         }
     }
 
-    private void UndoPmcStartingFollowerCount()
+    private void UndoPmcStartingMaxFollowerCount()
     {
-        PmcStartingFollowerCount = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MaxGroupSize;
+        PmcStartingMaxFollowerCount = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MaxFollowerCount;
     }
 
-    private void DefaultPmcStartingFollowerCount()
+    private void DefaultPmcStartingMaxFollowerCount()
     {
-        PmcStartingFollowerCount = 3;
+        PmcStartingMaxFollowerCount = 2;
     }
 
     private int PmcStartingGroupCount
@@ -855,7 +855,7 @@
 
     private void DefaultPmcStartingGroupCount()
     {
-        PmcStartingGroupCount = 4;
+        PmcStartingGroupCount = 3;
     }
 
     #region MapLimits_Customs

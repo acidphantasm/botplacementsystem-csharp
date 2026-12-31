@@ -87,8 +87,8 @@
       "Enable": true,
       "IgnoreMaxBotCaps": true,
       "GroupChance": 20,
-      "MaxGroupSize": 3,
-      "MaxGroupCount": 4,
+      "MaxFollowerCount": 2,
+      "MaxGroupCount": 3,
       "MapLimits": {
         "Customs": {
           "Min": 8,
@@ -170,7 +170,7 @@
       "AllowPmcsOnLabyrinth": false,
       "IgnoreMaxBotCaps": false,
       "GroupChance": 10,
-      "MaxGroupSize": 1,
+      "MaxFollowerCount": 1,
       "MaxGroupCount": 2,
       "MinBotsPerWave": 1,
       "MaxBotsPerWave": 4,

@@ -74,13 +74,13 @@ public class PmcSpawns(
             while (currentPmcCount < pmcCount)
             {
                 var canBeAGroup = groupCount < wave.MaxGroups;
-                var groupSize = 0;
+                var followerCount = 0;
                 var remainingSpots = pmcCount - currentPmcCount;
-                var isAGroup = remainingSpots > 1 && (groupCount < requiredGroups || settings.MaxGroupSize > 0 && randomUtil.GetChance100(settings.GroupChance));
+                var isAGroup = remainingSpots > 1 && (groupCount < requiredGroups || settings.MaxFollowerCount > 0 && randomUtil.GetChance100(settings.GroupChance));
                 if (isAGroup && canBeAGroup)
                 {
                     var reserved = 2 * Math.Max(0, requiredGroups - groupCount - 1);
-                    groupSize = Math.Min(remainingSpots - reserved - 1, randomUtil.GetInt(1, Math.Max(1, settings.MaxGroupSize)));
+                    followerCount = Math.Min(remainingSpots - reserved - 1, randomUtil.GetInt(1, Math.Max(1, settings.MaxFollowerCount)));
                     groupCount++;
                 }
 
@@ -92,16 +92,16 @@ public class PmcSpawns(
                 }
 
                 var spawnTime = wave.Time + currentSpawnOffset;
-                bossDefaultData[0].BossEscortAmount = groupSize.ToString();
+                bossDefaultData[0].BossEscortAmount = followerCount.ToString();
                 bossDefaultData[0].Time = spawnTime;
                 bossDefaultData[0].BossDifficulty = weightedRandomHelper.GetWeightedValue(difficultyWeights);
                 bossDefaultData[0].BossEscortDifficulty = weightedRandomHelper.GetWeightedValue(difficultyWeights);
                 bossDefaultData[0].BossZone = "";
                 bossDefaultData[0].IgnoreMaxBots = settings.IgnoreMaxBotCaps;
 
-                currentPmcCount += groupSize + 1;
+                currentPmcCount += followerCount + 1;
                 pmcWaveSpawnInfo.Add(bossDefaultData[0]);
-                groups.Add(new PmcWaveGroup(pmcType, groupSize + 1, spawnTime));
+                groups.Add(new PmcWaveGroup(pmcType, followerCount + 1, spawnTime));
 
                 currentSpawnOffset += randomUtil.GetInt(5, 15);
             }
@@ -197,7 +197,7 @@ public class PmcSpawns(
         var generatedPmcCount = randomUtil.GetInt(minPmcCount, maxPmcCount);
         var groupChance = config.PmcConfig.StartingPmcs.GroupChance;
         var groupLimit = config.PmcConfig.StartingPmcs.MaxGroupCount;
-        var groupMaxSize = config.PmcConfig.StartingPmcs.MaxGroupSize;
+        var maxFollowerCount = config.PmcConfig.StartingPmcs.MaxFollowerCount;
         var difficultyWeights = config.PmcDifficulty;
 
         var currentPmcCount = 0;
@@ -206,13 +206,13 @@ public class PmcSpawns(
         while (currentPmcCount < generatedPmcCount)
         {
             var canBeAGroup = groupCount < groupLimit;
-            var groupSize = 0;
+            var followerCount = 0;
             var remainingSpots = generatedPmcCount - currentPmcCount;
 
-            var isAGroup = groupMaxSize > 0 && remainingSpots > 1 && randomUtil.GetChance100(groupChance);
+            var isAGroup = maxFollowerCount > 0 && remainingSpots > 1 && randomUtil.GetChance100(groupChance);
             if (isAGroup && canBeAGroup)
             {
-                groupSize = Math.Min(remainingSpots - 1, randomUtil.GetInt(1, groupMaxSize));
+                followerCount = Math.Min(remainingSpots - 1, randomUtil.GetInt(1, maxFollowerCount));
                 groupCount++;
             }
 
@@ -224,14 +224,14 @@ public class PmcSpawns(
                 continue;
             }
 
-            bossDefaultData[0].BossEscortAmount = groupSize.ToString();
+            bossDefaultData[0].BossEscortAmount = followerCount.ToString();
             bossDefaultData[0].BossDifficulty = weightedRandomHelper.GetWeightedValue(difficultyWeights);
             bossDefaultData[0].BossEscortDifficulty = weightedRandomHelper.GetWeightedValue(difficultyWeights);
             bossDefaultData[0].BossZone = "";
             bossDefaultData[0].IgnoreMaxBots = ignoreMaxBotCaps;
             bossDefaultData[0].Time = OpeningSpawnTime;
             bossDefaultData[0].SptId = OpeningIdPrefix + startingPmcWaveInfo.Count;
-            currentPmcCount += groupSize + 1;
+            currentPmcCount += followerCount + 1;
             startingPmcWaveInfo.Add(bossDefaultData[0]);
         }
         return startingPmcWaveInfo;

@@ -226,8 +226,8 @@
             return $"Found room for {capacity} separate starts. Capacity for the configured maximum of {requested} PMCs is unconfirmed.";
         }
 
-        var escorts = settings.GroupChance > 0 ? (long)settings.MaxGroupCount * Math.Min(settings.MaxGroupSize, requested - 1) : 0;
-        var possible = capacity + Math.Min(escorts, (long)capacity * settings.MaxGroupSize);
+        var escorts = settings.GroupChance > 0 ? (long)settings.MaxGroupCount * Math.Min(settings.MaxFollowerCount, requested - 1) : 0;
+        var possible = capacity + Math.Min(escorts, (long)capacity * settings.MaxFollowerCount);
         
         return possible < requested ? $"These positions cannot fit the configured maximum of {requested} PMCs, even with the allowed squads. You can still save."
             : $"These positions fit at most {capacity} separate starts. Reaching {requested} PMCs depends on the squad roll.";
