@@ -6,7 +6,7 @@
 
 <SectionContent SectionName="abps-page-heading">Scav Spawn Settings</SectionContent>
 <div class="abps-boss-layout">
-    @if (_activeTab == 0)
+    @if (_activeTab is 0 or 2)
     {
         <nav class="abps-boss-list" aria-label="Scav wave map">
             <div class="abps-boss-list-scroll">
@@ -60,10 +60,6 @@
                             <h3>Wave area</h3>
                             <p>Drag the center to move, an axis to resize, or the diamond to rotate. Highlighted points are inside the ellipse.</p>
                             <div class="abps-wave-area-fields">
-                                @if (!ScavWaveArea.IsSingleZoneMap(_map))
-                                {
-                                    <MudNumericField T="int" Label="Outer scavs per zone" Min="0" Value="WaveArea.OuterZoneCap" ValueChanged="value => SetWaveArea(WaveArea with { OuterZoneCap = value })"/>
-                                }
                                 <MudNumericField T="double" Format="0.##" Step="0.01" Label="Center X (m)" Value="WaveArea.CenterX" ValueChanged="value => SetWaveArea(WaveArea with { CenterX = value })"/>
                                 <MudNumericField T="double" Format="0.##" Step="0.01" Label="Center Z (m)" Value="WaveArea.CenterZ" ValueChanged="value => SetWaveArea(WaveArea with { CenterZ = value })"/>
                                 <MudNumericField T="double" Format="0.##" Step="0.01" Label="Length radius (m)" Min="1" Value="WaveArea.LengthRadius" ValueChanged="value => SetWaveArea(WaveArea with { LengthRadius = value })"/>
@@ -98,8 +94,29 @@
                 <MudPaper Class="abps-panel" Elevation="0">
                     <div class="abps-setting">
                         <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Regular zone cap</div>
+                            <div class="abps-setting-description">Maximum active scavs per regular zone across maps that use zone caps.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@ScavZoneCap</span>
+                            <MudSlider T="int" @bind-Value="ScavZoneCap" ValueLabel="true" Min="0" Max="15" Step="1" Color="Color.Info" Size="Size.Medium" aria-label="Zone Cap" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavZoneCap)))
+                            {
+                                <MudButton @onclick="UndoScavZoneCap" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && ScavZoneCap != 2)
+                            {
+                                <MudButton @onclick="DefaultScavZoneCap" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
                             <div class="abps-setting-label">Hotzone Cap</div>
-                            <div class="abps-setting-description">Maximum active scavs per hotzone. Applies across all maps.</div>
+                            <div class="abps-setting-description">Maximum active scavs per selected hotzone across maps that use zone caps.</div>
                         </div>
                         <div class="abps-setting-control">
                             <span class="abps-slider-value">@ScavHotzoneCap</span>
@@ -120,7 +137,7 @@
                     <div class="abps-setting">
                         <div class="abps-setting-copy">
                             <div class="abps-setting-label">Hotzone Chance</div>
-                            <div class="abps-setting-description">Chance for a scav wave to prefer a selected hotzone. Applies across all maps.</div>
+                            <div class="abps-setting-description">Chance to try a selected hotzone first for a wave scav. Shared across maps with hotzones enabled.</div>
                         </div>
                         <div class="abps-setting-control">
                             <span class="abps-slider-value">@ScavHotzoneChance</span>
@@ -137,6 +154,18 @@
                             }
                         </div>
                     </div>
+                    @if (WaveArea.Enabled && !ScavWaveArea.IsSingleZoneMap(_map))
+                    {
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Outer zone cap</div>
+                                <div class="abps-setting-description">On @BossSpawns.Maps[_map], zones with no eligible points inside the ellipse use the lower of this limit and their zone cap during regular wave placement. When full, they redirect scavs toward the center.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudNumericField T="int" Label="Scavs per outer zone" Min="0" Value="WaveArea.OuterZoneCap" ValueChanged="value => SetWaveArea(WaveArea with { OuterZoneCap = value })"/>
+                            </div>
+                        </div>
+                    }
                 </MudPaper>
             </MudTabPanel>
             <MudTabPanel Text="Starting Setup" PanelClass="abps-section-panel">
@@ -607,12 +636,19 @@
             </MudTabPanel>
             <MudTabPanel Text="Wave Setup" PanelClass="abps-section-panel">
                 <MudPaper Class="abps-panel" Elevation="0">
+                    <select class="abps-boss-select abps-pmc-select" aria-label="Scav wave map" @bind="_map">
+                        @foreach (var map in BossSpawns.Maps)
+                        {
+                            <option value="@map.Key">@map.Value</option>
+                        }
+                    </select>
+                    <MudText Typo="Typo.h6">@BossSpawns.Maps[_map] scav waves</MudText>
                 <MudGrid>
 
                     <div class="abps-setting">
                         <div class="abps-setting-copy">
                             <div class="abps-setting-label">Enable Scav Waves</div>
-                            <div class="abps-setting-description">If additional Scavs should spawn throughout the raid, if disabled - you will not get further Scav spawns.</div>
+                            <div class="abps-setting-description">Allow additional scavs to spawn in waves on this map.</div>
                             <details class="abps-more"><summary>Details</summary><MudText Typo="Typo.caption">Editing these values may break the spawn system. Use care, default them if you break it.</MudText></details>
                         </div>
                         <div class="abps-setting-control">
@@ -621,172 +657,17 @@
                             </MudPaper>
                         </div>
                         <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavWaveScavsEnabled)))
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(WaveChange(nameof(ScavWaveScavsEnabled))))
                             {
                                 <MudButton @onclick="UndoScavWaveEnabled" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && !ScavWaveScavsEnabled)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavWaveScavsEnabled != DefaultWaveSettings.Enable)
                             {
                                 <MudButton @onclick="DefaultScavWaveEnabled" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
                         </div>
                     </div>
                     
-                    <div class="abps-setting">
-                        <div class="abps-setting-copy">
-                            <div class="abps-setting-label">Enable Custom Timers</div>
-                            <div class="abps-setting-description">Will help alleviate the feeling of constant spawns.</div>
-                            <details class="abps-more"><summary>Details</summary><MudText Typo="Typo.caption">Enables custom hardcoded values for Factory, Laboratory, and Labyrinth. If disabled, will use the values you set below.</MudText></details>
-                        </div>
-                        <div class="abps-setting-control">
-                            <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                                <MudSwitch T="bool" @bind-Value="ScavWaveScavsCustomFactoryTimersEnabled" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@ScavWaveScavsCustomFactoryTimersEnabled</MudSwitch>
-                            </MudPaper>
-                        </div>
-                        <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavWaveScavsCustomFactoryTimersEnabled)))
-                            {
-                                <MudButton @onclick="UndoScavWaveCustomFactoryTimersEnabled" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout.AppDefaultButtonToggle && !ScavWaveScavsCustomFactoryTimersEnabled)
-                            {
-                                <MudButton @onclick="DefaultScavWaveCustomFactoryTimersEnabled" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
-                            }
-                        </div>
-                    </div>
-                    
-                    <div class="abps-setting">
-                        <div class="abps-setting-copy">
-                            <div class="abps-setting-label">Allow Scav Waves on Laboratory</div>
-                            <div class="abps-setting-description">Enables scavs spawning in waves on Laboratory. Does not control starting counts.</div>
-                        </div>
-                        <div class="abps-setting-control">
-                            <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                                <MudSwitch T="bool" @bind-Value="ScavAllowedOnLaboratory" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@ScavAllowedOnLaboratory</MudSwitch>
-                            </MudPaper>
-                        </div>
-                        <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavAllowedOnLaboratory)))
-                            {
-                                <MudButton @onclick="UndoScavWaveLaboratory" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavAllowedOnLaboratory)
-                            {
-                                <MudButton @onclick="DefaultScavWaveLaboratory" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
-                            }
-                        </div>
-                    </div>
-                    
-                    <div class="abps-setting">
-                        <div class="abps-setting-copy">
-                            <div class="abps-setting-label">Allow Scav Waves on Labyrinth</div>
-                            <div class="abps-setting-description">Enables scavs spawning in waves on Labyrinth. Does not control starting counts.</div>
-                        </div>
-                        <div class="abps-setting-control">
-                            <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                                <MudSwitch T="bool" @bind-Value="ScavAllowedOnLabyrinth" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@ScavAllowedOnLabyrinth</MudSwitch>
-                            </MudPaper>
-                        </div>
-                        <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavAllowedOnLabyrinth)))
-                            {
-                                <MudButton @onclick="UndoScavWaveLabyrinth" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavAllowedOnLabyrinth)
-                            {
-                                <MudButton @onclick="DefaultScavWaveLabyrinth" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
-                            }
-                        </div>
-                    </div>
-
-                    <div class="abps-setting">
-                        <div class="abps-setting-copy">
-                            <div class="abps-setting-label">Allow Scav Waves on Labs Dark</div>
-                            <div class="abps-setting-description">Enables scavs spawning in waves on Labs Dark. Does not control starting counts.</div>
-                        </div>
-                        <div class="abps-setting-control">
-                            <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                                <MudSwitch T="bool" @bind-Value="ScavAllowedOnLaboratoryDark" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@ScavAllowedOnLaboratoryDark</MudSwitch>
-                            </MudPaper>
-                        </div>
-                        <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavAllowedOnLaboratoryDark)))
-                            {
-                                <MudButton @onclick="UndoScavWaveLaboratoryDark" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavAllowedOnLaboratoryDark)
-                            {
-                                <MudButton @onclick="DefaultScavWaveLaboratoryDark" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
-                            }
-                        </div>
-                    </div>
-
-                    <div class="abps-setting">
-                        <div class="abps-setting-copy">
-                            <div class="abps-setting-label">Allow Scav Waves on Labs Event</div>
-                            <div class="abps-setting-description">Enables scavs spawning in waves on Labs Event. Does not control starting counts.</div>
-                        </div>
-                        <div class="abps-setting-control">
-                            <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                                <MudSwitch T="bool" @bind-Value="ScavAllowedOnLaboratoryEvent" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@ScavAllowedOnLaboratoryEvent</MudSwitch>
-                            </MudPaper>
-                        </div>
-                        <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavAllowedOnLaboratoryEvent)))
-                            {
-                                <MudButton @onclick="UndoScavWaveLaboratoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavAllowedOnLaboratoryEvent)
-                            {
-                                <MudButton @onclick="DefaultScavWaveLaboratoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
-                            }
-                        </div>
-                    </div>
-
-                    <div class="abps-setting">
-                        <div class="abps-setting-copy">
-                            <div class="abps-setting-label">Allow Scav Waves on Icebreaker</div>
-                            <div class="abps-setting-description">Enables scavs spawning in waves on Icebreaker. Does not control starting counts.</div>
-                        </div>
-                        <div class="abps-setting-control">
-                            <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                                <MudSwitch T="bool" @bind-Value="ScavAllowedOnIcebreaker" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@ScavAllowedOnIcebreaker</MudSwitch>
-                            </MudPaper>
-                        </div>
-                        <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavAllowedOnIcebreaker)))
-                            {
-                                <MudButton @onclick="UndoScavWaveIcebreaker" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavAllowedOnIcebreaker)
-                            {
-                                <MudButton @onclick="DefaultScavWaveIcebreaker" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
-                            }
-                        </div>
-                    </div>
-
-                    <div class="abps-setting">
-                        <div class="abps-setting-copy">
-                            <div class="abps-setting-label">Allow Scav Waves on Terminal</div>
-                            <div class="abps-setting-description">Enables scavs spawning in waves on Terminal. Does not control starting counts.</div>
-                        </div>
-                        <div class="abps-setting-control">
-                            <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                                <MudSwitch T="bool" @bind-Value="ScavAllowedOnTerminal" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@ScavAllowedOnTerminal</MudSwitch>
-                            </MudPaper>
-                        </div>
-                        <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavAllowedOnTerminal)))
-                            {
-                                <MudButton @onclick="UndoScavWaveTerminal" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavAllowedOnTerminal)
-                            {
-                                <MudButton @onclick="DefaultScavWaveTerminal" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
-                            }
-                        </div>
-                    </div>
-
                     <div class="abps-setting">
                         <div class="abps-setting-copy">
                             <div class="abps-setting-label">Start Timer</div>
@@ -799,7 +680,7 @@
                             <MudSlider @bind-Value="ScavWaveStartTimer" ValueLabel="true" Min="1" Max="300" Color="Color.Info" Size="Size.Medium" Disabled="!ScavWaveScavsEnabled" />
                         </div>
                         <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavWaveStartTimer)))
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(WaveChange(nameof(ScavWaveStartTimer))))
                             {
                                 <MudButton @onclick="UndoScavWaveStartTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
@@ -822,7 +703,7 @@
                             <MudSlider @bind-Value="ScavWaveStopTimer" ValueLabel="true" Min="60" Max="3600" Color="Color.Info" Size="Size.Medium" Disabled="!ScavWaveScavsEnabled" />
                         </div>
                         <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavWaveStopTimer)))
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(WaveChange(nameof(ScavWaveStopTimer))))
                             {
                                 <MudButton @onclick="UndoScavWaveStopTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
@@ -842,14 +723,14 @@
                             <span class="abps-slider-value">@ScavWaveActiveTimeMin</span>
 
 
-                            <MudSlider @bind-Value="ScavWaveActiveTimeMin" ValueLabel="true" Min="60" Max="@ScavWaveActiveTimeMax" Color="Color.Info" Size="Size.Medium" Disabled="!ScavWaveScavsEnabled" />
+                            <MudSlider @bind-Value="ScavWaveActiveTimeMin" ValueLabel="true" Min="45" Max="@ScavWaveActiveTimeMax" Color="Color.Info" Size="Size.Medium" Disabled="!ScavWaveScavsEnabled" />
                         </div>
                         <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavWaveActiveTimeMin)))
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(WaveChange(nameof(ScavWaveActiveTimeMin))))
                             {
                                 <MudButton @onclick="UndoScavWaveActiveTimeMin" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavWaveActiveTimeMin != 180)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavWaveActiveTimeMin != DefaultWaveSettings.ActiveTimeMin)
                             {
                                 <MudButton @onclick="DefaultScavWaveActiveTimeMin" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -868,11 +749,11 @@
                             <MudSlider @bind-Value="ScavWaveActiveTimeMax" ValueLabel="true" Min="@ScavWaveActiveTimeMin" Max="600" Color="Color.Info" Size="Size.Medium" Disabled="!ScavWaveScavsEnabled" />
                         </div>
                         <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavWaveActiveTimeMax)))
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(WaveChange(nameof(ScavWaveActiveTimeMax))))
                             {
                                 <MudButton @onclick="UndoScavWaveActiveTimeMax" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavWaveActiveTimeMax != 240)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavWaveActiveTimeMax != DefaultWaveSettings.ActiveTimeMax)
                             {
                                 <MudButton @onclick="DefaultScavWaveActiveTimeMax" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -891,11 +772,11 @@
                             <MudSlider @bind-Value="ScavWaveQuietTimeMin" ValueLabel="true" Min="0" Max="@ScavWaveQuietTimeMax" Color="Color.Info" Size="Size.Medium" Disabled="!ScavWaveScavsEnabled" />
                         </div>
                         <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavWaveQuietTimeMin)))
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(WaveChange(nameof(ScavWaveQuietTimeMin))))
                             {
                                 <MudButton @onclick="UndoScavWaveQuietTimeMin" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavWaveQuietTimeMin != 120)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavWaveQuietTimeMin != DefaultWaveSettings.QuietTimeMin)
                             {
                                 <MudButton @onclick="DefaultScavWaveQuietTimeMin" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -914,11 +795,11 @@
                             <MudSlider @bind-Value="ScavWaveQuietTimeMax" ValueLabel="true" Min="@ScavWaveQuietTimeMin" Max="900" Color="Color.Info" Size="Size.Medium" Disabled="!ScavWaveScavsEnabled" />
                         </div>
                         <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavWaveQuietTimeMax)))
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(WaveChange(nameof(ScavWaveQuietTimeMax))))
                             {
                                 <MudButton @onclick="UndoScavWaveQuietTimeMax" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavWaveQuietTimeMax != 180)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavWaveQuietTimeMax != DefaultWaveSettings.QuietTimeMax)
                             {
                                 <MudButton @onclick="DefaultScavWaveQuietTimeMax" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -937,11 +818,11 @@
                             <MudSlider @bind-Value="ScavWaveCheckTimer" ValueLabel="true" Min="15" Max="30" Color="Color.Info" Size="Size.Medium" Disabled="!ScavWaveScavsEnabled" />
                         </div>
                         <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavWaveCheckTimer)))
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(WaveChange(nameof(ScavWaveCheckTimer))))
                             {
                                 <MudButton @onclick="UndoScavWaveCheckTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavWaveCheckTimer != 15)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavWaveCheckTimer != DefaultWaveSettings.CheckToSpawnTimer)
                             {
                                 <MudButton @onclick="DefaultScavWaveCheckTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -960,11 +841,11 @@
                             <MudSlider @bind-Value="ScavWavePendingSpawnTrigger" ValueLabel="true" Min="1" Max="5" Color="Color.Info" Size="Size.Medium" Disabled="!ScavWaveScavsEnabled" />
                         </div>
                         <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavWavePendingSpawnTrigger)))
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(WaveChange(nameof(ScavWavePendingSpawnTrigger))))
                             {
                                 <MudButton @onclick="UndoScavWavePendingSpawnTrigger" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavWavePendingSpawnTrigger != 1)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavWavePendingSpawnTrigger != DefaultWaveSettings.PendingBotsToTrigger)
                             {
                                 <MudButton @onclick="DefaultScavWavePendingSpawnTrigger" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -983,7 +864,7 @@
                             <MudSlider @bind-Value="ScavWaveWaveSpawnLimit" ValueLabel="true" Min="1" Max="100" Color="Color.Info" Size="Size.Medium" Disabled="!ScavWaveScavsEnabled" />
                         </div>
                         <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavWaveWaveSpawnLimit)))
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(WaveChange(nameof(ScavWaveWaveSpawnLimit))))
                             {
                                 <MudButton @onclick="UndoScavWaveWaveSpawnLimit" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
@@ -1004,6 +885,27 @@
 </div>
 
 @code {
+    private int ScavZoneCap
+    {
+        get => ModConfig.EditorConfig.ClientSettings.ZoneScavCap;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.ZoneScavCap, nameof(ScavZoneCap));
+            ModConfig.EditorConfig.ClientSettings.ZoneScavCap = value;
+        }
+    }
+
+    private void UndoScavZoneCap()
+    {
+        ScavZoneCap = ModConfig.OriginalConfig.ClientSettings.ZoneScavCap;
+    }
+
+    private void DefaultScavZoneCap()
+    {
+        ScavZoneCap = 2;
+    }
+
+
     private bool ShowScavSpawnPoints
     {
         get => ModConfig.EditorConfig.DebugSettings.ShowScavSpawnPoints;
@@ -1584,176 +1486,73 @@
     }
     #endregion
     #region ScavWaves
+    private static readonly BotPlacementSystemServer.Models.ScavConfig ShippedScavConfig = new AbpsConfig().ScavConfig;
+
+    private ScavWaveConfig DefaultWaveSettings
+    {
+        get => ShippedScavConfig.GetMapDefaults(_map);
+    }
+
+    private ScavWaveConfig WaveSettings
+    {
+        get => ModConfig.EditorConfig.ScavConfig.GetMapWaves(_map);
+    }
+
+    private ScavWaveConfig SavedWaveSettings
+    {
+        get => ModConfig.OriginalConfig.ScavConfig.GetMapWaves(_map);
+    }
+
+    private string WaveChange(string setting)
+    {
+        return $"{BossSpawns.Maps[_map]} / {setting}";
+    }
+
+    private void SetWaveSettings(ScavWaveConfig settings)
+    {
+        var config = ModConfig.EditorConfig.ScavConfig;
+        if (settings == config.GetMapDefaults(_map))
+        {
+            config.ScavWavesByMap.Remove(_map);
+        }
+        else
+        {
+            config.ScavWavesByMap[_map] = settings;
+        }
+    }
+
     private bool ScavWaveScavsEnabled
     {
-        get => ModConfig.EditorConfig.ScavConfig.Waves.Enable;
+        get => WaveSettings.Enable;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.Waves.Enable, nameof(ScavWaveScavsEnabled));
-            ModConfig.EditorConfig.ScavConfig.Waves.Enable = value;
+            Utils.UpdateView(value, SavedWaveSettings.Enable, WaveChange(nameof(ScavWaveScavsEnabled)));
+            SetWaveSettings(WaveSettings with { Enable = value });
         }
     }
 
     private void UndoScavWaveEnabled()
     {
-        ScavWaveScavsEnabled = ModConfig.OriginalConfig.ScavConfig.Waves.Enable;
+        ScavWaveScavsEnabled = SavedWaveSettings.Enable;
     }
 
     private void DefaultScavWaveEnabled()
     {
-        ScavWaveScavsEnabled = true;
+        ScavWaveScavsEnabled = DefaultWaveSettings.Enable;
     }
-    private bool ScavWaveScavsCustomFactoryTimersEnabled
-    {
-        get => ModConfig.EditorConfig.ScavConfig.Waves.EnableCustomTimers;
-        set
-        {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.Waves.EnableCustomTimers, nameof(ScavWaveScavsCustomFactoryTimersEnabled));
-            ModConfig.EditorConfig.ScavConfig.Waves.EnableCustomTimers = value;
-        }
-    }
-
-    private void UndoScavWaveCustomFactoryTimersEnabled()
-    {
-        ScavWaveScavsCustomFactoryTimersEnabled = ModConfig.OriginalConfig.ScavConfig.Waves.EnableCustomTimers;
-    }
-
-    private void DefaultScavWaveCustomFactoryTimersEnabled()
-    {
-        ScavWaveScavsCustomFactoryTimersEnabled = true;
-    }
-    private bool ScavAllowedOnLaboratory
-    {
-        get => ModConfig.EditorConfig.ScavConfig.Waves.AllowScavsOnLaboratory;
-        set
-        {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.Waves.AllowScavsOnLaboratory, nameof(ScavAllowedOnLaboratory));
-            ModConfig.EditorConfig.ScavConfig.Waves.AllowScavsOnLaboratory = value;
-        }
-    }
-
-    private void UndoScavWaveLaboratory()
-    {
-        ScavAllowedOnLaboratory = ModConfig.OriginalConfig.ScavConfig.Waves.AllowScavsOnLaboratory;
-    }
-
-    private void DefaultScavWaveLaboratory()
-    {
-        ScavAllowedOnLaboratory = false;
-    }
-    private bool ScavAllowedOnLabyrinth
-    {
-        get => ModConfig.EditorConfig.ScavConfig.Waves.AllowScavsOnLabyrinth;
-        set
-        {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.Waves.AllowScavsOnLabyrinth, nameof(ScavAllowedOnLabyrinth));
-            ModConfig.EditorConfig.ScavConfig.Waves.AllowScavsOnLabyrinth = value;
-        }
-    }
-
-    private void UndoScavWaveLabyrinth()
-    {
-        ScavAllowedOnLabyrinth = ModConfig.OriginalConfig.ScavConfig.Waves.AllowScavsOnLabyrinth;
-    }
-
-    private void DefaultScavWaveLabyrinth()
-    {
-        ScavAllowedOnLabyrinth = false;
-    }
-
-    private bool ScavAllowedOnLaboratoryDark
-    {
-        get => ModConfig.EditorConfig.ScavConfig.Waves.AllowScavsOnLaboratoryDark;
-        set
-        {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.Waves.AllowScavsOnLaboratoryDark, nameof(ScavAllowedOnLaboratoryDark));
-            ModConfig.EditorConfig.ScavConfig.Waves.AllowScavsOnLaboratoryDark = value;
-        }
-    }
-
-    private void UndoScavWaveLaboratoryDark()
-    {
-        ScavAllowedOnLaboratoryDark = ModConfig.OriginalConfig.ScavConfig.Waves.AllowScavsOnLaboratoryDark;
-    }
-
-    private void DefaultScavWaveLaboratoryDark()
-    {
-        ScavAllowedOnLaboratoryDark = false;
-    }
-
-    private bool ScavAllowedOnLaboratoryEvent
-    {
-        get => ModConfig.EditorConfig.ScavConfig.Waves.AllowScavsOnLaboratoryEvent;
-        set
-        {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.Waves.AllowScavsOnLaboratoryEvent, nameof(ScavAllowedOnLaboratoryEvent));
-            ModConfig.EditorConfig.ScavConfig.Waves.AllowScavsOnLaboratoryEvent = value;
-        }
-    }
-
-    private void UndoScavWaveLaboratoryEvent()
-    {
-        ScavAllowedOnLaboratoryEvent = ModConfig.OriginalConfig.ScavConfig.Waves.AllowScavsOnLaboratoryEvent;
-    }
-
-    private void DefaultScavWaveLaboratoryEvent()
-    {
-        ScavAllowedOnLaboratoryEvent = false;
-    }
-
-    private bool ScavAllowedOnIcebreaker
-    {
-        get => ModConfig.EditorConfig.ScavConfig.Waves.AllowScavsOnIcebreaker;
-        set
-        {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.Waves.AllowScavsOnIcebreaker, nameof(ScavAllowedOnIcebreaker));
-            ModConfig.EditorConfig.ScavConfig.Waves.AllowScavsOnIcebreaker = value;
-        }
-    }
-
-    private bool ScavAllowedOnTerminal
-    {
-        get => ModConfig.EditorConfig.ScavConfig.Waves.AllowScavsOnTerminal;
-        set
-        {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.Waves.AllowScavsOnTerminal, nameof(ScavAllowedOnTerminal));
-            ModConfig.EditorConfig.ScavConfig.Waves.AllowScavsOnTerminal = value;
-        }
-    }
-
-    private void UndoScavWaveIcebreaker()
-    {
-        ScavAllowedOnIcebreaker = ModConfig.OriginalConfig.ScavConfig.Waves.AllowScavsOnIcebreaker;
-    }
-
-    private void UndoScavWaveTerminal()
-    {
-        ScavAllowedOnTerminal = ModConfig.OriginalConfig.ScavConfig.Waves.AllowScavsOnTerminal;
-    }
-
-    private void DefaultScavWaveIcebreaker()
-    {
-        ScavAllowedOnIcebreaker = false;
-    }
-
-    private void DefaultScavWaveTerminal()
-    {
-        ScavAllowedOnTerminal = false;
-    }
-
     private int ScavWaveStartTimer
     {
-        get => ModConfig.EditorConfig.ScavConfig.Waves.StartSpawns;
+        get => WaveSettings.StartSpawns;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.Waves.StartSpawns, nameof(ScavWaveStartTimer));
-            ModConfig.EditorConfig.ScavConfig.Waves.StartSpawns = value;
+            Utils.UpdateView(value, SavedWaveSettings.StartSpawns, WaveChange(nameof(ScavWaveStartTimer)));
+            SetWaveSettings(WaveSettings with { StartSpawns = value });
         }
     }
 
     private void UndoScavWaveStartTimer()
     {
-        ScavWaveStartTimer = ModConfig.OriginalConfig.ScavConfig.Waves.StartSpawns;
+        ScavWaveStartTimer = SavedWaveSettings.StartSpawns;
     }
 
     private void DefaultScavWaveStartTimer()
@@ -1763,17 +1562,17 @@
 
     private int ScavWaveStopTimer
     {
-        get => ModConfig.EditorConfig.ScavConfig.Waves.StopSpawns;
+        get => WaveSettings.StopSpawns;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.Waves.StopSpawns, nameof(ScavWaveStopTimer));
-            ModConfig.EditorConfig.ScavConfig.Waves.StopSpawns = value;
+            Utils.UpdateView(value, SavedWaveSettings.StopSpawns, WaveChange(nameof(ScavWaveStopTimer)));
+            SetWaveSettings(WaveSettings with { StopSpawns = value });
         }
     }
 
     private void UndoScavWaveStopTimer()
     {
-        ScavWaveStopTimer = ModConfig.OriginalConfig.ScavConfig.Waves.StopSpawns;
+        ScavWaveStopTimer = SavedWaveSettings.StopSpawns;
     }
 
     private void DefaultScavWaveStopTimer()
@@ -1783,137 +1582,137 @@
 
     private int ScavWaveActiveTimeMin
     {
-        get => ModConfig.EditorConfig.ScavConfig.Waves.ActiveTimeMin;
+        get => WaveSettings.ActiveTimeMin;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.Waves.ActiveTimeMin, nameof(ScavWaveActiveTimeMin));
-            ModConfig.EditorConfig.ScavConfig.Waves.ActiveTimeMin = value;
+            Utils.UpdateView(value, SavedWaveSettings.ActiveTimeMin, WaveChange(nameof(ScavWaveActiveTimeMin)));
+            SetWaveSettings(WaveSettings with { ActiveTimeMin = value });
         }
     }
 
     private void UndoScavWaveActiveTimeMin()
     {
-        ScavWaveActiveTimeMin = ModConfig.OriginalConfig.ScavConfig.Waves.ActiveTimeMin;
+        ScavWaveActiveTimeMin = SavedWaveSettings.ActiveTimeMin;
     }
 
     private void DefaultScavWaveActiveTimeMin()
     {
-        ScavWaveActiveTimeMin = 180;
+        ScavWaveActiveTimeMin = DefaultWaveSettings.ActiveTimeMin;
     }
 
     private int ScavWaveActiveTimeMax
     {
-        get => ModConfig.EditorConfig.ScavConfig.Waves.ActiveTimeMax;
+        get => WaveSettings.ActiveTimeMax;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.Waves.ActiveTimeMax, nameof(ScavWaveActiveTimeMax));
-            ModConfig.EditorConfig.ScavConfig.Waves.ActiveTimeMax = value;
+            Utils.UpdateView(value, SavedWaveSettings.ActiveTimeMax, WaveChange(nameof(ScavWaveActiveTimeMax)));
+            SetWaveSettings(WaveSettings with { ActiveTimeMax = value });
         }
     }
 
     private void UndoScavWaveActiveTimeMax()
     {
-        ScavWaveActiveTimeMax = ModConfig.OriginalConfig.ScavConfig.Waves.ActiveTimeMax;
+        ScavWaveActiveTimeMax = SavedWaveSettings.ActiveTimeMax;
     }
 
     private void DefaultScavWaveActiveTimeMax()
     {
-        ScavWaveActiveTimeMax = 240;
+        ScavWaveActiveTimeMax = DefaultWaveSettings.ActiveTimeMax;
     }
 
     private int ScavWaveQuietTimeMin
     {
-        get => ModConfig.EditorConfig.ScavConfig.Waves.QuietTimeMin;
+        get => WaveSettings.QuietTimeMin;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.Waves.QuietTimeMin, nameof(ScavWaveQuietTimeMin));
-            ModConfig.EditorConfig.ScavConfig.Waves.QuietTimeMin = value;
+            Utils.UpdateView(value, SavedWaveSettings.QuietTimeMin, WaveChange(nameof(ScavWaveQuietTimeMin)));
+            SetWaveSettings(WaveSettings with { QuietTimeMin = value });
         }
     }
 
     private void UndoScavWaveQuietTimeMin()
     {
-        ScavWaveQuietTimeMin = ModConfig.OriginalConfig.ScavConfig.Waves.QuietTimeMin;
+        ScavWaveQuietTimeMin = SavedWaveSettings.QuietTimeMin;
     }
 
     private void DefaultScavWaveQuietTimeMin()
     {
-        ScavWaveQuietTimeMin = 120;
+        ScavWaveQuietTimeMin = DefaultWaveSettings.QuietTimeMin;
     }
 
     private int ScavWaveQuietTimeMax
     {
-        get => ModConfig.EditorConfig.ScavConfig.Waves.QuietTimeMax;
+        get => WaveSettings.QuietTimeMax;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.Waves.QuietTimeMax, nameof(ScavWaveQuietTimeMax));
-            ModConfig.EditorConfig.ScavConfig.Waves.QuietTimeMax = value;
+            Utils.UpdateView(value, SavedWaveSettings.QuietTimeMax, WaveChange(nameof(ScavWaveQuietTimeMax)));
+            SetWaveSettings(WaveSettings with { QuietTimeMax = value });
         }
     }
 
     private void UndoScavWaveQuietTimeMax()
     {
-        ScavWaveQuietTimeMax = ModConfig.OriginalConfig.ScavConfig.Waves.QuietTimeMax;
+        ScavWaveQuietTimeMax = SavedWaveSettings.QuietTimeMax;
     }
 
     private void DefaultScavWaveQuietTimeMax()
     {
-        ScavWaveQuietTimeMax = 180;
+        ScavWaveQuietTimeMax = DefaultWaveSettings.QuietTimeMax;
     }
 
     private int ScavWaveCheckTimer
     {
-        get => ModConfig.EditorConfig.ScavConfig.Waves.CheckToSpawnTimer;
+        get => WaveSettings.CheckToSpawnTimer;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.Waves.CheckToSpawnTimer, nameof(ScavWaveCheckTimer));
-            ModConfig.EditorConfig.ScavConfig.Waves.CheckToSpawnTimer = value;
+            Utils.UpdateView(value, SavedWaveSettings.CheckToSpawnTimer, WaveChange(nameof(ScavWaveCheckTimer)));
+            SetWaveSettings(WaveSettings with { CheckToSpawnTimer = value });
         }
     }
 
     private void UndoScavWaveCheckTimer()
     {
-        ScavWaveCheckTimer = ModConfig.OriginalConfig.ScavConfig.Waves.CheckToSpawnTimer;
+        ScavWaveCheckTimer = SavedWaveSettings.CheckToSpawnTimer;
     }
 
     private void DefaultScavWaveCheckTimer()
     {
-        ScavWaveCheckTimer = 15;
+        ScavWaveCheckTimer = DefaultWaveSettings.CheckToSpawnTimer;
     }
 
     private int ScavWavePendingSpawnTrigger
     {
-        get => ModConfig.EditorConfig.ScavConfig.Waves.PendingBotsToTrigger;
+        get => WaveSettings.PendingBotsToTrigger;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.Waves.PendingBotsToTrigger, nameof(ScavWavePendingSpawnTrigger));
-            ModConfig.EditorConfig.ScavConfig.Waves.PendingBotsToTrigger = value;
+            Utils.UpdateView(value, SavedWaveSettings.PendingBotsToTrigger, WaveChange(nameof(ScavWavePendingSpawnTrigger)));
+            SetWaveSettings(WaveSettings with { PendingBotsToTrigger = value });
         }
     }
 
     private void UndoScavWavePendingSpawnTrigger()
     {
-        ScavWavePendingSpawnTrigger = ModConfig.OriginalConfig.ScavConfig.Waves.PendingBotsToTrigger;
+        ScavWavePendingSpawnTrigger = SavedWaveSettings.PendingBotsToTrigger;
     }
 
     private void DefaultScavWavePendingSpawnTrigger()
     {
-        ScavWavePendingSpawnTrigger = 1;
+        ScavWavePendingSpawnTrigger = DefaultWaveSettings.PendingBotsToTrigger;
     }
 
     private int ScavWaveWaveSpawnLimit
     {
-        get => ModConfig.EditorConfig.ScavConfig.Waves.NonWaveSpawnBotsLimitPerPlayer;
+        get => WaveSettings.NonWaveSpawnBotsLimitPerPlayer;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.Waves.NonWaveSpawnBotsLimitPerPlayer, nameof(ScavWaveWaveSpawnLimit));
-            ModConfig.EditorConfig.ScavConfig.Waves.NonWaveSpawnBotsLimitPerPlayer = value;
+            Utils.UpdateView(value, SavedWaveSettings.NonWaveSpawnBotsLimitPerPlayer, WaveChange(nameof(ScavWaveWaveSpawnLimit)));
+            SetWaveSettings(WaveSettings with { NonWaveSpawnBotsLimitPerPlayer = value });
         }
     }
 
     private void UndoScavWaveWaveSpawnLimit()
     {
-        ScavWaveWaveSpawnLimit = ModConfig.OriginalConfig.ScavConfig.Waves.NonWaveSpawnBotsLimitPerPlayer;
+        ScavWaveWaveSpawnLimit = SavedWaveSettings.NonWaveSpawnBotsLimitPerPlayer;
     }
 
     private void DefaultScavWaveWaveSpawnLimit()

@@ -3,6 +3,7 @@ using BotPlacementSystemClient.Utils;
 using EFT;
 using HarmonyLib;
 using SPTushonka.Reflection.Patching;
+// ReSharper disable InconsistentNaming
 
 namespace BotPlacementSystemClient.Patches;
 
@@ -41,6 +42,7 @@ internal class BotOwnerCreationPatch : ModulePatch
         {
             return;
         }
+        
         if (player.Profile.Info.Settings.Role is WildSpawnType.assault or WildSpawnType.assaultGroup)
         {
             lock (Utility.SpawnPointLock)
@@ -49,6 +51,7 @@ internal class BotOwnerCreationPatch : ModulePatch
             }
             return;
         }
+        
         if (player.Profile.Info.Settings.IsBossOrFollower())
         {
             lock (Utility.SpawnPointLock)

@@ -113,9 +113,6 @@ public record AbpsConfig
         Waves = new ScavWaveConfig
         {
             Enable = true,
-            EnableCustomTimers = true,
-            AllowScavsOnLaboratory = false,
-            AllowScavsOnLabyrinth = false,
             StartSpawns = 100,
             StopSpawns = 180,
             ActiveTimeMin = 180,
@@ -669,55 +666,6 @@ public record ScavWaveConfig
         get; set;
     }
 
-    public bool EnableCustomTimers
-    {
-        get; set;
-    }
-
-    public bool AllowScavsOnLaboratory
-    {
-        get; set;
-    }
-
-    public bool AllowScavsOnLaboratoryDark
-    {
-        get; set;
-    }
-
-    public bool AllowScavsOnLaboratoryEvent
-    {
-        get; set;
-    }
-
-    public bool AllowScavsOnIcebreaker
-    {
-        get; set;
-    }
-
-    public bool AllowScavsOnTerminal
-    {
-        get; set;
-    }
-
-    public bool AllowsWaves(string map)
-    {
-        return map.ToLowerInvariant() switch
-        {
-            "laboratory" => AllowScavsOnLaboratory,
-            "labyrinth" => AllowScavsOnLabyrinth,
-            "laboratory_dark" => AllowScavsOnLaboratoryDark,
-            "laboratory_event" => AllowScavsOnLaboratoryEvent,
-            "icebreaker" => AllowScavsOnIcebreaker,
-            "terminal" => AllowScavsOnTerminal,
-            _ => true
-        };
-    }
-
-    public bool AllowScavsOnLabyrinth
-    {
-        get; set;
-    }
-
     public int StartSpawns
     {
         get; set;
@@ -784,6 +732,38 @@ public record ScavStartingConfig
 
 public record ScavConfig
 {
+    public Dictionary<string, ScavWaveConfig> ScavWavesByMap { get; set; } = [];
+
+    public ScavWaveConfig GetMapWaves(string map)
+    {
+        return ScavWavesByMap.GetValueOrDefault(map) ?? GetMapDefaults(map);
+    }
+
+    public ScavWaveConfig GetMapDefaults(string map)
+    {
+        var enabled = map switch
+        {
+            "icebreaker" or "terminal" or "labyrinth" or "laboratory" or "laboratory_dark" or "laboratory_event" => false,
+            _ => Waves.Enable
+        };
+
+        if (map is "factory4_day" or "factory4_night" or "factory_event" or "labyrinth" or "laboratory" or "laboratory_dark" or "laboratory_event")
+        {
+            return Waves with
+            {
+                Enable = enabled,
+                ActiveTimeMin = 45,
+                ActiveTimeMax = 75,
+                QuietTimeMin = 120,
+                QuietTimeMax = 240,
+                CheckToSpawnTimer = 15,
+                PendingBotsToTrigger = 1
+            };
+        }
+
+        return Waves with { Enable = enabled };
+    }
+
     public required ScavStartingConfig StartingScavs
     {
         get; set;

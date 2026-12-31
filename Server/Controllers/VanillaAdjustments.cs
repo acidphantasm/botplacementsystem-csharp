@@ -58,47 +58,14 @@ public class VanillaAdjustments(
     public void AdjustNewWaveSettings(LocationBase locationBase, Models.ScavWaveConfig settings)
     {
         var stopTime = (int)Math.Clamp(Math.Truncate(locationBase.EscapeTimeLimit) * 60 - settings.StopSpawns, 0, int.MaxValue);
-        if (settings.EnableCustomTimers && (locationBase.Id.Contains("factory") || locationBase.Id.Contains("labyrinth") || locationBase.Id.Contains("laboratory")))
-        {
-            // Start-Stop Time for spawns
-            locationBase.BotStart = settings.StartSpawns;
-            locationBase.BotStop = stopTime;
-
-            // Start-Stop wave times for active spawning
-            locationBase.BotSpawnTimeOnMin = 45;
-            locationBase.BotSpawnTimeOnMax = 75;
-
-            // Start-Stop wave wait times between active spawning
-            locationBase.BotSpawnTimeOffMin = 120;
-            locationBase.BotSpawnTimeOffMax = 240;
-
-            // Probably how often it checks to spawn while active spawning
-            locationBase.BotSpawnPeriodCheck = 15;
-
-            // Bot count required to trigger a spawn
-            locationBase.BotSpawnCountStep = 1;
-        }
-        else
-        {
-            // Start-Stop Time for spawns
-            locationBase.BotStart = settings.StartSpawns;
-            locationBase.BotStop = stopTime;
-
-            // Start-Stop wave times for active spawning
-            locationBase.BotSpawnTimeOnMin = settings.ActiveTimeMin;
-            locationBase.BotSpawnTimeOnMax = settings.ActiveTimeMax;
-
-            // Start-Stop wave wait times between active spawning
-            locationBase.BotSpawnTimeOffMin = settings.QuietTimeMin;
-            locationBase.BotSpawnTimeOffMax = settings.QuietTimeMax;
-
-            // Probably how often it checks to spawn while active spawning
-            locationBase.BotSpawnPeriodCheck = settings.CheckToSpawnTimer;
-
-            // Bot count required to trigger a spawn
-            locationBase.BotSpawnCountStep = settings.PendingBotsToTrigger;
-        }
-
+        locationBase.BotStart = settings.StartSpawns;
+        locationBase.BotStop = stopTime;
+        locationBase.BotSpawnTimeOnMin = settings.ActiveTimeMin;
+        locationBase.BotSpawnTimeOnMax = settings.ActiveTimeMax;
+        locationBase.BotSpawnTimeOffMin = settings.QuietTimeMin;
+        locationBase.BotSpawnTimeOffMax = settings.QuietTimeMax;
+        locationBase.BotSpawnPeriodCheck = settings.CheckToSpawnTimer;
+        locationBase.BotSpawnCountStep = settings.PendingBotsToTrigger;
         locationBase.BotLocationModifier.NonWaveSpawnBotsLimitPerPlayer = settings.NonWaveSpawnBotsLimitPerPlayer;
         locationBase.BotLocationModifier.NonWaveSpawnBotsLimitPerPlayerPvE = settings.NonWaveSpawnBotsLimitPerPlayer;
     }

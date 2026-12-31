@@ -40,7 +40,7 @@ public static class ConfigHelper
             return true;
         }
 
-        return expected.EnumerateObject().All(property => (value.TryGetProperty(property.Name, out var child) ? MatchesDefaults(child, property.Value) : property.NameEquals("HotzoneSelections") || property.NameEquals("ScavWaveAreas")))
+        return expected.EnumerateObject().All(property => (value.TryGetProperty(property.Name, out var child) ? MatchesDefaults(child, property.Value) : property.Name is "HotzoneSelections" or "ScavWaveAreas" or "ScavSpacingByMap" or "ScavWavesByMap"))
                     && value.EnumerateObject().All(property => expected.TryGetProperty(property.Name, out _));
     }
 }

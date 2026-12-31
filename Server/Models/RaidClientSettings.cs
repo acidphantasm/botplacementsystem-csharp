@@ -10,8 +10,63 @@ public sealed record SpawnClusterOptions(bool AllowWaves = true, int MinimumPlay
     }
 }
 
+public readonly record struct ScavSpacing(int Regular, int Hotzone, float? Pmc = null)
+{
+    public static ScavSpacing ForMap(string map)
+    {
+        var smallMap = map.Contains("factory") || map.Contains("sandbox") || map.Contains("labyrinth") || map.Contains("laboratory");
+        return new ScavSpacing(smallMap ? 20 : 40, 10);
+    }
+}
+
 public class RaidClientSettings
 {
+    public Dictionary<string, ScavSpacing> ScavSpacingByMap { get; set; } = [];
+
+    public ScavSpacing GetScavSpacing(string map)
+    {
+        if (ScavSpacingByMap.TryGetValue(map, out var spacing))
+        {
+            return spacing;
+        }
+
+        return ScavSpacing.ForMap(map);
+    }
+
+    public float GetScavDistanceFromPmcs(string mapName)
+    {
+        if (ScavSpacingByMap.TryGetValue(mapName, out var spacing) && spacing.Pmc.HasValue)
+        {
+            return spacing.Pmc.Value;
+        }
+
+        return GetBaseScavDistanceFromPmcs(mapName);
+    }
+
+    public float GetBaseScavDistanceFromPmcs(string mapName)
+    {
+        return mapName switch
+        {
+            "bigmap" => CustomsScavSpawnDistanceCheck,
+            "factory4_day" or "factory4_night" => FactoryScavSpawnDistanceCheck,
+            "factory_event" => FactoryEventScavSpawnDistanceCheck,
+            "interchange" => InterchangeScavSpawnDistanceCheck,
+            "laboratory" => LabsScavSpawnDistanceCheck,
+            "laboratory_dark" => LaboratoryDarkScavSpawnDistanceCheck,
+            "laboratory_event" => LaboratoryEventScavSpawnDistanceCheck,
+            "lighthouse" => LighthouseScavSpawnDistanceCheck,
+            "rezervbase" => ReserveScavSpawnDistanceCheck,
+            "sandbox" or "sandbox_high" => GroundZeroScavSpawnDistanceCheck,
+            "shoreline" => ShorelineScavSpawnDistanceCheck,
+            "tarkovstreets" => StreetsScavSpawnDistanceCheck,
+            "woods" => WoodsScavSpawnDistanceCheck,
+            "icebreaker" => IcebreakerScavSpawnDistanceCheck,
+            "terminal" => TerminalScavSpawnDistanceCheck,
+            "labyrinth" => LabyrinthScavSpawnDistanceCheck,
+            _ => 10f,
+        };
+    }
+
     public Dictionary<string, PmcPositionSelection> StartingPmcPositions { get; set; } = [];
 
     public int CustomsMapLimit { get; set; } = 23;

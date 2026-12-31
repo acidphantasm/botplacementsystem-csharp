@@ -85,7 +85,8 @@ internal class TryToSpawnInZonePatch : ModulePatch
             var hotZoneSelected = mapHasHotzone && IsZoneHotzone(mapName, botZone.NameZone);
             var isSmallMap = mapName.Contains("factory") || mapName.Contains("sandbox") ||
                              mapName.Contains("labyrinth") || mapName.Contains("laboratory");
-            var scavDistance = hotZoneSelected ? 10f : isSmallMap ? 20f : 40f;
+            var spacing = Plugin.RaidSettings.GetScavSpacing(mapName);
+            var scavDistance = hotZoneSelected ? spacing.Hotzone : spacing.Regular;
 
             List<Player> pmcList;
             List<Player> scavList;
@@ -249,38 +250,7 @@ internal class TryToSpawnInZonePatch : ModulePatch
 
     internal static float GetDistanceForMap(string mapName)
     {
-        var distance = mapName switch
-        {
-            "bigmap" => Plugin.RaidSettings.CustomsScavSpawnDistanceCheck,
-            "factory4_day" or "factory4_night" => Plugin.RaidSettings.FactoryScavSpawnDistanceCheck,
-            "factory_event" => Plugin.RaidSettings.FactoryEventScavSpawnDistanceCheck,
-            "interchange" => Plugin.RaidSettings.InterchangeScavSpawnDistanceCheck,
-            "laboratory" => Plugin.RaidSettings.LabsScavSpawnDistanceCheck,
-            "laboratory_dark" => Plugin.RaidSettings.LaboratoryDarkScavSpawnDistanceCheck,
-            "laboratory_event" => Plugin.RaidSettings.LaboratoryEventScavSpawnDistanceCheck,
-            "lighthouse" => Plugin.RaidSettings.LighthouseScavSpawnDistanceCheck,
-            "rezervbase" => Plugin.RaidSettings.ReserveScavSpawnDistanceCheck,
-            "sandbox" or "sandbox_high" => Plugin.RaidSettings.GroundZeroScavSpawnDistanceCheck,
-            "shoreline" => Plugin.RaidSettings.ShorelineScavSpawnDistanceCheck,
-            "tarkovstreets" => Plugin.RaidSettings.StreetsScavSpawnDistanceCheck,
-            "woods" => Plugin.RaidSettings.WoodsScavSpawnDistanceCheck,
-            "icebreaker" => Plugin.RaidSettings.IcebreakerScavSpawnDistanceCheck,
-            "terminal" => Plugin.RaidSettings.TerminalScavSpawnDistanceCheck,
-            "labyrinth" => Plugin.RaidSettings.LabyrinthScavSpawnDistanceCheck,
-            _ => -1f,
-        };
-
-        if (distance < 0f)
-        {
-            if (AbpsConfig.DebugLogging.Value)
-            {
-                Plugin.LogSource.LogInfo($"TryToSpawnInZonePatch | GetDistanceForMap | Unknown map '{mapName}' - falling back to 10f");
-            }
-
-            return 10f;
-        }
-
-        return distance;
+        return Plugin.RaidSettings.GetScavDistanceFromPmcs(mapName);
     }
 
     private static bool DoesMapHaveHotzones(string mapName)
@@ -300,7 +270,8 @@ internal class TryToSpawnInZonePatch : ModulePatch
         {
             return [];
         }
-        var scavDistance = hotZoneSelected ? 10f : 40f;
+        var spacing = Plugin.RaidSettings.GetScavSpacing(mapName);
+        var scavDistance = hotZoneSelected ? spacing.Hotzone : spacing.Regular;
 
         var newPoints = GetValidSpawnPoints(newBotZone, mapName, pmcList, pmcDistance, scavList, scavDistance, botType);
         return newPoints;

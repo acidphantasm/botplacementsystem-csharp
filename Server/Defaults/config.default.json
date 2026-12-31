@@ -44,6 +44,7 @@
     "ZoneScavCap": 2,
     "HotzoneSelections": {},
     "ScavWaveAreas": {},
+    "ScavSpacingByMap": {},
     "EnableHotzones": true,
     "HotzoneScavCap": 4,
     "HotzoneScavChance": 35,
@@ -180,6 +181,7 @@
     }
   },
   "ScavConfig": {
+    "ScavWavesByMap": {},
     "StartingScavs": {
       "Enable": true,
       "MaxBotSpawns": {
@@ -206,13 +208,6 @@
     },
     "Waves": {
       "Enable": true,
-      "EnableCustomTimers": true,
-      "AllowScavsOnLaboratory": false,
-      "AllowScavsOnLaboratoryDark": false,
-      "AllowScavsOnLaboratoryEvent": false,
-      "AllowScavsOnIcebreaker": false,
-      "AllowScavsOnTerminal": false,
-      "AllowScavsOnLabyrinth": false,
       "StartSpawns": 100,
       "StopSpawns": 180,
       "ActiveTimeMin": 180,

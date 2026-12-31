@@ -5,6 +5,7 @@ using EFT;
 using HarmonyLib;
 using SPTushonka.Reflection.Patching;
 using UnityEngine;
+// ReSharper disable InconsistentNaming
 
 namespace BotPlacementSystemClient.Patches;
 
@@ -42,7 +43,7 @@ internal class BotHostilityTracePatch : ModulePatch
     }
 
     [PatchPrefix]
-    private static bool AllowGroupRefresh(BotGroupHostility __instance)
+    private static bool PatchPrefix(BotGroupHostility __instance)
     {
         var interval = AbpsConfig.HostilityRefreshInterval.Value;
         if (interval <= 0f || LocalRaidStartedPatch.UseVanillaSpawns)
@@ -69,7 +70,6 @@ internal class BotHostilityTracePatch : ModulePatch
             return;
         }
 
-        // IL2CPP includes the native missing key in the managed exception message.
         const string keyPrefix = "The given key '";
         var message = __exception.Message;
         var start = message.IndexOf(keyPrefix, StringComparison.Ordinal);

@@ -140,7 +140,7 @@ internal static class CentralScavWaves
         var singleZoneMap = ScavWaveArea.IsSingleZoneMap(map);
         var area = BossSpawnScenarioInitPatch.ScavWaveArea;
         var hotzones = Plugin.RaidSettings.EnableHotzones ? Plugin.RaidSettings.GetHotzones(map) : [];
-        var smallMap = map.Contains("factory") || map.Contains("sandbox") || map.Contains("labyrinth") || map.Contains("laboratory");
+        var spacing = Plugin.RaidSettings.GetScavSpacing(map);
         var pmcDistance = TryToSpawnInZonePatch.GetDistanceForMap(map);
         List<Player> pmcs;
         List<Player> scavs;
@@ -212,7 +212,7 @@ internal static class CentralScavWaves
                 points = zonePoints.Outside;
             }
             
-            var scavDistance = hotzone ? 10f : smallMap ? 20f : 40f;
+            var scavDistance = hotzone ? spacing.Hotzone : spacing.Regular;
             for (var remaining = points.Count; remaining > 0 && Stopwatch.GetTimestamp() < deadline; remaining--)
             {
                 var index = UnityEngine.Random.Range(0, remaining);
