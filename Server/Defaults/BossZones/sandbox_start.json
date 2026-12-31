@@ -1,0 +1,977 @@
+{
+  "map": "sandbox_start",
+  "zones": [
+    {
+      "name": "ZoneSandbox",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 24.297806,
+        "y": 23.849651,
+        "z": -34.62119
+      },
+      "pointBounds": {
+        "min": {
+          "x": 12.576805,
+          "y": 23.831652,
+          "z": -58.68419
+        },
+        "max": {
+          "x": 31.959805,
+          "y": 23.898651,
+          "z": -24.86319
+        }
+      }
+    },
+    {
+      "name": "ZoneSandbox1",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 198.82681,
+        "y": 16.28865,
+        "z": 5.4058113
+      },
+      "pointBounds": {
+        "min": {
+          "x": 196.29681,
+          "y": 16.28865,
+          "z": -1.3421898
+        },
+        "max": {
+          "x": 199.1788,
+          "y": 16.346651,
+          "z": 40.08581
+        }
+      }
+    },
+    {
+      "name": "ZoneSandbox2",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 148.21082,
+        "y": 16.943651,
+        "z": -6.1691895
+      },
+      "pointBounds": {
+        "min": {
+          "x": 147.90381,
+          "y": 16.938652,
+          "z": -6.1691895
+        },
+        "max": {
+          "x": 148.21082,
+          "y": 16.943651,
+          "z": -0.40218925
+        }
+      }
+    },
+    {
+      "name": "ZoneSandbox3",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 99.8868,
+        "y": 22.61465,
+        "z": -0.12418938
+      },
+      "pointBounds": {
+        "min": {
+          "x": 86.8028,
+          "y": 22.61465,
+          "z": -3.6711884
+        },
+        "max": {
+          "x": 99.8868,
+          "y": 22.61465,
+          "z": -0.12418938
+        }
+      }
+    },
+    {
+      "name": "ZoneSandbox4",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 135.7528,
+        "y": 22.79165,
+        "z": -11.54319
+      },
+      "pointBounds": {
+        "min": {
+          "x": 135.7528,
+          "y": 22.79165,
+          "z": -11.54319
+        },
+        "max": {
+          "x": 135.7528,
+          "y": 22.79165,
+          "z": -11.54319
+        }
+      }
+    }
+  ],
+  "spawnPoints": [
+    {
+      "id": "11eef2d5-7950-42a2-87e6-da8a6292af35",
+      "botZoneName": null,
+      "position": {
+        "x": 57.935013,
+        "y": 22.778,
+        "z": -72.422
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "east",
+      "isSnipeZone": false
+    },
+    {
+      "id": "13c6dfce-9173-436e-92b9-3c350a03d2c8",
+      "botZoneName": null,
+      "position": {
+        "x": 73.647995,
+        "y": 22.987999,
+        "z": 262.904
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "west",
+      "isSnipeZone": false
+    },
+    {
+      "id": "17514e41-432b-4bc4-b803-a8b03e18e4dc",
+      "botZoneName": null,
+      "position": {
+        "x": 77.81801,
+        "y": 22.800001,
+        "z": 13.173996
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "west",
+      "isSnipeZone": false
+    },
+    {
+      "id": "2a08dee7-6147-48ed-9209-dd83eb60f7d2",
+      "botZoneName": null,
+      "position": {
+        "x": 49.815018,
+        "y": 22.777998,
+        "z": -78.392
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "east",
+      "isSnipeZone": false
+    },
+    {
+      "id": "2a5b2bfd-f959-4e8a-9cf6-c879a806c7d1",
+      "botZoneName": null,
+      "position": {
+        "x": 52.948013,
+        "y": 22.918,
+        "z": -79.646
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "east",
+      "isSnipeZone": false
+    },
+    {
+      "id": "3de7e2ff-341c-44ae-8edd-6a3c9b293d58",
+      "botZoneName": null,
+      "position": {
+        "x": 82.34401,
+        "y": 22.800001,
+        "z": 16.092972
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "west",
+      "isSnipeZone": false
+    },
+    {
+      "id": "3f21e429-7a38-44ed-8fd1-433e4b2cafda",
+      "botZoneName": null,
+      "position": {
+        "x": 54.50502,
+        "y": 22.778,
+        "z": -73.88199
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "east",
+      "isSnipeZone": false
+    },
+    {
+      "id": "4540d0d5-c361-40bd-922e-72d38973e93a",
+      "botZoneName": null,
+      "position": {
+        "x": 54.815018,
+        "y": 22.778,
+        "z": -81.161995
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "east",
+      "isSnipeZone": false
+    },
+    {
+      "id": "45e1379b-f493-42db-b82c-5905722bd19f",
+      "botZoneName": null,
+      "position": {
+        "x": 83.84801,
+        "y": 22.839998,
+        "z": 19.673996
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "east",
+      "isSnipeZone": false
+    },
+    {
+      "id": "46d91493-0ac5-4233-86b5-4be6e74c941b",
+      "botZoneName": null,
+      "position": {
+        "x": 83.44798,
+        "y": 22.800001,
+        "z": 11.683975
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "east",
+      "isSnipeZone": false
+    },
+    {
+      "id": "4eabfdbf-3c3f-4f32-8ee6-81a5cce5fd35",
+      "botZoneName": "ZoneSandbox1",
+      "position": {
+        "x": 198.82681,
+        "y": 16.28865,
+        "z": 5.4058113
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "57c27630-bb3c-467d-9232-07f4cbb25ddd",
+      "botZoneName": "ZoneSandbox",
+      "position": {
+        "x": 19.849804,
+        "y": 23.87865,
+        "z": -43.59319
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "58ac875b-6d98-416a-8b8f-d9859ccc785e",
+      "botZoneName": null,
+      "position": {
+        "x": 76.378006,
+        "y": 23.018,
+        "z": 267.274
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "west",
+      "isSnipeZone": false
+    },
+    {
+      "id": "58c58d7a-778b-4709-9900-00209be5bc49",
+      "botZoneName": null,
+      "position": {
+        "x": 52.865005,
+        "y": 22.778,
+        "z": -75.272
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "east",
+      "isSnipeZone": false
+    },
+    {
+      "id": "5b4b32e4-8af7-4c8d-a984-64caaf725a69",
+      "botZoneName": null,
+      "position": {
+        "x": 81.33101,
+        "y": 22.800001,
+        "z": 14.426987
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "west",
+      "isSnipeZone": false
+    },
+    {
+      "id": "5dbffcab-cc9e-48ff-8b80-ffc01695cd86",
+      "botZoneName": null,
+      "position": {
+        "x": 49.695023,
+        "y": 22.778,
+        "z": -81.59199
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "east",
+      "isSnipeZone": false
+    },
+    {
+      "id": "5ea0ed07-8e86-47c5-89e1-e555b6986a04",
+      "botZoneName": "ZoneSandbox",
+      "position": {
+        "x": 12.576805,
+        "y": 23.87865,
+        "z": -58.68419
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "6059264f-7c9d-4070-85e8-9c346d5fc32d",
+      "botZoneName": null,
+      "position": {
+        "x": 73.48802,
+        "y": 22.987999,
+        "z": 263.99402
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "west",
+      "isSnipeZone": false
+    },
+    {
+      "id": "6378fc07-b235-4efe-9a87-a71bb643528a",
+      "botZoneName": null,
+      "position": {
+        "x": 79.088,
+        "y": 22.800001,
+        "z": 13.683975
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "west",
+      "isSnipeZone": false
+    },
+    {
+      "id": "6efdc37f-8de1-4fba-870e-58394f38dd21",
+      "botZoneName": null,
+      "position": {
+        "x": 75.82799,
+        "y": 23.018,
+        "z": 268.864
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "west",
+      "isSnipeZone": false
+    },
+    {
+      "id": "71f658d8-ec2e-417d-898e-78db1c754d24",
+      "botZoneName": "ZoneSandbox",
+      "position": {
+        "x": 24.297806,
+        "y": 23.849651,
+        "z": -34.62119
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "7982f200-16dd-4a6b-b0f6-bbe1171dd1d6",
+      "botZoneName": null,
+      "position": {
+        "x": 74.04802,
+        "y": 22.987999,
+        "z": 269.95398
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "west",
+      "isSnipeZone": false
+    },
+    {
+      "id": "7c94c609-17fd-420e-906b-3146f6f6b390",
+      "botZoneName": "ZoneSandbox2",
+      "position": {
+        "x": 148.21082,
+        "y": 16.943651,
+        "z": -6.1691895
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "80a7f81c-e4af-4b7e-9d56-44b5f8f3ed91",
+      "botZoneName": "ZoneSandbox",
+      "position": {
+        "x": 29.750805,
+        "y": 23.863651,
+        "z": -35.87019
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "84176902-ebf6-4283-85c7-7080b0d121d9",
+      "botZoneName": null,
+      "position": {
+        "x": 70.188,
+        "y": 22.818,
+        "z": 269.214
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "west",
+      "isSnipeZone": false
+    },
+    {
+      "id": "861892d3-dfcf-47d7-b9c0-b8d776eb1e5d",
+      "botZoneName": null,
+      "position": {
+        "x": 81.838,
+        "y": 22.800001,
+        "z": 11.784012
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "east",
+      "isSnipeZone": false
+    },
+    {
+      "id": "865cc917-f078-4071-8f51-cf11c0f6aeab",
+      "botZoneName": null,
+      "position": {
+        "x": 77.647995,
+        "y": 22.800001,
+        "z": 11.443985
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "west",
+      "isSnipeZone": false
+    },
+    {
+      "id": "8e4811f3-9219-4342-8303-97a5bc103c72",
+      "botZoneName": null,
+      "position": {
+        "x": 85.338,
+        "y": 22.800001,
+        "z": 11.584
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "east",
+      "isSnipeZone": false
+    },
+    {
+      "id": "96c8958f-ebc1-4a7c-9a95-c57a4bbd7e3b",
+      "botZoneName": null,
+      "position": {
+        "x": 52.795,
+        "y": 22.778,
+        "z": -76.65201
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "east",
+      "isSnipeZone": false
+    },
+    {
+      "id": "99c2280e-9679-4c81-9512-4949a8e52813",
+      "botZoneName": "ZoneSandbox3",
+      "position": {
+        "x": 99.8868,
+        "y": 22.61465,
+        "z": -0.12418938
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "9a35e574-e119-45d6-a760-362d7336f6b0",
+      "botZoneName": null,
+      "position": {
+        "x": -45.97,
+        "y": 24.195,
+        "z": 33.59
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "All",
+      "sideMask": 7,
+      "infiltration": "west",
+      "isSnipeZone": false
+    },
+    {
+      "id": "9d266160-9492-483b-850c-3bed3dc38055",
+      "botZoneName": "ZoneSandbox4",
+      "position": {
+        "x": 135.7528,
+        "y": 22.79165,
+        "z": -11.54319
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "a112bb9f-16ac-403a-b65a-2b8d87f33df4",
+      "botZoneName": null,
+      "position": {
+        "x": 86.31801,
+        "y": 22.809,
+        "z": 14.143997
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "east",
+      "isSnipeZone": false
+    },
+    {
+      "id": "a462da2c-1ca4-4095-831d-61b895402e5e",
+      "botZoneName": null,
+      "position": {
+        "x": 84.94798,
+        "y": 22.809,
+        "z": 15.112991
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "east",
+      "isSnipeZone": false
+    },
+    {
+      "id": "a4bbca6c-e3d0-4a4f-b621-d74a78278c08",
+      "botZoneName": "ZoneSandbox",
+      "position": {
+        "x": 27.572803,
+        "y": 23.87865,
+        "z": -53.18019
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "a762b340-a52c-4a93-9d8f-04c9c5667b6d",
+      "botZoneName": null,
+      "position": {
+        "x": 54.733017,
+        "y": 22.778,
+        "z": -79.07599
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "east",
+      "isSnipeZone": false
+    },
+    {
+      "id": "a9e74637-fe63-4559-ad0f-ab8af9649eaf",
+      "botZoneName": "ZoneSandbox1",
+      "position": {
+        "x": 199.1788,
+        "y": 16.335651,
+        "z": -1.3421898
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "aed3bdc3-5ac3-4d12-90fe-36f071036ab0",
+      "botZoneName": null,
+      "position": {
+        "x": 79.97801,
+        "y": 22.818,
+        "z": 270.224
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "west",
+      "isSnipeZone": false
+    },
+    {
+      "id": "b364fe13-f747-463d-b3fc-80b704916544",
+      "botZoneName": null,
+      "position": {
+        "x": 54.690018,
+        "y": 22.778,
+        "z": -77.020996
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "east",
+      "isSnipeZone": false
+    },
+    {
+      "id": "b71acdb1-8d45-4377-bc8a-96679cde552c",
+      "botZoneName": null,
+      "position": {
+        "x": 87.17799,
+        "y": 22.809,
+        "z": 17.154007
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "east",
+      "isSnipeZone": false
+    },
+    {
+      "id": "be3b9baf-eafa-4516-bfe1-f43c6bf66a89",
+      "botZoneName": null,
+      "position": {
+        "x": 78.24098,
+        "y": 22.85,
+        "z": 16.96199
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "west",
+      "isSnipeZone": false
+    },
+    {
+      "id": "c18b1853-f38f-42ef-a7c3-8082b6634836",
+      "botZoneName": "ZoneSandbox2",
+      "position": {
+        "x": 147.90381,
+        "y": 16.938652,
+        "z": -0.40218925
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "c82f2e0f-fcea-4e6d-a479-6be1dd9be1d7",
+      "botZoneName": null,
+      "position": {
+        "x": 86.15001,
+        "y": 22.809,
+        "z": 16.297989
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "east",
+      "isSnipeZone": false
+    },
+    {
+      "id": "ca83bb42-b038-4a7b-b91d-fbc95b84f790",
+      "botZoneName": null,
+      "position": {
+        "x": 83.998,
+        "y": 22.828001,
+        "z": 16.05397
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "east",
+      "isSnipeZone": false
+    },
+    {
+      "id": "cac843fe-8eaf-4aff-a37e-e08b3a1fa289",
+      "botZoneName": null,
+      "position": {
+        "x": 71.76799,
+        "y": 22.987999,
+        "z": 270.55402
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "west",
+      "isSnipeZone": false
+    },
+    {
+      "id": "cc20c82e-9da3-416a-bec5-55db84d00b87",
+      "botZoneName": null,
+      "position": {
+        "x": 83.27998,
+        "y": 22.800001,
+        "z": 18.81697
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "west",
+      "isSnipeZone": false
+    },
+    {
+      "id": "d4643073-65fe-41b3-bdf9-de1197623904",
+      "botZoneName": null,
+      "position": {
+        "x": 85.92601,
+        "y": 22.828001,
+        "z": 18.531998
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "east",
+      "isSnipeZone": false
+    },
+    {
+      "id": "dd2bc7af-d1d7-4146-b4e9-c13e3d844d2f",
+      "botZoneName": null,
+      "position": {
+        "x": 80.90199,
+        "y": 22.800001,
+        "z": 18.703995
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "west",
+      "isSnipeZone": false
+    },
+    {
+      "id": "df0b228e-a9e5-486e-aa2a-9eb5bb1d02e0",
+      "botZoneName": "ZoneSandbox1",
+      "position": {
+        "x": 196.29681,
+        "y": 16.346651,
+        "z": 40.08581
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "e1208ff8-5e3d-4d40-a803-f6f5311c7c7c",
+      "botZoneName": null,
+      "position": {
+        "x": 70.468,
+        "y": 23.018,
+        "z": 266.00397
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "west",
+      "isSnipeZone": false
+    },
+    {
+      "id": "e5bb6494-869a-433d-b2f8-5dcdddd9a00d",
+      "botZoneName": null,
+      "position": {
+        "x": 79.78801,
+        "y": 22.800001,
+        "z": 11.774002
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "west",
+      "isSnipeZone": false
+    },
+    {
+      "id": "ea16ea5e-64f1-4d2a-9991-0c5ff17285c0",
+      "botZoneName": null,
+      "position": {
+        "x": 83.088,
+        "y": 22.828,
+        "z": 17.464005
+      },
+      "categories": "Coop, Group",
+      "categoryMask": 24,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "east",
+      "isSnipeZone": false
+    },
+    {
+      "id": "ebca02bb-876f-4c8b-9eba-7e776d3d79b6",
+      "botZoneName": "ZoneSandbox3",
+      "position": {
+        "x": 86.8028,
+        "y": 22.61465,
+        "z": -3.6711884
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "ed5c690a-0c62-4e69-8de8-b2c6f6997ed7",
+      "botZoneName": "ZoneSandbox",
+      "position": {
+        "x": 29.149803,
+        "y": 23.849651,
+        "z": -24.86319
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "f6d88ff6-91d7-4070-b04c-2384de68f96a",
+      "botZoneName": "ZoneSandbox",
+      "position": {
+        "x": 26.926804,
+        "y": 23.831652,
+        "z": -31.324188
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "f9cd361b-2d78-4324-bf0d-7201e0a5c842",
+      "botZoneName": "ZoneSandbox",
+      "position": {
+        "x": 31.959805,
+        "y": 23.898651,
+        "z": -43.18319
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "fa41fc00-e33d-4c40-820e-55599b500ad8",
+      "botZoneName": null,
+      "position": {
+        "x": 77.06801,
+        "y": 22.987999,
+        "z": 269.114
+      },
+      "categories": "Coop, Opposite",
+      "categoryMask": 40,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "west",
+      "isSnipeZone": false
+    }
+  ],
+  "triggers": [
+    {
+      "triggerName": "interactObject",
+      "triggerId": "door_Sandbox_Area_04_indoor_00013",
+      "sources": [
+        "observed in raid",
+        "scene candidate: Door (Inside_Door_Metal_16_220-210_door_L)"
+      ]
+    }
+  ]
+}

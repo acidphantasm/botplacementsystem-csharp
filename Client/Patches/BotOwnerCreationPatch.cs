@@ -14,14 +14,29 @@ internal class BotOwnerCreationPatch : ModulePatch
     }
 
     [PatchPostfix]
-    private static void PatchPostfix(Player player)
+    private static void PatchPostfix(Player player, BotOwner __result)
     {
+        if (LocalRaidStartedPatch.UseVanillaSpawns)
+        {
+            return;
+        }
+
         if (Utility.IsPlayerHeadless(player) || !player.IsAI)
         {
             Plugin.LogSource.LogInfo($"Player hitting botOwner.Create is a player or headless");
             return;
         }
-            
+
+        if (Utility.SpawnHeadings.TryGetValue(player.Position, out var yaw))
+        {
+            player.Rotation = new UnityEngine.Vector2(yaw, 0f);
+        }
+
+        if (AbpsConfig.DebugLogging.Value && __result != null)
+        {
+            BotHostilityTracePatch.Track(__result, player);
+        }
+
         if (player.Profile.Side is EPlayerSide.Bear or EPlayerSide.Usec)
         {
             return;

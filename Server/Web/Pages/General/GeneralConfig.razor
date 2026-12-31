@@ -3,12 +3,351 @@
 @attribute [Authorize(Policy = "Administrator")]
 @using BotPlacementSystemServer.Models
 
-<h1 class="abps-page-title">General Settings</h1>
+<SectionContent SectionName="abps-page-heading">Spawn Limits</SectionContent>
 <MudMainContent>
     <MudContainer>
         <MudTabs Class="abps-tabs abps-section-tabs" TabHeaderClass="abps-section-tab-header" MinimumTabWidth="auto" KeepPanelsAlive="true" LazyLoadPanels="true">
 
-            <MudTabPanel Text="General Settings" PanelClass="abps-section-panel">
+            <MudTabPanel Text="Map Bot Limits" PanelClass="abps-section-panel">
+                <MudPaper Class="abps-panel" Elevation="0">
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Customs</div>
+                            <div class="abps-setting-description">Maximum bots on this map. Encounters configured to ignore the cap can exceed it.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@MapBotLimitCustoms</span>
+                            <MudSlider T="int" @bind-Value="MapBotLimitCustoms" ValueLabel="true" Min="1" Max="50" Step="1" Color="Color.Info" Size="Size.Medium" aria-label="Customs" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(MapBotLimitCustoms)))
+                            {
+                                <MudButton @onclick="UndoMapBotLimitCustoms" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitCustoms != 23)
+                            {
+                                <MudButton @onclick="DefaultMapBotLimitCustoms" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Factory</div>
+                            <div class="abps-setting-description">Maximum bots on this map. Encounters configured to ignore the cap can exceed it.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@MapBotLimitFactory</span>
+                            <MudSlider T="int" @bind-Value="MapBotLimitFactory" ValueLabel="true" Min="1" Max="50" Step="1" Color="Color.Info" Size="Size.Medium" aria-label="Factory" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(MapBotLimitFactory)))
+                            {
+                                <MudButton @onclick="UndoMapBotLimitFactory" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitFactory != 13)
+                            {
+                                <MudButton @onclick="DefaultMapBotLimitFactory" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Interchange</div>
+                            <div class="abps-setting-description">Maximum bots on this map. Encounters configured to ignore the cap can exceed it.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@MapBotLimitInterchange</span>
+                            <MudSlider T="int" @bind-Value="MapBotLimitInterchange" ValueLabel="true" Min="1" Max="50" Step="1" Color="Color.Info" Size="Size.Medium" aria-label="Interchange" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(MapBotLimitInterchange)))
+                            {
+                                <MudButton @onclick="UndoMapBotLimitInterchange" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitInterchange != 22)
+                            {
+                                <MudButton @onclick="DefaultMapBotLimitInterchange" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Labs</div>
+                            <div class="abps-setting-description">Maximum bots on this map. Encounters configured to ignore the cap can exceed it.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@MapBotLimitLabs</span>
+                            <MudSlider T="int" @bind-Value="MapBotLimitLabs" ValueLabel="true" Min="1" Max="50" Step="1" Color="Color.Info" Size="Size.Medium" aria-label="Labs" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(MapBotLimitLabs)))
+                            {
+                                <MudButton @onclick="UndoMapBotLimitLabs" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitLabs != 19)
+                            {
+                                <MudButton @onclick="DefaultMapBotLimitLabs" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Lighthouse</div>
+                            <div class="abps-setting-description">Maximum bots on this map. Encounters configured to ignore the cap can exceed it.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@MapBotLimitLighthouse</span>
+                            <MudSlider T="int" @bind-Value="MapBotLimitLighthouse" ValueLabel="true" Min="1" Max="50" Step="1" Color="Color.Info" Size="Size.Medium" aria-label="Lighthouse" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(MapBotLimitLighthouse)))
+                            {
+                                <MudButton @onclick="UndoMapBotLimitLighthouse" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitLighthouse != 22)
+                            {
+                                <MudButton @onclick="DefaultMapBotLimitLighthouse" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Reserve</div>
+                            <div class="abps-setting-description">Maximum bots on this map. Encounters configured to ignore the cap can exceed it.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@MapBotLimitReserve</span>
+                            <MudSlider T="int" @bind-Value="MapBotLimitReserve" ValueLabel="true" Min="1" Max="50" Step="1" Color="Color.Info" Size="Size.Medium" aria-label="Reserve" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(MapBotLimitReserve)))
+                            {
+                                <MudButton @onclick="UndoMapBotLimitReserve" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitReserve != 22)
+                            {
+                                <MudButton @onclick="DefaultMapBotLimitReserve" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Ground Zero</div>
+                            <div class="abps-setting-description">Maximum bots on this map. Encounters configured to ignore the cap can exceed it.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@MapBotLimitGroundZero</span>
+                            <MudSlider T="int" @bind-Value="MapBotLimitGroundZero" ValueLabel="true" Min="1" Max="50" Step="1" Color="Color.Info" Size="Size.Medium" aria-label="Ground Zero" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(MapBotLimitGroundZero)))
+                            {
+                                <MudButton @onclick="UndoMapBotLimitGroundZero" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitGroundZero != 16)
+                            {
+                                <MudButton @onclick="DefaultMapBotLimitGroundZero" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Shoreline</div>
+                            <div class="abps-setting-description">Maximum bots on this map. Encounters configured to ignore the cap can exceed it.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@MapBotLimitShoreline</span>
+                            <MudSlider T="int" @bind-Value="MapBotLimitShoreline" ValueLabel="true" Min="1" Max="50" Step="1" Color="Color.Info" Size="Size.Medium" aria-label="Shoreline" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(MapBotLimitShoreline)))
+                            {
+                                <MudButton @onclick="UndoMapBotLimitShoreline" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitShoreline != 22)
+                            {
+                                <MudButton @onclick="DefaultMapBotLimitShoreline" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Streets</div>
+                            <div class="abps-setting-description">Maximum bots on this map. Encounters configured to ignore the cap can exceed it.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@MapBotLimitStreets</span>
+                            <MudSlider T="int" @bind-Value="MapBotLimitStreets" ValueLabel="true" Min="1" Max="50" Step="1" Color="Color.Info" Size="Size.Medium" aria-label="Streets" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(MapBotLimitStreets)))
+                            {
+                                <MudButton @onclick="UndoMapBotLimitStreets" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitStreets != 23)
+                            {
+                                <MudButton @onclick="DefaultMapBotLimitStreets" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Woods</div>
+                            <div class="abps-setting-description">Maximum bots on this map. Encounters configured to ignore the cap can exceed it.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@MapBotLimitWoods</span>
+                            <MudSlider T="int" @bind-Value="MapBotLimitWoods" ValueLabel="true" Min="1" Max="50" Step="1" Color="Color.Info" Size="Size.Medium" aria-label="Woods" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(MapBotLimitWoods)))
+                            {
+                                <MudButton @onclick="UndoMapBotLimitWoods" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitWoods != 22)
+                            {
+                                <MudButton @onclick="DefaultMapBotLimitWoods" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Labyrinth</div>
+                            <div class="abps-setting-description">Maximum bots on this map. Encounters configured to ignore the cap can exceed it.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@MapBotLimitLabyrinth</span>
+                            <MudSlider T="int" @bind-Value="MapBotLimitLabyrinth" ValueLabel="true" Min="1" Max="50" Step="1" Color="Color.Info" Size="Size.Medium" aria-label="Labyrinth" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(MapBotLimitLabyrinth)))
+                            {
+                                <MudButton @onclick="UndoMapBotLimitLabyrinth" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitLabyrinth != 13)
+                            {
+                                <MudButton @onclick="DefaultMapBotLimitLabyrinth" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Factory Event</div>
+                            <div class="abps-setting-description">Maximum bots on this map. Encounters configured to ignore the cap can exceed it.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@MapBotLimitFactoryEvent</span>
+                            <MudSlider T="int" @bind-Value="MapBotLimitFactoryEvent" ValueLabel="true" Min="1" Max="50" Step="1" Color="Color.Info" Size="Size.Medium" aria-label="Factory Event" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(MapBotLimitFactoryEvent)))
+                            {
+                                <MudButton @onclick="UndoMapBotLimitFactoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitFactoryEvent != 13)
+                            {
+                                <MudButton @onclick="DefaultMapBotLimitFactoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Labs Dark</div>
+                            <div class="abps-setting-description">Maximum bots on this map. Encounters configured to ignore the cap can exceed it.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@MapBotLimitLaboratoryDark</span>
+                            <MudSlider T="int" @bind-Value="MapBotLimitLaboratoryDark" ValueLabel="true" Min="1" Max="50" Step="1" Color="Color.Info" Size="Size.Medium" aria-label="Labs Dark" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(MapBotLimitLaboratoryDark)))
+                            {
+                                <MudButton @onclick="UndoMapBotLimitLaboratoryDark" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitLaboratoryDark != 19)
+                            {
+                                <MudButton @onclick="DefaultMapBotLimitLaboratoryDark" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Labs Event</div>
+                            <div class="abps-setting-description">Maximum bots on this map. Encounters configured to ignore the cap can exceed it.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@MapBotLimitLaboratoryEvent</span>
+                            <MudSlider T="int" @bind-Value="MapBotLimitLaboratoryEvent" ValueLabel="true" Min="1" Max="50" Step="1" Color="Color.Info" Size="Size.Medium" aria-label="Labs Event" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(MapBotLimitLaboratoryEvent)))
+                            {
+                                <MudButton @onclick="UndoMapBotLimitLaboratoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitLaboratoryEvent != 19)
+                            {
+                                <MudButton @onclick="DefaultMapBotLimitLaboratoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Icebreaker</div>
+                            <div class="abps-setting-description">Maximum bots on this map. Encounters configured to ignore the cap can exceed it.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@MapBotLimitIcebreaker</span>
+                            <MudSlider T="int" @bind-Value="MapBotLimitIcebreaker" ValueLabel="true" Min="1" Max="50" Step="1" Color="Color.Info" Size="Size.Medium" aria-label="Icebreaker" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(MapBotLimitIcebreaker)))
+                            {
+                                <MudButton @onclick="UndoMapBotLimitIcebreaker" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitIcebreaker != 20)
+                            {
+                                <MudButton @onclick="DefaultMapBotLimitIcebreaker" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Terminal</div>
+                            <div class="abps-setting-description">Maximum bots on this map. Encounters configured to ignore the cap can exceed it.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@MapBotLimitTerminal</span>
+                            <MudSlider T="int" @bind-Value="MapBotLimitTerminal" ValueLabel="true" Min="1" Max="50" Step="1" Color="Color.Info" Size="Size.Medium" aria-label="Terminal" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(MapBotLimitTerminal)))
+                            {
+                                <MudButton @onclick="UndoMapBotLimitTerminal" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitTerminal != 22)
+                            {
+                                <MudButton @onclick="DefaultMapBotLimitTerminal" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+                </MudPaper>
+            </MudTabPanel>
+            <MudTabPanel Text="Wave Limit" PanelClass="abps-section-panel">
                 <MudPaper Class="abps-panel" Elevation="0">
                 <MudGrid>
 
@@ -46,13 +385,341 @@
 @code {
     private int MaxTimedWaves
     {
-        get => ModConfig.Config.MaxTimedWaves;
+        get => ModConfig.EditorConfig.MaxTimedWaves;
         set
         {
             Utils.UpdateView(value, ModConfig.OriginalConfig.MaxTimedWaves, nameof(MaxTimedWaves));
-            ModConfig.Config.MaxTimedWaves = value;
+            ModConfig.EditorConfig.MaxTimedWaves = value;
         }
     }
-    private void UndoMaxTimedWaves() => MaxTimedWaves = ModConfig.OriginalConfig.MaxTimedWaves;
-    private void DefaultMaxTimedWaves() => MaxTimedWaves = 32;
+
+    private void UndoMaxTimedWaves()
+    {
+        MaxTimedWaves = ModConfig.OriginalConfig.MaxTimedWaves;
+    }
+
+    private void DefaultMaxTimedWaves()
+    {
+        MaxTimedWaves = 32;
+    }
+
+    private int MapBotLimitCustoms
+    {
+        get => ModConfig.EditorConfig.ClientSettings.CustomsMapLimit;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.CustomsMapLimit, nameof(MapBotLimitCustoms));
+            ModConfig.EditorConfig.ClientSettings.CustomsMapLimit = value;
+        }
+    }
+
+    private void UndoMapBotLimitCustoms()
+    {
+        MapBotLimitCustoms = ModConfig.OriginalConfig.ClientSettings.CustomsMapLimit;
+    }
+
+    private void DefaultMapBotLimitCustoms()
+    {
+        MapBotLimitCustoms = 23;
+    }
+
+    private int MapBotLimitFactory
+    {
+        get => ModConfig.EditorConfig.ClientSettings.FactoryMapLimit;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.FactoryMapLimit, nameof(MapBotLimitFactory));
+            ModConfig.EditorConfig.ClientSettings.FactoryMapLimit = value;
+        }
+    }
+
+    private void UndoMapBotLimitFactory()
+    {
+        MapBotLimitFactory = ModConfig.OriginalConfig.ClientSettings.FactoryMapLimit;
+    }
+
+    private void DefaultMapBotLimitFactory()
+    {
+        MapBotLimitFactory = 13;
+    }
+
+    private int MapBotLimitInterchange
+    {
+        get => ModConfig.EditorConfig.ClientSettings.InterchangeMapLimit;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.InterchangeMapLimit, nameof(MapBotLimitInterchange));
+            ModConfig.EditorConfig.ClientSettings.InterchangeMapLimit = value;
+        }
+    }
+
+    private void UndoMapBotLimitInterchange()
+    {
+        MapBotLimitInterchange = ModConfig.OriginalConfig.ClientSettings.InterchangeMapLimit;
+    }
+
+    private void DefaultMapBotLimitInterchange()
+    {
+        MapBotLimitInterchange = 22;
+    }
+
+    private int MapBotLimitLabs
+    {
+        get => ModConfig.EditorConfig.ClientSettings.LabsMapLimit;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.LabsMapLimit, nameof(MapBotLimitLabs));
+            ModConfig.EditorConfig.ClientSettings.LabsMapLimit = value;
+        }
+    }
+
+    private void UndoMapBotLimitLabs()
+    {
+        MapBotLimitLabs = ModConfig.OriginalConfig.ClientSettings.LabsMapLimit;
+    }
+
+    private void DefaultMapBotLimitLabs()
+    {
+        MapBotLimitLabs = 19;
+    }
+
+    private int MapBotLimitLighthouse
+    {
+        get => ModConfig.EditorConfig.ClientSettings.LighthouseMapLimit;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.LighthouseMapLimit, nameof(MapBotLimitLighthouse));
+            ModConfig.EditorConfig.ClientSettings.LighthouseMapLimit = value;
+        }
+    }
+
+    private void UndoMapBotLimitLighthouse()
+    {
+        MapBotLimitLighthouse = ModConfig.OriginalConfig.ClientSettings.LighthouseMapLimit;
+    }
+
+    private void DefaultMapBotLimitLighthouse()
+    {
+        MapBotLimitLighthouse = 22;
+    }
+
+    private int MapBotLimitReserve
+    {
+        get => ModConfig.EditorConfig.ClientSettings.ReserveMapLimit;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.ReserveMapLimit, nameof(MapBotLimitReserve));
+            ModConfig.EditorConfig.ClientSettings.ReserveMapLimit = value;
+        }
+    }
+
+    private void UndoMapBotLimitReserve()
+    {
+        MapBotLimitReserve = ModConfig.OriginalConfig.ClientSettings.ReserveMapLimit;
+    }
+
+    private void DefaultMapBotLimitReserve()
+    {
+        MapBotLimitReserve = 22;
+    }
+
+    private int MapBotLimitGroundZero
+    {
+        get => ModConfig.EditorConfig.ClientSettings.GroundZeroMapLimit;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.GroundZeroMapLimit, nameof(MapBotLimitGroundZero));
+            ModConfig.EditorConfig.ClientSettings.GroundZeroMapLimit = value;
+        }
+    }
+
+    private void UndoMapBotLimitGroundZero()
+    {
+        MapBotLimitGroundZero = ModConfig.OriginalConfig.ClientSettings.GroundZeroMapLimit;
+    }
+
+    private void DefaultMapBotLimitGroundZero()
+    {
+        MapBotLimitGroundZero = 16;
+    }
+
+    private int MapBotLimitShoreline
+    {
+        get => ModConfig.EditorConfig.ClientSettings.ShorelineMapLimit;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.ShorelineMapLimit, nameof(MapBotLimitShoreline));
+            ModConfig.EditorConfig.ClientSettings.ShorelineMapLimit = value;
+        }
+    }
+
+    private void UndoMapBotLimitShoreline()
+    {
+        MapBotLimitShoreline = ModConfig.OriginalConfig.ClientSettings.ShorelineMapLimit;
+    }
+
+    private void DefaultMapBotLimitShoreline()
+    {
+        MapBotLimitShoreline = 22;
+    }
+
+    private int MapBotLimitStreets
+    {
+        get => ModConfig.EditorConfig.ClientSettings.StreetsMapLimit;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.StreetsMapLimit, nameof(MapBotLimitStreets));
+            ModConfig.EditorConfig.ClientSettings.StreetsMapLimit = value;
+        }
+    }
+
+    private void UndoMapBotLimitStreets()
+    {
+        MapBotLimitStreets = ModConfig.OriginalConfig.ClientSettings.StreetsMapLimit;
+    }
+
+    private void DefaultMapBotLimitStreets()
+    {
+        MapBotLimitStreets = 23;
+    }
+
+    private int MapBotLimitWoods
+    {
+        get => ModConfig.EditorConfig.ClientSettings.WoodsMapLimit;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.WoodsMapLimit, nameof(MapBotLimitWoods));
+            ModConfig.EditorConfig.ClientSettings.WoodsMapLimit = value;
+        }
+    }
+
+    private void UndoMapBotLimitWoods()
+    {
+        MapBotLimitWoods = ModConfig.OriginalConfig.ClientSettings.WoodsMapLimit;
+    }
+
+    private void DefaultMapBotLimitWoods()
+    {
+        MapBotLimitWoods = 22;
+    }
+
+    private int MapBotLimitLabyrinth
+    {
+        get => ModConfig.EditorConfig.ClientSettings.LabyrinthMapLimit;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.LabyrinthMapLimit, nameof(MapBotLimitLabyrinth));
+            ModConfig.EditorConfig.ClientSettings.LabyrinthMapLimit = value;
+        }
+    }
+
+    private void UndoMapBotLimitLabyrinth()
+    {
+        MapBotLimitLabyrinth = ModConfig.OriginalConfig.ClientSettings.LabyrinthMapLimit;
+    }
+
+    private void DefaultMapBotLimitLabyrinth()
+    {
+        MapBotLimitLabyrinth = 13;
+    }
+
+    private int MapBotLimitFactoryEvent
+    {
+        get => ModConfig.EditorConfig.ClientSettings.FactoryEventMapLimit;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.FactoryEventMapLimit, nameof(MapBotLimitFactoryEvent));
+            ModConfig.EditorConfig.ClientSettings.FactoryEventMapLimit = value;
+        }
+    }
+
+    private void UndoMapBotLimitFactoryEvent()
+    {
+        MapBotLimitFactoryEvent = ModConfig.OriginalConfig.ClientSettings.FactoryEventMapLimit;
+    }
+
+    private void DefaultMapBotLimitFactoryEvent()
+    {
+        MapBotLimitFactoryEvent = 13;
+    }
+
+    private int MapBotLimitLaboratoryDark
+    {
+        get => ModConfig.EditorConfig.ClientSettings.LaboratoryDarkMapLimit;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.LaboratoryDarkMapLimit, nameof(MapBotLimitLaboratoryDark));
+            ModConfig.EditorConfig.ClientSettings.LaboratoryDarkMapLimit = value;
+        }
+    }
+
+    private void UndoMapBotLimitLaboratoryDark()
+    {
+        MapBotLimitLaboratoryDark = ModConfig.OriginalConfig.ClientSettings.LaboratoryDarkMapLimit;
+    }
+
+    private void DefaultMapBotLimitLaboratoryDark()
+    {
+        MapBotLimitLaboratoryDark = 19;
+    }
+
+    private int MapBotLimitLaboratoryEvent
+    {
+        get => ModConfig.EditorConfig.ClientSettings.LaboratoryEventMapLimit;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.LaboratoryEventMapLimit, nameof(MapBotLimitLaboratoryEvent));
+            ModConfig.EditorConfig.ClientSettings.LaboratoryEventMapLimit = value;
+        }
+    }
+
+    private void UndoMapBotLimitLaboratoryEvent()
+    {
+        MapBotLimitLaboratoryEvent = ModConfig.OriginalConfig.ClientSettings.LaboratoryEventMapLimit;
+    }
+
+    private void DefaultMapBotLimitLaboratoryEvent()
+    {
+        MapBotLimitLaboratoryEvent = 19;
+    }
+
+    private int MapBotLimitIcebreaker
+    {
+        get => ModConfig.EditorConfig.ClientSettings.IcebreakerMapLimit;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.IcebreakerMapLimit, nameof(MapBotLimitIcebreaker));
+            ModConfig.EditorConfig.ClientSettings.IcebreakerMapLimit = value;
+        }
+    }
+
+    private void UndoMapBotLimitIcebreaker()
+    {
+        MapBotLimitIcebreaker = ModConfig.OriginalConfig.ClientSettings.IcebreakerMapLimit;
+    }
+
+    private void DefaultMapBotLimitIcebreaker()
+    {
+        MapBotLimitIcebreaker = 20;
+    }
+
+    private int MapBotLimitTerminal
+    {
+        get => ModConfig.EditorConfig.ClientSettings.TerminalMapLimit;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.TerminalMapLimit, nameof(MapBotLimitTerminal));
+            ModConfig.EditorConfig.ClientSettings.TerminalMapLimit = value;
+        }
+    }
+
+    private void UndoMapBotLimitTerminal()
+    {
+        MapBotLimitTerminal = ModConfig.OriginalConfig.ClientSettings.TerminalMapLimit;
+    }
+
+    private void DefaultMapBotLimitTerminal()
+    {
+        MapBotLimitTerminal = 22;
+    }
 }

@@ -1,0 +1,710 @@
+@using BotPlacementSystemServer.Controllers
+@using BotPlacementSystemServer.Models
+@inject MapSpawns MapSpawns
+@inject ISnackbar Snackbar
+
+<select class="abps-boss-select abps-pmc-select" aria-label="PMC wave map" value="@Map" @onchange="args => MapChanged.InvokeAsync((string)args.Value!)">
+    @foreach (var map in BossSpawns.Maps)
+    {
+        <option value="@map.Key">@map.Value</option>
+    }
+</select>
+<MudPaper Class="abps-panel" Elevation="0">
+    <MudText Typo="Typo.h6">@BossSpawns.Maps[Map] timed PMC waves</MudText>
+<MudGrid>
+
+    <div class="abps-setting">
+        <div class="abps-setting-copy">
+            <div class="abps-setting-label">Enable PMC Waves</div>
+            <div class="abps-setting-description">Enable timed PMC waves for this map in both automatic and custom schedules.</div>
+        </div>
+        <div class="abps-setting-control">
+            <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
+                <MudSwitch T="bool" @bind-Value="PmcWavePmcsEnabled" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@PmcWavePmcsEnabled</MudSwitch>
+            </MudPaper>
+        </div>
+        <div class="abps-setting-actions">
+            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(ChangeName(nameof(PmcWavePmcsEnabled))))
+            {
+                <MudButton @onclick="UndoPmcWaveEnabled" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+            }
+            else if (MainLayout.AppDefaultButtonToggle && PmcWavePmcsEnabled)
+            {
+                <MudButton @onclick="DefaultPmcWaveEnabled" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+            }
+        </div>
+    </div>
+    
+    <div class="abps-setting">
+        <div class="abps-setting-copy">
+            <div class="abps-setting-label">Ignore Max Bots</div>
+            <div class="abps-setting-description">Allow timed PMCs to spawn when the map has reached its bot cap.</div>
+        </div>
+        <div class="abps-setting-control">
+            <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
+                <MudSwitch T="bool" @bind-Value="PmcWavePmcsIgnoreMaxBotCaps" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End" Disabled="!PmcWavePmcsEnabled">@PmcWavePmcsIgnoreMaxBotCaps</MudSwitch>
+            </MudPaper>
+        </div>
+        <div class="abps-setting-actions">
+            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(ChangeName(nameof(PmcWavePmcsIgnoreMaxBotCaps))))
+            {
+                <MudButton @onclick="UndoPmcWavesIgnoreMaxBotCaps" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+            }
+            else if (MainLayout.AppDefaultButtonToggle && PmcWavePmcsIgnoreMaxBotCaps)
+            {
+                <MudButton @onclick="DefaultPmcWavesIgnoreMaxBotCaps" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+            }
+        </div>
+    </div>
+
+    <div class="abps-setting">
+        <div class="abps-setting-copy">
+            <div class="abps-setting-label">Group Chance</div>
+            <div class="abps-setting-description">Chance for a leader to take followers after the wave meets its minimum squad count. Applies to automatic and custom waves.</div>
+        </div>
+        <div class="abps-setting-control">
+            <span class="abps-slider-value">@PmcWaveGroupChance</span>
+
+
+            <MudSlider @bind-Value="PmcWaveGroupChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium" Disabled="!PmcWavePmcsEnabled" />
+        </div>
+        <div class="abps-setting-actions">
+            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(ChangeName(nameof(PmcWaveGroupChance))))
+            {
+                <MudButton @onclick="UndoPmcWaveGroupChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+            }
+            else if (MainLayout.AppDefaultButtonToggle && PmcWaveGroupChance != 10)
+            {
+                <MudButton @onclick="DefaultPmcWaveGroupChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+            }
+        </div>
+    </div>
+
+    <div class="abps-setting">
+        <div class="abps-setting-copy">
+            <div class="abps-setting-label">Follower Count Limit</div>
+            <div class="abps-setting-description">Maximum followers per leader. Zero disables optional squads. A required squad still gets one follower.</div>
+        </div>
+        <div class="abps-setting-control">
+            <span class="abps-slider-value">@PmcWaveFollowerCount</span>
+
+
+            <MudSlider @bind-Value="PmcWaveFollowerCount" ValueLabel="true" Min="0" Max="5" Color="Color.Info" Size="Size.Medium" Disabled="!PmcWavePmcsEnabled" />
+        </div>
+        <div class="abps-setting-actions">
+            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(ChangeName(nameof(PmcWaveFollowerCount))))
+            {
+                <MudButton @onclick="UndoPmcWaveFollowerCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+            }
+            else if (MainLayout.AppDefaultButtonToggle && PmcWaveFollowerCount != 1)
+            {
+                <MudButton @onclick="DefaultPmcWaveFollowerCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+            }
+        </div>
+    </div>
+    
+</MudGrid>
+</MudPaper>
+<MudPaper Class="abps-panel" Elevation="0">
+    <MudText Typo="Typo.h6">Schedule defaults for @BossSpawns.Maps[Map]</MudText>
+    <p>Automatic waves use these settings each raid. To change an existing custom wave, edit its row below.</p>
+<MudGrid>
+    <div class="abps-setting">
+        <div class="abps-setting-copy">
+            <div class="abps-setting-label">Squad Count Limit</div>
+            <div class="abps-setting-description">Default Max squads for automatic waves and newly added rows. Remaining PMCs spawn solo once the wave reaches this limit.</div>
+        </div>
+        <div class="abps-setting-control">
+            <span class="abps-slider-value">@PmcWaveGroupCount</span>
+
+
+            <MudSlider @bind-Value="PmcWaveGroupCount" ValueLabel="true" Min="0" Max="10" Color="Color.Info" Size="Size.Medium" Disabled="!PmcWavePmcsEnabled" />
+        </div>
+        <div class="abps-setting-actions">
+            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(ChangeName(nameof(PmcWaveGroupCount))))
+            {
+                <MudButton @onclick="UndoPmcWaveGroupCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+            }
+            else if (MainLayout.AppDefaultButtonToggle && PmcWaveGroupCount != 2)
+            {
+                <MudButton @onclick="DefaultPmcWaveGroupCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+            }
+        </div>
+    </div>
+
+    <div class="abps-setting">
+        <div class="abps-setting-copy">
+            <div class="abps-setting-label">Min PMC Count per Wave</div>
+            <div class="abps-setting-description">Default Min PMCs for automatic waves and newly added rows. Zero allows a wave to roll empty.</div>
+        </div>
+        <div class="abps-setting-control">
+            <span class="abps-slider-value">@PmcWaveMinBotsPerWave</span>
+            <MudSlider @bind-Value="PmcWaveMinBotsPerWave" ValueLabel="true" Min="0" Max="PmcWaveBotsPerWave" Color="Color.Info" Size="Size.Medium" Disabled="!PmcWavePmcsEnabled" />
+        </div>
+        <div class="abps-setting-actions">
+            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(ChangeName(nameof(PmcWaveMinBotsPerWave))))
+            {
+                <MudButton @onclick="UndoPmcWaveMinPmcCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+            }
+            else if (MainLayout.AppDefaultButtonToggle && PmcWaveMinBotsPerWave != Math.Min(1, PmcWaveBotsPerWave))
+            {
+                <MudButton @onclick="DefaultPmcWaveMinPmcCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+            }
+        </div>
+    </div>
+
+    <div class="abps-setting">
+        <div class="abps-setting-copy">
+            <div class="abps-setting-label">Max PMC Count per Wave</div>
+            <div class="abps-setting-description">Default Max PMCs for automatic waves and newly added rows. Followers count toward this total.</div>
+        </div>
+        <div class="abps-setting-control">
+            <span class="abps-slider-value">@PmcWaveBotsPerWave</span>
+
+
+            <MudSlider @bind-Value="PmcWaveBotsPerWave" ValueLabel="true" Min="0" Max="15" Color="Color.Info" Size="Size.Medium" Disabled="!PmcWavePmcsEnabled" />
+        </div>
+        <div class="abps-setting-actions">
+            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(ChangeName(nameof(PmcWaveBotsPerWave))))
+            {
+                <MudButton @onclick="UndoPmcWaveMaxPmcCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+            }
+            else if (MainLayout.AppDefaultButtonToggle && PmcWaveBotsPerWave != DefaultWaveCount)
+            {
+                <MudButton @onclick="DefaultPmcWaveMaxPmcCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+            }
+        </div>
+    </div>
+
+    <div class="abps-setting">
+        <div class="abps-setting-copy">
+            <div class="abps-setting-label">First Wave Delay Timer</div>
+            <div class="abps-setting-description">Seconds from raid start to the first automatic wave. Also sets the initial time when adding to an empty schedule.</div>
+        </div>
+        <div class="abps-setting-control">
+            <span class="abps-slider-value">@PmcWaveDelayTimer</span>
+
+
+            <MudSlider @bind-Value="PmcWaveDelayTimer" ValueLabel="true" Min="0" Max="900" Color="Color.Info" Size="Size.Medium" Disabled="!PmcWavePmcsEnabled" />
+        </div>
+        <div class="abps-setting-actions">
+            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(ChangeName(nameof(PmcWaveDelayTimer))))
+            {
+                <MudButton @onclick="UndoPmcWaveDelayTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+            }
+            else if (MainLayout.AppDefaultButtonToggle && PmcWaveDelayTimer != 500)
+            {
+                <MudButton @onclick="DefaultPmcWaveDelayTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+            }
+        </div>
+    </div>
+
+    <div class="abps-setting">
+        <div class="abps-setting-copy">
+            <div class="abps-setting-label">Seconds Between Waves</div>
+            <div class="abps-setting-description">Target spacing for automatic waves. Add wave also uses this interval when there is room after the last row.</div>
+        </div>
+        <div class="abps-setting-control">
+            <span class="abps-slider-value">@PmcWaveTimer</span>
+
+
+            <MudSlider @bind-Value="PmcWaveTimer" ValueLabel="true" Min="@PmcSpawns.MinimumWaveInterval" Max="900" Color="Color.Info" Size="Size.Medium" Disabled="!PmcWavePmcsEnabled" />
+        </div>
+        <div class="abps-setting-actions">
+            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(ChangeName(nameof(PmcWaveTimer))))
+            {
+                <MudButton @onclick="UndoPmcWaveTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+            }
+            else if (MainLayout.AppDefaultButtonToggle && PmcWaveTimer != 360)
+            {
+                <MudButton @onclick="DefaultPmcWaveTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+            }
+        </div>
+    </div>
+
+    <div class="abps-setting">
+        <div class="abps-setting-copy">
+            <div class="abps-setting-label">Wave Stop Timer</div>
+            <div class="abps-setting-description">Seconds to leave at the end of the raid when generating automatic waves. Custom rows use their own start times.</div>
+        </div>
+        <div class="abps-setting-control">
+            <span class="abps-slider-value">@PmcWaveEndTimer</span>
+
+
+            <MudSlider @bind-Value="PmcWaveEndTimer" ValueLabel="true" Min="0" Max="3600" Color="Color.Info" Size="Size.Medium" Disabled="!PmcWavePmcsEnabled" />
+        </div>
+        <div class="abps-setting-actions">
+            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(ChangeName(nameof(PmcWaveEndTimer))))
+            {
+                <MudButton @onclick="UndoPmcWaveEndTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+            }
+            else if (MainLayout.AppDefaultButtonToggle && PmcWaveEndTimer != 300)
+            {
+                <MudButton @onclick="DefaultPmcWaveEndTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+            }
+        </div>
+    </div>
+
+</MudGrid>
+</MudPaper>
+<MudPaper Class="abps-panel" Elevation="0">
+    <MudText Typo="Typo.h6">Wave preview</MudText>
+    @if (MapSpawns.GetPmcWavePreview(Map) is { } preview)
+    {
+        var seed = _previewSource == preview ? _previewSeed : preview.Seed;
+        var schedule = Settings.Schedule?.ToList() ?? PmcSpawns.GetSchedule(Settings, preview.RaidMinutes, ModConfig.EditorConfig.MaxTimedWaves, seed).ToList();
+        var lastSecond = Math.Max(0, (int)(preview.RaidMinutes * 60) - 1);
+        var nextTime = FindNewWaveTime(schedule, lastSecond);
+        <div class="abps-boss-actions">
+            @if (Settings.Schedule != null)
+            {
+                <span>Custom schedule. Edit each row’s start and limits. Regenerating replaces these rows and returns this map to automatic waves.</span>
+            }
+            else if (Settings.Enable)
+            {
+                <span>Automatic schedule. Preview another roll to see possible timings. Editing, adding, or removing a row makes this schedule custom.</span>
+            }
+            @if (Settings.Enable || Settings.Schedule != null)
+            {
+                <div class="abps-wave-preview-actions">
+                    @if (Settings.Schedule != null)
+                    {
+                        <MudButton Variant="Variant.Outlined" Color="Color.Primary" OnClick="Regenerate">Regenerate from map settings</MudButton>
+                    }
+                    else
+                    {
+                        <MudButton Variant="Variant.Outlined" Color="Color.Primary" OnClick="PreviewRoll">Preview another roll</MudButton>
+                    }
+                    <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="() => AddWave(schedule, nextTime)" Disabled="@(nextTime == null || schedule.Count >= ModConfig.EditorConfig.MaxTimedWaves)">Add wave</MudButton>
+                </div>
+                @if (nextTime == null)
+                {
+                    <span class="abps-wave-spacing-notice">No room for another wave with 90 seconds between starts.</span>
+                }
+            }
+        </div>
+        @if (schedule.Count > 0)
+        {
+            <p><strong>Start (seconds)</strong> is measured from raid start. Waves start at least @PmcSpawns.MinimumWaveInterval seconds apart.</p>
+            <p><strong>Min / Max PMCs</strong> sets the total rolled each raid, including solos, leaders, and followers. A zero roll skips the wave. If all rolls would be zero, the last eligible wave gets at least one PMC.</p>
+            <p><strong>Min / Max squads</strong> sets how many teams of two or more PMCs the wave requires and allows. Solos count only toward PMCs. With four PMCs, at most two squads can form.</p>
+            @if (Settings.Enable && !schedule.Take(ModConfig.EditorConfig.MaxTimedWaves).Any(wave => wave.MaxPmcs > 0))
+            {
+                <p role="status">All scheduled waves have a maximum of zero. Raise one maximum to generate timed PMCs on this map.</p>
+            }
+            @if (schedule.Count > ModConfig.EditorConfig.MaxTimedWaves)
+            {
+                <p>Only the first @ModConfig.EditorConfig.MaxTimedWaves waves fit the configured timed-wave limit.</p>
+            }
+            <div class="abps-pmc-wave-table">
+                <table>
+                    <thead><tr><th>Wave</th><th>Start (seconds)</th><th>Min PMCs</th><th>Max PMCs</th><th>Min squads</th><th>Max squads</th><th></th></tr></thead>
+                    <tbody>
+                    @for (var i = 0; i < schedule.Count; i++)
+                    {
+                        var index = i;
+                        var wave = schedule[index];
+                        <tr @key="(Map, wave.Time)">
+                            <th scope="row">@(index + 1)</th>
+                            <td><MudNumericField @key="_waveTimeRevision" T="int" Value="wave.Time" ValueChanged="value => SetWaveTime(schedule, index, value, lastSecond)" Min="@(0)" Max="lastSecond" aria-label="@($"Wave {index + 1} start time")" Margin="Margin.Dense" Variant="Variant.Filled"/></td>
+                            <td><MudNumericField T="int" Value="wave.MinPmcs" ValueChanged="value => SetWave(schedule, index, wave with { MinPmcs = value })" Min="@(wave.MinGroups * 2)" Max="@(wave.MaxPmcs)" aria-label="@($"Wave {index + 1} minimum PMCs")" Margin="Margin.Dense" Variant="Variant.Filled"/></td>
+                            <td><MudNumericField T="int" Value="wave.MaxPmcs" ValueChanged="value => SetWave(schedule, index, wave with { MaxPmcs = value })" Min="@(wave.MinPmcs)" Max="@(15)" aria-label="@($"Wave {index + 1} maximum PMCs")" Margin="Margin.Dense" Variant="Variant.Filled"/></td>
+                            <td><MudNumericField T="int" Value="wave.MinGroups" ValueChanged="value => SetWave(schedule, index, wave with { MinGroups = value })" Min="@(0)" Max="@(Math.Min(wave.MaxGroups, wave.MinPmcs / 2))" aria-label="@($"Wave {index + 1} minimum squads")" Margin="Margin.Dense" Variant="Variant.Filled"/></td>
+                            <td><MudNumericField T="int" Value="wave.MaxGroups" ValueChanged="value => SetWave(schedule, index, wave with { MaxGroups = value })" Min="@(wave.MinGroups)" Max="@(10)" aria-label="@($"Wave {index + 1} maximum squads")" Margin="Margin.Dense" Variant="Variant.Filled"/></td>
+                            <td><MudButton OnClick="() => RemoveWave(schedule, index)" aria-label="@($"Remove wave {index + 1}")">Remove</MudButton></td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <p>@(!Settings.Enable ? "Timed PMC waves are disabled on this map." : Settings.Schedule != null ? "No custom waves. Add a wave or regenerate from map settings." : "No waves fit the configured timing and raid length.")</p>
+        }
+        @if (preview.Groups.Count > 0)
+        {
+            <details class="abps-more">
+                <summary>Last generated waves for @BossSpawns.Maps[Map]</summary>
+                <ol>
+                    @foreach (var wave in preview.Groups)
+                    {
+                        <li value="@wave.Number">@string.Join(" · ", wave.Groups.Select(group => $"{TimeLabel(group.Time)} {group.Role[3..]} × {group.Size}"))</li>
+                    }
+                </ol>
+            </details>
+        }
+    }
+</MudPaper>
+
+@code {
+    [Parameter] public string Map { get; set; } = "bigmap";
+    [Parameter]
+    public EventCallback<string> MapChanged
+    {
+        get; set;
+    }
+
+    private PmcWavePreview? _previewSource;
+    private int _previewSeed;
+    private int _waveTimeRevision;
+    private WaveConfig Settings
+    {
+        get => ModConfig.EditorConfig.PmcConfig.GetMapWaves(Map);
+    }
+    private WaveConfig Editable
+    {
+        get => ModConfig.EditorConfig.PmcConfig.WavesByMap[Map] = Settings;
+    }
+    private WaveConfig Saved
+    {
+        get => ModConfig.OriginalConfig.PmcConfig.GetMapWaves(Map);
+    }
+    private int DefaultWaveCount
+    {
+        get => Map is "factory4_day" or "factory4_night" or "factory_event" or "labyrinth" ? 2 : 4;
+    }
+
+    private string ChangeName(string name)
+    {
+        return $"{BossSpawns.Maps[Map]} / {name}";
+    }
+
+    private static string TimeLabel(int seconds)
+    {
+        return $"{seconds / 60}:{seconds % 60:00}";
+    }
+
+    private void SetWaveTime(List<PmcTimedWave> schedule, int index, int time, int lastSecond)
+    {
+        var wave = schedule[index];
+        if (wave.Time == time)
+        {
+            return;
+        }
+
+        var earliest = 0;
+        var latest = lastSecond;
+        foreach (var other in schedule.Where((_, i) => i != index))
+        {
+            if (other.Time < time || other.Time == time && wave.Time > time)
+            {
+                earliest = Math.Max(earliest, other.Time + PmcSpawns.MinimumWaveInterval);
+            }
+            else
+            {
+                latest = Math.Min(latest, other.Time - PmcSpawns.MinimumWaveInterval);
+            }
+        }
+
+        if (earliest > latest)
+        {
+            _waveTimeRevision++;
+            Snackbar.Add($"No room at that time. Wave starts must be at least {PmcSpawns.MinimumWaveInterval} seconds apart.", Severity.Warning);
+            return;
+        }
+
+        var start = Math.Clamp(time, earliest, latest);
+        if (start != time)
+        {
+            _waveTimeRevision++;
+        }
+
+        SetWave(schedule, index, wave with
+        {
+            Time = start
+        });
+    }
+
+    private void SetWave(List<PmcTimedWave> schedule, int index, PmcTimedWave wave)
+    {
+        if (wave == schedule[index])
+        {
+            return;
+        }
+
+        schedule[index] = wave;
+        SaveSchedule(schedule);
+    }
+
+    private int? FindNewWaveTime(List<PmcTimedWave> schedule, int lastSecond)
+    {
+        if (schedule.Count == 0)
+        {
+            return Math.Clamp(Settings.DelayBeforeFirstWave, 0, lastSecond);
+        }
+
+        if (lastSecond - schedule[^1].Time >= PmcSpawns.MinimumWaveInterval)
+        {
+            return Math.Min(lastSecond, schedule[^1].Time + PmcWaveTimer);
+        }
+        var earliest = 0;
+        foreach (var wave in schedule)
+        {
+            if (wave.Time - earliest >= PmcSpawns.MinimumWaveInterval)
+            {
+                return earliest;
+            }
+
+            earliest = wave.Time + PmcSpawns.MinimumWaveInterval;
+        }
+        return null;
+    }
+
+    private void AddWave(List<PmcTimedWave> schedule, int? time)
+    {
+        if (time == null)
+        {
+            return;
+        }
+
+        schedule.Add(new PmcTimedWave(time.Value, PmcWaveMinBotsPerWave, PmcWaveBotsPerWave, 0, PmcWaveGroupCount));
+        SaveSchedule(schedule);
+    }
+
+    private void RemoveWave(List<PmcTimedWave> schedule, int index)
+    {
+        schedule.RemoveAt(index);
+        SaveSchedule(schedule);
+    }
+
+    private void SaveSchedule(List<PmcTimedWave> schedule)
+    {
+        Editable.Schedule = schedule.OrderBy(wave => wave.Time).ToList();
+        UpdateScheduleChange();
+    }
+
+    private void PreviewRoll()
+    {
+        _previewSource = MapSpawns.GetPmcWavePreview(Map);
+        _previewSeed = Random.Shared.Next();
+    }
+
+    private void Regenerate()
+    {
+        Editable.Schedule = null;
+        PreviewRoll();
+        UpdateScheduleChange();
+    }
+
+    private void UpdateScheduleChange()
+    {
+        var saved = Saved.Schedule;
+        var schedule = Settings.Schedule;
+        var changed = schedule == null ? saved != null : saved == null || !schedule.SequenceEqual(saved);
+        Utils.UpdateView(changed, false, ChangeName("Timed wave schedule"));
+    }
+
+    private bool PmcWavePmcsEnabled
+    {
+        get => Settings.Enable;
+        set
+        {
+            Utils.UpdateView(value, Saved.Enable, ChangeName(nameof(PmcWavePmcsEnabled)));
+            Editable.Enable = value;
+        }
+    }
+
+    private void UndoPmcWaveEnabled()
+    {
+        PmcWavePmcsEnabled = Saved.Enable;
+    }
+
+    private void DefaultPmcWaveEnabled()
+    {
+        PmcWavePmcsEnabled = false;
+    }
+
+
+    private bool PmcWavePmcsIgnoreMaxBotCaps
+    {
+        get => Settings.IgnoreMaxBotCaps;
+        set
+        {
+            Utils.UpdateView(value, Saved.IgnoreMaxBotCaps, ChangeName(nameof(PmcWavePmcsIgnoreMaxBotCaps)));
+            Editable.IgnoreMaxBotCaps = value;
+        }
+    }
+
+    private void UndoPmcWavesIgnoreMaxBotCaps()
+    {
+        PmcWavePmcsIgnoreMaxBotCaps = Saved.IgnoreMaxBotCaps;
+    }
+
+    private void DefaultPmcWavesIgnoreMaxBotCaps()
+    {
+        PmcWavePmcsIgnoreMaxBotCaps = false;
+    }
+
+    private int PmcWaveGroupChance
+    {
+        get => Settings.GroupChance;
+        set
+        {
+            Utils.UpdateView(value, Saved.GroupChance, ChangeName(nameof(PmcWaveGroupChance)));
+            Editable.GroupChance = value;
+        }
+    }
+
+    private void UndoPmcWaveGroupChance()
+    {
+        PmcWaveGroupChance = Saved.GroupChance;
+    }
+
+    private void DefaultPmcWaveGroupChance()
+    {
+        PmcWaveGroupChance = 10;
+    }
+
+    private int PmcWaveFollowerCount
+    {
+        get => Settings.MaxGroupSize;
+        set
+        {
+            Utils.UpdateView(value, Saved.MaxGroupSize, ChangeName(nameof(PmcWaveFollowerCount)));
+            Editable.MaxGroupSize = value;
+        }
+    }
+
+    private void UndoPmcWaveFollowerCount()
+    {
+        PmcWaveFollowerCount = Saved.MaxGroupSize;
+    }
+
+    private void DefaultPmcWaveFollowerCount()
+    {
+        PmcWaveFollowerCount = 1;
+    }
+
+    private int PmcWaveGroupCount
+    {
+        get => Settings.MaxGroupCount;
+        set
+        {
+            Utils.UpdateView(value, Saved.MaxGroupCount, ChangeName(nameof(PmcWaveGroupCount)));
+            Editable.MaxGroupCount = value;
+        }
+    }
+
+    private void UndoPmcWaveGroupCount()
+    {
+        PmcWaveGroupCount = Saved.MaxGroupCount;
+    }
+
+    private void DefaultPmcWaveGroupCount()
+    {
+        PmcWaveGroupCount = 2;
+    }
+
+    private int PmcWaveMinBotsPerWave
+    {
+        get => Math.Min(Settings.MinBotsPerWave, PmcWaveBotsPerWave);
+        set
+        {
+            var settings = Editable;
+            settings.MinBotsPerWave = value;
+            settings.MaxBotsPerWave = Math.Max(settings.MaxBotsPerWave, value);
+            UpdateWaveCountChanges(settings);
+        }
+    }
+
+    private void UndoPmcWaveMinPmcCount()
+    {
+        PmcWaveMinBotsPerWave = Math.Min(Saved.MinBotsPerWave, Saved.MaxBotsPerWave);
+    }
+
+    private void DefaultPmcWaveMinPmcCount()
+    {
+        PmcWaveMinBotsPerWave = Math.Min(1, PmcWaveBotsPerWave);
+    }
+
+    private int PmcWaveBotsPerWave
+    {
+        get => Settings.MaxBotsPerWave;
+        set
+        {
+            var settings = Editable;
+            settings.MinBotsPerWave = Math.Min(PmcWaveMinBotsPerWave, value);
+            settings.MaxBotsPerWave = value;
+            UpdateWaveCountChanges(settings);
+        }
+    }
+
+    private void UndoPmcWaveMaxPmcCount()
+    {
+        PmcWaveBotsPerWave = Saved.MaxBotsPerWave;
+    }
+
+    private void DefaultPmcWaveMaxPmcCount()
+    {
+        PmcWaveBotsPerWave = DefaultWaveCount;
+    }
+
+    private void UpdateWaveCountChanges(WaveConfig settings)
+    {
+        var saved = Saved;
+        Utils.UpdateView(settings.MinBotsPerWave, Math.Min(saved.MinBotsPerWave, saved.MaxBotsPerWave), ChangeName(nameof(PmcWaveMinBotsPerWave)));
+        Utils.UpdateView(settings.MaxBotsPerWave, saved.MaxBotsPerWave, ChangeName(nameof(PmcWaveBotsPerWave)));
+    }
+
+    private int PmcWaveDelayTimer
+    {
+        get => Settings.DelayBeforeFirstWave;
+        set
+        {
+            Utils.UpdateView(value, Saved.DelayBeforeFirstWave, ChangeName(nameof(PmcWaveDelayTimer)));
+            Editable.DelayBeforeFirstWave = value;
+        }
+    }
+
+    private void UndoPmcWaveDelayTimer()
+    {
+        PmcWaveDelayTimer = Saved.DelayBeforeFirstWave;
+    }
+
+    private void DefaultPmcWaveDelayTimer()
+    {
+        PmcWaveDelayTimer = 500;
+    }
+
+    private int PmcWaveTimer
+    {
+        get => Math.Max(PmcSpawns.MinimumWaveInterval, Settings.SecondsBetweenWaves);
+        set
+        {
+            value = Math.Max(PmcSpawns.MinimumWaveInterval, value);
+            Utils.UpdateView(value, Math.Max(PmcSpawns.MinimumWaveInterval, Saved.SecondsBetweenWaves), ChangeName(nameof(PmcWaveTimer)));
+            Editable.SecondsBetweenWaves = value;
+        }
+    }
+
+    private void UndoPmcWaveTimer()
+    {
+        PmcWaveTimer = Saved.SecondsBetweenWaves;
+    }
+
+    private void DefaultPmcWaveTimer()
+    {
+        PmcWaveTimer = 360;
+    }
+
+    private int PmcWaveEndTimer
+    {
+        get => Settings.StopWavesBeforeEndOfRaidLimit;
+        set
+        {
+            Utils.UpdateView(value, Saved.StopWavesBeforeEndOfRaidLimit, ChangeName(nameof(PmcWaveEndTimer)));
+            Editable.StopWavesBeforeEndOfRaidLimit = value;
+        }
+    }
+
+    private void UndoPmcWaveEndTimer()
+    {
+        PmcWaveEndTimer = Saved.StopWavesBeforeEndOfRaidLimit;
+    }
+
+    private void DefaultPmcWaveEndTimer()
+    {
+        PmcWaveEndTimer = 300;
+    }
+}

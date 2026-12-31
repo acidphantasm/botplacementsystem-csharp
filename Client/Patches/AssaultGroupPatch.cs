@@ -2,6 +2,7 @@
 using EFT;
 using HarmonyLib;
 using SPTushonka.Reflection.Patching;
+// ReSharper disable InconsistentNaming
 
 namespace BotPlacementSystemClient.Patches;
 
@@ -15,7 +16,12 @@ internal class AssaultGroupPatch : ModulePatch
     [PatchPrefix]
     private static bool PatchPrefix(ProfileSettings __instance)
     {
-        if(__instance.Role == WildSpawnType.assaultGroup)
+        if (LocalRaidStartedPatch.IsTerminal || LocalRaidStartedPatch.UseVanillaSpawns)
+        {
+            return true;
+        }
+
+        if (__instance.Role == WildSpawnType.assaultGroup)
         {
             __instance.Role = WildSpawnType.assault;
         }

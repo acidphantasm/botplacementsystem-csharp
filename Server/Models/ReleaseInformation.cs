@@ -5,11 +5,20 @@ namespace BotPlacementSystemServer.Models;
 public class ReleaseInformation
 {
     [JsonPropertyName("tag_name")]
-    public required string Version { get; init; }
+    public required string Version
+    {
+        get; init;
+    }
 
     [JsonPropertyName("html_url")]
-    public required string DownloadUrl { get; init; }
+    public required string DownloadUrl
+    {
+        get; init;
+    }
 
     [JsonPropertyName("published_at")]
-    public required DateTime ReleaseDate { get; init; }
+    public required DateTime ReleaseDate
+    {
+        get; init;
+    }
 }

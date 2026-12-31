@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Reflection;
 using BotPlacementSystemClient.Utils;
 using EFT;
@@ -22,9 +21,29 @@ internal class TryToSpawnInZonePatch : ModulePatch
     [PatchPrefix]
     private static bool PatchPrefix(BotSpawner __instance, ref BotZone botZone, BotCreationData data, bool withCheckMinMax, bool newWave, ref Il2CppSystem.Collections.Generic.List<ISpawnPoint> pointsToSpawn, bool forcedSpawn = false)
     {
+        if (LocalRaidStartedPatch.BotsDisabled)
+        {
+            return false;
+        }
+
+        if (LocalRaidStartedPatch.UseVanillaSpawns)
+        {
+            return true;
+        }
+
         try
         {
             if (__instance == null || __instance == Utility.StoppedSpawner || __instance._gameEnd || __instance._cancellationTokenSource?.IsCancellationRequested == true)
+            {
+                return false;
+            }
+
+            if (data.IsValidSpawnType(WildSpawnType.marksman) && (botZone == null || !botZone.SnipeZone))
+            {
+                return false;
+            }
+
+            if (data.IsValidSpawnType(WildSpawnType.assault) && botZone != null && botZone.SnipeZone)
             {
                 return false;
             }
@@ -55,30 +74,34 @@ internal class TryToSpawnInZonePatch : ModulePatch
             List<Player> scavList;
             lock (Utility.SpawnPointLock)
             {
-                pmcList = Utility.CachedPmcs.Concat(Utility.CachedConnectedPlayers.Where(p => p.Profile.Side is EPlayerSide.Bear or EPlayerSide.Usec)).ToList();
-                scavList = Utility.CachedAssaultBots.Concat(Utility.CachedConnectedPlayers.Where(p => p.Profile.Side == EPlayerSide.Savage)).ToList();
+                Utility.GetPlayersForSpawnChecks(false, out pmcList, out scavList);
             }
 
             pointsToSpawn = GetValidSpawnPoints(botZone, mapName, pmcList, pmcDistance, scavList, scavDistance,
                 botType).ToIl2CppList();
 
-            if (!isSmallMap)
+            if (!isSmallMap || hotZoneSelected)
             {
-                var scavsInZone = __instance.BotGame.BotsController.Bots.GetListByZone(botZone)
-                    .Count(x => x.IsRole(WildSpawnType.assault));
+                var scavsInZone = Utility.CountScavs(__instance.BotGame.BotsController, botZone);
 
-                if (scavsInZone >= Plugin.ZoneScavCap && (mapHasHotzone && !hotZoneSelected || !mapHasHotzone) ||
-                    scavsInZone >= Plugin.HotzoneScavCap && mapHasHotzone && hotZoneSelected)
+                if (scavsInZone >= (hotZoneSelected ? Plugin.RaidSettings.HotzoneScavCap : Plugin.RaidSettings.ZoneScavCap))
                 {
+                    if (hotZoneSelected)
+                    {
+                        pointsToSpawn.Clear();
+                    }
+
                     if (Utility.CachedNonSnipeZones.Count == 0)
                     {
                         pointsToSpawn = null;
-                        return true;
+                        return !hotZoneSelected;
                     }
+                    
                     var newBotZone = Utility.GetNewValidBotZone();
-                    pointsToSpawn = GetNewSpawnPoints(mapName, newBotZone, mapHasHotzone, pmcList, pmcDistance, scavList, botType).ToIl2CppList();
+                    pointsToSpawn = GetNewSpawnPoints(__instance, mapName, newBotZone, mapHasHotzone, pmcList, pmcDistance, scavList, botType).ToIl2CppList();
                     if (pointsToSpawn.Count > 0)
                     {
+                        LogZoneRedirect(mapName, data.Profiles[0].Nickname, botZone, newBotZone);
                         botZone = newBotZone;
                         return true;
                     }
@@ -94,10 +117,12 @@ internal class TryToSpawnInZonePatch : ModulePatch
                 for (var i = 0; i < Math.Min(5, validZones.Count); i++)
                 {
                     var newBotZone = validZones[i];
-                    pointsToSpawn = GetNewSpawnPoints(mapName, newBotZone, mapHasHotzone, pmcList,
+                    pointsToSpawn = GetNewSpawnPoints(__instance, mapName, newBotZone, mapHasHotzone, pmcList,
                         pmcDistance, scavList, botType).ToIl2CppList();
+                    
                     if (pointsToSpawn.Count > 0)
                     {
+                        LogZoneRedirect(mapName, data.Profiles[0].Nickname, botZone, newBotZone);
                         botZone = newBotZone;
                         return true;
                     }
@@ -105,6 +130,10 @@ internal class TryToSpawnInZonePatch : ModulePatch
 
                 Plugin.LogSource.LogInfo($"{data.Profiles[0].Nickname} - {botZone.NameZone} - Returning null points, no valid points in distance");
                 pointsToSpawn = null;
+                if (hotZoneSelected)
+                {
+                    return false;
+                }
             }
         }
         catch (Exception ex)
@@ -114,6 +143,14 @@ internal class TryToSpawnInZonePatch : ModulePatch
         return true;
     }
 
+    private static void LogZoneRedirect(string map, string nickname, BotZone requested, BotZone selected)
+    {
+        if (AbpsConfig.DebugLogging.Value)
+        {
+            Plugin.LogSource.LogInfo($"Scav zone redirect | Map={map} | Nickname={nickname} | RequestedZone={requested.NameZone} | SelectedZone={selected.NameZone} | IsHotzone={DoesMapHaveHotzones(map) && IsZoneHotzone(map, selected.NameZone)}");
+        }
+    }
+
     private static List<ISpawnPoint> GetValidSpawnPoints(BotZone botZone, string location, IReadOnlyCollection<Player> pmcList, float pmcDistance, IReadOnlyCollection<Player> scavList, float scavDistance, WildSpawnType botType)
     {
         var validSpawnPoints = new List<ISpawnPoint>();
@@ -121,10 +158,15 @@ internal class TryToSpawnInZonePatch : ModulePatch
         if (allSpawnPoints.Count == 0)
         {
             // fallback to vanilla
-            allSpawnPoints = botZone.SpawnPoints
-                .Where(x => x.Categories == ESpawnCategoryMask.All || x.Categories.ContainBotCategory())
-                .OrderBy(_ => MyExtensions.Random(0f, 1f))
-                .ToList();
+            allSpawnPoints = [];
+            foreach (var point in botZone.SpawnPoints)
+            {
+                if (point.Categories == ESpawnCategoryMask.All || point.Categories.ContainBotCategory())
+                {
+                    allSpawnPoints.Add(point);
+                }
+            }
+            allSpawnPoints = Utility.InRandomSpawnOrder(allSpawnPoints);
         }
 
         foreach (var checkPoint in allSpawnPoints)
@@ -133,11 +175,13 @@ internal class TryToSpawnInZonePatch : ModulePatch
             {
                 continue;
             }
-            validSpawnPoints.Add(checkPoint); 
+
+            validSpawnPoints.Add(checkPoint);
             return validSpawnPoints;
         }
         return validSpawnPoints;
     }
+
     private static bool IsValid(ISpawnPoint spawnPoint, IReadOnlyCollection<Player> players, float distance)
     {
         if (spawnPoint?.Collider == null)
@@ -149,14 +193,14 @@ internal class TryToSpawnInZonePatch : ModulePatch
         {
             return true;
         }
-            
+
         foreach (var player in players)
         {
             if (player == null || Utility.IsPlayerHeadless(player))
             {
                 continue;
             }
-                
+
             Vector3 playerPosition;
             try
             {
@@ -167,11 +211,12 @@ internal class TryToSpawnInZonePatch : ModulePatch
                 Plugin.LogSource.LogInfo($"Player Position is Null when checking Scav.IsValid()");
                 continue;
             }
-                
+
             if (spawnPoint.Collider.Contains(playerPosition))
             {
                 return false;
             }
+
             if (Vector3.Distance(spawnPoint.Position, playerPosition) < distance)
             {
                 return false;
@@ -179,45 +224,60 @@ internal class TryToSpawnInZonePatch : ModulePatch
         }
         return true;
     }
+
     private static float GetDistanceForMap(string mapName)
     {
         var distance = mapName switch
         {
-            "bigmap"                           => Plugin.CustomsScavSpawnDistanceCheck,
-            "factory4_day" or "factory4_night" => Plugin.FactoryScavSpawnDistanceCheck,
-            "interchange"                      => Plugin.InterchangeScavSpawnDistanceCheck,
-            "laboratory"                       => Plugin.LabsScavSpawnDistanceCheck,
-            "lighthouse"                       => Plugin.LighthouseScavSpawnDistanceCheck,
-            "rezervbase"                       => Plugin.ReserveScavSpawnDistanceCheck,
-            "sandbox" or "sandbox_high"        => Plugin.GroundZeroScavSpawnDistanceCheck,
-            "shoreline"                        => Plugin.ShorelineScavSpawnDistanceCheck,
-            "tarkovstreets"                    => Plugin.StreetsScavSpawnDistanceCheck,
-            "woods"                            => Plugin.WoodsScavSpawnDistanceCheck,
-            "labyrinth"                        => Plugin.LabyrinthScavSpawnDistanceCheck,
-            _                                  => -1f,
+            "bigmap" => Plugin.RaidSettings.CustomsScavSpawnDistanceCheck,
+            "factory4_day" or "factory4_night" => Plugin.RaidSettings.FactoryScavSpawnDistanceCheck,
+            "factory_event" => Plugin.RaidSettings.FactoryEventScavSpawnDistanceCheck,
+            "interchange" => Plugin.RaidSettings.InterchangeScavSpawnDistanceCheck,
+            "laboratory" => Plugin.RaidSettings.LabsScavSpawnDistanceCheck,
+            "laboratory_dark" => Plugin.RaidSettings.LaboratoryDarkScavSpawnDistanceCheck,
+            "laboratory_event" => Plugin.RaidSettings.LaboratoryEventScavSpawnDistanceCheck,
+            "lighthouse" => Plugin.RaidSettings.LighthouseScavSpawnDistanceCheck,
+            "rezervbase" => Plugin.RaidSettings.ReserveScavSpawnDistanceCheck,
+            "sandbox" or "sandbox_high" => Plugin.RaidSettings.GroundZeroScavSpawnDistanceCheck,
+            "shoreline" => Plugin.RaidSettings.ShorelineScavSpawnDistanceCheck,
+            "tarkovstreets" => Plugin.RaidSettings.StreetsScavSpawnDistanceCheck,
+            "woods" => Plugin.RaidSettings.WoodsScavSpawnDistanceCheck,
+            "icebreaker" => Plugin.RaidSettings.IcebreakerScavSpawnDistanceCheck,
+            "terminal" => Plugin.RaidSettings.TerminalScavSpawnDistanceCheck,
+            "labyrinth" => Plugin.RaidSettings.LabyrinthScavSpawnDistanceCheck,
+            _ => -1f,
         };
 
         if (distance < 0f)
         {
-            if (Plugin.DebugLogging)
+            if (AbpsConfig.DebugLogging.Value)
+            {
                 Plugin.LogSource.LogInfo($"TryToSpawnInZonePatch | GetDistanceForMap | Unknown map '{mapName}' - falling back to 10f");
+            }
+
             return 10f;
         }
 
         return distance;
     }
-        
+
     private static bool DoesMapHaveHotzones(string mapName)
     {
-        return Plugin.EnableHotzones && Utility.MapHotSpots.ContainsKey(mapName);
+        return Plugin.RaidSettings.EnableHotzones && Plugin.RaidSettings.GetHotzones(mapName).Length > 0;
     }
+
     private static bool IsZoneHotzone(string mapName, string botZone)
     {
-        return Utility.MapHotSpots[mapName].Contains(botZone);
+        return Array.IndexOf(Plugin.RaidSettings.GetHotzones(mapName), botZone) >= 0;
     }
-    private static List<ISpawnPoint> GetNewSpawnPoints(string mapName, BotZone newBotZone, bool mapHasHotzone, IReadOnlyCollection<Player> pmcList, float pmcDistance, IReadOnlyCollection<Player> scavList, WildSpawnType botType)
+
+    private static List<ISpawnPoint> GetNewSpawnPoints(BotSpawner spawner, string mapName, BotZone newBotZone, bool mapHasHotzone, IReadOnlyCollection<Player> pmcList, float pmcDistance, IReadOnlyCollection<Player> scavList, WildSpawnType botType)
     {
         var hotZoneSelected = mapHasHotzone && IsZoneHotzone(mapName, newBotZone.NameZone);
+        if (hotZoneSelected && Utility.CountScavs(spawner.BotGame.BotsController, newBotZone) >= Plugin.RaidSettings.HotzoneScavCap)
+        {
+            return [];
+        }
         var scavDistance = hotZoneSelected ? 10f : 40f;
 
         var newPoints = GetValidSpawnPoints(newBotZone, mapName, pmcList, pmcDistance, scavList, scavDistance, botType);

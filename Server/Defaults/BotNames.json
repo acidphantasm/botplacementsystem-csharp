@@ -1,0 +1,330 @@
+{
+  "arenaFighter": {
+    "name": "Arena Fighter",
+    "policy": "block"
+  },
+  "arenaFighterEvent": {
+    "name": "Smuggler",
+    "policy": "manage"
+  },
+  "assault": {
+    "name": "Scav",
+    "policy": "manage"
+  },
+  "assaultGroup": {
+    "name": "Scav Group",
+    "policy": "block"
+  },
+  "assaultTutorial": {
+    "name": "Tutorial Scav",
+    "policy": "ignore"
+  },
+  "blackDivision": {
+    "name": "Black Division Soldier",
+    "policy": "manage"
+  },
+  "bossBoar": {
+    "name": "Kaban",
+    "policy": "manage"
+  },
+  "bossBoarSniper": {
+    "name": "Kaban Sniper",
+    "policy": "manage"
+  },
+  "bossBully": {
+    "name": "Reshala",
+    "policy": "manage"
+  },
+  "bossBullyBlackDiv": {
+    "name": "Black Division (Elite)",
+    "policy": "manage"
+  },
+  "bossGluhar": {
+    "name": "Glukhar",
+    "policy": "manage"
+  },
+  "bossKilla": {
+    "name": "Killa",
+    "policy": "manage"
+  },
+  "bossKillaAgro": {
+    "name": "Killa (Labyrinth)",
+    "policy": "manage"
+  },
+  "bossKnight": {
+    "name": "Knight (Goons)",
+    "policy": "manage"
+  },
+  "bossKojaniy": {
+    "name": "Shturman",
+    "policy": "manage"
+  },
+  "bossKolontay": {
+    "name": "Kollontay",
+    "policy": "manage"
+  },
+  "bossPartisan": {
+    "name": "Partisan",
+    "policy": "manage"
+  },
+  "bossSanitar": {
+    "name": "Sanitar",
+    "policy": "manage"
+  },
+  "bossScourgeEventLab": {
+    "name": "Scourge",
+    "policy": "manage"
+  },
+  "bossTagilla": {
+    "name": "Tagilla",
+    "policy": "manage"
+  },
+  "bossTagillaAgro": {
+    "name": "Tagilla (Labyrinth)",
+    "policy": "manage"
+  },
+  "bossTest": {
+    "name": "Test Boss",
+    "policy": "block"
+  },
+  "bossWedge": {
+    "name": "Wedge",
+    "policy": "manage"
+  },
+  "bossWedgeLab": {
+    "name": "Wedge (Labs)",
+    "policy": "manage"
+  },
+  "bossZryachiy": {
+    "name": "Zryachiy",
+    "policy": "manage"
+  },
+  "civilian": {
+    "name": "Civilian",
+    "policy": "ignore"
+  },
+  "crazyAssaultEvent": {
+    "name": "Crazy Scav",
+    "policy": "manage"
+  },
+  "cursedAssault": {
+    "name": "Cursed Scav",
+    "policy": "block"
+  },
+  "exUsec": {
+    "name": "Rogue",
+    "policy": "manage"
+  },
+  "exUsecFree": {
+    "name": "Rogue (Free)",
+    "policy": "manage"
+  },
+  "followerBigPipe": {
+    "name": "Big Pipe (Goons)",
+    "policy": "manage"
+  },
+  "followerBirdEye": {
+    "name": "Birdeye (Goons)",
+    "policy": "manage"
+  },
+  "followerBoar": {
+    "name": "Kaban Guard",
+    "policy": "manage"
+  },
+  "followerBoarClose1": {
+    "name": "Basmach (Kaban Guard)",
+    "policy": "manage"
+  },
+  "followerBoarClose2": {
+    "name": "Gus (Kaban Guard)",
+    "policy": "manage"
+  },
+  "followerBully": {
+    "name": "Reshala Guard",
+    "policy": "manage"
+  },
+  "followerBullyBlackDiv": {
+    "name": "Black Division Guard",
+    "policy": "manage"
+  },
+  "followerGluharAssault": {
+    "name": "Glukhar Assault Guard",
+    "policy": "manage"
+  },
+  "followerGluharScout": {
+    "name": "Glukhar Scout",
+    "policy": "manage"
+  },
+  "followerGluharSecurity": {
+    "name": "Glukhar Security Guard",
+    "policy": "manage"
+  },
+  "followerGluharSnipe": {
+    "name": "Glukhar Sniper",
+    "policy": "block"
+  },
+  "followerKojaniy": {
+    "name": "Shturman Guard",
+    "policy": "manage"
+  },
+  "followerKolontayAssault": {
+    "name": "Kollontay Assault Guard",
+    "policy": "manage"
+  },
+  "followerKolontaySecurity": {
+    "name": "Kollontay Security Guard",
+    "policy": "manage"
+  },
+  "followerSanitar": {
+    "name": "Sanitar Guard",
+    "policy": "manage"
+  },
+  "followerScourgeEventLab": {
+    "name": "Scourge Guard",
+    "policy": "manage"
+  },
+  "followerTagilla": {
+    "name": "Tagilla Guard",
+    "policy": "manage"
+  },
+  "followerTest": {
+    "name": "Test Follower",
+    "policy": "block"
+  },
+  "followerWedgeLab": {
+    "name": "Wedge Guard (Labs)",
+    "policy": "manage"
+  },
+  "followerZryachiy": {
+    "name": "Zryachiy Guard",
+    "policy": "manage"
+  },
+  "gifter": {
+    "name": "Santa",
+    "policy": "ignore"
+  },
+  "infectedAssault": {
+    "name": "Infected Scav",
+    "policy": "ignore"
+  },
+  "infectedCivil": {
+    "name": "Infected Civilian",
+    "policy": "ignore"
+  },
+  "infectedLaborant": {
+    "name": "Infected Lab Worker",
+    "policy": "ignore"
+  },
+  "infectedPmc": {
+    "name": "Infected PMC",
+    "policy": "ignore"
+  },
+  "infectedScreamer": {
+    "name": "Infected Screamer",
+    "policy": "ignore"
+  },
+  "infectedTagilla": {
+    "name": "Infected Tagilla",
+    "policy": "ignore"
+  },
+  "marksman": {
+    "name": "Sniper Scav",
+    "policy": "manage"
+  },
+  "peacefullZryachiyEvent": {
+    "name": "Peaceful Zryachiy (Event)",
+    "policy": "ignore"
+  },
+  "peacemaker": {
+    "name": "Peacemaker",
+    "policy": "block"
+  },
+  "pmcBEAR": {
+    "name": "BEAR PMC",
+    "policy": "manage"
+  },
+  "pmcBot": {
+    "name": "Raider",
+    "policy": "manage"
+  },
+  "pmcBotBlackDiv": {
+    "name": "Black Division Raider",
+    "policy": "manage"
+  },
+  "pmcBotBlackDivSeason": {
+    "name": "Black Division Raider (Seasonal)",
+    "policy": "ignore"
+  },
+  "pmcUSEC": {
+    "name": "USEC PMC",
+    "policy": "manage"
+  },
+  "ravangeZryachiyEvent": {
+    "name": "Vengeful Zryachiy (Event)",
+    "policy": "ignore"
+  },
+  "sectactPriestEvent": {
+    "name": "Cultist Priest (Event)",
+    "policy": "ignore"
+  },
+  "sectantOni": {
+    "name": "Oni",
+    "policy": "ignore"
+  },
+  "sectantPredvestnik": {
+    "name": "Predvestnik",
+    "policy": "ignore"
+  },
+  "sectantPriest": {
+    "name": "Cultist Priest",
+    "policy": "manage"
+  },
+  "sectantPrizrak": {
+    "name": "Prizrak",
+    "policy": "ignore"
+  },
+  "sectantWarrior": {
+    "name": "Cultist Warrior",
+    "policy": "manage"
+  },
+  "sentry": {
+    "name": "Sentry",
+    "policy": "manage"
+  },
+  "shooterBTR": {
+    "name": "BTR Gunner",
+    "policy": "ignore"
+  },
+  "skier": {
+    "name": "Skier",
+    "policy": "block"
+  },
+  "spiritSpring": {
+    "name": "Spring Spirit",
+    "policy": "block"
+  },
+  "spiritWinter": {
+    "name": "Winter Spirit",
+    "policy": "block"
+  },
+  "tagillaHelperAgro": {
+    "name": "Tagilla Helper (Labyrinth)",
+    "policy": "manage"
+  },
+  "test": {
+    "name": "Test Bot",
+    "policy": "block"
+  },
+  "vsRF": {
+    "name": "RUAF Soldier",
+    "policy": "manage"
+  },
+  "vsRFFight": {
+    "name": "RUAF Fighter",
+    "policy": "manage"
+  },
+  "vsRFSniper": {
+    "name": "RUAF Sniper",
+    "policy": "manage"
+  }
+}

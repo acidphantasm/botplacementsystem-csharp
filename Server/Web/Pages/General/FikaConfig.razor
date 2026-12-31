@@ -1,0 +1,99 @@
+﻿@page "/botplacementsystem/fikaconfig"
+@layout MainLayout
+@attribute [Authorize(Policy = "Administrator")]
+
+<SectionContent SectionName="abps-page-heading">Fika Compatibility</SectionContent>
+<MudMainContent>
+    <MudContainer>
+        <MudTabs Class="abps-tabs abps-section-tabs" TabHeaderClass="abps-section-tab-header" MinimumTabWidth="auto" KeepPanelsAlive="true" LazyLoadPanels="true">
+
+            <MudTabPanel Text="Connected Players" PanelClass="abps-section-panel">
+                <MudPaper Class="abps-panel" Elevation="0">
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Connected Player Timeout</div>
+                            <div class="abps-setting-description">Seconds before logging a warning while waiting for a human player. Pending placements keep waiting.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@FikaConnectedPlayerTimeout</span>
+                            <MudSlider T="double" @bind-Value="FikaConnectedPlayerTimeout" ValueLabel="true" Min="0.5" Max="10.0" Step="0.1" Color="Color.Info" Size="Size.Medium" aria-label="Connected Player Timeout" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(FikaConnectedPlayerTimeout)))
+                            {
+                                <MudButton @onclick="UndoFikaConnectedPlayerTimeout" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(FikaConnectedPlayerTimeout, 3.0))
+                            {
+                                <MudButton @onclick="DefaultFikaConnectedPlayerTimeout" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Connected Player Check Timer</div>
+                            <div class="abps-setting-description">Milliseconds between checks while a placement waits for a human player.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@FikaConnectedPlayerCheckTimer</span>
+                            <MudSlider T="int" @bind-Value="FikaConnectedPlayerCheckTimer" ValueLabel="true" Min="100" Max="3000" Step="1" Color="Color.Info" Size="Size.Medium" aria-label="Connected Player Check Timer" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(FikaConnectedPlayerCheckTimer)))
+                            {
+                                <MudButton @onclick="UndoFikaConnectedPlayerCheckTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && FikaConnectedPlayerCheckTimer != 250)
+                            {
+                                <MudButton @onclick="DefaultFikaConnectedPlayerCheckTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+                </MudPaper>
+            </MudTabPanel>
+        </MudTabs>
+    </MudContainer>
+</MudMainContent>
+
+@code {
+    private double FikaConnectedPlayerTimeout
+    {
+        get => ModConfig.EditorConfig.ClientSettings.ConnectedPlayerTimeout;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.ConnectedPlayerTimeout, nameof(FikaConnectedPlayerTimeout));
+            ModConfig.EditorConfig.ClientSettings.ConnectedPlayerTimeout = value;
+        }
+    }
+
+    private void UndoFikaConnectedPlayerTimeout()
+    {
+        FikaConnectedPlayerTimeout = ModConfig.OriginalConfig.ClientSettings.ConnectedPlayerTimeout;
+    }
+
+    private void DefaultFikaConnectedPlayerTimeout()
+    {
+        FikaConnectedPlayerTimeout = 3.0;
+    }
+
+    private int FikaConnectedPlayerCheckTimer
+    {
+        get => ModConfig.EditorConfig.ClientSettings.ConnectedPlayerCheckTimer;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.ConnectedPlayerCheckTimer, nameof(FikaConnectedPlayerCheckTimer));
+            ModConfig.EditorConfig.ClientSettings.ConnectedPlayerCheckTimer = value;
+        }
+    }
+
+    private void UndoFikaConnectedPlayerCheckTimer()
+    {
+        FikaConnectedPlayerCheckTimer = ModConfig.OriginalConfig.ClientSettings.ConnectedPlayerCheckTimer;
+    }
+
+    private void DefaultFikaConnectedPlayerCheckTimer()
+    {
+        FikaConnectedPlayerCheckTimer = 250;
+    }
+}

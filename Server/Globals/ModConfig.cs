@@ -11,27 +11,43 @@ namespace BotPlacementSystemServer.Globals;
 using SPTarkov.Common.Models.Logging;
 using SPTarkov.Server.Core.Helpers.Server;
 
-[Injectable (InjectionType.Singleton, TypePriority = OnLoadOrder.Preload)]
+[Injectable(InjectionType.Singleton, TypePriority = OnLoadOrder.Preload)]
 public class ModConfig : IOnLoad
 {
     private static JsonUtil _jsonUtil = null!;
     private static FileUtil _fileUtil = null!;
     private static ISptLogger<ModConfig> _logger = null!;
-    
-    public static MapZoneDefaults? MapZoneDefaults { get; private set; }
-    public static Dictionary<string, string[]> BossZones { get; } = [];
-    public static BossWaveDefaults? BossWaveDefaults { get; private set; }
-    public static MapBossSpawnDefaults? MapBossSpawnDefaults { get; private set; }
-    public static PmcDefaults? PmcDefaults { get; private set; }
-    public static ScavDefaults? ScavDefaults { get; private set; }
-    public static HostilityDefaults? HostilityDefaults { get; private set; }
-    public static AbpsConfig Config {get; private set;} = null!;
-    public static AbpsConfig OriginalConfig {get; private set;} = null!;
-    
+
+    public static Dictionary<string, BotRoleDefinition> BotRoleNames { get; private set; } = [];
+    public static System.Collections.Concurrent.ConcurrentDictionary<string, List<MapSpawnPoint>> PmcSpawnPoints { get; } = [];
+    public static System.Collections.Concurrent.ConcurrentDictionary<string, BossZoneCatalog> BossZones { get; } = [];
+    public static BossWaveDefaults? BossWaveDefaults
+    {
+        get; private set;
+    }
+    public static MapBossSpawnDefaults? MapBossSpawnDefaults
+    {
+        get; private set;
+    }
+    public static PmcDefaults? PmcDefaults
+    {
+        get; private set;
+    }
+    public static ScavDefaults? ScavDefaults
+    {
+        get; private set;
+    }
+    public static HostilityDefaults? HostilityDefaults
+    {
+        get; private set;
+    }
+    public static AbpsConfig EditorConfig { get; private set; } = null!;
+    public static AbpsConfig OriginalConfig { get; private set; } = null!;
+
     private static int _isActivelyProcessingFlag = 0;
-    
-    public static string? _modPath = null!;
-    
+
+    public static string ModPath = null!;
+
     public static event Action? ConfigChanged;
 
     public ModConfig(
@@ -40,63 +56,66 @@ public class ModConfig : IOnLoad
         ModHelper modHelper,
         ISptLogger<ModConfig> logger)
     {
-        _modPath = modHelper.GetAbsolutePathToModFolder(Assembly.GetExecutingAssembly());
+        ModPath = modHelper.GetAbsolutePathToModFolder(Assembly.GetExecutingAssembly());
         _jsonUtil = jsonUtil;
         _fileUtil = fileUtil;
         _logger = logger;
     }
-    
+
     public async Task OnLoadAsync(CancellationToken token)
     {
-        var configPath = Path.Combine(_modPath, "config.json");
-        var defaultConfigPath = Path.Combine(_modPath, "Defaults", "config.default.json");
-        
-        if (!File.Exists(configPath))
+        EditorConfig = await ReadConfig(token);
+        OriginalConfig = DeepClone(EditorConfig);
+
+        var botNames = await _jsonUtil.DeserializeFromFileAsync<Dictionary<string, BotRoleDefinition>>(Path.Combine(ModPath, "Defaults", "BotNames.json"), token) ?? throw new ArgumentNullException();
+        BotRoleNames = new(botNames, StringComparer.OrdinalIgnoreCase);
+        BossWaveDefaults = await _jsonUtil.DeserializeFromFileAsync<BossWaveDefaults>(Path.Combine(ModPath, "Defaults", "Bosses.json"), token) ?? throw new ArgumentNullException();
+        foreach (var role in BossWaveDefaults.Keys.Where(role => !BotNames.CanManage(role)).ToList())
         {
-            File.Copy(defaultConfigPath, configPath);
+            BossWaveDefaults.Remove(role);
         }
-        
-        var rawConfig = await _fileUtil.ReadFileAsync(configPath, token);
-        var rawDefaultConfig = await _fileUtil.ReadFileAsync(defaultConfigPath, token);
-        
-        Config = _jsonUtil.Deserialize<AbpsConfig>(rawConfig) ?? throw new ArgumentNullException();
-        
-        if (ConfigHelper.IsJsonOutdated(rawConfig, rawDefaultConfig, Config))
-        {
-            await _fileUtil.WriteFileAsync(configPath, _jsonUtil.Serialize(Config, true)!);
-            _logger.Success("[ABPS] Config updated and/or repaired.");
-        }
-        
-        OriginalConfig = DeepClone(Config);
-        
-        MapZoneDefaults = await _jsonUtil.DeserializeFromFileAsync<MapZoneDefaults>(Path.Combine(_modPath, "Defaults", "MapZones.json"), token) ?? throw new ArgumentNullException();
-        BossWaveDefaults = await _jsonUtil.DeserializeFromFileAsync<BossWaveDefaults>(Path.Combine(_modPath, "Defaults", "Bosses.json"), token) ?? throw new ArgumentNullException();
-        MapBossSpawnDefaults = await _jsonUtil.DeserializeFromFileAsync<MapBossSpawnDefaults>(Path.Combine(_modPath, "Defaults", "MapBossSpawns.json"), token) ?? throw new ArgumentNullException();
+        MapBossSpawnDefaults = await _jsonUtil.DeserializeFromFileAsync<MapBossSpawnDefaults>(Path.Combine(ModPath, "Defaults", "MapBossSpawns.json"), token) ?? throw new ArgumentNullException();
         foreach (var map in Controllers.BossSpawns.Maps.Keys)
         {
-            var catalog = await _jsonUtil.DeserializeFromFileAsync<BossZoneCatalog>(Path.Combine(_modPath, "Defaults", "BossZones", $"{map}.json"), token) ?? throw new ArgumentNullException();
-            BossZones[map] = catalog.Zones.Select(zone => zone.Name).ToArray();
+            var catalog = await _jsonUtil.DeserializeFromFileAsync<BossZoneCatalog>(Path.Combine(ModPath, "Defaults", "BossZones", $"{map}.json"), token) ?? throw new ArgumentNullException();
+            BossZones[map] = catalog;
+            Controllers.CustomSpawnPoints.Load(map);
         }
-
-        PmcDefaults = await _jsonUtil.DeserializeFromFileAsync<PmcDefaults>(Path.Combine(_modPath, "Defaults", "PMCs.json"), token) ?? throw new ArgumentNullException();
-        ScavDefaults = await _jsonUtil.DeserializeFromFileAsync<ScavDefaults>(Path.Combine(_modPath, "Defaults", "Scavs.json"), token) ?? throw new ArgumentNullException();
-        HostilityDefaults = await _jsonUtil.DeserializeFromFileAsync<HostilityDefaults>(Path.Combine(_modPath, "Defaults", "Hostility.json"), token) ?? throw new ArgumentNullException();
+        PmcDefaults = await _jsonUtil.DeserializeFromFileAsync<PmcDefaults>(Path.Combine(ModPath, "Defaults", "PMCs.json"), token) ?? throw new ArgumentNullException();
+        ScavDefaults = await _jsonUtil.DeserializeFromFileAsync<ScavDefaults>(Path.Combine(ModPath, "Defaults", "Scavs.json"), token) ?? throw new ArgumentNullException();
+        HostilityDefaults = await _jsonUtil.DeserializeFromFileAsync<HostilityDefaults>(Path.Combine(ModPath, "Defaults", "Hostility.json"), token) ?? throw new ArgumentNullException();
     }
-    
+
+    private static async Task<AbpsConfig> ReadConfig(CancellationToken token)
+    {
+        var configPath = Path.Combine(ModPath, "config.json");
+        var defaultConfigPath = Path.Combine(ModPath, "Defaults", "config.default.json");
+        var defaults = await _fileUtil.ReadFileAsync(defaultConfigPath, token);
+        if (File.Exists(configPath))
+        {
+            var config = await _fileUtil.ReadFileAsync(configPath, token);
+            if (!ConfigHelper.IsJsonOutdated(config, defaults))
+            {
+                return _jsonUtil.Deserialize<AbpsConfig>(config) ?? throw new ArgumentNullException();
+            }
+            _logger.Warning("[ABPS] Config schema mismatch. Replacing config.json with the shipped defaults.");
+        }
+        
+        File.Copy(defaultConfigPath, configPath, true);
+        return _jsonUtil.Deserialize<AbpsConfig>(defaults) ?? throw new ArgumentNullException();
+    }
+
     public static async Task<ConfigOperationResult> ReloadConfig(CancellationToken token = default)
     {
         if (Interlocked.CompareExchange(ref _isActivelyProcessingFlag, 1, 0) != 0)
+        {
             return ConfigOperationResult.ActiveProcess;
+        }
 
         try
         {
-            var configPath = Path.Combine(_modPath, "config.json");
-            var configTask = _jsonUtil.DeserializeFromFileAsync<AbpsConfig>(configPath, token);
-
-            await Task.WhenAll(configTask);
-
-            Config = configTask.Result ?? throw new ArgumentNullException(nameof(Config));
-            OriginalConfig = DeepClone(Config);
+            EditorConfig = await ReadConfig(token);
+            OriginalConfig = DeepClone(EditorConfig);
 
             ConfigChanged?.Invoke();
 
@@ -112,24 +131,23 @@ public class ModConfig : IOnLoad
             Interlocked.Exchange(ref _isActivelyProcessingFlag, 0);
         }
     }
-    
+
     public static async Task<ConfigOperationResult> SaveConfig(CancellationToken token = default)
     {
         if (Interlocked.CompareExchange(ref _isActivelyProcessingFlag, 1, 0) != 0)
+        {
             return ConfigOperationResult.ActiveProcess;
+        }
 
         try
         {
-            var configPath = Path.Combine(_modPath, "config.json");
+            var configPath = Path.Combine(ModPath, "config.json");
 
-            var serializedConfigTask = Task.Run(() => _jsonUtil.Serialize(Config, true));
-            await Task.WhenAll(serializedConfigTask);
+            var serializedConfig = _jsonUtil.Serialize(EditorConfig, true)!;
+            var savedConfig = _jsonUtil.Deserialize<AbpsConfig>(serializedConfig)!;
+            await _fileUtil.WriteFileAsync(configPath, serializedConfig, token);
 
-            var writeConfigTask = _fileUtil.WriteFileAsync(configPath, serializedConfigTask.Result!, token);
-            await Task.WhenAll(writeConfigTask);
-
-            // Update 'Original' config stuff since we've saved so the 'Undo' function works
-            OriginalConfig = _jsonUtil.Deserialize<AbpsConfig>(serializedConfigTask.Result!)!;
+            OriginalConfig = savedConfig;
             ConfigChanged?.Invoke();
 
             return ConfigOperationResult.Success;
@@ -144,7 +162,7 @@ public class ModConfig : IOnLoad
             Interlocked.Exchange(ref _isActivelyProcessingFlag, 0);
         }
     }
-    
+
     private static T DeepClone<T>(T source)
     {
         var json = _jsonUtil.Serialize(source);

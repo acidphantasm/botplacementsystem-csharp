@@ -1,0 +1,235 @@
+@using BotPlacementSystemServer.Controllers
+@using BotPlacementSystemServer.Models
+@using System.Numerics
+@inject ISnackbar Snackbar
+
+<select class="abps-boss-select abps-pmc-select" aria-label="PMC starting positions map" value="@Map" @onchange="args => MapChanged.InvokeAsync((string)args.Value!)">
+    @foreach (var map in BossSpawns.Maps)
+    {
+        <option value="@map.Key">@map.Value</option>
+    }
+</select>
+<div class="abps-boss-actions abps-pmc-map-switches">
+    <MudSwitch T="bool" Value="StartingEnabled" ValueChanged="StartingEnabledChanged" Label="Enable starting PMCs" Color="Color.Primary"/>
+    <MudSwitch T="bool" Value="Selection.Enabled" ValueChanged="SetEnabled" Disabled="@(!StartingEnabled)" Label="Use custom starting positions" Color="Color.Primary"/>
+    <div class="abps-pmc-map-tools">
+        <MudButton Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small" OnClick="RefreshPoints">Refresh data</MudButton>
+        <MudSwitch T="bool" @bind-Value="ShowPmcSpawnPoints" Label="Debug" Color="Color.Primary"/>
+    </div>
+</div>
+@if (GroundMapLayer.ForMap(Map) != null)
+{
+    var selected = Selection.Enabled ? Selection.PointIds.Intersect(Points.Select(point => point.Id)).ToHashSet() : Points.Where(point => point.IsStartingPoint).Select(point => point.Id).ToHashSet();
+    <PmcPointMap @key="Points" Map="@Map" Selected="selected" Disabled="@(!CanSelect)" PointClicked="TogglePoint" ShowClusters="ShowPmcSpawnPoints"/>
+    <MudSelect T="string" Label="Marked starting positions" MultiSelection="true" Disabled="@(!CanSelect)" SelectedValues="selected" SelectedValuesChanged="SelectGroups"
+               MultiSelectionTextFunc="@(ids => $"{ids.Count} marked")" Margin="Margin.Dense" Variant="Variant.Filled">
+        @foreach (var point in Points)
+        {
+            <MudSelectItem Value="@point.Id">@PointLabel(point)</MudSelectItem>
+        }
+    </MudSelect>
+    @if (!Selection.Enabled && ModConfig.EditorConfig.PmcConfig.StartingPmcs.Enable)
+    {
+        var automatic = Points.Count(point => point.IsStartingPoint);
+        <p role="status">@(automatic == 0 ? "No automatic starting points. Starting PMCs will skip this map until you flag a point or enable marked positions." : $"Automatic starting PMCs use {automatic} flagged positions.")</p>
+    }
+    @if (Selection.Enabled && ModConfig.EditorConfig.PmcConfig.StartingPmcs.Enable)
+    {
+        <p role="status">@CapacityMessage()</p>
+    }
+}
+
+@code {
+    [Parameter] public string Map { get; set; } = "bigmap";
+    [Parameter]
+    public EventCallback<string> MapChanged
+    {
+        get; set;
+    }
+    [Parameter]
+    public bool StartingEnabled
+    {
+        get; set;
+    }
+    [Parameter]
+    public EventCallback<bool> StartingEnabledChanged
+    {
+        get; set;
+    }
+    private bool ShowPmcSpawnPoints
+    {
+        get => ModConfig.EditorConfig.DebugSettings.ShowPmcSpawnPoints;
+        set
+        {
+            ModConfig.EditorConfig.DebugSettings.ShowPmcSpawnPoints = value;
+            Utils.UpdateView(value, ModConfig.OriginalConfig.DebugSettings.ShowPmcSpawnPoints, nameof(ShowPmcSpawnPoints));
+        }
+    }
+
+    private bool CanSelect
+    {
+        get => StartingEnabled && Selection.Enabled;
+    }
+    private PmcPositionSelection Selection
+    {
+        get => ModConfig.EditorConfig.ClientSettings.StartingPmcPositions.GetValueOrDefault(Map) ?? new();
+    }
+    private PmcPositionSelection Saved
+    {
+        get => ModConfig.OriginalConfig.ClientSettings.StartingPmcPositions.GetValueOrDefault(Map) ?? new();
+    }
+    private List<MapSpawnPoint> Points
+    {
+        get => ModConfig.PmcSpawnPoints[Map];
+    }
+    private string EnableChange
+    {
+        get => $"{BossSpawns.Maps[Map]} / Use custom starting positions";
+    }
+    private string PointsChange
+    {
+        get => $"{BossSpawns.Maps[Map]} / Starting PMC positions";
+    }
+
+    private void RefreshPoints()
+    {
+        try
+        {
+            CustomSpawnPoints.Reload(Map);
+            Snackbar.Add($"Refreshed {BossSpawns.Maps[Map]} spawn points.", Severity.Success);
+        }
+        catch (Exception exception)
+        {
+            Snackbar.Add($"Could not refresh spawn points: {exception.Message}", Severity.Error);
+        }
+    }
+
+    private static string PointLabel(MapSpawnPoint point)
+    {
+        return $"{(point.IsStartingPoint ? "Auto start · " : "")}{point.Id} ({point.Position.X:F0}, {point.Position.Y:F0}, {point.Position.Z:F0})";
+    }
+
+    private void SetEnabled(bool value)
+    {
+        var selection = Selection;
+        if (!StartingEnabled || selection.Enabled == value)
+        {
+            return;
+        }
+
+        selection.Enabled = value;
+        Store(selection);
+        if (value)
+        {
+            SetPoints(selection.PointIds.Concat(Points.Where(point => point.IsStartingPoint).Select(point => point.Id)));
+        }
+
+        Utils.UpdateView(value, Saved.Enabled, EnableChange);
+    }
+
+    private void TogglePoint(MapSpawnPoint point)
+    {
+        if (!CanSelect)
+        {
+            return;
+        }
+
+        var selected = Selection.PointIds.ToHashSet();
+        var group = Points.Where(other => PmcPointMap.IsInGroup(point, other)).Select(other => other.Id);
+        if (selected.Contains(point.Id))
+        {
+            selected.ExceptWith(group);
+        }
+        else
+        {
+            selected.UnionWith(group);
+        }
+
+        SetPoints(selected);
+    }
+
+    private void SelectGroups(IEnumerable<string>? ids)
+    {
+        if (!CanSelect)
+        {
+            return;
+        }
+
+        var selected = Selection.PointIds.ToHashSet();
+        var next = ids?.ToHashSet() ?? [];
+        var changed = Points.Where(point => next.Contains(point.Id) != selected.Contains(point.Id)).ToList();
+        foreach (var point in changed)
+        {
+            var group = Points.Where(other => PmcPointMap.IsInGroup(point, other)).Select(other => other.Id);
+            if (next.Contains(point.Id))
+            {
+                selected.UnionWith(group);
+            }
+            else
+            {
+                selected.ExceptWith(group);
+            }
+        }
+        SetPoints(selected);
+    }
+
+    private void SetPoints(IEnumerable<string>? ids)
+    {
+        var selection = Selection;
+        selection.PointIds = ids?.Distinct().Order(StringComparer.Ordinal).ToList() ?? [];
+        Store(selection);
+        Utils.UpdateView(selection.PointIds, Saved.PointIds.Order(StringComparer.Ordinal).ToList(), PointsChange);
+    }
+
+    private void Store(PmcPositionSelection selection)
+    {
+        var maps = ModConfig.EditorConfig.ClientSettings.StartingPmcPositions;
+        if (selection is { Enabled: false, PointIds.Count: 0 })
+        {
+            maps.Remove(Map);
+        }
+        else
+        {
+            maps[Map] = selection;
+        }
+    }
+
+    private string CapacityMessage()
+    {
+        var settings = ModConfig.EditorConfig.PmcConfig.StartingPmcs;
+        var requested = settings.MapLimits[Map].Max;
+        if (requested == 0)
+        {
+            return "The configured maximum is 0 starting PMCs.";
+        }
+
+        var selected = Selection.PointIds.ToHashSet();
+        var marked = Points.Where(point => selected.Contains(point.Id)).ToArray();
+        var points = marked.Select(point => new Vector3((float)point.Position.X, (float)point.Position.Y, (float)point.Position.Z)).ToArray();
+        if (points.Length == 0)
+        {
+            return "No eligible positions are marked. No starting PMCs can spawn with this selection.";
+        }
+
+        var distance = ModConfig.EditorConfig.ClientSettings.GetPmcSpawnDistance(Map);
+        var capacity = PmcPositionPlanner.Plan(points, requested, distance, out var proven,
+            marked.Any(point => point.ClusterId != null) ? (a, b) => PmcPointMap.ClustersConflict(marked[a], marked[b]) : null,
+            (a, b) => PmcPointMap.ClustersApproved(marked[a], marked[b])).Count;
+        
+        if (capacity >= requested)
+        {
+            return $"The marked positions fit {requested} separate starts before player and bot positions are known.";
+        }
+
+        if (!proven)
+        {
+            return $"Found room for {capacity} separate starts. Capacity for the configured maximum of {requested} PMCs is unconfirmed.";
+        }
+
+        var escorts = settings.GroupChance > 0 ? (long)settings.MaxGroupCount * Math.Min(settings.MaxGroupSize, requested - 1) : 0;
+        var possible = capacity + Math.Min(escorts, (long)capacity * settings.MaxGroupSize);
+        
+        return possible < requested ? $"These positions cannot fit the configured maximum of {requested} PMCs, even with the allowed squads. You can still save."
+            : $"These positions fit at most {capacity} separate starts. Reaching {requested} PMCs depends on the squad roll.";
+    }
+}

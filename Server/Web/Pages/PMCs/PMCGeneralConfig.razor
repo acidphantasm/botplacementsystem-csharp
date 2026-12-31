@@ -1,0 +1,1071 @@
+﻿@page "/botplacementsystem/pmcconfig"
+@layout MainLayout
+@attribute [Authorize(Policy = "Administrator")]
+
+<SectionContent SectionName="abps-page-heading">PMC General Settings</SectionContent>
+<MudMainContent>
+    <MudContainer>
+        <MudTabs Class="abps-tabs abps-section-tabs" TabHeaderClass="abps-section-tab-header" MinimumTabWidth="auto" KeepPanelsAlive="true" LazyLoadPanels="true">
+
+            <MudTabPanel Text="General" PanelClass="abps-section-panel">
+                <MudPaper Class="abps-panel" Elevation="0">
+                <MudGrid>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">USEC Chance</div>
+                            <div class="abps-setting-description">Chance a Pmc and it's group members are USEC.</div>
+                            <details class="abps-more"><summary>Details</summary><MudText Typo="Typo.caption">This is always out of 100, the chance is specifically for USEC but also impacts BEAR.</MudText>
+                                    <MudText Typo="Typo.caption">If set to 30% then BEAR chance is 70%.</MudText>
+                                    <MudText Typo="Typo.caption">If set to 100% then BEAR chance is 0%.</MudText></details>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@PmcUsecChance</span>
+
+
+                            <MudSlider @bind-Value="PmcUsecChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle &&
+                                 MainLayout.PendingChanges.Contains(nameof(PmcUsecChance)))
+                            {
+                                <MudButton @onclick="UndoPmcUsecChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcUsecChance, 50))
+                            {
+                                <MudButton @onclick="DefaultPmcUsecChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                </MudGrid>
+                </MudPaper>
+                <MudPaper Class="abps-panel" Elevation="0">
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Allow PMC Spawn Anywhere</div>
+                            <div class="abps-setting-description">Allows PMC waves to use additional spawn points.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <MudSwitch T="bool" @bind-Value="PmcSpawnAnywhere" Color="Color.Primary" aria-label="Allow PMC Spawn Anywhere" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcSpawnAnywhere)))
+                            {
+                                <MudButton @onclick="UndoPmcSpawnAnywhere" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && PmcSpawnAnywhere)
+                            {
+                                <MudButton @onclick="DefaultPmcSpawnAnywhere" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+                </MudPaper>
+            </MudTabPanel>
+            <MudTabPanel Text="Difficulty" PanelClass="abps-section-panel">
+                <MudPaper Class="abps-panel" Elevation="0">
+                <MudGrid>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Easy Difficulty Weight</div>
+                            <div class="abps-setting-description">Weight of PMC Difficulty. Lower is less common, higher is more common.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@PmcEasyDifficulty</span>
+
+
+                            <MudSlider @bind-Value="PmcEasyDifficulty" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcEasyDifficulty)))
+                            {
+                                <MudButton @onclick="UndoPmcEasyDifficulty" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcEasyDifficulty, 10))
+                            {
+                                <MudButton @onclick="DefaultPmcEasyDifficulty" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Normal Difficulty Weight</div>
+                            <div class="abps-setting-description">Weight of PMC Difficulty. Lower is less common, higher is more common.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@PmcNormalDifficulty</span>
+
+
+                            <MudSlider @bind-Value="PmcNormalDifficulty" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcNormalDifficulty)))
+                            {
+                                <MudButton @onclick="UndoPmcNormalDifficulty" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcNormalDifficulty, 50))
+                            {
+                                <MudButton @onclick="DefaultPmcNormalDifficulty" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Hard Difficulty Weight</div>
+                            <div class="abps-setting-description">Weight of PMC Difficulty. Lower is less common, higher is more common.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@PmcHardDifficulty</span>
+
+
+                            <MudSlider @bind-Value="PmcHardDifficulty" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcHardDifficulty)))
+                            {
+                                <MudButton @onclick="UndoPmcHardDifficulty" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcHardDifficulty, 30))
+                            {
+                                <MudButton @onclick="DefaultPmcHardDifficulty" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Impossible Difficulty Weight</div>
+                            <div class="abps-setting-description">Weight of PMC Difficulty. Lower is less common, higher is more common.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@PmcImpossibleDifficulty</span>
+
+
+                            <MudSlider @bind-Value="PmcImpossibleDifficulty" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium"/>
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcImpossibleDifficulty)))
+                            {
+                                <MudButton @onclick="UndoPmcImpossibleDifficulty" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcImpossibleDifficulty, 10))
+                            {
+                                <MudButton @onclick="DefaultPmcImpossibleDifficulty" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                </MudGrid>
+                </MudPaper>
+            </MudTabPanel>
+            <MudTabPanel Text="Distance" PanelClass="abps-section-panel">
+                <MudPaper Class="abps-panel" Elevation="0">
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Customs</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a PMC spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@PmcSpawnDistanceCustoms</span>
+                            <MudSlider T="float" @bind-Value="PmcSpawnDistanceCustoms" ValueLabel="true" Min="10" Max="175" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Customs" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcSpawnDistanceCustoms)))
+                            {
+                                <MudButton @onclick="UndoPmcSpawnDistanceCustoms" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceCustoms, 100f))
+                            {
+                                <MudButton @onclick="DefaultPmcSpawnDistanceCustoms" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Factory</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a PMC spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@PmcSpawnDistanceFactory</span>
+                            <MudSlider T="float" @bind-Value="PmcSpawnDistanceFactory" ValueLabel="true" Min="10" Max="175" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Factory" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcSpawnDistanceFactory)))
+                            {
+                                <MudButton @onclick="UndoPmcSpawnDistanceFactory" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceFactory, 30f))
+                            {
+                                <MudButton @onclick="DefaultPmcSpawnDistanceFactory" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Interchange</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a PMC spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@PmcSpawnDistanceInterchange</span>
+                            <MudSlider T="float" @bind-Value="PmcSpawnDistanceInterchange" ValueLabel="true" Min="10" Max="175" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Interchange" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcSpawnDistanceInterchange)))
+                            {
+                                <MudButton @onclick="UndoPmcSpawnDistanceInterchange" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceInterchange, 125f))
+                            {
+                                <MudButton @onclick="DefaultPmcSpawnDistanceInterchange" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Labs</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a PMC spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@PmcSpawnDistanceLabs</span>
+                            <MudSlider T="float" @bind-Value="PmcSpawnDistanceLabs" ValueLabel="true" Min="10" Max="175" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Labs" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcSpawnDistanceLabs)))
+                            {
+                                <MudButton @onclick="UndoPmcSpawnDistanceLabs" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceLabs, 40f))
+                            {
+                                <MudButton @onclick="DefaultPmcSpawnDistanceLabs" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Lighthouse</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a PMC spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@PmcSpawnDistanceLighthouse</span>
+                            <MudSlider T="float" @bind-Value="PmcSpawnDistanceLighthouse" ValueLabel="true" Min="10" Max="175" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Lighthouse" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcSpawnDistanceLighthouse)))
+                            {
+                                <MudButton @onclick="UndoPmcSpawnDistanceLighthouse" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceLighthouse, 125f))
+                            {
+                                <MudButton @onclick="DefaultPmcSpawnDistanceLighthouse" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Reserve</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a PMC spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@PmcSpawnDistanceReserve</span>
+                            <MudSlider T="float" @bind-Value="PmcSpawnDistanceReserve" ValueLabel="true" Min="10" Max="175" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Reserve" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcSpawnDistanceReserve)))
+                            {
+                                <MudButton @onclick="UndoPmcSpawnDistanceReserve" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceReserve, 70f))
+                            {
+                                <MudButton @onclick="DefaultPmcSpawnDistanceReserve" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Ground Zero</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a PMC spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@PmcSpawnDistanceGroundZero</span>
+                            <MudSlider T="float" @bind-Value="PmcSpawnDistanceGroundZero" ValueLabel="true" Min="10" Max="175" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Ground Zero" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcSpawnDistanceGroundZero)))
+                            {
+                                <MudButton @onclick="UndoPmcSpawnDistanceGroundZero" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceGroundZero, 65f))
+                            {
+                                <MudButton @onclick="DefaultPmcSpawnDistanceGroundZero" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Shoreline</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a PMC spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@PmcSpawnDistanceShoreline</span>
+                            <MudSlider T="float" @bind-Value="PmcSpawnDistanceShoreline" ValueLabel="true" Min="10" Max="175" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Shoreline" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcSpawnDistanceShoreline)))
+                            {
+                                <MudButton @onclick="UndoPmcSpawnDistanceShoreline" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceShoreline, 120f))
+                            {
+                                <MudButton @onclick="DefaultPmcSpawnDistanceShoreline" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Streets</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a PMC spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@PmcSpawnDistanceStreets</span>
+                            <MudSlider T="float" @bind-Value="PmcSpawnDistanceStreets" ValueLabel="true" Min="10" Max="175" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Streets" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcSpawnDistanceStreets)))
+                            {
+                                <MudButton @onclick="UndoPmcSpawnDistanceStreets" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceStreets, 100f))
+                            {
+                                <MudButton @onclick="DefaultPmcSpawnDistanceStreets" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Woods</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a PMC spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@PmcSpawnDistanceWoods</span>
+                            <MudSlider T="float" @bind-Value="PmcSpawnDistanceWoods" ValueLabel="true" Min="10" Max="175" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Woods" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcSpawnDistanceWoods)))
+                            {
+                                <MudButton @onclick="UndoPmcSpawnDistanceWoods" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceWoods, 135f))
+                            {
+                                <MudButton @onclick="DefaultPmcSpawnDistanceWoods" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Labyrinth</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a PMC spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@PmcSpawnDistanceLabyrinth</span>
+                            <MudSlider T="float" @bind-Value="PmcSpawnDistanceLabyrinth" ValueLabel="true" Min="10" Max="175" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Labyrinth" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcSpawnDistanceLabyrinth)))
+                            {
+                                <MudButton @onclick="UndoPmcSpawnDistanceLabyrinth" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceLabyrinth, 20f))
+                            {
+                                <MudButton @onclick="DefaultPmcSpawnDistanceLabyrinth" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Factory Event</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a PMC spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@PmcSpawnDistanceFactoryEvent</span>
+                            <MudSlider T="float" @bind-Value="PmcSpawnDistanceFactoryEvent" ValueLabel="true" Min="10" Max="175" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Factory Event" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcSpawnDistanceFactoryEvent)))
+                            {
+                                <MudButton @onclick="UndoPmcSpawnDistanceFactoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceFactoryEvent, 30f))
+                            {
+                                <MudButton @onclick="DefaultPmcSpawnDistanceFactoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Labs Dark</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a PMC spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@PmcSpawnDistanceLaboratoryDark</span>
+                            <MudSlider T="float" @bind-Value="PmcSpawnDistanceLaboratoryDark" ValueLabel="true" Min="10" Max="175" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Labs Dark" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcSpawnDistanceLaboratoryDark)))
+                            {
+                                <MudButton @onclick="UndoPmcSpawnDistanceLaboratoryDark" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceLaboratoryDark, 40f))
+                            {
+                                <MudButton @onclick="DefaultPmcSpawnDistanceLaboratoryDark" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Labs Event</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a PMC spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@PmcSpawnDistanceLaboratoryEvent</span>
+                            <MudSlider T="float" @bind-Value="PmcSpawnDistanceLaboratoryEvent" ValueLabel="true" Min="10" Max="175" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Labs Event" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcSpawnDistanceLaboratoryEvent)))
+                            {
+                                <MudButton @onclick="UndoPmcSpawnDistanceLaboratoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceLaboratoryEvent, 40f))
+                            {
+                                <MudButton @onclick="DefaultPmcSpawnDistanceLaboratoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Icebreaker</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a PMC spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@PmcSpawnDistanceIcebreaker</span>
+                            <MudSlider T="float" @bind-Value="PmcSpawnDistanceIcebreaker" ValueLabel="true" Min="10" Max="175" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Icebreaker" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcSpawnDistanceIcebreaker)))
+                            {
+                                <MudButton @onclick="UndoPmcSpawnDistanceIcebreaker" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceIcebreaker, 50f))
+                            {
+                                <MudButton @onclick="DefaultPmcSpawnDistanceIcebreaker" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Terminal</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a PMC spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@PmcSpawnDistanceTerminal</span>
+                            <MudSlider T="float" @bind-Value="PmcSpawnDistanceTerminal" ValueLabel="true" Min="10" Max="175" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Terminal" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcSpawnDistanceTerminal)))
+                            {
+                                <MudButton @onclick="UndoPmcSpawnDistanceTerminal" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceTerminal, 50f))
+                            {
+                                <MudButton @onclick="DefaultPmcSpawnDistanceTerminal" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+                </MudPaper>
+            </MudTabPanel>
+            <MudTabPanel Text="Despawning" PanelClass="abps-section-panel">
+                <MudPaper Class="abps-panel" Elevation="0">
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Enable PMC Despawning</div>
+                            <div class="abps-setting-description">Despawn distant PMCs at the configured interval.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <MudSwitch T="bool" @bind-Value="PmcDespawnEnabled" Color="Color.Primary" aria-label="Enable PMC Despawning" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcDespawnEnabled)))
+                            {
+                                <MudButton @onclick="UndoPmcDespawnEnabled" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && PmcDespawnEnabled)
+                            {
+                                <MudButton @onclick="DefaultPmcDespawnEnabled" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Despawn Distance</div>
+                            <div class="abps-setting-description">Minimum distance in metres from the centre of the living human players before a PMC can despawn.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@PmcDespawnDistance</span>
+                            <MudSlider T="float" @bind-Value="PmcDespawnDistance" ValueLabel="true" Min="100" Max="500" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Despawn Distance" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcDespawnDistance)))
+                            {
+                                <MudButton @onclick="UndoPmcDespawnDistance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcDespawnDistance, 250f))
+                            {
+                                <MudButton @onclick="DefaultPmcDespawnDistance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Despawn Timer</div>
+                            <div class="abps-setting-description">Minimum time in seconds between despawn checks.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@PmcDespawnTimer</span>
+                            <MudSlider T="float" @bind-Value="PmcDespawnTimer" ValueLabel="true" Min="180" Max="600" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Despawn Timer" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcDespawnTimer)))
+                            {
+                                <MudButton @onclick="UndoPmcDespawnTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcDespawnTimer, 300f))
+                            {
+                                <MudButton @onclick="DefaultPmcDespawnTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+                </MudPaper>
+            </MudTabPanel>
+        </MudTabs>
+    </MudContainer>
+</MudMainContent>
+
+@code {
+
+    private double PmcUsecChance
+    {
+        get => ModConfig.EditorConfig.PmcType.UsecChance;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcType.UsecChance, nameof(PmcUsecChance));
+            ModConfig.EditorConfig.PmcType.UsecChance = value;
+        }
+    }
+
+    private void UndoPmcUsecChance()
+    {
+        PmcUsecChance = ModConfig.OriginalConfig.PmcType.UsecChance;
+    }
+
+    private void DefaultPmcUsecChance()
+    {
+        PmcUsecChance = 50;
+    }
+    #region PMCDifficulty
+    private double PmcEasyDifficulty
+    {
+        get => ModConfig.EditorConfig.PmcDifficulty["easy"];
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcDifficulty["easy"], nameof(PmcEasyDifficulty));
+            ModConfig.EditorConfig.PmcDifficulty["easy"] = value;
+        }
+    }
+
+    private void UndoPmcEasyDifficulty()
+    {
+        PmcEasyDifficulty = ModConfig.OriginalConfig.PmcDifficulty["easy"];
+    }
+
+    private void DefaultPmcEasyDifficulty()
+    {
+        PmcEasyDifficulty = 10;
+    }
+    private double PmcNormalDifficulty
+    {
+        get => ModConfig.EditorConfig.PmcDifficulty["normal"];
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcDifficulty["normal"], nameof(PmcNormalDifficulty));
+            ModConfig.EditorConfig.PmcDifficulty["normal"] = value;
+        }
+    }
+
+    private void UndoPmcNormalDifficulty()
+    {
+        PmcNormalDifficulty = ModConfig.OriginalConfig.PmcDifficulty["normal"];
+    }
+
+    private void DefaultPmcNormalDifficulty()
+    {
+        PmcNormalDifficulty = 50;
+    }
+    private double PmcHardDifficulty
+    {
+        get => ModConfig.EditorConfig.PmcDifficulty["hard"];
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcDifficulty["hard"], nameof(PmcHardDifficulty));
+            ModConfig.EditorConfig.PmcDifficulty["hard"] = value;
+        }
+    }
+
+    private void UndoPmcHardDifficulty()
+    {
+        PmcHardDifficulty = ModConfig.OriginalConfig.PmcDifficulty["hard"];
+    }
+
+    private void DefaultPmcHardDifficulty()
+    {
+        PmcHardDifficulty = 30;
+    }
+    private double PmcImpossibleDifficulty
+    {
+        get => ModConfig.EditorConfig.PmcDifficulty["impossible"];
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcDifficulty["impossible"], nameof(PmcImpossibleDifficulty));
+            ModConfig.EditorConfig.PmcDifficulty["impossible"] = value;
+        }
+    }
+
+    private void UndoPmcImpossibleDifficulty()
+    {
+        PmcImpossibleDifficulty = ModConfig.OriginalConfig.PmcDifficulty["impossible"];
+    }
+
+    private void DefaultPmcImpossibleDifficulty()
+    {
+        PmcImpossibleDifficulty = 10;
+    }
+    #endregion
+
+    private bool PmcSpawnAnywhere
+    {
+        get => ModConfig.EditorConfig.ClientSettings.PmcSpawnAnywhere;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.PmcSpawnAnywhere, nameof(PmcSpawnAnywhere));
+            ModConfig.EditorConfig.ClientSettings.PmcSpawnAnywhere = value;
+        }
+    }
+
+    private void UndoPmcSpawnAnywhere()
+    {
+        PmcSpawnAnywhere = ModConfig.OriginalConfig.ClientSettings.PmcSpawnAnywhere;
+    }
+
+    private void DefaultPmcSpawnAnywhere()
+    {
+        PmcSpawnAnywhere = false;
+    }
+
+    private float PmcSpawnDistanceCustoms
+    {
+        get => ModConfig.EditorConfig.ClientSettings.CustomsPmcSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.CustomsPmcSpawnDistanceCheck, nameof(PmcSpawnDistanceCustoms));
+            ModConfig.EditorConfig.ClientSettings.CustomsPmcSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoPmcSpawnDistanceCustoms()
+    {
+        PmcSpawnDistanceCustoms = ModConfig.OriginalConfig.ClientSettings.CustomsPmcSpawnDistanceCheck;
+    }
+
+    private void DefaultPmcSpawnDistanceCustoms()
+    {
+        PmcSpawnDistanceCustoms = 100f;
+    }
+
+    private float PmcSpawnDistanceFactory
+    {
+        get => ModConfig.EditorConfig.ClientSettings.FactoryPmcSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.FactoryPmcSpawnDistanceCheck, nameof(PmcSpawnDistanceFactory));
+            ModConfig.EditorConfig.ClientSettings.FactoryPmcSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoPmcSpawnDistanceFactory()
+    {
+        PmcSpawnDistanceFactory = ModConfig.OriginalConfig.ClientSettings.FactoryPmcSpawnDistanceCheck;
+    }
+
+    private void DefaultPmcSpawnDistanceFactory()
+    {
+        PmcSpawnDistanceFactory = 30f;
+    }
+
+    private float PmcSpawnDistanceInterchange
+    {
+        get => ModConfig.EditorConfig.ClientSettings.InterchangePmcSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.InterchangePmcSpawnDistanceCheck, nameof(PmcSpawnDistanceInterchange));
+            ModConfig.EditorConfig.ClientSettings.InterchangePmcSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoPmcSpawnDistanceInterchange()
+    {
+        PmcSpawnDistanceInterchange = ModConfig.OriginalConfig.ClientSettings.InterchangePmcSpawnDistanceCheck;
+    }
+
+    private void DefaultPmcSpawnDistanceInterchange()
+    {
+        PmcSpawnDistanceInterchange = 125f;
+    }
+
+    private float PmcSpawnDistanceLabs
+    {
+        get => ModConfig.EditorConfig.ClientSettings.LabsPmcSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.LabsPmcSpawnDistanceCheck, nameof(PmcSpawnDistanceLabs));
+            ModConfig.EditorConfig.ClientSettings.LabsPmcSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoPmcSpawnDistanceLabs()
+    {
+        PmcSpawnDistanceLabs = ModConfig.OriginalConfig.ClientSettings.LabsPmcSpawnDistanceCheck;
+    }
+
+    private void DefaultPmcSpawnDistanceLabs()
+    {
+        PmcSpawnDistanceLabs = 40f;
+    }
+
+    private float PmcSpawnDistanceLighthouse
+    {
+        get => ModConfig.EditorConfig.ClientSettings.LighthousePmcSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.LighthousePmcSpawnDistanceCheck, nameof(PmcSpawnDistanceLighthouse));
+            ModConfig.EditorConfig.ClientSettings.LighthousePmcSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoPmcSpawnDistanceLighthouse()
+    {
+        PmcSpawnDistanceLighthouse = ModConfig.OriginalConfig.ClientSettings.LighthousePmcSpawnDistanceCheck;
+    }
+
+    private void DefaultPmcSpawnDistanceLighthouse()
+    {
+        PmcSpawnDistanceLighthouse = 125f;
+    }
+
+    private float PmcSpawnDistanceReserve
+    {
+        get => ModConfig.EditorConfig.ClientSettings.ReservePmcSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.ReservePmcSpawnDistanceCheck, nameof(PmcSpawnDistanceReserve));
+            ModConfig.EditorConfig.ClientSettings.ReservePmcSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoPmcSpawnDistanceReserve()
+    {
+        PmcSpawnDistanceReserve = ModConfig.OriginalConfig.ClientSettings.ReservePmcSpawnDistanceCheck;
+    }
+
+    private void DefaultPmcSpawnDistanceReserve()
+    {
+        PmcSpawnDistanceReserve = 70f;
+    }
+
+    private float PmcSpawnDistanceGroundZero
+    {
+        get => ModConfig.EditorConfig.ClientSettings.GroundZeroPmcSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.GroundZeroPmcSpawnDistanceCheck, nameof(PmcSpawnDistanceGroundZero));
+            ModConfig.EditorConfig.ClientSettings.GroundZeroPmcSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoPmcSpawnDistanceGroundZero()
+    {
+        PmcSpawnDistanceGroundZero = ModConfig.OriginalConfig.ClientSettings.GroundZeroPmcSpawnDistanceCheck;
+    }
+
+    private void DefaultPmcSpawnDistanceGroundZero()
+    {
+        PmcSpawnDistanceGroundZero = 65f;
+    }
+
+    private float PmcSpawnDistanceShoreline
+    {
+        get => ModConfig.EditorConfig.ClientSettings.ShorelinePmcSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.ShorelinePmcSpawnDistanceCheck, nameof(PmcSpawnDistanceShoreline));
+            ModConfig.EditorConfig.ClientSettings.ShorelinePmcSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoPmcSpawnDistanceShoreline()
+    {
+        PmcSpawnDistanceShoreline = ModConfig.OriginalConfig.ClientSettings.ShorelinePmcSpawnDistanceCheck;
+    }
+
+    private void DefaultPmcSpawnDistanceShoreline()
+    {
+        PmcSpawnDistanceShoreline = 120f;
+    }
+
+    private float PmcSpawnDistanceStreets
+    {
+        get => ModConfig.EditorConfig.ClientSettings.StreetsPmcSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.StreetsPmcSpawnDistanceCheck, nameof(PmcSpawnDistanceStreets));
+            ModConfig.EditorConfig.ClientSettings.StreetsPmcSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoPmcSpawnDistanceStreets()
+    {
+        PmcSpawnDistanceStreets = ModConfig.OriginalConfig.ClientSettings.StreetsPmcSpawnDistanceCheck;
+    }
+
+    private void DefaultPmcSpawnDistanceStreets()
+    {
+        PmcSpawnDistanceStreets = 100f;
+    }
+
+    private float PmcSpawnDistanceWoods
+    {
+        get => ModConfig.EditorConfig.ClientSettings.WoodsPmcSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.WoodsPmcSpawnDistanceCheck, nameof(PmcSpawnDistanceWoods));
+            ModConfig.EditorConfig.ClientSettings.WoodsPmcSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoPmcSpawnDistanceWoods()
+    {
+        PmcSpawnDistanceWoods = ModConfig.OriginalConfig.ClientSettings.WoodsPmcSpawnDistanceCheck;
+    }
+
+    private void DefaultPmcSpawnDistanceWoods()
+    {
+        PmcSpawnDistanceWoods = 135f;
+    }
+
+    private float PmcSpawnDistanceLabyrinth
+    {
+        get => ModConfig.EditorConfig.ClientSettings.LabyrinthPmcSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.LabyrinthPmcSpawnDistanceCheck, nameof(PmcSpawnDistanceLabyrinth));
+            ModConfig.EditorConfig.ClientSettings.LabyrinthPmcSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoPmcSpawnDistanceLabyrinth()
+    {
+        PmcSpawnDistanceLabyrinth = ModConfig.OriginalConfig.ClientSettings.LabyrinthPmcSpawnDistanceCheck;
+    }
+
+    private void DefaultPmcSpawnDistanceLabyrinth()
+    {
+        PmcSpawnDistanceLabyrinth = 20f;
+    }
+
+    private float PmcSpawnDistanceFactoryEvent
+    {
+        get => ModConfig.EditorConfig.ClientSettings.FactoryEventPmcSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.FactoryEventPmcSpawnDistanceCheck, nameof(PmcSpawnDistanceFactoryEvent));
+            ModConfig.EditorConfig.ClientSettings.FactoryEventPmcSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoPmcSpawnDistanceFactoryEvent()
+    {
+        PmcSpawnDistanceFactoryEvent = ModConfig.OriginalConfig.ClientSettings.FactoryEventPmcSpawnDistanceCheck;
+    }
+
+    private void DefaultPmcSpawnDistanceFactoryEvent()
+    {
+        PmcSpawnDistanceFactoryEvent = 30f;
+    }
+
+    private float PmcSpawnDistanceLaboratoryDark
+    {
+        get => ModConfig.EditorConfig.ClientSettings.LaboratoryDarkPmcSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.LaboratoryDarkPmcSpawnDistanceCheck, nameof(PmcSpawnDistanceLaboratoryDark));
+            ModConfig.EditorConfig.ClientSettings.LaboratoryDarkPmcSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoPmcSpawnDistanceLaboratoryDark()
+    {
+        PmcSpawnDistanceLaboratoryDark = ModConfig.OriginalConfig.ClientSettings.LaboratoryDarkPmcSpawnDistanceCheck;
+    }
+
+    private void DefaultPmcSpawnDistanceLaboratoryDark()
+    {
+        PmcSpawnDistanceLaboratoryDark = 40f;
+    }
+
+    private float PmcSpawnDistanceLaboratoryEvent
+    {
+        get => ModConfig.EditorConfig.ClientSettings.LaboratoryEventPmcSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.LaboratoryEventPmcSpawnDistanceCheck, nameof(PmcSpawnDistanceLaboratoryEvent));
+            ModConfig.EditorConfig.ClientSettings.LaboratoryEventPmcSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoPmcSpawnDistanceLaboratoryEvent()
+    {
+        PmcSpawnDistanceLaboratoryEvent = ModConfig.OriginalConfig.ClientSettings.LaboratoryEventPmcSpawnDistanceCheck;
+    }
+
+    private void DefaultPmcSpawnDistanceLaboratoryEvent()
+    {
+        PmcSpawnDistanceLaboratoryEvent = 40f;
+    }
+
+    private float PmcSpawnDistanceIcebreaker
+    {
+        get => ModConfig.EditorConfig.ClientSettings.IcebreakerPmcSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.IcebreakerPmcSpawnDistanceCheck, nameof(PmcSpawnDistanceIcebreaker));
+            ModConfig.EditorConfig.ClientSettings.IcebreakerPmcSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoPmcSpawnDistanceIcebreaker()
+    {
+        PmcSpawnDistanceIcebreaker = ModConfig.OriginalConfig.ClientSettings.IcebreakerPmcSpawnDistanceCheck;
+    }
+
+    private void DefaultPmcSpawnDistanceIcebreaker()
+    {
+        PmcSpawnDistanceIcebreaker = 50f;
+    }
+
+    private float PmcSpawnDistanceTerminal
+    {
+        get => ModConfig.EditorConfig.ClientSettings.TerminalPmcSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.TerminalPmcSpawnDistanceCheck, nameof(PmcSpawnDistanceTerminal));
+            ModConfig.EditorConfig.ClientSettings.TerminalPmcSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoPmcSpawnDistanceTerminal()
+    {
+        PmcSpawnDistanceTerminal = ModConfig.OriginalConfig.ClientSettings.TerminalPmcSpawnDistanceCheck;
+    }
+
+    private void DefaultPmcSpawnDistanceTerminal()
+    {
+        PmcSpawnDistanceTerminal = 50f;
+    }
+
+    private bool PmcDespawnEnabled
+    {
+        get => ModConfig.EditorConfig.ClientSettings.DespawnPmcs;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.DespawnPmcs, nameof(PmcDespawnEnabled));
+            ModConfig.EditorConfig.ClientSettings.DespawnPmcs = value;
+        }
+    }
+
+    private void UndoPmcDespawnEnabled()
+    {
+        PmcDespawnEnabled = ModConfig.OriginalConfig.ClientSettings.DespawnPmcs;
+    }
+
+    private void DefaultPmcDespawnEnabled()
+    {
+        PmcDespawnEnabled = false;
+    }
+
+    private float PmcDespawnDistance
+    {
+        get => ModConfig.EditorConfig.ClientSettings.PmcDespawnDistance;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.PmcDespawnDistance, nameof(PmcDespawnDistance));
+            ModConfig.EditorConfig.ClientSettings.PmcDespawnDistance = value;
+        }
+    }
+
+    private void UndoPmcDespawnDistance()
+    {
+        PmcDespawnDistance = ModConfig.OriginalConfig.ClientSettings.PmcDespawnDistance;
+    }
+
+    private void DefaultPmcDespawnDistance()
+    {
+        PmcDespawnDistance = 250f;
+    }
+
+    private float PmcDespawnTimer
+    {
+        get => ModConfig.EditorConfig.ClientSettings.PmcDespawnTimer;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.PmcDespawnTimer, nameof(PmcDespawnTimer));
+            ModConfig.EditorConfig.ClientSettings.PmcDespawnTimer = value;
+        }
+    }
+
+    private void UndoPmcDespawnTimer()
+    {
+        PmcDespawnTimer = ModConfig.OriginalConfig.ClientSettings.PmcDespawnTimer;
+    }
+
+    private void DefaultPmcDespawnTimer()
+    {
+        PmcDespawnTimer = 300f;
+    }
+}

@@ -1,0 +1,16 @@
+<img src="@($"/acidphantasm-botplacementsystem/maps/{Ground.Image}")" alt="@(Ground.Image == Layer.Image ? $"{Title} {Layer.Deck}" : "")" class="@(Ground.Image == Layer.Image ? null : "abps-floor-backdrop")"/>
+@if (Ground.Image != Layer.Image)
+{
+    <img class="abps-floor-overlay" src="@($"/acidphantasm-botplacementsystem/maps/{Layer.Image}")" alt="@($"{Title} {Layer.Deck}")"/>
+}
+
+@code {
+    [Parameter, EditorRequired] 
+    public GroundMapLayer Ground { get; set; } = null!;
+    
+    [Parameter, EditorRequired] 
+    public GroundMapLayer Layer { get; set; } = null!;
+    
+    [Parameter, EditorRequired] 
+    public string Title { get; set; } = "";
+}

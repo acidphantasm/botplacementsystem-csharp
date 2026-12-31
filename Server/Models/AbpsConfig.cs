@@ -1,60 +1,67 @@
 ﻿using System.Text.Json.Serialization;
-using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Eft.Common;
 
 namespace BotPlacementSystemServer.Models;
 
 public record AbpsConfig
 {
+    public RaidClientSettings ClientSettings { get; set; } = new();
+
     public const int MaxTimedWavesLimit = 128;
-    
-    [JsonPropertyName("bossMaps")] 
+
     public Dictionary<string, BossMapSettings> BossMaps { get; set; } = [];
-    
-    [JsonPropertyName("maxTimedWaves")] public int MaxTimedWaves
+
+    public int MaxTimedWaves
     {
         get => _maxTimedWaves;
         set => _maxTimedWaves = Math.Clamp(value, 1, MaxTimedWavesLimit);
     }
     private int _maxTimedWaves = 32;
-    // export type DifficultyConfig = "easy" | "normal" | "hard" | "impossible";
-    [JsonPropertyName("pmcDifficulty")] 
-    public Dictionary<string, double> PmcDifficulty { get; set; } = new()
+    public Dictionary<string, double> PmcDifficulty
+    {
+        get; set;
+    } = new()
     {
         { "easy", 10 },
         { "normal", 50 },
         { "hard", 30 },
         { "impossible", 10 }
     };
-    
-    [JsonPropertyName("pmcType")] 
+
     public PmcTypeChance PmcType { get; set; } = new();
-    
-    [JsonPropertyName("pmcConfig")] 
-    public PMCConfig PmcConfig { get; set; } = new()
+
+    public PmcConfig PmcConfig
     {
-        StartingPMCs = new PMCStartingConfig
+        get; set;
+    } = new()
+    {
+        StartingPmcs = new PmcStartingConfig
         {
             Enable = true,
             IgnoreMaxBotCaps = true,
-            GroupChance = 25,
+            GroupChance = 20,
             MaxGroupSize = 3,
             MaxGroupCount = 4,
             MapLimits = new ValidLocationsMinMax
             {
-                Customs = new MinMax<int> { Min = 8, Max = 10 },
-                Factory4Day = new MinMax<int> { Min = 5, Max = 7 },
-                Factory4Night = new MinMax<int> { Min = 5, Max = 7 },
-                Interchange = new MinMax<int> { Min = 9, Max = 13 },
-                Laboratory = new MinMax<int> { Min = 7, Max = 9 },
-                Lighthouse = new MinMax<int> { Min = 7, Max = 10 },
-                Reserve = new MinMax<int> { Min = 8, Max = 10 },
-                GroundZero = new MinMax<int> { Min = 8, Max = 11 },
-                GroundZeroHigh = new MinMax<int> { Min = 8, Max = 11 },
-                Shoreline = new MinMax<int> { Min = 9, Max = 13 },
-                TarkovStreets = new MinMax<int> { Min = 7, Max = 10 },
-                Woods = new MinMax<int> { Min = 9, Max = 13 },
-                Labyrinth = new MinMax<int> { Min = 0, Max = 0 }
+                Customs = new PmcCountRange { Min = 8, Max = 10 },
+                Factory4Day = new PmcCountRange { Min = 5, Max = 7 },
+                Factory4Night = new PmcCountRange { Min = 5, Max = 7 },
+                Interchange = new PmcCountRange { Min = 9, Max = 13 },
+                Laboratory = new PmcCountRange { Min = 7, Max = 9 },
+                Lighthouse = new PmcCountRange { Min = 7, Max = 10 },
+                Reserve = new PmcCountRange { Min = 8, Max = 10 },
+                GroundZero = new PmcCountRange { Min = 8, Max = 11 },
+                GroundZeroHigh = new PmcCountRange { Min = 8, Max = 11 },
+                Shoreline = new PmcCountRange { Min = 9, Max = 13 },
+                TarkovStreets = new PmcCountRange { Min = 7, Max = 10 },
+                Woods = new PmcCountRange { Min = 9, Max = 13 },
+                FactoryEvent = new PmcCountRange { Min = 5, Max = 7 },
+                LaboratoryDark = new PmcCountRange { Min = 7, Max = 9 },
+                LaboratoryEvent = new PmcCountRange { Min = 7, Max = 9 },
+                Icebreaker = new PmcCountRange { Min = 0, Max = 0 },
+                Terminal = new PmcCountRange { Min = 0, Max = 0 },
+                Labyrinth = new PmcCountRange { Min = 0, Max = 0 }
             }
         },
         Waves = new WaveConfig
@@ -64,16 +71,18 @@ public record AbpsConfig
             IgnoreMaxBotCaps = false,
             GroupChance = 10,
             MaxGroupSize = 1,
-            MaxGroupCount = 3,
+            MaxGroupCount = 2,
             MaxBotsPerWave = 4,
             DelayBeforeFirstWave = 500,
             SecondsBetweenWaves = 360,
             StopWavesBeforeEndOfRaidLimit = 300
         }
     };
-    
-    [JsonPropertyName("scavConfig")] 
-    public ScavConfig ScavConfig { get; set; } = new()
+
+    public ScavConfig ScavConfig
+    {
+        get; set;
+    } = new()
     {
         StartingScavs = new ScavStartingConfig
         {
@@ -92,6 +101,11 @@ public record AbpsConfig
                 Shoreline = 5,
                 TarkovStreets = 5,
                 Woods = 5,
+                FactoryEvent = 3,
+                LaboratoryDark = 0,
+                LaboratoryEvent = 0,
+                Icebreaker = 0,
+                Terminal = 0,
                 Labyrinth = 0
             },
             StartingMarksman = true
@@ -102,20 +116,24 @@ public record AbpsConfig
             EnableCustomTimers = true,
             AllowScavsOnLaboratory = false,
             AllowScavsOnLabyrinth = false,
-            StartSpawns = 60,
-            StopSpawns = 600,
+            StartSpawns = 180,
+            StopSpawns = 180,
             ActiveTimeMin = 180,
             ActiveTimeMax = 240,
             QuietTimeMin = 120,
             QuietTimeMax = 180,
             CheckToSpawnTimer = 15,
             PendingBotsToTrigger = 1,
-            NonWaveSpawnBotsLimitPerPlayer = 20
+            NonWaveSpawnBotsLimitPerPlayer = 30
         }
     };
-    
-    [JsonPropertyName("configAppSettings")]
-    public ConfigAppSettings ConfigAppSettings { get; set; } = new()
+
+    public DebugSettings DebugSettings { get; set; } = new();
+
+    public ConfigAppSettings ConfigAppSettings
+    {
+        get; set;
+    } = new()
     {
         ShowUndo = true,
         ShowDefault = false,
@@ -126,66 +144,143 @@ public record AbpsConfig
 
 public record PmcTypeChance
 {
-    [JsonPropertyName("usecChance")] 
     public double UsecChance { get; set; } = 50;
 }
+public record DebugSettings
+{
+    public bool ShowPmcSpawnPoints { get; set; }
+    public bool ShowScavSpawnPoints { get; set; }
+    public bool ShowBossSpawnPoints { get; set; }
+}
+
 public record ConfigAppSettings
 {
-    [JsonPropertyName("showUndo")] 
-    public bool ShowUndo { get; set; }
-    
-    [JsonPropertyName("showDefault")] 
-    public bool ShowDefault { get; set; }
-    
-    [JsonPropertyName("disableAnimations")] 
-    public bool DisableAnimations { get; set; }
-    
-    [JsonPropertyName("allowUpdateChecks")] 
-    public bool AllowUpdateChecks { get; set; }
+    public bool ShowUndo
+    {
+        get; set;
+    }
+
+    public bool ShowDefault
+    {
+        get; set;
+    }
+
+    public bool DisableAnimations
+    {
+        get; set;
+    }
+
+    public bool AllowUpdateChecks
+    {
+        get; set;
+    }
+}
+
+public record PmcCountRange
+{
+    public int Min
+    {
+        get; set;
+    }
+    public int Max
+    {
+        get; set;
+    }
 }
 
 public class ValidLocationsMinMax
 {
-    [JsonPropertyName("bigmap")] 
-    public MinMax<int> Customs { get; set; }
-    
-    [JsonPropertyName("factory4_day")] 
-    public MinMax<int> Factory4Day { get; set; }
-    
-    [JsonPropertyName("factory4_night")] 
-    public MinMax<int> Factory4Night { get; set; }
-    
-    [JsonPropertyName("interchange")] 
-    public MinMax<int> Interchange { get; set; }
-    
-    [JsonPropertyName("laboratory")] 
-    public MinMax<int> Laboratory { get; set; }
-    
-    [JsonPropertyName("lighthouse")] 
-    public MinMax<int> Lighthouse { get; set; }
-    
-    [JsonPropertyName("rezervbase")] 
-    public MinMax<int> Reserve { get; set; }
-    
-    [JsonPropertyName("sandbox")] 
-    public MinMax<int> GroundZero { get; set; }
-    
-    [JsonPropertyName("sandbox_high")] 
-    public MinMax<int> GroundZeroHigh { get; set; }
-    
-    [JsonPropertyName("shoreline")] 
-    public MinMax<int> Shoreline { get; set; }
-    
-    [JsonPropertyName("tarkovstreets")] 
-    public MinMax<int> TarkovStreets { get; set; }
-    
-    [JsonPropertyName("woods")] 
-    public MinMax<int> Woods { get; set; }
-    
-    [JsonPropertyName("labyrinth")] 
-    public MinMax<int> Labyrinth { get; set; }
-    
-    public MinMax<int> this[string key]
+    public required PmcCountRange Customs
+    {
+        get; set;
+    }
+
+    public required PmcCountRange Factory4Day
+    {
+        get; set;
+    }
+
+    public required PmcCountRange Factory4Night
+    {
+        get; set;
+    }
+
+    public required PmcCountRange Interchange
+    {
+        get; set;
+    }
+
+    public required PmcCountRange Laboratory
+    {
+        get; set;
+    }
+
+    public required PmcCountRange Lighthouse
+    {
+        get; set;
+    }
+
+    public required PmcCountRange Reserve
+    {
+        get; set;
+    }
+
+    public required PmcCountRange GroundZero
+    {
+        get; set;
+    }
+
+    public required PmcCountRange GroundZeroHigh
+    {
+        get; set;
+    }
+
+    public required PmcCountRange Shoreline
+    {
+        get; set;
+    }
+
+    public required PmcCountRange TarkovStreets
+    {
+        get; set;
+    }
+
+    public required PmcCountRange Woods
+    {
+        get; set;
+    }
+
+    public required PmcCountRange FactoryEvent
+    {
+        get; set;
+    }
+
+    public required PmcCountRange LaboratoryDark
+    {
+        get; set;
+    }
+
+    public required PmcCountRange LaboratoryEvent
+    {
+        get; set;
+    }
+
+    public required PmcCountRange Icebreaker
+    {
+        get; set;
+    }
+
+    public required PmcCountRange Terminal
+    {
+        get; set;
+    }
+
+    public required PmcCountRange Labyrinth
+    {
+        get; set;
+    }
+
+    public PmcCountRange this[string key]
     {
         get => key.ToLowerInvariant() switch
         {
@@ -201,6 +296,11 @@ public class ValidLocationsMinMax
             "shoreline" => Shoreline,
             "tarkovstreets" => TarkovStreets,
             "woods" => Woods,
+            "factory_event" => FactoryEvent,
+            "laboratory_dark" => LaboratoryDark,
+            "laboratory_event" => LaboratoryEvent,
+            "icebreaker" => Icebreaker,
+            "terminal" => Terminal,
             "labyrinth" => Labyrinth,
             _ => throw new KeyNotFoundException($"Map key '{key}' not found.")
         };
@@ -208,20 +308,62 @@ public class ValidLocationsMinMax
         {
             switch (key.ToLowerInvariant())
             {
-                case "bigmap": Customs = value; break;
-                case "factory4_day": Factory4Day = value; break;
-                case "factory4_night": Factory4Night = value; break;
-                case "interchange": Interchange = value; break;
-                case "laboratory": Laboratory = value; break;
-                case "lighthouse": Lighthouse = value; break;
-                case "rezervbase": Reserve = value; break;
-                case "sandbox": GroundZero = value; break;
-                case "sandbox_high": GroundZeroHigh = value; break;
-                case "shoreline": Shoreline = value; break;
-                case "tarkovstreets": TarkovStreets = value; break;
-                case "woods": Woods = value; break;
-                case "labyrinth": Labyrinth = value; break;
-                default: throw new KeyNotFoundException($"Map key '{key}' not found.");
+                case "bigmap":
+                    Customs = value;
+                    break;
+                case "factory4_day":
+                    Factory4Day = value;
+                    break;
+                case "factory4_night":
+                    Factory4Night = value;
+                    break;
+                case "interchange":
+                    Interchange = value;
+                    break;
+                case "laboratory":
+                    Laboratory = value;
+                    break;
+                case "lighthouse":
+                    Lighthouse = value;
+                    break;
+                case "rezervbase":
+                    Reserve = value;
+                    break;
+                case "sandbox":
+                    GroundZero = value;
+                    break;
+                case "sandbox_high":
+                    GroundZeroHigh = value;
+                    break;
+                case "shoreline":
+                    Shoreline = value;
+                    break;
+                case "tarkovstreets":
+                    TarkovStreets = value;
+                    break;
+                case "woods":
+                    Woods = value;
+                    break;
+                case "factory_event":
+                    FactoryEvent = value;
+                    break;
+                case "laboratory_dark":
+                    LaboratoryDark = value;
+                    break;
+                case "laboratory_event":
+                    LaboratoryEvent = value;
+                    break;
+                case "icebreaker":
+                    Icebreaker = value;
+                    break;
+                case "terminal":
+                    Terminal = value;
+                    break;
+                case "labyrinth":
+                    Labyrinth = value;
+                    break;
+                default:
+                    throw new KeyNotFoundException($"Map key '{key}' not found.");
             }
         }
     }
@@ -229,44 +371,95 @@ public class ValidLocationsMinMax
 
 public class ValidLocationInt
 {
-    [JsonPropertyName("bigmap")] 
-    public int Customs { get; set; }
-    
-    [JsonPropertyName("factory4_day")] 
-    public int Factory4Day { get; set; }
-    
-    [JsonPropertyName("factory4_night")] 
-    public int Factory4Night { get; set; }
-    
-    [JsonPropertyName("interchange")] 
-    public int Interchange { get; set; }
-    
-    [JsonPropertyName("laboratory")] 
-    public int Laboratory { get; set; }
-    
-    [JsonPropertyName("lighthouse")] 
-    public int Lighthouse { get; set; }
-    
-    [JsonPropertyName("rezervbase")] 
-    public int Reserve { get; set; }
-    
-    [JsonPropertyName("sandbox")] 
-    public int GroundZero { get; set; }
-    
-    [JsonPropertyName("sandbox_high")] 
-    public int GroundZeroHigh { get; set; }
-    
-    [JsonPropertyName("shoreline")] 
-    public int Shoreline { get; set; }
-    
-    [JsonPropertyName("tarkovstreets")] 
-    public int TarkovStreets { get; set; }
-    
-    [JsonPropertyName("woods")] 
-    public int Woods { get; set; }
-    
-    [JsonPropertyName("labyrinth")] 
-    public int Labyrinth { get; set; }
+    public int Customs
+    {
+        get; set;
+    }
+
+    public int Factory4Day
+    {
+        get; set;
+    }
+
+    public int Factory4Night
+    {
+        get; set;
+    }
+
+    public int Interchange
+    {
+        get; set;
+    }
+
+    public int Laboratory
+    {
+        get; set;
+    }
+
+    public int Lighthouse
+    {
+        get; set;
+    }
+
+    public int Reserve
+    {
+        get; set;
+    }
+
+    public int GroundZero
+    {
+        get; set;
+    }
+
+    public int GroundZeroHigh
+    {
+        get; set;
+    }
+
+    public int Shoreline
+    {
+        get; set;
+    }
+
+    public int TarkovStreets
+    {
+        get; set;
+    }
+
+    public int Woods
+    {
+        get; set;
+    }
+
+    public int FactoryEvent
+    {
+        get; set;
+    }
+
+    public int LaboratoryDark
+    {
+        get; set;
+    }
+
+    public int LaboratoryEvent
+    {
+        get; set;
+    }
+
+    public int Icebreaker
+    {
+        get; set;
+    }
+
+    public int Terminal
+    {
+        get; set;
+    }
+
+    public int Labyrinth
+    {
+        get; set;
+    }
 
     [JsonIgnore]
     public int this[string key]
@@ -285,6 +478,11 @@ public class ValidLocationInt
             "shoreline" => Shoreline,
             "tarkovstreets" => TarkovStreets,
             "woods" => Woods,
+            "factory_event" => FactoryEvent,
+            "laboratory_dark" => LaboratoryDark,
+            "laboratory_event" => LaboratoryEvent,
+            "icebreaker" => Icebreaker,
+            "terminal" => Terminal,
             "labyrinth" => Labyrinth,
             _ => throw new KeyNotFoundException($"Map key '{key}' not found.")
         };
@@ -292,24 +490,66 @@ public class ValidLocationInt
         {
             switch (key.ToLowerInvariant())
             {
-                case "bigmap": Customs = value; break;
-                case "factory4_day": Factory4Day = value; break;
-                case "factory4_night": Factory4Night = value; break;
-                case "interchange": Interchange = value; break;
-                case "laboratory": Laboratory = value; break;
-                case "lighthouse": Lighthouse = value; break;
-                case "rezervbase": Reserve = value; break;
-                case "sandbox": GroundZero = value; break;
-                case "sandbox_high": GroundZeroHigh = value; break;
-                case "shoreline": Shoreline = value; break;
-                case "tarkovstreets": TarkovStreets = value; break;
-                case "woods": Woods = value; break;
-                case "labyrinth": Labyrinth = value; break;
-                default: throw new KeyNotFoundException($"Map key '{key}' not found.");
+                case "bigmap":
+                    Customs = value;
+                    break;
+                case "factory4_day":
+                    Factory4Day = value;
+                    break;
+                case "factory4_night":
+                    Factory4Night = value;
+                    break;
+                case "interchange":
+                    Interchange = value;
+                    break;
+                case "laboratory":
+                    Laboratory = value;
+                    break;
+                case "lighthouse":
+                    Lighthouse = value;
+                    break;
+                case "rezervbase":
+                    Reserve = value;
+                    break;
+                case "sandbox":
+                    GroundZero = value;
+                    break;
+                case "sandbox_high":
+                    GroundZeroHigh = value;
+                    break;
+                case "shoreline":
+                    Shoreline = value;
+                    break;
+                case "tarkovstreets":
+                    TarkovStreets = value;
+                    break;
+                case "woods":
+                    Woods = value;
+                    break;
+                case "factory_event":
+                    FactoryEvent = value;
+                    break;
+                case "laboratory_dark":
+                    LaboratoryDark = value;
+                    break;
+                case "laboratory_event":
+                    LaboratoryEvent = value;
+                    break;
+                case "icebreaker":
+                    Icebreaker = value;
+                    break;
+                case "terminal":
+                    Terminal = value;
+                    break;
+                case "labyrinth":
+                    Labyrinth = value;
+                    break;
+                default:
+                    throw new KeyNotFoundException($"Map key '{key}' not found.");
             }
         }
     }
-    
+
     public bool TryGetValue(string key, out int value)
     {
         try
@@ -328,128 +568,260 @@ public class ValidLocationInt
 
 public record WaveConfig
 {
-    [JsonPropertyName("enable")] 
-    public bool Enable { get; set; }
-    
-    [JsonPropertyName("allowPmcsOnLabyrinth")] 
-    public bool AllowPmcsOnLabyrinth { get; set; }
-    
-    [JsonPropertyName("ignoreMaxBotCaps")] 
-    public bool IgnoreMaxBotCaps { get; set; }
-    
-    [JsonPropertyName("groupChance")] 
-    public int GroupChance { get; set; }
-    
-    [JsonPropertyName("maxGroupSize")] 
-    public int MaxGroupSize { get; set; }
-    
-    [JsonPropertyName("maxGroupCount")] 
-    public int MaxGroupCount { get; set; }
-    
-    [JsonPropertyName("maxBotsPerWave")] 
-    public int MaxBotsPerWave { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<PmcTimedWave>? Schedule
+    {
+        get; set;
+    }
 
-    [JsonPropertyName("delayBeforeFirstWave")] 
-    public int DelayBeforeFirstWave { get; set; }
+    public bool Enable
+    {
+        get; set;
+    }
 
-    [JsonPropertyName("secondsBetweenWaves")] 
-    public int SecondsBetweenWaves { get; set; }
+    public bool AllowPmcsOnLabyrinth
+    {
+        get; set;
+    }
 
-    [JsonPropertyName("stopWavesBeforeEndOfRaidLimit")] 
-    public int StopWavesBeforeEndOfRaidLimit { get; set; }
+    public bool IgnoreMaxBotCaps
+    {
+        get; set;
+    }
+
+    public int GroupChance
+    {
+        get; set;
+    }
+
+    public int MaxGroupSize
+    {
+        get; set;
+    }
+
+    public int MaxGroupCount
+    {
+        get; set;
+    }
+
+    public int MinBotsPerWave { get; set; } = 1;
+
+    public int MaxBotsPerWave
+    {
+        get; set;
+    }
+
+    public int DelayBeforeFirstWave
+    {
+        get; set;
+    }
+
+    public int SecondsBetweenWaves
+    {
+        get; set;
+    }
+
+    public int StopWavesBeforeEndOfRaidLimit
+    {
+        get; set;
+    }
 }
 
-public record PMCStartingConfig
+public record PmcTimedWave(int Time, int MinPmcs, int MaxPmcs, int MinGroups, int MaxGroups);
+
+public record PmcStartingConfig
 {
-    [JsonPropertyName("enable")] 
-    public bool Enable { get; set; }
-    
-    [JsonPropertyName("ignoreMaxBotCaps")] 
-    public bool IgnoreMaxBotCaps { get; set; }
-    
-    [JsonPropertyName("groupChance")] 
-    public int GroupChance { get; set; }
-    
-    [JsonPropertyName("maxGroupSize")] 
-    public int MaxGroupSize { get; set; }
-    
-    [JsonPropertyName("maxGroupCount")] 
-    public int MaxGroupCount { get; set; }
-    
-    [JsonPropertyName("mapLimits")] 
-    public ValidLocationsMinMax MapLimits { get; set; }
+    public bool Enable
+    {
+        get; set;
+    }
+
+    public bool IgnoreMaxBotCaps
+    {
+        get; set;
+    }
+
+    public int GroupChance
+    {
+        get; set;
+    }
+
+    public int MaxGroupSize
+    {
+        get; set;
+    }
+
+    public int MaxGroupCount
+    {
+        get; set;
+    }
+
+    public required ValidLocationsMinMax MapLimits
+    {
+        get; set;
+    }
 }
 
 public record ScavWaveConfig
 {
-    [JsonPropertyName("enable")] 
-    public bool Enable { get; set; }
-    
-    [JsonPropertyName("enableCustomTimers")] 
-    public bool EnableCustomTimers { get; set; }
-    
-    [JsonPropertyName("allowScavsOnLaboratory")] 
-    public bool AllowScavsOnLaboratory { get; set; }
-    
-    [JsonPropertyName("allowScavsOnLabyrinth")] 
-    public bool AllowScavsOnLabyrinth { get; set; }
-    
-    [JsonPropertyName("startSpawns")] 
-    public int StartSpawns { get; set; }
-    
-    [JsonPropertyName("stopSpawns")] 
-    public int StopSpawns { get; set; }
-    
-    [JsonPropertyName("activeTimeMin")] 
-    public int ActiveTimeMin { get; set; }
-    
-    [JsonPropertyName("activeTimeMax")] 
-    public int ActiveTimeMax { get; set; }
-    
-    [JsonPropertyName("quietTimeMin")] 
-    public int QuietTimeMin { get; set; }
-    
-    [JsonPropertyName("quietTimeMax")] 
-    public int QuietTimeMax { get; set; }
-    
-    [JsonPropertyName("checkToSpawnTimer")] 
-    public int CheckToSpawnTimer { get; set; }
-    
-    [JsonPropertyName("pendingBotsToTrigger")] 
-    public int PendingBotsToTrigger { get; set; }
-    
-    [JsonPropertyName("nonWaveSpawnBotsLimitPerPlayer")] 
-    public int NonWaveSpawnBotsLimitPerPlayer { get; set; }
+    public bool Enable
+    {
+        get; set;
+    }
+
+    public bool EnableCustomTimers
+    {
+        get; set;
+    }
+
+    public bool AllowScavsOnLaboratory
+    {
+        get; set;
+    }
+
+    public bool AllowScavsOnLaboratoryDark
+    {
+        get; set;
+    }
+
+    public bool AllowScavsOnLaboratoryEvent
+    {
+        get; set;
+    }
+
+    public bool AllowScavsOnIcebreaker
+    {
+        get; set;
+    }
+
+    public bool AllowScavsOnTerminal
+    {
+        get; set;
+    }
+
+    public bool AllowsWaves(string map)
+    {
+        return map.ToLowerInvariant() switch
+        {
+            "laboratory" => AllowScavsOnLaboratory,
+            "labyrinth" => AllowScavsOnLabyrinth,
+            "laboratory_dark" => AllowScavsOnLaboratoryDark,
+            "laboratory_event" => AllowScavsOnLaboratoryEvent,
+            "icebreaker" => AllowScavsOnIcebreaker,
+            "terminal" => AllowScavsOnTerminal,
+            _ => true
+        };
+    }
+
+    public bool AllowScavsOnLabyrinth
+    {
+        get; set;
+    }
+
+    public int StartSpawns
+    {
+        get; set;
+    }
+
+    public int StopSpawns
+    {
+        get; set;
+    }
+
+    public int ActiveTimeMin
+    {
+        get; set;
+    }
+
+    public int ActiveTimeMax
+    {
+        get; set;
+    }
+
+    public int QuietTimeMin
+    {
+        get; set;
+    }
+
+    public int QuietTimeMax
+    {
+        get; set;
+    }
+
+    public int CheckToSpawnTimer
+    {
+        get; set;
+    }
+
+    public int PendingBotsToTrigger
+    {
+        get; set;
+    }
+
+    public int NonWaveSpawnBotsLimitPerPlayer
+    {
+        get; set;
+    }
 }
 
 public record ScavStartingConfig
 {
-    [JsonPropertyName("enable")] 
-    public bool Enable { get; set; }
-    
-    [JsonPropertyName("maxBotSpawns")] 
-    public ValidLocationInt MaxBotSpawns { get; set; }
-    
-    [JsonPropertyName("startingMarksman")] 
-    public bool StartingMarksman { get; set; }
+    public bool Enable
+    {
+        get; set;
+    }
+
+    public required ValidLocationInt MaxBotSpawns
+    {
+        get; set;
+    }
+
+    public bool StartingMarksman
+    {
+        get; set;
+    }
 }
 
 public record ScavConfig
 {
-    [JsonPropertyName("startingScavs")] 
-    public ScavStartingConfig StartingScavs { get; set; }
-    
-    [JsonPropertyName("waves")] 
-    public ScavWaveConfig Waves { get; set; }
+    public required ScavStartingConfig StartingScavs
+    {
+        get; set;
+    }
+
+    public required ScavWaveConfig Waves
+    {
+        get; set;
+    }
 }
 
-public record PMCConfig
+public record PmcConfig
 {
-    [JsonPropertyName("startingPMCs")] 
-    public PMCStartingConfig StartingPMCs { get; set; }
-    
-    [JsonPropertyName("waves")] 
-    public WaveConfig Waves { get; set; }
+    public required PmcStartingConfig StartingPmcs
+    {
+        get; set;
+    }
+
+    public Dictionary<string, WaveConfig> WavesByMap { get; set; } = [];
+
+    public WaveConfig GetMapWaves(string map)
+    {
+        if (WavesByMap.TryGetValue(map, out var settings))
+        {
+            return settings;
+        }
+        return Waves with
+        {
+            Enable = Waves.Enable && map is not ("icebreaker" or "terminal") && (map != "labyrinth" || Waves.AllowPmcsOnLabyrinth),
+            MaxBotsPerWave = map is "factory4_day" or "factory4_night" or "factory_event" or "labyrinth" ? Math.Clamp(Waves.MaxBotsPerWave - 2, 0, 2) : Waves.MaxBotsPerWave,
+            Schedule = null
+        };
+    }
+
+    public required WaveConfig Waves
+    {
+        get; set;
+    }
 }
 
 public class BossWaveDefaults : Dictionary<string, BossLocationSpawn>
@@ -467,35 +839,18 @@ public record HostilityDefaults : AdditionalHostilitySettings
 public record PmcDefaults
 {
     [JsonPropertyName("pmcUSEC")]
-    public required List<BossLocationSpawn> PmcUSEC { get; set; }
-    
+    public required List<BossLocationSpawn> PmcUsec
+    {
+        get; set;
+    }
+
     [JsonPropertyName("pmcBEAR")]
-    public required List<BossLocationSpawn> PmcBEAR { get; set; }
+    public required List<BossLocationSpawn> PmcBear
+    {
+        get; set;
+    }
 }
 
 public record ScavDefaults : Wave
 {
-}
-
-public record MapZoneDefaults
-{
-    public required List<string> CustomsSpawnZones { get; set; }
-    public required List<string> CustomsSnipeSpawnZones { get; set; }
-    public required List<string> FactorySpawnZones { get; set; }
-    public required List<string> InterchangeSpawnZones { get; set; }
-    public required List<string> LabsGateSpawnZones { get; set; }
-    public required List<string> LabsNonGateSpawnZones { get; set; }
-    public required List<string> LighthouseNonWaterTreatmentSpawnZones { get; set; }
-    public required List<string> LighthouseWaterTreatmentSpawnZones { get; set; }
-    public required List<string> LighthouseSnipeSpawnZones { get; set; }
-    public required List<string> ReserveSpawnZones { get; set; }
-    public required List<string> GroundZeroSpawnZones { get; set; }
-    public required List<string> GroundZeroSnipeSpawnZones { get; set; }
-    public required List<string> ShorelineSpawnZones { get; set; }
-    public required List<string> ShorelineSnipeSpawnZones { get; set; }
-    public required List<string> StreetsSpawnZones { get; set; }
-    public required List<string> StreetsSnipeSpawnZones { get; set; }
-    public required List<string> WoodsSpawnZones { get; set; }
-    public required List<string> WoodsSnipeSpawnZones { get; set; }
-    public required List<string> LabyrinthSpawnZones { get; set; }
 }

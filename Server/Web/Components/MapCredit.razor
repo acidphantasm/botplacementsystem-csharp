@@ -1,0 +1,17 @@
+<details class="abps-map-credit">
+    <summary>CC BY-NC-SA 4.0 · Credits</summary>
+    <p>@MapName by @Credit.
+        <a href="@($"/acidphantasm-botplacementsystem/maps/{License}")" target="_blank" rel="noopener noreferrer">View license</a>
+    </p>
+</details>
+
+@code {
+    [Parameter] 
+    public string MapName { get; set; } = "";
+    
+    [Parameter] 
+    public string Credit { get; set; } = "";
+    
+    [Parameter] 
+    public string License { get; set; } = "";
+}

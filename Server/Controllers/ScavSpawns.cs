@@ -1,4 +1,5 @@
 ﻿using BotPlacementSystemServer.Globals;
+using BotPlacementSystemServer.Models;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.Models.Eft.Common;
 using SPTarkov.Server.Core.Utils;
@@ -17,71 +18,79 @@ public class ScavSpawns(
     RandomUtil randomUtil,
     LocationTable locationTable)
 {
-    public List<Wave> GetCustomMapData(string location)
+    public List<Wave> GetCustomMapData(string location, ScavStartingConfig settings)
     {
-        return GetConfigValueForLocation(location);
+        return GetConfigValueForLocation(location, settings);
     }
 
-    private List<Wave> GetConfigValueForLocation(string location)
+    private List<Wave> GetConfigValueForLocation(string location, ScavStartingConfig settings)
     {
         var scavSpawnInfo = new List<Wave>();
-        if (ModConfig.Config.ScavConfig.StartingScavs.StartingMarksman)
+        if (settings.StartingMarksman)
         {
-            var marksmanSpawn = GenerateStartingScavs(location, "marksman");
+            var marksmanSpawn = GenerateStartingScavs(location, settings, "marksman");
             if (marksmanSpawn.Any())
+            {
                 scavSpawnInfo.AddRange(marksmanSpawn);
+            }
         }
 
-        if (ModConfig.Config.ScavConfig.StartingScavs.Enable)
+        if (settings.Enable)
         {
-            var assaultSpawn = GenerateStartingScavs(location, "assault", scavSpawnInfo.Count);
+            var assaultSpawn = GenerateStartingScavs(location, settings, "assault", scavSpawnInfo.Count);
             if (assaultSpawn.Any())
+            {
                 scavSpawnInfo.AddRange(assaultSpawn);
+            }
         }
 
         return scavSpawnInfo;
     }
-    
-    private List<Wave> GenerateStartingScavs(string location, string? botRole = "assault", int currentCount = 0)
+
+    private List<Wave> GenerateStartingScavs(string location, ScavStartingConfig settings, string? botRole = "assault", int currentCount = 0)
     {
         var scavWaveSpawnInfo = new List<Wave>();
-
-
+        
         if (!locationTable.GetDictionary().TryGetValue(locationTable.GetMappedKey(location), out var _))
         {
             logger.Error($"unable to find location: {location}");
             return scavWaveSpawnInfo;
         }
 
-        if (!ModConfig.Config.ScavConfig.StartingScavs.MaxBotSpawns.TryGetValue(location, out var maxStartingSpawns))
+        if (!settings.MaxBotSpawns.TryGetValue(location, out var maxStartingSpawns))
         {
             logger.Error($"unable to find location MaxBotSpawns: {location}");
             return scavWaveSpawnInfo;
         }
-        
-        var availableSpawnZones = botRole == "assault"
-            ? new ExhaustableArray<string>(GetNonMarksmanSpawnZones(location), randomUtil, cloner)
-            : new ExhaustableArray<string>(GetMarksmanSpawnZones(location), randomUtil, cloner);
 
-        var marksmanCount = 0;
+        var isMarksman = botRole == "marksman";
+        var zones = ModConfig.BossZones[location].Zones.Where(zone => zone.IsSnipeZone == isMarksman).Select(zone => zone.Name).ToList();
+        if (zones.Count == 0)
+        {
+            return scavWaveSpawnInfo;
+        }
+
+        var availableSpawnZones = new ExhaustableArray<string>(zones, randomUtil, cloner);
 
         while (currentCount < maxStartingSpawns)
         {
-            var scavDefaultData = cloner.Clone(ModConfig.ScavDefaults);
-            var selectedSpawnZone =
-                location.Contains("factory") || (botRole == "assault" && location.Contains("sandbox")) || location.Contains("labyrinth") || !availableSpawnZones.HasValues()
-                    ? ""
-                    : availableSpawnZones.GetRandomValue();
-
-            if (botRole != "assault")
+            if (isMarksman && (scavWaveSpawnInfo.Count >= 3 || !availableSpawnZones.HasValues()))
             {
-                if (!availableSpawnZones.HasValues() && string.IsNullOrEmpty(selectedSpawnZone)) break;
-                if (marksmanCount >= 3) break;
-                marksmanCount++;
+                break;
             }
 
-            if (scavDefaultData is null) continue;
+            if (!availableSpawnZones.HasValues())
+            {
+                availableSpawnZones = new ExhaustableArray<string>(zones, randomUtil, cloner);
+            }
             
+            var selectedSpawnZone = availableSpawnZones.GetRandomValue();
+            var scavDefaultData = cloner.Clone(ModConfig.ScavDefaults);
+            if (scavDefaultData is null)
+            {
+                continue;
+            }
+
             scavDefaultData.SlotsMin = botRole == "assault" ? 0 : 1;
             scavDefaultData.SlotsMax = botRole == "assault" ? 1 : 2;
             scavDefaultData.TimeMin = botRole == "assault" ? 3 : -1;
@@ -96,38 +105,5 @@ public class ScavSpawns(
         }
 
         return scavWaveSpawnInfo;
-    }
-
-    private List<string>? GetMarksmanSpawnZones(string location)
-    {
-        return location switch
-        {
-            "bigmap" => ModConfig.MapZoneDefaults!.CustomsSnipeSpawnZones,
-            "lighthouse" => ModConfig.MapZoneDefaults!.LighthouseSnipeSpawnZones,
-            "sandbox" or "sandbox_high" => ModConfig.MapZoneDefaults!.GroundZeroSnipeSpawnZones,
-            "shoreline" => ModConfig.MapZoneDefaults!.ShorelineSnipeSpawnZones,
-            "tarkovstreets" => ModConfig.MapZoneDefaults!.StreetsSnipeSpawnZones,
-            "woods" => ModConfig.MapZoneDefaults!.WoodsSnipeSpawnZones,
-            _ => null
-        };
-    }
-
-    private List<string>? GetNonMarksmanSpawnZones(string location)
-    {
-        return location switch
-        {
-            "bigmap" => ModConfig.MapZoneDefaults!.CustomsSpawnZones,
-            "factory4_day" or "factory4_night" => ModConfig.MapZoneDefaults!.FactorySpawnZones,
-            "interchange" => ModConfig.MapZoneDefaults!.InterchangeSpawnZones,
-            "laboratory" => ModConfig.MapZoneDefaults!.LabsNonGateSpawnZones,
-            "lighthouse" => ModConfig.MapZoneDefaults!.LighthouseNonWaterTreatmentSpawnZones,
-            "rezervbase" => ModConfig.MapZoneDefaults!.ReserveSpawnZones,
-            "sandbox" or "sandbox_high" => ModConfig.MapZoneDefaults!.GroundZeroSpawnZones,
-            "shoreline" => ModConfig.MapZoneDefaults!.ShorelineSpawnZones,
-            "tarkovstreets" => ModConfig.MapZoneDefaults!.StreetsSpawnZones,
-            "woods" => ModConfig.MapZoneDefaults!.WoodsSpawnZones,
-            "labyrinth" => ModConfig.MapZoneDefaults!.LabyrinthSpawnZones,
-            _ => null
-        };
     }
 }

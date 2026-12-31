@@ -18,7 +18,6 @@ public class StaticRouters : StaticRouter
     private static JsonUtil _jsonUtil = null!;
     private static HttpResponseUtil _httpResponseUtil = null!;
     private static RaidLifecycleService _raidLifecycleService = null!;
-    private static MapSpawns _maps = null!;
     private static string _savesPath = null!;
     private static ISptLogger<StaticRouters> _logger = null!;
 
@@ -29,20 +28,19 @@ public class StaticRouters : StaticRouter
         HttpResponseUtil httpResponseUtil,
         ModHelper modHelper,
         RaidLifecycleService raidLifecycleService,
-        MapSpawns maps,
         ISptLogger<StaticRouters> logger
     ) : base(
         jsonUtil,
         GetCustomRoutes()
     )
     {
-        var modPath = modHelper.GetAbsolutePathToModFolder(Assembly.GetExecutingAssembly());;
+        var modPath = modHelper.GetAbsolutePathToModFolder(Assembly.GetExecutingAssembly());
+        ;
         _jsonUtil = jsonUtil;
         _httpResponseUtil = httpResponseUtil;
         _savesPath = Path.Join(modPath, "Data");
         _logger = logger;
         _raidLifecycleService = raidLifecycleService;
-        _maps = maps;
         _ = Load();
     }
 
@@ -60,9 +58,9 @@ public class StaticRouters : StaticRouter
                 ) =>
                 {
                     var data = (StartLocalRaidRequestData)info;
-                    _raidLifecycleService.RaidStarted(data.Location.ToLowerInvariant());
+                    _raidLifecycleService.RaidStarted(data.Location!.ToLowerInvariant());
 
-                    return output;
+                    return output!;
                 },
                 typeof(StartLocalRaidRequestData)
             ),
@@ -81,9 +79,54 @@ public class StaticRouters : StaticRouter
                     }
                     RaidBossLimitsPatch.Sessions.TryRemove(sessionID, out _);
 
-                    return output;
+                    return output!;
                 },
                 typeof(EndLocalRaidRequestData)
+            ),
+            new RouteAction<SpawnClusterNamesRequest>("/botplacementsystem/spawnClusterNames",
+                (
+                    _,
+                    info,
+                    _,
+                    _,
+                    _
+                ) => new ValueTask<string>(_jsonUtil.Serialize(CustomSpawnPoints.GetClusterNames(info.Map))!)
+            ),
+            new RouteAction<EditSpawnCluster>("/botplacementsystem/editSpawnCluster",
+                (
+                    _,
+                    info,
+                    _,
+                    _,
+                    _
+                ) => new ValueTask<string>(_jsonUtil.Serialize(CustomSpawnPoints.EditCluster(info))!)
+            ),
+            new RouteAction<DeleteSpawnPoint>("/botplacementsystem/deleteSpawnPoint",
+                (
+                    _,
+                    info,
+                    _,
+                    _,
+                    _
+                ) => new ValueTask<string>(_jsonUtil.Serialize(CustomSpawnPoints.Delete(info))!)
+            ),
+            new RouteAction<MoveSpawnPoint>("/botplacementsystem/moveSpawnPoint",
+                (
+                    _,
+                    info,
+                    _,
+                    _,
+                    _
+                ) => new ValueTask<string>(_jsonUtil.Serialize(CustomSpawnPoints.Move(info))!)
+            ),
+            new RouteAction<CustomSpawnPoint>("/botplacementsystem/spawnPoint",
+                (
+                    _,
+                    info,
+                    _,
+                    _,
+                    _
+                ) => new ValueTask<string>(_jsonUtil.Serialize(CustomSpawnPoints.Save(info))!)
             ),
             new RouteAction<BossTrackingStats>("/botplacementsystem/save",
                 async (
@@ -94,15 +137,6 @@ public class StaticRouters : StaticRouter
                     _
                 ) => await SaveBossTrackingData(info)
             ),
-            new RouteAction("/botplacementsystem/mapLimits",
-                (
-                    _,
-                    _,
-                    _,
-                    _,
-                    _
-                ) => new ValueTask<object>(_jsonUtil.Serialize(_maps.GetMapLimits()))
-            ),
             new RouteAction("/botplacementsystem/raidLimits",
                 (
                     _,
@@ -110,7 +144,7 @@ public class StaticRouters : StaticRouter
                     sessionId,
                     _,
                     _
-                ) => new ValueTask<object>(_jsonUtil.Serialize(RaidBossLimitsPatch.Sessions.GetValueOrDefault(sessionId)))
+                ) => new ValueTask<object>(_jsonUtil.Serialize(RaidBossLimitsPatch.Sessions.GetValueOrDefault(sessionId))!)
             ),
             new RouteAction("/botplacementsystem/load",
                 async (
@@ -119,7 +153,7 @@ public class StaticRouters : StaticRouter
                     _,
                     _,
                     _
-                ) => await new ValueTask<string>(_jsonUtil.Serialize(_bossTrackingData))
+                ) => await new ValueTask<string>(_jsonUtil.Serialize(_bossTrackingData)!)
             )
         ];
     }
@@ -138,16 +172,18 @@ public class StaticRouters : StaticRouter
         try
         {
             if (!Directory.Exists(_savesPath))
+            {
                 Directory.CreateDirectory(_savesPath);
-            
+            }
+
             if (!_bossTrackingData.TryGetValue(profileId, out var data))
             {
                 _logger.Warning($"No for profile '{profileId}', skipping");
                 return;
             }
-            
+
             var dataToSave = _jsonUtil.Serialize(data, indented: true);
-            
+
             var filename = Path.Join(_savesPath, $"{profileId}.json");
             await File.WriteAllTextAsync(filename, dataToSave);
         }
@@ -163,7 +199,7 @@ public class StaticRouters : StaticRouter
         try
         {
             _bossTrackingData = new Dictionary<string, Dictionary<string, CustomizedObject>>();
-            
+
             if (!Directory.Exists(_savesPath))
             {
                 Directory.CreateDirectory(_savesPath);

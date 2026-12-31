@@ -3,6 +3,7 @@ using BotPlacementSystemClient.Utils;
 using EFT;
 using HarmonyLib;
 using SPTushonka.Reflection.Patching;
+// ReSharper disable InconsistentNaming
 
 namespace BotPlacementSystemClient.Patches;
 
@@ -21,6 +22,9 @@ internal class GameworldOnStartedPatch : ModulePatch
             return;
         }
 
-        __instance.GetOrAddComponent<SpawnPointGetter>().enabled = AbpsConfig.ShowSpawnPoints.Value;
+        __instance.GetOrAddComponent<SpawnPointEditor>();
+        var overlay = __instance.GetOrAddComponent<SpawnPointGetter>();
+        overlay.ListenForTriggers();
+        overlay.enabled = AbpsConfig.ShowSpawnPoints.Value;
     }
 }

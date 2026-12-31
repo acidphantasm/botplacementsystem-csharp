@@ -1,0 +1,1448 @@
+﻿@page "/botplacementsystem/pmcconfig/spawns"
+@layout MainLayout
+@attribute [Authorize(Policy = "Administrator")]
+
+<SectionContent SectionName="abps-page-heading">PMC Spawn Settings</SectionContent>
+<div class="abps-boss-layout">
+    @if (_activeTab != 1)
+    {
+        <nav class="abps-boss-list" aria-label="PMC settings map">
+            <div class="abps-boss-list-scroll">
+                @foreach (var map in BotPlacementSystemServer.Controllers.BossSpawns.Maps)
+                {
+                    <button type="button" class="@(_map == map.Key ? "active" : null)" aria-pressed="@(_map == map.Key ? "true" : "false")" @onclick="() => _map = map.Key">@map.Value</button>
+                }
+            </div>
+        </nav>
+    }
+    <section class="abps-boss-editor">
+<MudMainContent>
+    <MudContainer>
+        <MudTabs @bind-ActivePanelIndex="_activeTab" Class="abps-tabs abps-section-tabs" TabHeaderClass="abps-section-tab-header" MinimumTabWidth="auto" KeepPanelsAlive="true" LazyLoadPanels="true">
+
+            <MudTabPanel Text="Starting Positions" PanelClass="abps-section-panel">
+                <MudPaper Class="abps-panel" Elevation="0">
+                    <PmcStartingPositions @bind-Map="_map" @bind-StartingEnabled="PmcStartingPmCsEnabled"/>
+                </MudPaper>
+            </MudTabPanel>
+
+            <MudTabPanel Text="Starting Setup" PanelClass="abps-section-panel">
+                <MudPaper Class="abps-panel" Elevation="0">
+                <MudGrid>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Ignore Max Bots</div>
+                            <div class="abps-setting-description">Whether or not starting PMCs will ignore the map caps in Spawn Limits</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
+                                <MudSwitch Disabled="!PmcStartingPmCsEnabled" T="bool" @bind-Value="PmcStartingPmCsIgnoreMaxBotCaps" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@PmcStartingPmCsIgnoreMaxBotCaps</MudSwitch>
+                            </MudPaper>
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcStartingPmCsIgnoreMaxBotCaps)))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingIgnoreMaxBotCaps" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !PmcStartingPmCsIgnoreMaxBotCaps)
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingIgnoreMaxBotCaps" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Group Chance</div>
+                            <div class="abps-setting-description">The chance a PMC spawning at the start will be in a group and have teammates.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@PmcStartingGroupChance</span>
+
+
+                            <MudSlider @bind-Value="PmcStartingGroupChance" ValueLabel="true" Min="0" Max="100" Color="Color.Info" Size="Size.Medium" Disabled="!PmcStartingPmCsEnabled" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcStartingGroupChance)))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingGroupChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && PmcStartingGroupChance != 20)
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingGroupChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Follower Count Limit</div>
+                            <div class="abps-setting-description">Leader + Follower Count = Group Size. Set to 0 to have solo PMC groups.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@PmcStartingFollowerCount</span>
+
+
+                            <MudSlider @bind-Value="PmcStartingFollowerCount" ValueLabel="true" Min="0" Max="5" Color="Color.Info" Size="Size.Medium" Disabled="!PmcStartingPmCsEnabled" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcStartingFollowerCount)))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingFollowerCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && PmcStartingFollowerCount != 3)
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingFollowerCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Group Count Limit</div>
+                            <div class="abps-setting-description">The maximum amount of PMC Groups that can possibly spawn at the start.</div>
+                            <details class="abps-more"><summary>Details</summary><MudText Typo="Typo.caption">This is group count, not total count. When limit is hit, all remaining spawns are solo.</MudText></details>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@PmcStartingGroupCount</span>
+
+
+                            <MudSlider @bind-Value="PmcStartingGroupCount" ValueLabel="true" Min="0" Max="10" Color="Color.Info" Size="Size.Medium" Disabled="!PmcStartingPmCsEnabled" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcStartingGroupCount)))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingGroupCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && PmcStartingGroupCount != 4)
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingGroupCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Customs Map Limits</div>
+                            <div class="abps-setting-description">PMC Map Limits, minimum amount and maximum.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Starting minimum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsCustomsMin" Label="Min Limit" Variant="Variant.Filled"
+                                                     Min="0"
+                                                     Max="PmcStartingMapLimitsCustomsMax" />
+                                </MudTooltip>
+                            </MudPaper>
+
+
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Maximum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsCustomsMax" Label="Max Limit" Variant="Variant.Filled"
+                                                     Min="PmcStartingMapLimitsCustomsMin"
+                                                     Max="15" />
+                                </MudTooltip>
+                            </MudPaper>
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsCustomsMin)) || MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsCustomsMax)))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsCustoms" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsCustomsMin != 8 || PmcStartingMapLimitsCustomsMax != 10))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsCustoms" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Factory Map Limits</div>
+                            <div class="abps-setting-description">PMC Map Limits, minimum amount and maximum.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Starting minimum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsFactoryDayMin" Label="Min Limit" Variant="Variant.Filled"
+                                                     Min="0"
+                                                     Max="PmcStartingMapLimitsFactoryDayMax" />
+                                </MudTooltip>
+                            </MudPaper>
+
+
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Maximum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsFactoryDayMax" Label="Max Limit" Variant="Variant.Filled"
+                                                     Min="PmcStartingMapLimitsFactoryDayMin"
+                                                     Max="8" />
+                                </MudTooltip>
+                            </MudPaper>
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsFactoryDayMin)) || MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsFactoryDayMax)))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsFactoryDay" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsFactoryDayMin != 5 || PmcStartingMapLimitsFactoryDayMax != 7))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsFactoryDay" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Factory (Night) Map Limits</div>
+                            <div class="abps-setting-description">PMC Map Limits, minimum amount and maximum.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Starting minimum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsFactoryNightMin" Label="Min Limit" Variant="Variant.Filled"
+                                                     Min="0"
+                                                     Max="PmcStartingMapLimitsFactoryNightMax" />
+                                </MudTooltip>
+                            </MudPaper>
+
+
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Maximum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsFactoryNightMax" Label="Max Limit" Variant="Variant.Filled"
+                                                     Min="PmcStartingMapLimitsFactoryNightMin"
+                                                     Max="8" />
+                                </MudTooltip>
+                            </MudPaper>
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsFactoryNightMin)) || MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsFactoryNightMax)))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsFactoryNight" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsFactoryNightMin != 5 || PmcStartingMapLimitsFactoryNightMax != 7))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsFactoryNight" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Interchange Map Limits</div>
+                            <div class="abps-setting-description">PMC Map Limits, minimum amount and maximum.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Starting minimum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsInterchangeMin" Label="Min Limit" Variant="Variant.Filled"
+                                                     Min="0"
+                                                     Max="PmcStartingMapLimitsInterchangeMax" />
+                                </MudTooltip>
+                            </MudPaper>
+
+
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Maximum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsInterchangeMax" Label="Max Limit" Variant="Variant.Filled"
+                                                     Min="PmcStartingMapLimitsInterchangeMin"
+                                                     Max="15" />
+                                </MudTooltip>
+                            </MudPaper>
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsInterchangeMin)) || MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsInterchangeMax)))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsInterchange" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsInterchangeMin != 9 || PmcStartingMapLimitsInterchangeMax != 13))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsInterchange" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Labs Map Limits</div>
+                            <div class="abps-setting-description">PMC Map Limits, minimum amount and maximum.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Starting minimum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsLabsMin" Label="Min Limit" Variant="Variant.Filled"
+                                                     Min="0"
+                                                     Max="PmcStartingMapLimitsLabsMax" />
+                                </MudTooltip>
+                            </MudPaper>
+
+
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Maximum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsLabsMax" Label="Max Limit" Variant="Variant.Filled"
+                                                     Min="PmcStartingMapLimitsLabsMin"
+                                                     Max="15" />
+                                </MudTooltip>
+                            </MudPaper>
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsLabsMin)) || MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsLabsMax)))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsLabs" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsLabsMin != 7 || PmcStartingMapLimitsLabsMax != 9))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsLabs" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Lighthouse Map Limits</div>
+                            <div class="abps-setting-description">PMC Map Limits, minimum amount and maximum.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Starting minimum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsLighthouseMin" Label="Min Limit" Variant="Variant.Filled"
+                                                     Min="0"
+                                                     Max="PmcStartingMapLimitsLighthouseMax" />
+                                </MudTooltip>
+                            </MudPaper>
+
+
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Maximum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsLighthouseMax" Label="Max Limit" Variant="Variant.Filled"
+                                                     Min="PmcStartingMapLimitsLighthouseMin"
+                                                     Max="15" />
+                                </MudTooltip>
+                            </MudPaper>
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsLighthouseMin)) || MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsLighthouseMax)))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsLighthouse" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsLighthouseMin != 7 || PmcStartingMapLimitsLighthouseMax != 10))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsLighthouse" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Reserve Map Limits</div>
+                            <div class="abps-setting-description">PMC Map Limits, minimum amount and maximum.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Starting minimum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsReserveMin" Label="Min Limit" Variant="Variant.Filled"
+                                                     Min="0"
+                                                     Max="PmcStartingMapLimitsReserveMax" />
+                                </MudTooltip>
+                            </MudPaper>
+
+
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Maximum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsReserveMax" Label="Max Limit" Variant="Variant.Filled"
+                                                     Min="PmcStartingMapLimitsReserveMin"
+                                                     Max="15" />
+                                </MudTooltip>
+                            </MudPaper>
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsReserveMin)) || MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsReserveMax)))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsReserve" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsReserveMin != 8 || PmcStartingMapLimitsReserveMax != 10))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsReserve" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Ground Zero Map Limits</div>
+                            <div class="abps-setting-description">PMC Map Limits, minimum amount and maximum.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Starting minimum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsGroundZeroMin" Label="Min Limit" Variant="Variant.Filled"
+                                                     Min="0"
+                                                     Max="PmcStartingMapLimitsGroundZeroMax" />
+                                </MudTooltip>
+                            </MudPaper>
+
+
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Maximum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsGroundZeroMax" Label="Max Limit" Variant="Variant.Filled"
+                                                     Min="PmcStartingMapLimitsGroundZeroMin"
+                                                     Max="15" />
+                                </MudTooltip>
+                            </MudPaper>
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsGroundZeroMin)) || MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsGroundZeroMax)))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsGroundZero" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsGroundZeroMin != 8 || PmcStartingMapLimitsGroundZeroMax != 11))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsGroundZero" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Ground Zero High Map Limits</div>
+                            <div class="abps-setting-description">PMC Map Limits, minimum amount and maximum.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Starting minimum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsGroundZeroHighMin" Label="Min Limit" Variant="Variant.Filled"
+                                                     Min="0"
+                                                     Max="PmcStartingMapLimitsGroundZeroHighMax" />
+                                </MudTooltip>
+                            </MudPaper>
+
+
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Maximum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsGroundZeroHighMax" Label="Max Limit" Variant="Variant.Filled"
+                                                     Min="PmcStartingMapLimitsGroundZeroHighMin"
+                                                     Max="15" />
+                                </MudTooltip>
+                            </MudPaper>
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsGroundZeroHighMin)) || MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsGroundZeroHighMax)))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsGroundZeroHigh" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsGroundZeroHighMin != 8 || PmcStartingMapLimitsGroundZeroHighMax != 11))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsGroundZeroHigh" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Shoreline Map Limits</div>
+                            <div class="abps-setting-description">PMC Map Limits, minimum amount and maximum.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Starting minimum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsShorelineMin" Label="Min Limit" Variant="Variant.Filled"
+                                                     Min="0"
+                                                     Max="PmcStartingMapLimitsShorelineMax" />
+                                </MudTooltip>
+                            </MudPaper>
+
+
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Maximum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsShorelineMax" Label="Max Limit" Variant="Variant.Filled"
+                                                     Min="PmcStartingMapLimitsShorelineMin"
+                                                     Max="15" />
+                                </MudTooltip>
+                            </MudPaper>
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsShorelineMin)) || MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsShorelineMax)))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsShoreline" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsShorelineMin != 9 || PmcStartingMapLimitsShorelineMax != 13))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsShoreline" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Streets Map Limits</div>
+                            <div class="abps-setting-description">PMC Map Limits, minimum amount and maximum.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Starting minimum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsStreetsMin" Label="Min Limit" Variant="Variant.Filled"
+                                                     Min="0"
+                                                     Max="PmcStartingMapLimitsStreetsMax" />
+                                </MudTooltip>
+                            </MudPaper>
+
+
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Maximum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsStreetsMax" Label="Max Limit" Variant="Variant.Filled"
+                                                     Min="PmcStartingMapLimitsStreetsMin"
+                                                     Max="15" />
+                                </MudTooltip>
+                            </MudPaper>
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsStreetsMin)) || MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsStreetsMax)))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsStreets" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsStreetsMin != 7 || PmcStartingMapLimitsStreetsMax != 10))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsStreets" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Woods Map Limits</div>
+                            <div class="abps-setting-description">PMC Map Limits, minimum amount and maximum.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Starting minimum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsWoodsMin" Label="Min Limit" Variant="Variant.Filled"
+                                                     Min="0"
+                                                     Max="PmcStartingMapLimitsWoodsMax" />
+                                </MudTooltip>
+                            </MudPaper>
+
+
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Maximum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsWoodsMax" Label="Max Limit" Variant="Variant.Filled"
+                                                     Min="PmcStartingMapLimitsWoodsMin"
+                                                     Max="15" />
+                                </MudTooltip>
+                            </MudPaper>
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsWoodsMin)) || MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsWoodsMax)))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsWoods" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsWoodsMin != 9 || PmcStartingMapLimitsWoodsMax != 13))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsWoods" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Labyrinth Map Limits</div>
+                            <div class="abps-setting-description">PMC Map Limits, minimum amount and maximum.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Starting minimum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsLabyrinthMin" Label="Min Limit" Variant="Variant.Filled"
+                                                     Min="0"
+                                                     Max="PmcStartingMapLimitsLabyrinthMax" />
+                                </MudTooltip>
+                            </MudPaper>
+
+
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Maximum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsLabyrinthMax" Label="Max Limit" Variant="Variant.Filled"
+                                                     Min="PmcStartingMapLimitsLabyrinthMin"
+                                                     Max="15" />
+                                </MudTooltip>
+                            </MudPaper>
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsLabyrinthMin)) || MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsLabyrinthMax)))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsLabyrinth" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsLabyrinthMin != 0 || PmcStartingMapLimitsLabyrinthMax != 0))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsLabyrinth" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Factory Event Map Limits</div>
+                            <div class="abps-setting-description">PMC Map Limits, minimum amount and maximum.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Starting minimum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsFactoryEventMin" Label="Min Limit" Variant="Variant.Filled"
+                                                     Min="0"
+                                                     Max="PmcStartingMapLimitsFactoryEventMax" />
+                                </MudTooltip>
+                            </MudPaper>
+
+
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Maximum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsFactoryEventMax" Label="Max Limit" Variant="Variant.Filled"
+                                                     Min="PmcStartingMapLimitsFactoryEventMin"
+                                                     Max="15" />
+                                </MudTooltip>
+                            </MudPaper>
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsFactoryEventMin)) || MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsFactoryEventMax)))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsFactoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsFactoryEventMin != 5 || PmcStartingMapLimitsFactoryEventMax != 7))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsFactoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Labs Dark Map Limits</div>
+                            <div class="abps-setting-description">PMC Map Limits, minimum amount and maximum.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Starting minimum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsLaboratoryDarkMin" Label="Min Limit" Variant="Variant.Filled"
+                                                     Min="0"
+                                                     Max="PmcStartingMapLimitsLaboratoryDarkMax" />
+                                </MudTooltip>
+                            </MudPaper>
+
+
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Maximum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsLaboratoryDarkMax" Label="Max Limit" Variant="Variant.Filled"
+                                                     Min="PmcStartingMapLimitsLaboratoryDarkMin"
+                                                     Max="15" />
+                                </MudTooltip>
+                            </MudPaper>
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsLaboratoryDarkMin)) || MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsLaboratoryDarkMax)))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsLaboratoryDark" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsLaboratoryDarkMin != 7 || PmcStartingMapLimitsLaboratoryDarkMax != 9))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsLaboratoryDark" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Labs Event Map Limits</div>
+                            <div class="abps-setting-description">PMC Map Limits, minimum amount and maximum.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Starting minimum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsLaboratoryEventMin" Label="Min Limit" Variant="Variant.Filled"
+                                                     Min="0"
+                                                     Max="PmcStartingMapLimitsLaboratoryEventMax" />
+                                </MudTooltip>
+                            </MudPaper>
+
+
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Maximum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsLaboratoryEventMax" Label="Max Limit" Variant="Variant.Filled"
+                                                     Min="PmcStartingMapLimitsLaboratoryEventMin"
+                                                     Max="15" />
+                                </MudTooltip>
+                            </MudPaper>
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsLaboratoryEventMin)) || MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsLaboratoryEventMax)))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsLaboratoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsLaboratoryEventMin != 7 || PmcStartingMapLimitsLaboratoryEventMax != 9))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsLaboratoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Icebreaker Map Limits</div>
+                            <div class="abps-setting-description">PMC Map Limits, minimum amount and maximum.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Starting minimum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsIcebreakerMin" Label="Min Limit" Variant="Variant.Filled"
+                                                     Min="0"
+                                                     Max="PmcStartingMapLimitsIcebreakerMax" />
+                                </MudTooltip>
+                            </MudPaper>
+
+
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Maximum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsIcebreakerMax" Label="Max Limit" Variant="Variant.Filled"
+                                                     Min="PmcStartingMapLimitsIcebreakerMin"
+                                                     Max="15" />
+                                </MudTooltip>
+                            </MudPaper>
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsIcebreakerMin)) || MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsIcebreakerMax)))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsIcebreaker" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsIcebreakerMin != 0 || PmcStartingMapLimitsIcebreakerMax != 0))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsIcebreaker" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Terminal Map Limits</div>
+                            <div class="abps-setting-description">PMC Map Limits, minimum amount and maximum.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Starting minimum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsTerminalMin" Label="Min Limit" Variant="Variant.Filled"
+                                                     Min="0"
+                                                     Max="PmcStartingMapLimitsTerminalMax" />
+                                </MudTooltip>
+                            </MudPaper>
+
+
+                            <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                <MudTooltip Text="Maximum spawn chance." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                    <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsTerminalMax" Label="Max Limit" Variant="Variant.Filled"
+                                                     Min="PmcStartingMapLimitsTerminalMin"
+                                                     Max="15" />
+                                </MudTooltip>
+                            </MudPaper>
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsTerminalMin)) || MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsTerminalMax)))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsTerminal" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsTerminalMin != 0 || PmcStartingMapLimitsTerminalMax != 0))
+                            {
+                                <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsTerminal" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+                </MudGrid>
+                </MudPaper>
+            </MudTabPanel>
+            <MudTabPanel Text="Wave Setup" PanelClass="abps-section-panel">
+                <PMCWaveSetup @key="_map" @bind-Map="_map"/>
+            </MudTabPanel>
+        </MudTabs>
+    </MudContainer>
+</MudMainContent>
+    </section>
+</div>
+
+@code {
+    private int _activeTab;
+    private string _map = "bigmap";
+
+    #region StartingPMCs
+    private bool PmcStartingPmCsEnabled
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.Enable;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.Enable, nameof(PmcStartingPmCsEnabled));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.Enable = value;
+        }
+    }
+
+    private bool PmcStartingPmCsIgnoreMaxBotCaps
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.IgnoreMaxBotCaps;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.IgnoreMaxBotCaps, nameof(PmcStartingPmCsIgnoreMaxBotCaps));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.IgnoreMaxBotCaps = value;
+        }
+    }
+
+    private void UndoPmcStartingIgnoreMaxBotCaps()
+    {
+        PmcStartingPmCsIgnoreMaxBotCaps = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.IgnoreMaxBotCaps;
+    }
+
+    private void DefaultPmcStartingIgnoreMaxBotCaps()
+    {
+        PmcStartingPmCsIgnoreMaxBotCaps = true;
+    }
+
+    private int PmcStartingGroupChance
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.GroupChance;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.GroupChance, nameof(PmcStartingGroupChance));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.GroupChance = value;
+        }
+    }
+
+    private void UndoPmcStartingGroupChance()
+    {
+        PmcStartingGroupChance = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.GroupChance;
+    }
+
+    private void DefaultPmcStartingGroupChance()
+    {
+        PmcStartingGroupChance = 20;
+    }
+
+    private int PmcStartingFollowerCount
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MaxGroupSize;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MaxGroupSize, nameof(PmcStartingFollowerCount));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MaxGroupSize = value;
+        }
+    }
+
+    private void UndoPmcStartingFollowerCount()
+    {
+        PmcStartingFollowerCount = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MaxGroupSize;
+    }
+
+    private void DefaultPmcStartingFollowerCount()
+    {
+        PmcStartingFollowerCount = 3;
+    }
+
+    private int PmcStartingGroupCount
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MaxGroupCount;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MaxGroupCount, nameof(PmcStartingGroupCount));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MaxGroupCount = value;
+        }
+    }
+
+    private void UndoPmcStartingGroupCount()
+    {
+        PmcStartingGroupCount = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MaxGroupCount;
+    }
+
+    private void DefaultPmcStartingGroupCount()
+    {
+        PmcStartingGroupCount = 4;
+    }
+
+    #region MapLimits_Customs
+    private int PmcStartingMapLimitsCustomsMin
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Customs.Min;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Customs.Min, nameof(PmcStartingMapLimitsCustomsMin));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Customs.Min = value;
+        }
+    }
+    private int PmcStartingMapLimitsCustomsMax
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Customs.Max;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Customs.Max, nameof(PmcStartingMapLimitsCustomsMax));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Customs.Max = value;
+        }
+    }
+
+    private void UndoPmcStartingMapLimitsCustoms()
+    {
+        PmcStartingMapLimitsCustomsMin = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Customs.Min;
+        PmcStartingMapLimitsCustomsMax = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Customs.Max;
+    }
+
+    private void DefaultPmcStartingMapLimitsCustoms()
+    {
+        PmcStartingMapLimitsCustomsMin = 8;
+        PmcStartingMapLimitsCustomsMax = 10;
+    }
+    #endregion
+    #region MapLimits_Factory
+    private int PmcStartingMapLimitsFactoryDayMin
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Factory4Day.Min;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Factory4Day.Min, nameof(PmcStartingMapLimitsFactoryDayMin));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Factory4Day.Min = value;
+        }
+    }
+    private int PmcStartingMapLimitsFactoryDayMax
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Factory4Day.Max;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Factory4Day.Max, nameof(PmcStartingMapLimitsFactoryDayMax));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Factory4Day.Max = value;
+        }
+    }
+
+    private void UndoPmcStartingMapLimitsFactoryDay()
+    {
+        PmcStartingMapLimitsFactoryDayMin = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Factory4Day.Min;
+        PmcStartingMapLimitsFactoryDayMax = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Factory4Day.Max;
+    }
+
+    private void DefaultPmcStartingMapLimitsFactoryDay()
+    {
+        PmcStartingMapLimitsFactoryDayMin = 5;
+        PmcStartingMapLimitsFactoryDayMax = 7;
+    }
+    private int PmcStartingMapLimitsFactoryNightMin
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Factory4Night.Min;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Factory4Night.Min, nameof(PmcStartingMapLimitsFactoryNightMin));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Factory4Night.Min = value;
+        }
+    }
+    private int PmcStartingMapLimitsFactoryNightMax
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Factory4Night.Max;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Factory4Night.Max, nameof(PmcStartingMapLimitsFactoryNightMax));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Factory4Night.Max = value;
+        }
+    }
+
+    private void UndoPmcStartingMapLimitsFactoryNight()
+    {
+        PmcStartingMapLimitsFactoryNightMin = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Factory4Night.Min;
+        PmcStartingMapLimitsFactoryNightMax = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Factory4Night.Max;
+    }
+
+    private void DefaultPmcStartingMapLimitsFactoryNight()
+    {
+        PmcStartingMapLimitsFactoryNightMin = 5;
+        PmcStartingMapLimitsFactoryNightMax = 7;
+    }
+    #endregion
+    #region MapLimits_Interchange
+    private int PmcStartingMapLimitsInterchangeMin
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Interchange.Min;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Interchange.Min, nameof(PmcStartingMapLimitsInterchangeMin));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Interchange.Min = value;
+        }
+    }
+    private int PmcStartingMapLimitsInterchangeMax
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Interchange.Max;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Interchange.Max, nameof(PmcStartingMapLimitsInterchangeMax));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Interchange.Max = value;
+        }
+    }
+
+    private void UndoPmcStartingMapLimitsInterchange()
+    {
+        PmcStartingMapLimitsInterchangeMin = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Interchange.Min;
+        PmcStartingMapLimitsInterchangeMax = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Interchange.Max;
+    }
+
+    private void DefaultPmcStartingMapLimitsInterchange()
+    {
+        PmcStartingMapLimitsInterchangeMin = 9;
+        PmcStartingMapLimitsInterchangeMax = 13;
+    }
+    #endregion
+    #region MapLimits_Labs
+    private int PmcStartingMapLimitsLabsMin
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Laboratory.Min;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Laboratory.Min, nameof(PmcStartingMapLimitsLabsMin));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Laboratory.Min = value;
+        }
+    }
+    private int PmcStartingMapLimitsLabsMax
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Laboratory.Max;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Laboratory.Max, nameof(PmcStartingMapLimitsLabsMax));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Laboratory.Max = value;
+        }
+    }
+
+    private void UndoPmcStartingMapLimitsLabs()
+    {
+        PmcStartingMapLimitsLabsMin = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Laboratory.Min;
+        PmcStartingMapLimitsLabsMax = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Laboratory.Max;
+    }
+
+    private void DefaultPmcStartingMapLimitsLabs()
+    {
+        PmcStartingMapLimitsLabsMin = 7;
+        PmcStartingMapLimitsLabsMax = 9;
+    }
+    #endregion
+    #region MapLimits_Lighthouse
+    private int PmcStartingMapLimitsLighthouseMin
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Lighthouse.Min;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Lighthouse.Min, nameof(PmcStartingMapLimitsLighthouseMin));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Lighthouse.Min = value;
+        }
+    }
+    private int PmcStartingMapLimitsLighthouseMax
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Lighthouse.Max;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Lighthouse.Max, nameof(PmcStartingMapLimitsLighthouseMax));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Lighthouse.Max = value;
+        }
+    }
+
+    private void UndoPmcStartingMapLimitsLighthouse()
+    {
+        PmcStartingMapLimitsLighthouseMin = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Lighthouse.Min;
+        PmcStartingMapLimitsLighthouseMax = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Lighthouse.Max;
+    }
+
+    private void DefaultPmcStartingMapLimitsLighthouse()
+    {
+        PmcStartingMapLimitsLighthouseMin = 7;
+        PmcStartingMapLimitsLighthouseMax = 10;
+    }
+    #endregion
+    #region MapLimits_Reserve
+    private int PmcStartingMapLimitsReserveMin
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Reserve.Min;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Reserve.Min, nameof(PmcStartingMapLimitsReserveMin));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Reserve.Min = value;
+        }
+    }
+    private int PmcStartingMapLimitsReserveMax
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Reserve.Max;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Reserve.Max, nameof(PmcStartingMapLimitsReserveMax));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Reserve.Max = value;
+        }
+    }
+
+    private void UndoPmcStartingMapLimitsReserve()
+    {
+        PmcStartingMapLimitsReserveMin = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Reserve.Min;
+        PmcStartingMapLimitsReserveMax = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Reserve.Max;
+    }
+
+    private void DefaultPmcStartingMapLimitsReserve()
+    {
+        PmcStartingMapLimitsReserveMin = 8;
+        PmcStartingMapLimitsReserveMax = 10;
+    }
+    #endregion
+    #region MapLimits_GroundZero
+    private int PmcStartingMapLimitsGroundZeroMin
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.GroundZero.Min;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.GroundZero.Min, nameof(PmcStartingMapLimitsGroundZeroMin));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.GroundZero.Min = value;
+        }
+    }
+    private int PmcStartingMapLimitsGroundZeroMax
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.GroundZero.Max;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.GroundZero.Max, nameof(PmcStartingMapLimitsGroundZeroMax));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.GroundZero.Max = value;
+        }
+    }
+
+    private void UndoPmcStartingMapLimitsGroundZero()
+    {
+        PmcStartingMapLimitsGroundZeroMin = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.GroundZero.Min;
+        PmcStartingMapLimitsGroundZeroMax = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.GroundZero.Max;
+    }
+
+    private void DefaultPmcStartingMapLimitsGroundZero()
+    {
+        PmcStartingMapLimitsGroundZeroMin = 8;
+        PmcStartingMapLimitsGroundZeroMax = 11;
+    }
+    private int PmcStartingMapLimitsGroundZeroHighMin
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.GroundZeroHigh.Min;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.GroundZeroHigh.Min, nameof(PmcStartingMapLimitsGroundZeroHighMin));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.GroundZeroHigh.Min = value;
+        }
+    }
+    private int PmcStartingMapLimitsGroundZeroHighMax
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.GroundZeroHigh.Max;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.GroundZeroHigh.Max, nameof(PmcStartingMapLimitsGroundZeroHighMax));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.GroundZeroHigh.Max = value;
+        }
+    }
+
+    private void UndoPmcStartingMapLimitsGroundZeroHigh()
+    {
+        PmcStartingMapLimitsGroundZeroHighMin = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.GroundZeroHigh.Min;
+        PmcStartingMapLimitsGroundZeroHighMax = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.GroundZeroHigh.Max;
+    }
+
+    private void DefaultPmcStartingMapLimitsGroundZeroHigh()
+    {
+        PmcStartingMapLimitsGroundZeroHighMin = 8;
+        PmcStartingMapLimitsGroundZeroHighMax = 11;
+    }
+    #endregion
+    #region MapLimits_Shoreline
+    private int PmcStartingMapLimitsShorelineMin
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Shoreline.Min;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Shoreline.Min, nameof(PmcStartingMapLimitsShorelineMin));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Shoreline.Min = value;
+        }
+    }
+    private int PmcStartingMapLimitsShorelineMax
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Shoreline.Max;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Shoreline.Max, nameof(PmcStartingMapLimitsShorelineMax));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Shoreline.Max = value;
+        }
+    }
+
+    private void UndoPmcStartingMapLimitsShoreline()
+    {
+        PmcStartingMapLimitsShorelineMin = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Shoreline.Min;
+        PmcStartingMapLimitsShorelineMax = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Shoreline.Max;
+    }
+
+    private void DefaultPmcStartingMapLimitsShoreline()
+    {
+        PmcStartingMapLimitsShorelineMin = 9;
+        PmcStartingMapLimitsShorelineMax = 13;
+    }
+    #endregion
+    #region MapLimits_Streets
+    private int PmcStartingMapLimitsStreetsMin
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.TarkovStreets.Min;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.TarkovStreets.Min, nameof(PmcStartingMapLimitsStreetsMin));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.TarkovStreets.Min = value;
+        }
+    }
+    private int PmcStartingMapLimitsStreetsMax
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.TarkovStreets.Max;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.TarkovStreets.Max, nameof(PmcStartingMapLimitsStreetsMax));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.TarkovStreets.Max = value;
+        }
+    }
+
+    private void UndoPmcStartingMapLimitsStreets()
+    {
+        PmcStartingMapLimitsStreetsMin = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.TarkovStreets.Min;
+        PmcStartingMapLimitsStreetsMax = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.TarkovStreets.Max;
+    }
+
+    private void DefaultPmcStartingMapLimitsStreets()
+    {
+        PmcStartingMapLimitsStreetsMin = 7;
+        PmcStartingMapLimitsStreetsMax = 10;
+    }
+    #endregion
+    #region MapLimits_Woods
+    private int PmcStartingMapLimitsWoodsMin
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Woods.Min;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Woods.Min, nameof(PmcStartingMapLimitsWoodsMin));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Woods.Min = value;
+        }
+    }
+    private int PmcStartingMapLimitsWoodsMax
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Woods.Max;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Woods.Max, nameof(PmcStartingMapLimitsWoodsMax));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Woods.Max = value;
+        }
+    }
+
+    private void UndoPmcStartingMapLimitsWoods()
+    {
+        PmcStartingMapLimitsWoodsMin = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Woods.Min;
+        PmcStartingMapLimitsWoodsMax = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Woods.Max;
+    }
+
+    private void DefaultPmcStartingMapLimitsWoods()
+    {
+        PmcStartingMapLimitsWoodsMin = 9;
+        PmcStartingMapLimitsWoodsMax = 13;
+    }
+    #endregion
+    #region MapLimits_Labyrinth
+    private int PmcStartingMapLimitsLabyrinthMin
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Labyrinth.Min;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Labyrinth.Min, nameof(PmcStartingMapLimitsLabyrinthMin));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Labyrinth.Min = value;
+        }
+    }
+    private int PmcStartingMapLimitsLabyrinthMax
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Labyrinth.Max;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Labyrinth.Max, nameof(PmcStartingMapLimitsLabyrinthMax));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Labyrinth.Max = value;
+        }
+    }
+
+    private void UndoPmcStartingMapLimitsLabyrinth()
+    {
+        PmcStartingMapLimitsLabyrinthMin = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Labyrinth.Min;
+        PmcStartingMapLimitsLabyrinthMax = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Labyrinth.Max;
+    }
+
+    private void DefaultPmcStartingMapLimitsLabyrinth()
+    {
+        PmcStartingMapLimitsLabyrinthMin = 0;
+        PmcStartingMapLimitsLabyrinthMax = 0;
+    }
+    #endregion
+
+    #region MapLimits_FactoryEvent
+    private int PmcStartingMapLimitsFactoryEventMin
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.FactoryEvent.Min;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.FactoryEvent.Min, nameof(PmcStartingMapLimitsFactoryEventMin));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.FactoryEvent.Min = value;
+        }
+    }
+    private int PmcStartingMapLimitsFactoryEventMax
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.FactoryEvent.Max;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.FactoryEvent.Max, nameof(PmcStartingMapLimitsFactoryEventMax));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.FactoryEvent.Max = value;
+        }
+    }
+
+    private void UndoPmcStartingMapLimitsFactoryEvent()
+    {
+        PmcStartingMapLimitsFactoryEventMin = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.FactoryEvent.Min;
+        PmcStartingMapLimitsFactoryEventMax = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.FactoryEvent.Max;
+    }
+
+    private void DefaultPmcStartingMapLimitsFactoryEvent()
+    {
+        PmcStartingMapLimitsFactoryEventMin = 5;
+        PmcStartingMapLimitsFactoryEventMax = 7;
+    }
+    #endregion
+
+    #region MapLimits_LaboratoryDark
+    private int PmcStartingMapLimitsLaboratoryDarkMin
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.LaboratoryDark.Min;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.LaboratoryDark.Min, nameof(PmcStartingMapLimitsLaboratoryDarkMin));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.LaboratoryDark.Min = value;
+        }
+    }
+    private int PmcStartingMapLimitsLaboratoryDarkMax
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.LaboratoryDark.Max;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.LaboratoryDark.Max, nameof(PmcStartingMapLimitsLaboratoryDarkMax));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.LaboratoryDark.Max = value;
+        }
+    }
+
+    private void UndoPmcStartingMapLimitsLaboratoryDark()
+    {
+        PmcStartingMapLimitsLaboratoryDarkMin = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.LaboratoryDark.Min;
+        PmcStartingMapLimitsLaboratoryDarkMax = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.LaboratoryDark.Max;
+    }
+
+    private void DefaultPmcStartingMapLimitsLaboratoryDark()
+    {
+        PmcStartingMapLimitsLaboratoryDarkMin = 7;
+        PmcStartingMapLimitsLaboratoryDarkMax = 9;
+    }
+    #endregion
+
+    #region MapLimits_LaboratoryEvent
+    private int PmcStartingMapLimitsLaboratoryEventMin
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.LaboratoryEvent.Min;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.LaboratoryEvent.Min, nameof(PmcStartingMapLimitsLaboratoryEventMin));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.LaboratoryEvent.Min = value;
+        }
+    }
+    private int PmcStartingMapLimitsLaboratoryEventMax
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.LaboratoryEvent.Max;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.LaboratoryEvent.Max, nameof(PmcStartingMapLimitsLaboratoryEventMax));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.LaboratoryEvent.Max = value;
+        }
+    }
+
+    private void UndoPmcStartingMapLimitsLaboratoryEvent()
+    {
+        PmcStartingMapLimitsLaboratoryEventMin = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.LaboratoryEvent.Min;
+        PmcStartingMapLimitsLaboratoryEventMax = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.LaboratoryEvent.Max;
+    }
+
+    private void DefaultPmcStartingMapLimitsLaboratoryEvent()
+    {
+        PmcStartingMapLimitsLaboratoryEventMin = 7;
+        PmcStartingMapLimitsLaboratoryEventMax = 9;
+    }
+    #endregion
+
+    #region MapLimits_Icebreaker
+    private int PmcStartingMapLimitsIcebreakerMin
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Icebreaker.Min;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Icebreaker.Min, nameof(PmcStartingMapLimitsIcebreakerMin));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Icebreaker.Min = value;
+        }
+    }
+    private int PmcStartingMapLimitsIcebreakerMax
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Icebreaker.Max;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Icebreaker.Max, nameof(PmcStartingMapLimitsIcebreakerMax));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Icebreaker.Max = value;
+        }
+    }
+
+    private void UndoPmcStartingMapLimitsIcebreaker()
+    {
+        PmcStartingMapLimitsIcebreakerMin = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Icebreaker.Min;
+        PmcStartingMapLimitsIcebreakerMax = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Icebreaker.Max;
+    }
+
+    private void DefaultPmcStartingMapLimitsIcebreaker()
+    {
+        PmcStartingMapLimitsIcebreakerMin = 0;
+        PmcStartingMapLimitsIcebreakerMax = 0;
+    }
+    #endregion
+
+    #region MapLimits_Terminal
+    private int PmcStartingMapLimitsTerminalMin
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Terminal.Min;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Terminal.Min, nameof(PmcStartingMapLimitsTerminalMin));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Terminal.Min = value;
+        }
+    }
+    private int PmcStartingMapLimitsTerminalMax
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Terminal.Max;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Terminal.Max, nameof(PmcStartingMapLimitsTerminalMax));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Terminal.Max = value;
+        }
+    }
+
+    private void UndoPmcStartingMapLimitsTerminal()
+    {
+        PmcStartingMapLimitsTerminalMin = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Terminal.Min;
+        PmcStartingMapLimitsTerminalMax = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.Terminal.Max;
+    }
+
+    private void DefaultPmcStartingMapLimitsTerminal()
+    {
+        PmcStartingMapLimitsTerminalMin = 0;
+        PmcStartingMapLimitsTerminalMax = 0;
+    }
+    #endregion
+    #endregion
+
+
+    #region CASCADING PARAMETERS
+    [CascadingParameter]
+    public MainLayout? Layout
+    {
+        get; set;
+    }
+    #endregion
+}

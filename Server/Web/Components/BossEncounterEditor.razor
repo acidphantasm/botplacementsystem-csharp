@@ -1,0 +1,129 @@
+@using BotPlacementSystemServer.Controllers
+@using BotPlacementSystemServer.Models
+@inject IDialogService DialogService
+@using SPTarkov.Server.Core.Models.Eft.Common
+
+<div class="abps-encounter">
+    <div>
+        <strong>@BotNames.DisplayName(Wave.BossName!) (#@Number)</strong>
+        @if (IsTrigger)
+        {
+            <div class="abps-setting-description">@(TriggerDisabled ? "Trigger disabled" : "Trigger")</div>
+        }
+    </div>
+    <MudNumericField T="double?" Disabled="TriggerDisabled" Value="@(Edit.Chance ?? Wave.BossChance)" ValueChanged="SetChance" Label="Chance (%)" Min="0" Max="100" Margin="Margin.Dense" Variant="Variant.Filled" HideSpinButtons="true"/>
+    <BossZoneChips Disabled="TriggerDisabled" Zones="Zones" HiddenZones="HiddenZones" NativeZone="@Wave.BossZone" Zone="@Edit.Zone" ZoneChanged="SetZone"/>
+    <MudNumericField T="double?" Disabled="TriggerDisabled" Value="@(Edit.Time ?? Wave.Time)" ValueChanged="SetTime" Label="Spawn time (s)" Min="-1" Margin="Margin.Dense" Variant="Variant.Filled" HideSpinButtons="true"/>
+    <MudButton Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small" Disabled="TriggerDisabled" OnClick="OpenEditor">Edit</MudButton>
+    @if (IsTrigger)
+    {
+        <MudButton Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small" Disabled="@(!AllowTriggers)" OnClick="@(() => Changed.InvokeAsync(Edit with { Disabled = !Edit.Disabled }))">@(TriggerDisabled ? "Enable" : "Disable")</MudButton>
+    }
+    else
+    {
+        <MudButton Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small" OnClick="@(() => Remove.InvokeAsync())">Remove</MudButton>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public int Number
+    {
+        get; set;
+    }
+
+    [Parameter]
+    public IReadOnlyList<BossTrigger> Triggers { get; set; } = [];
+
+    [Parameter]
+    public bool AllowTriggers
+    {
+        get; set;
+    }
+
+    [Parameter]
+    public List<BossZoneEntry> Zones { get; set; } = [];
+
+    [Parameter]
+    public IReadOnlyCollection<string> HiddenZones { get; set; } = [];
+
+    [Parameter]
+    public BossLocationSpawn Wave { get; set; } = null!;
+
+    [Parameter]
+    public BossEncounterEdit Edit { get; set; } = null!;
+
+    [Parameter]
+    public EventCallback<BossEncounterEdit> Changed
+    {
+        get; set;
+    }
+
+    [Parameter]
+    public EventCallback Remove
+    {
+        get; set;
+    }
+
+    private bool IsTrigger
+    {
+        get => BossSpawns.IsTrigger(Wave);
+    }
+    private bool TriggerDisabled
+    {
+        get => IsTrigger && (!AllowTriggers || Edit.Disabled);
+    }
+
+    private Task SetChance(double? value)
+    {
+        if (value == null || !double.IsFinite(value.Value) || value is < 0 or > 100)
+        {
+            return Task.CompletedTask;
+        }
+
+        return Changed.InvokeAsync(Edit with
+        {
+            Chance = Wave.BossChance is { } chance && NumberHelper.Approximately(value.Value, chance) ? null : value
+        });
+    }
+
+    private Task SetTime(double? value)
+    {
+        if (value == null || !double.IsFinite(value.Value) || value < -1)
+        {
+            return Task.CompletedTask;
+        }
+
+        return Changed.InvokeAsync(Edit with
+        {
+            Time = Wave.Time is { } time && NumberHelper.Approximately(value.Value, time) ? null : value
+        });
+    }
+
+    private Task SetZone(string? zone)
+    {
+        return Changed.InvokeAsync(Edit with
+        {
+            Zone = zone
+        });
+    }
+
+    private async Task OpenEditor()
+    {
+        var parameters = new DialogParameters<BossEncounterDialog>
+        {
+            { dialog => dialog.Wave, Wave },
+            { dialog => dialog.Edit, Edit },
+            { dialog => dialog.Triggers, Triggers },
+            { dialog => dialog.Zones, Zones },
+            { dialog => dialog.HiddenZones, HiddenZones }
+        };
+
+        var dialog = await DialogService.ShowAsync<BossEncounterDialog>($"Edit {BotNames.DisplayName(Wave.BossName!)}", parameters, new DialogOptions { MaxWidth = MaxWidth.Medium, FullWidth = true, CloseOnEscapeKey = true });
+        var result = await dialog.Result;
+        if (result is { Canceled: false, Data: BossEncounterEdit edit })
+        {
+            await Changed.InvokeAsync(edit);
+        }
+    }
+}

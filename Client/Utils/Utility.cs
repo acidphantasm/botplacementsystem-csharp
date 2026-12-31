@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
+using BotPlacementSystemClient.Patches;
 using Comfort.Common;
 using EFT;
 using EFT.Game.Spawning;
@@ -12,22 +12,71 @@ namespace BotPlacementSystemClient.Utils;
 
 internal static class Utility
 {
+    internal static List<T> InRandomSpawnOrder<T>(List<T> candidates)
+    {
+        List<(float Roll, int Index)> order = [];
+        for (var index = 0; index < candidates.Count; index++)
+        {
+            order.Add((MyExtensions.Random(0f, 1f), index));
+        }
+        order.Sort();
+        return order.ConvertAll(entry => candidates[entry.Index]);
+    }
+
+    internal static int CountScavs(BotsController controller, BotZone zone)
+    {
+        var count = 0;
+        foreach (var bot in controller.Bots.GetListByZone(zone))
+        {
+            if (bot.IsRole(WildSpawnType.assault))
+            {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    internal static void GetPlayersForSpawnChecks(bool includeBosses, out List<Player> pmcs, out List<Player> scavs)
+    {
+        pmcs = [.. CachedPmcs];
+        scavs = [.. CachedAssaultBots];
+        if (includeBosses)
+        {
+            scavs.AddRange(CachedBosses);
+        }
+
+        foreach (var player in CachedConnectedPlayers)
+        {
+            if (player.Profile.Side is EPlayerSide.Bear or EPlayerSide.Usec)
+            {
+                pmcs.Add(player);
+            }
+            else if (player.Profile.Side == EPlayerSide.Savage)
+            {
+                scavs.Add(player);
+            }
+        }
+    }
     public static bool Initialized;
     public static BotSpawner StoppedSpawner;
     private static Task<bool> _humanPlayerWait;
     private static BotSpawner _waitingSpawner;
-        
+
     // Spawn Points
     private static List<ISpawnPoint> _allSpawnPoints = [];
     public static List<ISpawnPoint> PlayerSpawnPoints = [];
+    public static readonly Dictionary<string, List<ISpawnPoint>> PlayerPointsByCluster = new(StringComparer.OrdinalIgnoreCase);
+    internal static readonly Dictionary<Vector3, float> SpawnHeadings = [];
+    public static readonly List<ISpawnPoint> WavePlayerSpawnPoints = [];
+    public static readonly Dictionary<string, int> WavePlayerDistances = [];
     public static List<ISpawnPoint> BackupPlayerSpawnPoints = [];
     public static List<ISpawnPoint> CombinedSpawnPoints = [];
     private static readonly Dictionary<string, List<ISpawnPoint>> CachedZoneSpawnPoints = new();
-        
+
     // Zones
     public static List<BotZone> CurrentMapZones = [];
     public static List<BotZone> CachedNonSnipeZones = [];
-        
+
     // Bot Trackers
     public static readonly HashSet<Vector3> ReservedSpawnPositions = [];
     public static readonly object SpawnPointLock = new();
@@ -37,15 +86,6 @@ internal static class Utility
     public static readonly List<Player> CachedConnectedPlayers = [];
     public static double BotsSpawnedPerPlayer;
 
-    public static readonly Dictionary<string, string[]> MapHotSpots = new()
-    {
-        {"rezervbase", ["ZoneSubStorage", "ZoneBarrack"]},
-        {"shoreline", ["ZoneSanatorium1", "ZoneSanatorium2"]},
-        {"lighthouse", ["Zone_LongRoad", "Zone_Chalet", "Zone_Village"]},
-        {"interchange", ["ZoneCenter", "ZoneCenterBot"]},
-        {"bigmap", ["ZoneDormitory", "ZoneScavBase", "ZoneOldAZS", "ZoneGasStation"]}
-    };
-
     public static Profile GetPlayerProfile()
     {
         return ClientAppUtils.GetClientApp().GetClientBackEndSession().Profile;
@@ -53,56 +93,139 @@ internal static class Utility
 
     public static string CurrentLocation
     {
-        get
+        get => GetLocationId(Singleton<GameWorld>.Instance);
+    }
+
+    private static string GetLocationId(GameWorld gameWorld)
+    {
+        return gameWorld != null ? gameWorld.LocationId.ToLowerInvariant() : "default";
+    }
+
+    public static void SetHalloweenInfection(string map)
+    {
+        var infection = Singleton<GlobalConfiguration>.Instance?.SeasonEventsConfig?.InfectionHalloweenConfig;
+        if (infection == null)
         {
-            var gameWorld = Singleton<GameWorld>.Instance;
-            return gameWorld != null ? gameWorld.LocationId.ToLowerInvariant() : "default";
+            Plugin.LogSource.LogWarning($"Could not set InfectionHalloween.Enabled for {map}: client globals unavailable.");
+            return;
+        }
+
+        infection.Enabled = string.Equals(map, "factory_event", StringComparison.OrdinalIgnoreCase) || string.Equals(map, "laboratory_event", StringComparison.OrdinalIgnoreCase);
+        if (AbpsConfig.DebugLogging.Value)
+        {
+            Plugin.LogSource.LogInfo($"{map} | InfectionHalloween.Enabled={infection.Enabled}");
         }
     }
-        
+
+    internal static string FindHumanStartCluster(Vector3 position, EPlayerSide side)
+    {
+        // Networked players may only expose their initial position. Require an unambiguous match.
+        string cluster = null;
+        var matched = false;
+        foreach (var point in _allSpawnPoints)
+        {
+            if ((point.Position - position).sqrMagnitude > 1f || !point.Categories.ContainPlayerCategory() ||
+                !point.Sides.Contain(side) || BossSelectionPatch.ExcludedHumanSpawns.Contains(point.Id))
+            {
+                continue;
+            }
+
+            var candidate = BossSelectionPatch.GetSpawnPointCluster(point.Id);
+            if (matched && !string.Equals(cluster, candidate, StringComparison.OrdinalIgnoreCase))
+            {
+                return null;
+            }
+
+            cluster = candidate;
+            matched = true;
+        }
+
+        return cluster;
+    }
+
     public static void InitializeSpawnPoints(BotZone[] allBotZones)
     {
         _allSpawnPoints.Clear();
         PlayerSpawnPoints.Clear();
         BackupPlayerSpawnPoints.Clear();
         CombinedSpawnPoints.Clear();
-            
+        SpawnHeadings.Clear();
+        PlayerPointsByCluster.Clear();
+        WavePlayerSpawnPoints.Clear();
+        WavePlayerDistances.Clear();
+
         CachedNonSnipeZones.Clear();
         CurrentMapZones.Clear();
-            
+
         ReservedSpawnPositions.Clear();
         CachedPmcs.Clear();
         CachedAssaultBots.Clear();
         CachedBosses.Clear();
         CachedConnectedPlayers.Clear();
-            
+
         CachedZoneSpawnPoints.Clear();
-            
+
         BotsSpawnedPerPlayer = 0.0;
-            
+
         // Recache spawn points now
         _allSpawnPoints = [.. SpawnPointsCollection.CreateFromScene()];
-    
-        PlayerSpawnPoints =
-        [
-            .. _allSpawnPoints
-                .Where(x => x.Categories.ContainPlayerCategory() && x.Infiltration != null)
-        ];
-        
-        BackupPlayerSpawnPoints =
-        [
-            .. _allSpawnPoints
-                .Where(x => x.Categories.ContainBotCategory()
-                            && !x.Categories.ContainBossCategory()
-                            && !x.IsSnipeZone)
-        ];
-        
+
+        PlayerSpawnPoints = [];
+        BackupPlayerSpawnPoints = [];
+        foreach (var point in _allSpawnPoints)
+        {
+            SpawnHeadings.TryAdd(point.Position, point.Rotation.eulerAngles.y);
+            if (BossSelectionPatch.ExcludedBotSpawns.Contains(point.Id))
+            {
+                continue;
+            }
+
+            var cluster = BossSelectionPatch.GetSpawnPointCluster(point.Id);
+            var playerPoint = point.Categories.ContainPlayerCategory() && point.Infiltration != null;
+            if (playerPoint)
+            {
+                PlayerSpawnPoints.Add(point);
+                if (cluster != null)
+                {
+                    if (!PlayerPointsByCluster.TryGetValue(cluster, out var members))
+                    {
+                        members = [];
+                        PlayerPointsByCluster.Add(cluster, members);
+                    }
+                    members.Add(point);
+                }
+            }
+
+            var key = BotPlacementSystemServer.Models.SpawnClusterOptions.Key(cluster, point.Id);
+            if (BossSelectionPatch.ClusterOptions.TryGetValue(key, out var options))
+            {
+                if (!options.AllowWaves)
+                {
+                    continue;
+                }
+                if (options.MinimumPlayerDistance > 0)
+                {
+                    WavePlayerDistances[point.Id] = options.MinimumPlayerDistance;
+                }
+            }
+
+            if (playerPoint)
+            {
+                WavePlayerSpawnPoints.Add(point);
+            }
+
+            if (point.Categories.ContainBotCategory() && !point.Categories.ContainBossCategory() && !point.IsSnipeZone)
+            {
+                BackupPlayerSpawnPoints.Add(point);
+            }
+        }
+
         CombinedSpawnPoints =
         [
-            .. PlayerSpawnPoints,
+            .. WavePlayerSpawnPoints,
             .. BackupPlayerSpawnPoints
         ];
-            
+
         foreach (var botZone in allBotZones)
         {
             var zoneName = botZone.NameZone;
@@ -121,15 +244,15 @@ internal static class Utility
                 list.Add(spawnPoint);
             }
         }
-            
+
         Initialized = true;
     }
-        
+
     public static List<ISpawnPoint> GetZoneSpawnPoints(BotZone botZone)
     {
         return CachedZoneSpawnPoints.TryGetValue(botZone.NameZone, out var points) ? points : [];
     }
-        
+
     public static BotZone GetNewValidBotZone()
     {
         var randomIndex = UnityEngine.Random.Range(0, CachedNonSnipeZones.Count);
@@ -145,7 +268,7 @@ internal static class Utility
     {
         return player.Profile.Info.MemberCategory == EMemberCategory.UnitTest;
     }
-        
+
     public static bool RefreshConnectedPlayers()
     {
         var gameWorld = Singleton<GameWorld>.Instance;
@@ -180,7 +303,9 @@ internal static class Utility
         }
 
         if (await _humanPlayerWait && _waitingSpawner == spawner && !token.IsCancellationRequested && !spawner._gameEnd && !data.SpawnStopped)
+        {
             spawn();
+        }
     }
 
     public static async void HandleExceptions(this Task task)
@@ -204,25 +329,27 @@ internal static class Utility
     private static async Task<bool> WaitForHumanPlayer(BotSpawner spawner)
     {
         var token = spawner._cancellationTokenSource.Token;
-        var warningTime = DateTime.UtcNow.AddSeconds(Plugin.ConnectedPlayerTimeout);
+        var warningTime = DateTime.UtcNow.AddSeconds(Plugin.RaidSettings.ConnectedPlayerTimeout);
         var warned = false;
         while (!spawner._gameEnd && !token.IsCancellationRequested && _waitingSpawner == spawner)
         {
             if (RefreshConnectedPlayers())
             {
-                if (Plugin.DebugLogging)
+                if (AbpsConfig.DebugLogging.Value)
+                {
                     Plugin.LogSource.LogInfo("Human player ready, resuming pending spawns");
+                }
 
                 return true;
             }
 
             if (!warned && DateTime.UtcNow >= warningTime)
             {
-                Plugin.LogSource.LogWarning("Still waiting for a human player. PMC and scav placements will resume when one is ready.");
+                Plugin.LogSource.LogWarning("Still waiting for a human player. Pmc and scav placements will resume when one is ready.");
                 warned = true;
             }
 
-            await Task.Delay(Plugin.ConnectedPlayerCheckTimer);
+            await Task.Delay(Plugin.RaidSettings.ConnectedPlayerCheckTimer);
         }
 
         return false;

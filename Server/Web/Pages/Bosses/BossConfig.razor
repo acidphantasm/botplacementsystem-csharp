@@ -1,0 +1,382 @@
+﻿@page "/botplacementsystem/bossconfig"
+@page "/botplacementsystem/bossconfig/{Map}"
+@layout BossLayout
+@attribute [Authorize(Policy = "Administrator")]
+@using System.Text.Json
+@using BotPlacementSystemServer.Controllers
+@using BotPlacementSystemServer.Models
+@inject BossSpawns BossSpawnsService
+
+@if (!BossSpawns.Maps.TryGetValue(MapKey, out var title))
+{
+    <SectionContent SectionName="abps-page-heading">Map unavailable</SectionContent>
+    <p>Select a supported map to edit its boss settings.</p>
+}
+else
+{
+    <SectionContent SectionName="abps-page-heading">@title Boss Spawn Settings</SectionContent>
+    <MudMainContent>
+        <MudContainer>
+            @if (Layer != null)
+            {
+                <MudPaper Class="abps-panel abps-map-bosses abps-ground-panel" Elevation="0">
+                    <div class="abps-boss-actions">
+                        @if (ModConfig.BossZones[MapKey].Zones.Any(zone => SnipeZones.Contains(zone.Name)))
+                        {
+                            <MudSwitch T="bool" Value="@_showSnipeZones" ValueChanged="SetShowSnipeZones" Color="Color.Primary" Label="Show sniper zones"/>
+                        }
+                        <div class="abps-pmc-map-tools">
+                            <MudSwitch T="bool" @bind-Value="ShowBossSpawnPoints" Label="Debug" Color="Color.Primary"/>
+                        </div>
+                    </div>
+                    <SpawnZoneMap @key="MapKey" Map="@MapKey" ShowSpawnPoints="ShowBossSpawnPoints" BossPoints="true" Zones="VisibleZones" Selected="_selectedZones" ZoneClicked="ToggleZone"/>
+                    <small>Hover over a marker to preview its zone. Select one or more zones to edit encounters.</small>
+                    <div class="abps-boss-actions">
+                        <MudSelect T="string" Label="Spawn zones" Placeholder="Select zones" MultiSelection="true" SelectedValues="_selectedZones" SelectedValuesChanged="SetSelectedZones" Margin="Margin.Dense" Variant="Variant.Filled">
+                            @foreach (var zone in VisibleZones)
+                            {
+                                <MudSelectItem Value="@zone.Name">@zone.Name</MudSelectItem>
+                            }
+                        </MudSelect>
+                        @if (_selectedZones.Count > 0)
+                        {
+                            <MudSelect T="string" ToStringFunc="BotNames.DisplayName" Label="Boss to assign" @bind-Value="_zoneRole" Margin="Margin.Dense" Variant="Variant.Filled">
+                                @foreach (var role in Templates.Keys.OrderBy(BotNames.DisplayName, StringComparer.InvariantCultureIgnoreCase))
+                                {
+                                    <MudSelectItem Value="@role">@BotNames.DisplayName(role)</MudSelectItem>
+                                }
+                            </MudSelect>
+                            <MudButton Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small" OnClick="AssignToZones">Add encounter to selected zones</MudButton>
+                        }
+                    </div>
+                    @if (_selectedZones.Count > 0)
+                    {
+                        <p>Each chance applies to its entire encounter, including all selected zones.</p>
+                        @Encounters(_selectedZones)
+                    }
+                </MudPaper>
+            }
+            <MudPaper Class="abps-panel abps-map-bosses" Elevation="0">
+                <div class="abps-boss-actions">
+                    <MudButton Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small" OnClick="ClearRegular">Clear regular encounters</MudButton>
+                    <MudButton Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small" OnClick="Restore">Restore SPT defaults</MudButton>
+                    @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Any(IsMapChange))
+                    {
+                        <MudButton Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small" OnClick="Undo">Undo map changes</MudButton>
+                    }
+                </div>
+                <MudSwitch T="bool" Value="@Settings.AllowTriggers" ValueChanged="SetTriggers" Color="Color.Primary" Label="Allow trigger-based spawns"/>
+                <h2 class="abps-section-title">Encounters</h2>
+                @Encounters(null)
+                <div class="abps-boss-actions">
+                    <MudSelect T="string" ToStringFunc="BotNames.DisplayName" Label="Bot to add" @bind-Value="_role" Margin="Margin.Dense" Variant="Variant.Filled">
+                        @foreach (var role in Templates.Keys.OrderBy(BotNames.DisplayName, StringComparer.InvariantCultureIgnoreCase))
+                        {
+                            <MudSelectItem Value="@role">@BotNames.DisplayName(role)</MudSelectItem>
+                        }
+                    </MudSelect>
+                    <MudButton Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small" OnClick="AddEncounter">Add encounter</MudButton>
+                    <MudButton Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small" OnClick="AddMissingRoles">Add all missing bots</MudButton>
+                </div>
+                <h2 class="abps-section-title">Encounter limits</h2>
+                <p>Leave the maximum blank for independent rolls. A group shares one limit across its selected bot types. Triggered spawns and followers do not use a slot.</p>
+                <MudNumericField T="int?" Value="@Settings.MaximumEncounters" ValueChanged="SetMaximum" Label="Maximum regular encounters per raid"
+                                 Min="0" Placeholder="Unlimited" Margin="Margin.Dense" Variant="Variant.Filled" HideSpinButtons="true"/>
+                @foreach (var group in Settings.Groups)
+                {
+                    <div class="abps-selection-group">
+                        <MudNumericField T="int?" Value="@group.Maximum" ValueChanged="value => SetGroupMaximum(group, value)" Label="Group maximum"
+                                         Min="0" Margin="Margin.Dense" Variant="Variant.Filled" HideSpinButtons="true"/>
+                        <MudButton Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small" OnClick="@(() => Change(s => s.Groups.Remove(group)))">Remove group</MudButton>
+                        <div class="abps-boss-actions">
+                            @foreach (var role in Templates.Keys.OrderBy(BotNames.DisplayName, StringComparer.InvariantCultureIgnoreCase))
+                            {
+                                <MudCheckBox T="bool" Value="@group.Roles.Contains(role)" Label="@BotNames.DisplayName(role)"
+                                             Disabled="@Settings.Groups.Any(other => other != group && other.Roles.Contains(role))"
+                                             ValueChanged="value => SetMember(group, role, value)"/>
+                            }
+                        </div>
+                    </div>
+                }
+                <MudButton Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small" OnClick="@(() => Change(s => s.Groups.Add(new BossSelectionGroup())))">Add selection group</MudButton>
+            </MudPaper>
+        </MudContainer>
+    </MudMainContent>
+}
+
+@code {
+    [Parameter]
+    public string? Map
+    {
+        get; set;
+    }
+    private string MapKey
+    {
+        get => Map?.ToLowerInvariant() ?? "bigmap";
+    }
+    private string ChangePrefix
+    {
+        get => $"{BossSpawns.Maps[MapKey]} / ";
+    }
+    private BossMapSettings Settings
+    {
+        get => ModConfig.EditorConfig.BossMaps.GetValueOrDefault(MapKey) ?? new();
+    }
+    private BossMapSettings SavedSettings
+    {
+        get => ModConfig.OriginalConfig.BossMaps.GetValueOrDefault(MapKey) ?? new();
+    }
+    private BossWaveDefaults Templates
+    {
+        get => ModConfig.BossWaveDefaults!;
+    }
+    private IReadOnlyList<(string Key, SPTarkov.Server.Core.Models.Eft.Common.BossLocationSpawn Wave)> Native
+    {
+        get => BossSpawnsService.Native(MapKey);
+    }
+    private string _role = "bossBully";
+    private string _zoneRole = "bossBully";
+    private HashSet<string> _selectedZones = [];
+    private bool ShowBossSpawnPoints
+    {
+        get => ModConfig.EditorConfig.DebugSettings.ShowBossSpawnPoints;
+        set
+        {
+            ModConfig.EditorConfig.DebugSettings.ShowBossSpawnPoints = value;
+            Utils.UpdateView(value, ModConfig.OriginalConfig.DebugSettings.ShowBossSpawnPoints, nameof(ShowBossSpawnPoints));
+        }
+    }
+
+    private bool _showSnipeZones;
+    private GroundMapLayer? Layer
+    {
+        get => GroundMapLayer.ForMap(MapKey);
+    }
+    private IReadOnlyCollection<string> SnipeZones
+    {
+        get => ModConfig.BossZones[MapKey].Zones.Where(zone => zone.IsSnipeZone == true).Select(zone => zone.Name).ToList();
+    }
+    private IReadOnlyCollection<string> HiddenZones
+    {
+        get => _showSnipeZones ? [] : SnipeZones;
+    }
+    private IEnumerable<BossZoneEntry> VisibleZones
+    {
+        get => ModConfig.BossZones[MapKey].Zones.Where(zone => zone.Marker != null && !HiddenZones.Contains(zone.Name));
+    }
+
+    private void SetShowSnipeZones(bool value)
+    {
+        _showSnipeZones = value;
+        SetSelectedZones(_selectedZones);
+    }
+
+    private void SetSelectedZones(IEnumerable<string>? zones)
+    {
+        _selectedZones = zones?.Intersect(VisibleZones.Select(zone => zone.Name)).ToHashSet() ?? [];
+    }
+
+    private void ToggleZone(string zone)
+    {
+        var selected = new HashSet<string>(_selectedZones);
+        if (!selected.Remove(zone))
+        {
+            selected.Add(zone);
+        }
+        _selectedZones = selected;
+    }
+
+    private RenderFragment<HashSet<string>?> Encounters
+    {
+        get => zones => @<div>
+            @for (var i = 0; i < Native.Count; i++)
+            {
+                var row = Native[i];
+                var triggered = BossSpawns.IsTrigger(row.Wave);
+                if (!triggered && Settings.ClearRegular)
+                {
+                    continue;
+                }
+                
+                var edit = Settings.Overrides.GetValueOrDefault(row.Key) ?? new BossEncounterEdit();
+                @if ((triggered || !edit.Disabled) && MatchesZone(zones, edit.Zone ?? row.Wave.BossZone))
+                {
+                    <BossEncounterEditor Number="@(i + 1)" Triggers="BossSpawnsService.Triggers(MapKey)" 
+                                         AllowTriggers="Settings.AllowTriggers" 
+                                         Zones="ModConfig.BossZones[MapKey].Zones" 
+                                         HiddenZones="HiddenZones" @key="row.Key" 
+                                         Wave="row.Wave" 
+                                         Edit="edit"
+                                         Changed="value => EditNative(row.Key, value)"
+                                         Remove="() => EditNative(row.Key, new BossEncounterEdit { Disabled = true })"/>
+                }
+            }
+            @foreach (var encounter in BossMapChanges.MatchEncounters(SavedSettings, Settings, Native.Count).Where(row => row.Current >= 0))
+            {
+                var index = encounter.Current;
+                var edit = Settings.Added[index];
+                @if (Templates.TryGetValue(edit.Role, out var template) && MatchesZone(zones, edit.Zone ?? template.BossZone))
+                {
+                    <BossEncounterEditor Number="encounter.Number" 
+                                         Triggers="BossSpawnsService.Triggers(MapKey)" 
+                                         AllowTriggers="Settings.AllowTriggers" 
+                                         Zones="ModConfig.BossZones[MapKey].Zones" 
+                                         HiddenZones="HiddenZones" Wave="template" 
+                                         Edit="edit" 
+                                         Changed="value => Change(s => s.Added[index] = value)"
+                                         Remove="() => Change(s => s.Added.RemoveAt(index))"/>
+                }
+            }
+        </div>;
+    }
+
+    private static bool MatchesZone(HashSet<string>? selected, string? zones)
+    {
+        return selected == null || (zones != null && selected.Overlaps(zones.Split(',', StringSplitOptions.TrimEntries)));
+    }
+
+    private void AssignToZones()
+    {
+        if (_selectedZones.Count > 0)
+        {
+            Change(s => s.Added.Add(new BossEncounterEdit { Role = _zoneRole, Zone = string.Join(",", _selectedZones.Order(StringComparer.Ordinal)) }));
+        }
+    }
+
+    private void Change(Action<BossMapSettings> change)
+    {
+        var settings = Settings;
+        change(settings);
+        ModConfig.EditorConfig.BossMaps[MapKey] = settings;
+        Track();
+    }
+
+    private bool IsMapChange(string change)
+    {
+        return change.StartsWith(ChangePrefix, StringComparison.Ordinal);
+    }
+
+    private void Track()
+    {
+        var current = Settings;
+        if (JsonSerializer.Serialize(current) == JsonSerializer.Serialize(new BossMapSettings()))
+        {
+            ModConfig.EditorConfig.BossMaps.Remove(MapKey);
+        }
+        
+        var changes = BossMapChanges.Compare(SavedSettings, current, Native);
+        MainLayout.PendingChanges.RemoveWhere(IsMapChange);
+        MainLayout.PendingChanges.UnionWith(changes.Select(change => ChangePrefix + change));
+        MainLayout.TriggerUIRefresh();
+    }
+
+    private void EditNative(string key, BossEncounterEdit edit)
+    {
+        Change(s =>
+        {
+            if (edit == new BossEncounterEdit())
+            {
+                s.Overrides.Remove(key);
+            }
+            else
+            {
+                s.Overrides[key] = edit;
+            }
+        });
+    }
+
+    private void ClearRegular()
+    {
+        Change(s =>
+    {
+        s.ClearRegular = true;
+        foreach (var row in Native.Where(row => !BossSpawns.IsTrigger(row.Wave)))
+        {
+            s.Overrides.Remove(row.Key);
+        }
+        s.Added.Clear();
+    });
+    }
+
+    private void Restore()
+    {
+        ModConfig.EditorConfig.BossMaps.Remove(MapKey);
+        Track();
+    }
+
+    private void Undo()
+    {
+        if (ModConfig.OriginalConfig.BossMaps.TryGetValue(MapKey, out var saved))
+        {
+            ModConfig.EditorConfig.BossMaps[MapKey] = JsonSerializer.Deserialize<BossMapSettings>(JsonSerializer.Serialize(saved))!;
+        }
+        else
+        {
+            ModConfig.EditorConfig.BossMaps.Remove(MapKey);
+        }
+        Track();
+    }
+
+    private void AddEncounter()
+    {
+        Change(s => s.Added.Add(new BossEncounterEdit { Role = _role }));
+    }
+
+    private void AddMissingRoles()
+    {
+        Change(s =>
+        {
+            var roles = s.Added.Select(row => row.Role).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            if (!s.ClearRegular)
+            {
+                foreach (var row in Native)
+                {
+                    if (!BossSpawns.IsTrigger(row.Wave) && s.Overrides.GetValueOrDefault(row.Key)?.Disabled != true)
+                    {
+                        roles.Add(row.Wave.BossName!);
+                    }
+                }
+            }
+            foreach (var role in Templates.Keys.Where(role => !roles.Contains(role)))
+            {
+                s.Added.Add(new BossEncounterEdit { Role = role });
+            }
+        });
+    }
+
+    private void SetTriggers(bool value)
+    {
+        Change(s => s.AllowTriggers = value);
+    }
+
+    private void SetMaximum(int? maximum)
+    {
+        if (maximum is null or >= 0)
+        {
+            Change(s => s.MaximumEncounters = maximum);
+        }
+    }
+
+    private void SetGroupMaximum(BossSelectionGroup group, int? maximum)
+    {
+        if (maximum >= 0)
+        {
+            Change(_ => group.Maximum = maximum.Value);
+        }
+    }
+
+    private void SetMember(BossSelectionGroup group, string role, bool value)
+    {
+        Change(_ =>
+        {
+            if (value)
+            {
+                group.Roles.Add(role);
+            }
+            else
+            {
+                group.Roles.Remove(role);
+            }
+        });
+    }
+}

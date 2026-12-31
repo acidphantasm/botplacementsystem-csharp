@@ -1,0 +1,220 @@
+﻿@page "/botplacementsystem/bossgeneral"
+@layout MainLayout
+@attribute [Authorize(Policy = "Administrator")]
+
+<SectionContent SectionName="abps-page-heading">Boss General Settings</SectionContent>
+<MudMainContent>
+    <MudContainer>
+        <MudTabs Class="abps-tabs abps-section-tabs" TabHeaderClass="abps-section-tab-header" MinimumTabWidth="auto" KeepPanelsAlive="true" LazyLoadPanels="true">
+
+            <MudTabPanel Text="Dynamic Chances" PanelClass="abps-section-panel">
+                <MudPaper Class="abps-panel" Elevation="0">
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Regressive Boss Chances</div>
+                            <div class="abps-setting-description">If a boss spawned in the previous raid, lower their chance by the Step Count.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <MudSwitch T="bool" @bind-Value="BossRegressiveChances" Color="Color.Primary" aria-label="Regressive Boss Chances" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(BossRegressiveChances)))
+                            {
+                                <MudButton @onclick="UndoBossRegressiveChances" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && BossRegressiveChances)
+                            {
+                                <MudButton @onclick="DefaultBossRegressiveChances" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Progressive Boss Chances</div>
+                            <div class="abps-setting-description">If a boss didn't spawn in the previous raid, raise their chance by the Step Count.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <MudSwitch T="bool" @bind-Value="BossProgressiveChances" Color="Color.Primary" aria-label="Progressive Boss Chances" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(BossProgressiveChances)))
+                            {
+                                <MudButton @onclick="UndoBossProgressiveChances" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && BossProgressiveChances)
+                            {
+                                <MudButton @onclick="DefaultBossProgressiveChances" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Step Count</div>
+                            <div class="abps-setting-description">Progressive: If a boss fails to spawn, how much to increase their spawn chance by.  Regressive: The spawn chance is decreased by this amount if they spawned last raid.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@BossChanceStep</span>
+                            <MudSlider T="int" @bind-Value="BossChanceStep" ValueLabel="true" Min="1" Max="15" Step="1" Color="Color.Info" Size="Size.Medium" aria-label="Step Count" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(BossChanceStep)))
+                            {
+                                <MudButton @onclick="UndoBossChanceStep" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && BossChanceStep != 5)
+                            {
+                                <MudButton @onclick="DefaultBossChanceStep" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Minimum Chance</div>
+                            <div class="abps-setting-description">If only Progressive Chances are enabled, a boss that spawns will reset to this value.  If Regressive Chances are enabled, spawn chance instead decays toward this value if they spawned in the previous raid.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@BossMinimumChance</span>
+                            <MudSlider T="int" @bind-Value="BossMinimumChance" ValueLabel="true" Min="1" Max="25" Step="1" Color="Color.Info" Size="Size.Medium" aria-label="Minimum Chance" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(BossMinimumChance)))
+                            {
+                                <MudButton @onclick="UndoBossMinimumChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && BossMinimumChance != 5)
+                            {
+                                <MudButton @onclick="DefaultBossMinimumChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Maximum Chance</div>
+                            <div class="abps-setting-description">The highest value a boss's spawn chance can reach when progressive chances are enabled.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@BossMaximumChance</span>
+                            <MudSlider T="int" @bind-Value="BossMaximumChance" ValueLabel="true" Min="25" Max="100" Step="1" Color="Color.Info" Size="Size.Medium" aria-label="Maximum Chance" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(BossMaximumChance)))
+                            {
+                                <MudButton @onclick="UndoBossMaximumChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && BossMaximumChance != 100)
+                            {
+                                <MudButton @onclick="DefaultBossMaximumChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+                </MudPaper>
+            </MudTabPanel>
+        </MudTabs>
+    </MudContainer>
+</MudMainContent>
+
+@code {
+    private bool BossRegressiveChances
+    {
+        get => ModConfig.EditorConfig.ClientSettings.RegressiveChances;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.RegressiveChances, nameof(BossRegressiveChances));
+            ModConfig.EditorConfig.ClientSettings.RegressiveChances = value;
+        }
+    }
+
+    private void UndoBossRegressiveChances()
+    {
+        BossRegressiveChances = ModConfig.OriginalConfig.ClientSettings.RegressiveChances;
+    }
+
+    private void DefaultBossRegressiveChances()
+    {
+        BossRegressiveChances = false;
+    }
+
+    private bool BossProgressiveChances
+    {
+        get => ModConfig.EditorConfig.ClientSettings.ProgressiveChances;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.ProgressiveChances, nameof(BossProgressiveChances));
+            ModConfig.EditorConfig.ClientSettings.ProgressiveChances = value;
+        }
+    }
+
+    private void UndoBossProgressiveChances()
+    {
+        BossProgressiveChances = ModConfig.OriginalConfig.ClientSettings.ProgressiveChances;
+    }
+
+    private void DefaultBossProgressiveChances()
+    {
+        BossProgressiveChances = false;
+    }
+
+    private int BossChanceStep
+    {
+        get => ModConfig.EditorConfig.ClientSettings.ChanceStep;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.ChanceStep, nameof(BossChanceStep));
+            ModConfig.EditorConfig.ClientSettings.ChanceStep = value;
+        }
+    }
+
+    private void UndoBossChanceStep()
+    {
+        BossChanceStep = ModConfig.OriginalConfig.ClientSettings.ChanceStep;
+    }
+
+    private void DefaultBossChanceStep()
+    {
+        BossChanceStep = 5;
+    }
+
+    private int BossMinimumChance
+    {
+        get => ModConfig.EditorConfig.ClientSettings.MinimumChance;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.MinimumChance, nameof(BossMinimumChance));
+            ModConfig.EditorConfig.ClientSettings.MinimumChance = value;
+        }
+    }
+
+    private void UndoBossMinimumChance()
+    {
+        BossMinimumChance = ModConfig.OriginalConfig.ClientSettings.MinimumChance;
+    }
+
+    private void DefaultBossMinimumChance()
+    {
+        BossMinimumChance = 5;
+    }
+
+    private int BossMaximumChance
+    {
+        get => ModConfig.EditorConfig.ClientSettings.MaximumChance;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.MaximumChance, nameof(BossMaximumChance));
+            ModConfig.EditorConfig.ClientSettings.MaximumChance = value;
+        }
+    }
+
+    private void UndoBossMaximumChance()
+    {
+        BossMaximumChance = ModConfig.OriginalConfig.ClientSettings.MaximumChance;
+    }
+
+    private void DefaultBossMaximumChance()
+    {
+        BossMaximumChance = 100;
+    }
+}

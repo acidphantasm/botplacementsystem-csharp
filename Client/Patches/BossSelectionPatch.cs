@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Reflection;
+using BotPlacementSystemServer.Models;
+using BotPlacementSystemClient.Spawning;
+using EFT;
 using System.Text.Json;
 using System.Threading.Tasks;
 using HarmonyLib;
@@ -16,15 +18,13 @@ internal class BossSelectionPatch : ModulePatch
     private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true };
     private static Limits _limits = new();
 
-    internal static async Task LoadMap(string map)
+    internal static bool UseVanillaSpawns => _limits.UseVanillaSpawns;
+    internal static bool UseVanillaScavWaves => _limits.UseVanillaScavWaves;
+
+    internal static void ResetRaid()
     {
         _limits = new Limits();
-        var json = await RequestHandler.GetJsonAsync("/botplacementsystem/mapLimits");
-        var maps = JsonSerializer.Deserialize<Dictionary<string, Limits>>(json, JsonOptions);
-        if (maps != null && maps.TryGetValue(map.ToLowerInvariant(), out var limits))
-        {
-            _limits = limits;
-        }
+        StartingPmcPositions.Reset();
     }
 
     internal static async Task LoadRaid(string serverId)
@@ -35,7 +35,85 @@ internal class BossSelectionPatch : ModulePatch
         {
             throw new InvalidOperationException("ABPS received boss limits for a different raid.");
         }
+
+        Plugin.RaidSettings = raid.Limits.ClientSettings ?? throw new InvalidOperationException("ABPS did not receive settings for this raid.");
         _limits = raid.Limits;
+        _limits.ClusterConflicts = new Dictionary<string, string[]>(_limits.ClusterConflicts ?? [], StringComparer.OrdinalIgnoreCase);
+        _limits.ClusterApprovals = new Dictionary<string, string[]>(_limits.ClusterApprovals ?? [], StringComparer.OrdinalIgnoreCase);
+
+        _limits.SpawnClusterOptions = new Dictionary<string, SpawnClusterOptions>(_limits.SpawnClusterOptions, StringComparer.OrdinalIgnoreCase);
+        StartingPmcPositions.Reset();
+    }
+
+    internal static IReadOnlyDictionary<string, SpawnClusterOptions> ClusterOptions
+    {
+        get => _limits.SpawnClusterOptions;
+    }
+
+    internal static IReadOnlySet<string> ExcludedBotSpawns
+    {
+        get => _limits.ExcludedBotSpawns;
+    }
+
+    internal static IReadOnlySet<string> ExcludedHumanSpawns
+    {
+        get => _limits.ExcludedHumanSpawns;
+    }
+
+    internal static bool IsMovedSpawnPoint(string id)
+    {
+        return _limits.MovedSpawnPointIds?.Contains(id) == true;
+    }
+
+    internal static IReadOnlyDictionary<string, string> SpawnPointClusters
+    {
+        get => _limits.SpawnPointClusters;
+    }
+
+    internal static string FindInfiltration(UnityEngine.Vector3 position)
+    {
+        return BotPlacementSystemServer.Helpers.PmcPositionPlanner.FindInfiltration(_limits.Infiltrations, position.x, position.y, position.z);
+    }
+
+    internal static IReadOnlyDictionary<string, bool> StartingPoints
+    {
+        get => _limits.StartingPoints;
+    }
+
+    internal static Dictionary<string, string[]> ClusterConflicts
+    {
+        get => _limits.ClusterConflicts ?? [];
+    }
+    internal static Dictionary<string, string[]> ClusterApprovals
+    {
+        get => _limits.ClusterApprovals ?? [];
+    }
+
+    internal static bool HasSpawnPointCluster(string cluster)
+    {
+        if (_limits.SpawnPointClusters == null)
+        {
+            return false;
+        }
+
+        foreach (var value in _limits.SpawnPointClusters.Values)
+        {
+            if (string.Equals(value, cluster, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    internal static string GetSpawnPointCluster(string id)
+    {
+        return id == null ? null : _limits.SpawnPointClusters?.GetValueOrDefault(id);
+    }
+
+    internal static bool CanManage(string role)
+    {
+        return _limits.ManagedRoles?.Exists(value => string.Equals(value, role, StringComparison.OrdinalIgnoreCase)) == true;
     }
 
     internal static bool IsTrigger(BossLocationSpawn wave)
@@ -51,67 +129,181 @@ internal class BossSelectionPatch : ModulePatch
     [PatchPostfix]
     private static void PatchPostfix(BossSpawnScenario __instance)
     {
-        var waves = __instance.BossSpawnWaves;
-        if (waves == null || (_limits.MaximumEncounters == null && !(_limits.Groups?.Count > 0)))
+        if (LocalRaidStartedPatch.BotsDisabled)
+        {
+            __instance.BossSpawnWaves = Array.Empty<BossLocationSpawn>();
+            __instance.HaveSectants = false;
+            return;
+        }
+
+        if (LocalRaidStartedPatch.UseVanillaSpawns)
         {
             return;
         }
 
-        var candidates = waves.Where(wave => wave != null && !IsTrigger(wave) && wave.BossName?.ToLowerInvariant() is not (null or "pmcbear" or "pmcusec" or "assault" or "assaultgroup" or "marksman")).ToList();
+        var waves = __instance.BossSpawnWaves;
+        if (waves != null && _limits.OpeningPmcIndices != null)
+        {
+            foreach (var index in _limits.OpeningPmcIndices)
+            {
+                if (index < 0 || index >= waves.Length)
+                {
+                    continue;
+                }
+
+                var wave = waves[index];
+                if (wave != null && wave.ShallSpawn && wave.BossType is WildSpawnType.pmcBEAR or WildSpawnType.pmcUSEC)
+                {
+                    StartingPmcPositions.Register(wave);
+                }
+            }
+        }
+
+        if (waves == null || _limits.MaximumEncounters == null && !(_limits.Groups?.Count > 0))
+        {
+            return;
+        }
+
+        List<BossLocationSpawn> candidates = [];
+        foreach (var wave in waves)
+        {
+            if (wave != null && CanManage(wave.BossName) && !IsTrigger(wave) && wave.BossName?.ToLowerInvariant() is not (null or "pmcbear" or "pmcusec" or "assault" or "assaultgroup" or "marksman"))
+            {
+                candidates.Add(wave);
+            }
+        }
+        var passing = 0;
+        var heldBack = 0;
         var rejected = new HashSet<IntPtr>();
         var random = new Random();
         var remaining = _limits.MaximumEncounters ?? int.MaxValue;
         var groups = _limits.Groups ?? [];
-        var slots = groups.Select(group => group.Maximum).ToArray();
-        foreach (var wave in candidates.OrderBy(wave => Math.Max(0, wave.Time)).ThenBy(wave => random.Next()))
+        var slots = groups.ConvertAll(group => group.Maximum);
+
+        var ordered = candidates.ConvertAll(wave => (Time: Math.Max(0, wave.Time), Tie: random.Next(), Wave: wave));
+        ordered.Sort((first, second) => (first.Time, first.Tie).CompareTo((second.Time, second.Tie)));
+        foreach (var (_, _, wave) in ordered)
         {
-            var group = groups.FindIndex(item => item.Roles.Contains(wave.BossName, StringComparer.OrdinalIgnoreCase));
+            if (wave.ShallSpawn)
+            {
+                passing++;
+            }
+
+            var group = groups.FindIndex(item => item.Roles.Exists(role => string.Equals(role, wave.BossName, StringComparison.OrdinalIgnoreCase)));
             if (group < 0 && _limits.MaximumEncounters == null)
             {
                 continue;
             }
+
             if (!wave.ShallSpawn || remaining <= 0 || group >= 0 && slots[group] <= 0)
             {
                 rejected.Add(wave.Pointer);
+                if (wave.ShallSpawn)
+                {
+                    heldBack++;
+                }
+
                 continue;
             }
+
             remaining--;
             if (group >= 0)
             {
                 slots[group]--;
             }
         }
-        if (Plugin.DebugLogging)
+
+        if (AbpsConfig.DebugLogging.Value)
         {
-            Plugin.LogSource.LogInfo($"Boss limits | Map maximum={_limits.MaximumEncounters?.ToString() ?? "unlimited"} | Groups={groups.Count} | Regular encounters passing chance={candidates.Count(wave => wave.ShallSpawn)} | Passing encounters held back by caps={candidates.Count(wave => wave.ShallSpawn && rejected.Contains(wave.Pointer))}");
+            Plugin.LogSource.LogInfo($"Boss limits | Map maximum={_limits.MaximumEncounters?.ToString() ?? "unlimited"} | Groups={groups.Count} | Regular encounters passing chance={passing} | Passing encounters held back by caps={heldBack}");
         }
+
         if (rejected.Count == 0)
         {
             return;
         }
-        
-        __instance.BossSpawnWaves = waves.Where(wave => wave != null && !rejected.Contains(wave.Pointer)).ToArray();
+
+        List<BossLocationSpawn> retained = [];
+        foreach (var wave in waves)
+        {
+            if (wave != null && !rejected.Contains(wave.Pointer))
+            {
+                retained.Add(wave);
+            }
+        }
+        __instance.BossSpawnWaves = retained.ToArray();
         if (__instance.HaveSectants)
         {
-            __instance.HaveSectants = __instance.BossSpawnWaves.Any(wave => wave.ShallSpawn && wave.BossType.IsSectant());
+            __instance.HaveSectants = retained.Exists(wave => wave.ShallSpawn && wave.BossType.IsSectant());
         }
     }
 
     internal class Limits
     {
-        public int? MaximumEncounters { get; set; }
-        public List<Group> Groups { get; set; }
+        public bool UseVanillaSpawns { get; set; }
+        public bool UseVanillaScavWaves { get; set; }
+
+        public RaidClientSettings ClientSettings
+        {
+            get; set;
+        }
+        public int? MaximumEncounters
+        {
+            get; set;
+        }
+        public Dictionary<string, SpawnClusterOptions> SpawnClusterOptions { get; set; } = [];
+        public HashSet<string> ExcludedBotSpawns { get; set; } = [];
+        public HashSet<string> ExcludedHumanSpawns { get; set; } = [];
+        public HashSet<string> MovedSpawnPointIds
+        {
+            get; set;
+        }
+        public BotPlacementSystemServer.Helpers.InfiltrationPoint[] Infiltrations { get; set; } = [];
+        public Dictionary<string, bool> StartingPoints { get; set; } = [];
+        public Dictionary<string, string[]> ClusterConflicts
+        {
+            get; set;
+        }
+        public Dictionary<string, string[]> ClusterApprovals
+        {
+            get; set;
+        }
+        public Dictionary<string, string> SpawnPointClusters { get; set; } = [];
+        public List<int> OpeningPmcIndices
+        {
+            get; set;
+        }
+        public List<string> ManagedRoles
+        {
+            get; set;
+        }
+        public List<Group> Groups
+        {
+            get; set;
+        }
     }
 
     internal class Group
     {
-        public int Maximum { get; set; }
-        public List<string> Roles { get; set; }
+        public int Maximum
+        {
+            get; set;
+        }
+        public List<string> Roles
+        {
+            get; set;
+        }
     }
 
     internal class RaidLimits
     {
-        public string ServerId { get; set; }
-        public Limits Limits { get; set; }
+        public string ServerId
+        {
+            get; set;
+        }
+        public Limits Limits
+        {
+            get; set;
+        }
     }
 }

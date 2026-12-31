@@ -1,0 +1,928 @@
+﻿@page "/botplacementsystem/scavconfig"
+@layout MainLayout
+@attribute [Authorize(Policy = "Administrator")]
+
+<SectionContent SectionName="abps-page-heading">Scav General Settings</SectionContent>
+<MudMainContent>
+    <MudContainer>
+        <MudTabs Class="abps-tabs abps-section-tabs" TabHeaderClass="abps-section-tab-header" MinimumTabWidth="auto" KeepPanelsAlive="true" LazyLoadPanels="true">
+
+            <MudTabPanel Text="General" PanelClass="abps-section-panel">
+                <MudPaper Class="abps-panel" Elevation="0">
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Scav Soft Cap</div>
+                            <div class="abps-setting-description">How many open slots before hard cap to stop spawning additional scavs. Ex..If 3, and map cap is 23 - will stop spawning scavs at 20 total. This allows PMC waves if enabled to fill the remaining spots.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@ScavSoftCap</span>
+                            <MudSlider T="int" @bind-Value="ScavSoftCap" ValueLabel="true" Min="0" Max="10" Step="1" Color="Color.Info" Size="Size.Medium" aria-label="Scav Soft Cap" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavSoftCap)))
+                            {
+                                <MudButton @onclick="UndoScavSoftCap" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && ScavSoftCap != 3)
+                            {
+                                <MudButton @onclick="DefaultScavSoftCap" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">PScav Chance</div>
+                            <div class="abps-setting-description">How likely a scav spawning later in the raid is a Player Scav.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@ScavPlayerScavChance</span>
+                            <MudSlider T="int" @bind-Value="ScavPlayerScavChance" ValueLabel="true" Min="0" Max="100" Step="1" Color="Color.Info" Size="Size.Medium" aria-label="PScav Chance" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavPlayerScavChance)))
+                            {
+                                <MudButton @onclick="UndoScavPlayerScavChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && ScavPlayerScavChance != 20)
+                            {
+                                <MudButton @onclick="DefaultScavPlayerScavChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+                </MudPaper>
+            </MudTabPanel>
+            <MudTabPanel Text="Zones" PanelClass="abps-section-panel">
+                <MudPaper Class="abps-panel" Elevation="0">
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Zone Cap</div>
+                            <div class="abps-setting-description">How many scavs can spawn in any one zone (excluding Factory/Ground Zero).</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@ScavZoneCap</span>
+                            <MudSlider T="int" @bind-Value="ScavZoneCap" ValueLabel="true" Min="0" Max="15" Step="1" Color="Color.Info" Size="Size.Medium" aria-label="Zone Cap" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavZoneCap)))
+                            {
+                                <MudButton @onclick="UndoScavZoneCap" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && ScavZoneCap != 2)
+                            {
+                                <MudButton @onclick="DefaultScavZoneCap" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                </MudPaper>
+            </MudTabPanel>
+            <MudTabPanel Text="Distance" PanelClass="abps-section-panel">
+                <MudPaper Class="abps-panel" Elevation="0">
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Customs</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a scav spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@ScavSpawnDistanceCustoms</span>
+                            <MudSlider T="float" @bind-Value="ScavSpawnDistanceCustoms" ValueLabel="true" Min="5" Max="50" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Customs" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavSpawnDistanceCustoms)))
+                            {
+                                <MudButton @onclick="UndoScavSpawnDistanceCustoms" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(ScavSpawnDistanceCustoms, 40f))
+                            {
+                                <MudButton @onclick="DefaultScavSpawnDistanceCustoms" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Factory</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a scav spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@ScavSpawnDistanceFactory</span>
+                            <MudSlider T="float" @bind-Value="ScavSpawnDistanceFactory" ValueLabel="true" Min="5" Max="50" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Factory" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavSpawnDistanceFactory)))
+                            {
+                                <MudButton @onclick="UndoScavSpawnDistanceFactory" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(ScavSpawnDistanceFactory, 25f))
+                            {
+                                <MudButton @onclick="DefaultScavSpawnDistanceFactory" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Interchange</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a scav spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@ScavSpawnDistanceInterchange</span>
+                            <MudSlider T="float" @bind-Value="ScavSpawnDistanceInterchange" ValueLabel="true" Min="1" Max="50" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Interchange" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavSpawnDistanceInterchange)))
+                            {
+                                <MudButton @onclick="UndoScavSpawnDistanceInterchange" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(ScavSpawnDistanceInterchange, 45f))
+                            {
+                                <MudButton @onclick="DefaultScavSpawnDistanceInterchange" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Labs</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a scav spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@ScavSpawnDistanceLabs</span>
+                            <MudSlider T="float" @bind-Value="ScavSpawnDistanceLabs" ValueLabel="true" Min="1" Max="50" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Labs" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavSpawnDistanceLabs)))
+                            {
+                                <MudButton @onclick="UndoScavSpawnDistanceLabs" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(ScavSpawnDistanceLabs, 40f))
+                            {
+                                <MudButton @onclick="DefaultScavSpawnDistanceLabs" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Lighthouse</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a scav spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@ScavSpawnDistanceLighthouse</span>
+                            <MudSlider T="float" @bind-Value="ScavSpawnDistanceLighthouse" ValueLabel="true" Min="1" Max="50" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Lighthouse" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavSpawnDistanceLighthouse)))
+                            {
+                                <MudButton @onclick="UndoScavSpawnDistanceLighthouse" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(ScavSpawnDistanceLighthouse, 45f))
+                            {
+                                <MudButton @onclick="DefaultScavSpawnDistanceLighthouse" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Reserve</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a scav spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@ScavSpawnDistanceReserve</span>
+                            <MudSlider T="float" @bind-Value="ScavSpawnDistanceReserve" ValueLabel="true" Min="1" Max="50" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Reserve" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavSpawnDistanceReserve)))
+                            {
+                                <MudButton @onclick="UndoScavSpawnDistanceReserve" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(ScavSpawnDistanceReserve, 45f))
+                            {
+                                <MudButton @onclick="DefaultScavSpawnDistanceReserve" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Ground Zero</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a scav spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@ScavSpawnDistanceGroundZero</span>
+                            <MudSlider T="float" @bind-Value="ScavSpawnDistanceGroundZero" ValueLabel="true" Min="1" Max="50" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Ground Zero" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavSpawnDistanceGroundZero)))
+                            {
+                                <MudButton @onclick="UndoScavSpawnDistanceGroundZero" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(ScavSpawnDistanceGroundZero, 45f))
+                            {
+                                <MudButton @onclick="DefaultScavSpawnDistanceGroundZero" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Shoreline</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a scav spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@ScavSpawnDistanceShoreline</span>
+                            <MudSlider T="float" @bind-Value="ScavSpawnDistanceShoreline" ValueLabel="true" Min="1" Max="50" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Shoreline" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavSpawnDistanceShoreline)))
+                            {
+                                <MudButton @onclick="UndoScavSpawnDistanceShoreline" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(ScavSpawnDistanceShoreline, 45f))
+                            {
+                                <MudButton @onclick="DefaultScavSpawnDistanceShoreline" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Streets</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a scav spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@ScavSpawnDistanceStreets</span>
+                            <MudSlider T="float" @bind-Value="ScavSpawnDistanceStreets" ValueLabel="true" Min="1" Max="50" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Streets" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavSpawnDistanceStreets)))
+                            {
+                                <MudButton @onclick="UndoScavSpawnDistanceStreets" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(ScavSpawnDistanceStreets, 45f))
+                            {
+                                <MudButton @onclick="DefaultScavSpawnDistanceStreets" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Woods</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a scav spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@ScavSpawnDistanceWoods</span>
+                            <MudSlider T="float" @bind-Value="ScavSpawnDistanceWoods" ValueLabel="true" Min="1" Max="50" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Woods" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavSpawnDistanceWoods)))
+                            {
+                                <MudButton @onclick="UndoScavSpawnDistanceWoods" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(ScavSpawnDistanceWoods, 45f))
+                            {
+                                <MudButton @onclick="DefaultScavSpawnDistanceWoods" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Labyrinth</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a scav spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@ScavSpawnDistanceLabyrinth</span>
+                            <MudSlider T="float" @bind-Value="ScavSpawnDistanceLabyrinth" ValueLabel="true" Min="1" Max="50" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Labyrinth" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavSpawnDistanceLabyrinth)))
+                            {
+                                <MudButton @onclick="UndoScavSpawnDistanceLabyrinth" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(ScavSpawnDistanceLabyrinth, 45f))
+                            {
+                                <MudButton @onclick="DefaultScavSpawnDistanceLabyrinth" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Factory Event</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a scav spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@ScavSpawnDistanceFactoryEvent</span>
+                            <MudSlider T="float" @bind-Value="ScavSpawnDistanceFactoryEvent" ValueLabel="true" Min="1" Max="50" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Factory Event" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavSpawnDistanceFactoryEvent)))
+                            {
+                                <MudButton @onclick="UndoScavSpawnDistanceFactoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(ScavSpawnDistanceFactoryEvent, 30f))
+                            {
+                                <MudButton @onclick="DefaultScavSpawnDistanceFactoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Labs Dark</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a scav spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@ScavSpawnDistanceLaboratoryDark</span>
+                            <MudSlider T="float" @bind-Value="ScavSpawnDistanceLaboratoryDark" ValueLabel="true" Min="1" Max="50" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Labs Dark" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavSpawnDistanceLaboratoryDark)))
+                            {
+                                <MudButton @onclick="UndoScavSpawnDistanceLaboratoryDark" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(ScavSpawnDistanceLaboratoryDark, 40f))
+                            {
+                                <MudButton @onclick="DefaultScavSpawnDistanceLaboratoryDark" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Labs Event</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a scav spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@ScavSpawnDistanceLaboratoryEvent</span>
+                            <MudSlider T="float" @bind-Value="ScavSpawnDistanceLaboratoryEvent" ValueLabel="true" Min="1" Max="50" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Labs Event" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavSpawnDistanceLaboratoryEvent)))
+                            {
+                                <MudButton @onclick="UndoScavSpawnDistanceLaboratoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(ScavSpawnDistanceLaboratoryEvent, 40f))
+                            {
+                                <MudButton @onclick="DefaultScavSpawnDistanceLaboratoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Icebreaker</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a scav spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@ScavSpawnDistanceIcebreaker</span>
+                            <MudSlider T="float" @bind-Value="ScavSpawnDistanceIcebreaker" ValueLabel="true" Min="1" Max="50" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Icebreaker" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavSpawnDistanceIcebreaker)))
+                            {
+                                <MudButton @onclick="UndoScavSpawnDistanceIcebreaker" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(ScavSpawnDistanceIcebreaker, 45f))
+                            {
+                                <MudButton @onclick="DefaultScavSpawnDistanceIcebreaker" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Terminal</div>
+                            <div class="abps-setting-description">Minimum distance in metres between PMCs and a scav spawn point.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@ScavSpawnDistanceTerminal</span>
+                            <MudSlider T="float" @bind-Value="ScavSpawnDistanceTerminal" ValueLabel="true" Min="1" Max="50" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Terminal" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavSpawnDistanceTerminal)))
+                            {
+                                <MudButton @onclick="UndoScavSpawnDistanceTerminal" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(ScavSpawnDistanceTerminal, 45f))
+                            {
+                                <MudButton @onclick="DefaultScavSpawnDistanceTerminal" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+                </MudPaper>
+            </MudTabPanel>
+            <MudTabPanel Text="Despawning" PanelClass="abps-section-panel">
+                <MudPaper Class="abps-panel" Elevation="0">
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Enable Scav Despawning</div>
+                            <div class="abps-setting-description">Despawn distant Scavs at the configured interval.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <MudSwitch T="bool" @bind-Value="ScavDespawnEnabled" Color="Color.Primary" aria-label="Enable Scav Despawning" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavDespawnEnabled)))
+                            {
+                                <MudButton @onclick="UndoScavDespawnEnabled" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && ScavDespawnEnabled)
+                            {
+                                <MudButton @onclick="DefaultScavDespawnEnabled" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Despawn Distance</div>
+                            <div class="abps-setting-description">Minimum distance in metres from the centre of the living human players before a Scav can despawn.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@ScavDespawnDistance</span>
+                            <MudSlider T="float" @bind-Value="ScavDespawnDistance" ValueLabel="true" Min="100" Max="500" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Despawn Distance" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavDespawnDistance)))
+                            {
+                                <MudButton @onclick="UndoScavDespawnDistance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(ScavDespawnDistance, 250f))
+                            {
+                                <MudButton @onclick="DefaultScavDespawnDistance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="abps-setting">
+                        <div class="abps-setting-copy">
+                            <div class="abps-setting-label">Despawn Timer</div>
+                            <div class="abps-setting-description">Minimum time in seconds between despawn checks.</div>
+                        </div>
+                        <div class="abps-setting-control">
+                            <span class="abps-slider-value">@ScavDespawnTimer</span>
+                            <MudSlider T="float" @bind-Value="ScavDespawnTimer" ValueLabel="true" Min="180" Max="600" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="Despawn Timer" />
+                        </div>
+                        <div class="abps-setting-actions">
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavDespawnTimer)))
+                            {
+                                <MudButton @onclick="UndoScavDespawnTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                            }
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(ScavDespawnTimer, 300f))
+                            {
+                                <MudButton @onclick="DefaultScavDespawnTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                            }
+                        </div>
+                    </div>
+                </MudPaper>
+            </MudTabPanel>
+        </MudTabs>
+    </MudContainer>
+</MudMainContent>
+
+@code {
+    private int ScavSoftCap
+    {
+        get => ModConfig.EditorConfig.ClientSettings.SoftCap;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.SoftCap, nameof(ScavSoftCap));
+            ModConfig.EditorConfig.ClientSettings.SoftCap = value;
+        }
+    }
+
+    private void UndoScavSoftCap()
+    {
+        ScavSoftCap = ModConfig.OriginalConfig.ClientSettings.SoftCap;
+    }
+
+    private void DefaultScavSoftCap()
+    {
+        ScavSoftCap = 3;
+    }
+
+    private int ScavPlayerScavChance
+    {
+        get => ModConfig.EditorConfig.ClientSettings.PScavChance;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.PScavChance, nameof(ScavPlayerScavChance));
+            ModConfig.EditorConfig.ClientSettings.PScavChance = value;
+        }
+    }
+
+    private void UndoScavPlayerScavChance()
+    {
+        ScavPlayerScavChance = ModConfig.OriginalConfig.ClientSettings.PScavChance;
+    }
+
+    private void DefaultScavPlayerScavChance()
+    {
+        ScavPlayerScavChance = 20;
+    }
+
+    private int ScavZoneCap
+    {
+        get => ModConfig.EditorConfig.ClientSettings.ZoneScavCap;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.ZoneScavCap, nameof(ScavZoneCap));
+            ModConfig.EditorConfig.ClientSettings.ZoneScavCap = value;
+        }
+    }
+
+    private void UndoScavZoneCap()
+    {
+        ScavZoneCap = ModConfig.OriginalConfig.ClientSettings.ZoneScavCap;
+    }
+
+    private void DefaultScavZoneCap()
+    {
+        ScavZoneCap = 2;
+    }
+
+    private float ScavSpawnDistanceCustoms
+    {
+        get => ModConfig.EditorConfig.ClientSettings.CustomsScavSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.CustomsScavSpawnDistanceCheck, nameof(ScavSpawnDistanceCustoms));
+            ModConfig.EditorConfig.ClientSettings.CustomsScavSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoScavSpawnDistanceCustoms()
+    {
+        ScavSpawnDistanceCustoms = ModConfig.OriginalConfig.ClientSettings.CustomsScavSpawnDistanceCheck;
+    }
+
+    private void DefaultScavSpawnDistanceCustoms()
+    {
+        ScavSpawnDistanceCustoms = 40f;
+    }
+
+    private float ScavSpawnDistanceFactory
+    {
+        get => ModConfig.EditorConfig.ClientSettings.FactoryScavSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.FactoryScavSpawnDistanceCheck, nameof(ScavSpawnDistanceFactory));
+            ModConfig.EditorConfig.ClientSettings.FactoryScavSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoScavSpawnDistanceFactory()
+    {
+        ScavSpawnDistanceFactory = ModConfig.OriginalConfig.ClientSettings.FactoryScavSpawnDistanceCheck;
+    }
+
+    private void DefaultScavSpawnDistanceFactory()
+    {
+        ScavSpawnDistanceFactory = 25f;
+    }
+
+    private float ScavSpawnDistanceInterchange
+    {
+        get => ModConfig.EditorConfig.ClientSettings.InterchangeScavSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.InterchangeScavSpawnDistanceCheck, nameof(ScavSpawnDistanceInterchange));
+            ModConfig.EditorConfig.ClientSettings.InterchangeScavSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoScavSpawnDistanceInterchange()
+    {
+        ScavSpawnDistanceInterchange = ModConfig.OriginalConfig.ClientSettings.InterchangeScavSpawnDistanceCheck;
+    }
+
+    private void DefaultScavSpawnDistanceInterchange()
+    {
+        ScavSpawnDistanceInterchange = 45f;
+    }
+
+    private float ScavSpawnDistanceLabs
+    {
+        get => ModConfig.EditorConfig.ClientSettings.LabsScavSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.LabsScavSpawnDistanceCheck, nameof(ScavSpawnDistanceLabs));
+            ModConfig.EditorConfig.ClientSettings.LabsScavSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoScavSpawnDistanceLabs()
+    {
+        ScavSpawnDistanceLabs = ModConfig.OriginalConfig.ClientSettings.LabsScavSpawnDistanceCheck;
+    }
+
+    private void DefaultScavSpawnDistanceLabs()
+    {
+        ScavSpawnDistanceLabs = 40f;
+    }
+
+    private float ScavSpawnDistanceLighthouse
+    {
+        get => ModConfig.EditorConfig.ClientSettings.LighthouseScavSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.LighthouseScavSpawnDistanceCheck, nameof(ScavSpawnDistanceLighthouse));
+            ModConfig.EditorConfig.ClientSettings.LighthouseScavSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoScavSpawnDistanceLighthouse()
+    {
+        ScavSpawnDistanceLighthouse = ModConfig.OriginalConfig.ClientSettings.LighthouseScavSpawnDistanceCheck;
+    }
+
+    private void DefaultScavSpawnDistanceLighthouse()
+    {
+        ScavSpawnDistanceLighthouse = 45f;
+    }
+
+    private float ScavSpawnDistanceReserve
+    {
+        get => ModConfig.EditorConfig.ClientSettings.ReserveScavSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.ReserveScavSpawnDistanceCheck, nameof(ScavSpawnDistanceReserve));
+            ModConfig.EditorConfig.ClientSettings.ReserveScavSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoScavSpawnDistanceReserve()
+    {
+        ScavSpawnDistanceReserve = ModConfig.OriginalConfig.ClientSettings.ReserveScavSpawnDistanceCheck;
+    }
+
+    private void DefaultScavSpawnDistanceReserve()
+    {
+        ScavSpawnDistanceReserve = 45f;
+    }
+
+    private float ScavSpawnDistanceGroundZero
+    {
+        get => ModConfig.EditorConfig.ClientSettings.GroundZeroScavSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.GroundZeroScavSpawnDistanceCheck, nameof(ScavSpawnDistanceGroundZero));
+            ModConfig.EditorConfig.ClientSettings.GroundZeroScavSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoScavSpawnDistanceGroundZero()
+    {
+        ScavSpawnDistanceGroundZero = ModConfig.OriginalConfig.ClientSettings.GroundZeroScavSpawnDistanceCheck;
+    }
+
+    private void DefaultScavSpawnDistanceGroundZero()
+    {
+        ScavSpawnDistanceGroundZero = 45f;
+    }
+
+    private float ScavSpawnDistanceShoreline
+    {
+        get => ModConfig.EditorConfig.ClientSettings.ShorelineScavSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.ShorelineScavSpawnDistanceCheck, nameof(ScavSpawnDistanceShoreline));
+            ModConfig.EditorConfig.ClientSettings.ShorelineScavSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoScavSpawnDistanceShoreline()
+    {
+        ScavSpawnDistanceShoreline = ModConfig.OriginalConfig.ClientSettings.ShorelineScavSpawnDistanceCheck;
+    }
+
+    private void DefaultScavSpawnDistanceShoreline()
+    {
+        ScavSpawnDistanceShoreline = 45f;
+    }
+
+    private float ScavSpawnDistanceStreets
+    {
+        get => ModConfig.EditorConfig.ClientSettings.StreetsScavSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.StreetsScavSpawnDistanceCheck, nameof(ScavSpawnDistanceStreets));
+            ModConfig.EditorConfig.ClientSettings.StreetsScavSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoScavSpawnDistanceStreets()
+    {
+        ScavSpawnDistanceStreets = ModConfig.OriginalConfig.ClientSettings.StreetsScavSpawnDistanceCheck;
+    }
+
+    private void DefaultScavSpawnDistanceStreets()
+    {
+        ScavSpawnDistanceStreets = 45f;
+    }
+
+    private float ScavSpawnDistanceWoods
+    {
+        get => ModConfig.EditorConfig.ClientSettings.WoodsScavSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.WoodsScavSpawnDistanceCheck, nameof(ScavSpawnDistanceWoods));
+            ModConfig.EditorConfig.ClientSettings.WoodsScavSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoScavSpawnDistanceWoods()
+    {
+        ScavSpawnDistanceWoods = ModConfig.OriginalConfig.ClientSettings.WoodsScavSpawnDistanceCheck;
+    }
+
+    private void DefaultScavSpawnDistanceWoods()
+    {
+        ScavSpawnDistanceWoods = 45f;
+    }
+
+    private float ScavSpawnDistanceLabyrinth
+    {
+        get => ModConfig.EditorConfig.ClientSettings.LabyrinthScavSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.LabyrinthScavSpawnDistanceCheck, nameof(ScavSpawnDistanceLabyrinth));
+            ModConfig.EditorConfig.ClientSettings.LabyrinthScavSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoScavSpawnDistanceLabyrinth()
+    {
+        ScavSpawnDistanceLabyrinth = ModConfig.OriginalConfig.ClientSettings.LabyrinthScavSpawnDistanceCheck;
+    }
+
+    private void DefaultScavSpawnDistanceLabyrinth()
+    {
+        ScavSpawnDistanceLabyrinth = 45f;
+    }
+
+    private float ScavSpawnDistanceFactoryEvent
+    {
+        get => ModConfig.EditorConfig.ClientSettings.FactoryEventScavSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.FactoryEventScavSpawnDistanceCheck, nameof(ScavSpawnDistanceFactoryEvent));
+            ModConfig.EditorConfig.ClientSettings.FactoryEventScavSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoScavSpawnDistanceFactoryEvent()
+    {
+        ScavSpawnDistanceFactoryEvent = ModConfig.OriginalConfig.ClientSettings.FactoryEventScavSpawnDistanceCheck;
+    }
+
+    private void DefaultScavSpawnDistanceFactoryEvent()
+    {
+        ScavSpawnDistanceFactoryEvent = 30f;
+    }
+
+    private float ScavSpawnDistanceLaboratoryDark
+    {
+        get => ModConfig.EditorConfig.ClientSettings.LaboratoryDarkScavSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.LaboratoryDarkScavSpawnDistanceCheck, nameof(ScavSpawnDistanceLaboratoryDark));
+            ModConfig.EditorConfig.ClientSettings.LaboratoryDarkScavSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoScavSpawnDistanceLaboratoryDark()
+    {
+        ScavSpawnDistanceLaboratoryDark = ModConfig.OriginalConfig.ClientSettings.LaboratoryDarkScavSpawnDistanceCheck;
+    }
+
+    private void DefaultScavSpawnDistanceLaboratoryDark()
+    {
+        ScavSpawnDistanceLaboratoryDark = 40f;
+    }
+
+    private float ScavSpawnDistanceLaboratoryEvent
+    {
+        get => ModConfig.EditorConfig.ClientSettings.LaboratoryEventScavSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.LaboratoryEventScavSpawnDistanceCheck, nameof(ScavSpawnDistanceLaboratoryEvent));
+            ModConfig.EditorConfig.ClientSettings.LaboratoryEventScavSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoScavSpawnDistanceLaboratoryEvent()
+    {
+        ScavSpawnDistanceLaboratoryEvent = ModConfig.OriginalConfig.ClientSettings.LaboratoryEventScavSpawnDistanceCheck;
+    }
+
+    private void DefaultScavSpawnDistanceLaboratoryEvent()
+    {
+        ScavSpawnDistanceLaboratoryEvent = 40f;
+    }
+
+    private float ScavSpawnDistanceIcebreaker
+    {
+        get => ModConfig.EditorConfig.ClientSettings.IcebreakerScavSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.IcebreakerScavSpawnDistanceCheck, nameof(ScavSpawnDistanceIcebreaker));
+            ModConfig.EditorConfig.ClientSettings.IcebreakerScavSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoScavSpawnDistanceIcebreaker()
+    {
+        ScavSpawnDistanceIcebreaker = ModConfig.OriginalConfig.ClientSettings.IcebreakerScavSpawnDistanceCheck;
+    }
+
+    private void DefaultScavSpawnDistanceIcebreaker()
+    {
+        ScavSpawnDistanceIcebreaker = 45f;
+    }
+
+    private float ScavSpawnDistanceTerminal
+    {
+        get => ModConfig.EditorConfig.ClientSettings.TerminalScavSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.TerminalScavSpawnDistanceCheck, nameof(ScavSpawnDistanceTerminal));
+            ModConfig.EditorConfig.ClientSettings.TerminalScavSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoScavSpawnDistanceTerminal()
+    {
+        ScavSpawnDistanceTerminal = ModConfig.OriginalConfig.ClientSettings.TerminalScavSpawnDistanceCheck;
+    }
+
+    private void DefaultScavSpawnDistanceTerminal()
+    {
+        ScavSpawnDistanceTerminal = 45f;
+    }
+
+    private bool ScavDespawnEnabled
+    {
+        get => ModConfig.EditorConfig.ClientSettings.DespawnScavs;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.DespawnScavs, nameof(ScavDespawnEnabled));
+            ModConfig.EditorConfig.ClientSettings.DespawnScavs = value;
+        }
+    }
+
+    private void UndoScavDespawnEnabled()
+    {
+        ScavDespawnEnabled = ModConfig.OriginalConfig.ClientSettings.DespawnScavs;
+    }
+
+    private void DefaultScavDespawnEnabled()
+    {
+        ScavDespawnEnabled = false;
+    }
+
+    private float ScavDespawnDistance
+    {
+        get => ModConfig.EditorConfig.ClientSettings.ScavDespawnDistance;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.ScavDespawnDistance, nameof(ScavDespawnDistance));
+            ModConfig.EditorConfig.ClientSettings.ScavDespawnDistance = value;
+        }
+    }
+
+    private void UndoScavDespawnDistance()
+    {
+        ScavDespawnDistance = ModConfig.OriginalConfig.ClientSettings.ScavDespawnDistance;
+    }
+
+    private void DefaultScavDespawnDistance()
+    {
+        ScavDespawnDistance = 250f;
+    }
+
+    private float ScavDespawnTimer
+    {
+        get => ModConfig.EditorConfig.ClientSettings.ScavDespawnTimer;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.ScavDespawnTimer, nameof(ScavDespawnTimer));
+            ModConfig.EditorConfig.ClientSettings.ScavDespawnTimer = value;
+        }
+    }
+
+    private void UndoScavDespawnTimer()
+    {
+        ScavDespawnTimer = ModConfig.OriginalConfig.ClientSettings.ScavDespawnTimer;
+    }
+
+    private void DefaultScavDespawnTimer()
+    {
+        ScavDespawnTimer = 300f;
+    }
+}

@@ -15,7 +15,7 @@ public class PatchManager(IEnumerable<IRuntimePatch> patches) : IOnLoad
         {
             patch.Enable();
         }
-        
+
         return Task.CompletedTask;
     }
 }

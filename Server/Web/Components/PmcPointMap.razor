@@ -1,0 +1,168 @@
+@using BotPlacementSystemServer.Controllers
+@using BotPlacementSystemServer.Models
+@using System.Numerics
+
+@if (GroundMapLayer.ForMap(Map) is { } layer)
+{
+    var distance = ModConfig.EditorConfig.ClientSettings.GetPmcSpawnDistance(Map);
+    var ground = layer;
+    var preview = _preview;
+    @if (layer.HasFloors)
+    {
+        if (preview != null)
+        {
+            layer = layer.ForPoints(ModConfig.PmcSpawnPoints[Map].Where(point => IsInGroup(preview, point)).Select(point => point.Position));
+        }
+        <small>@layer.Deck</small>
+    }
+    <div class="abps-ground-map abps-pmc-map" style="@(FormattableString.Invariant($"--map-aspect:{layer.ImageAspectRatio};--map-scale:{layer.ViewportScale}"))">
+        <MapFloorImage Ground="ground" Layer="layer" Title="@(BossSpawns.Maps[Map])" />
+        @if (ShowClusters)
+        {
+            <PmcClusterOverlay Points="ModConfig.PmcSpawnPoints[Map]" Catalog="ModConfig.BossZones[Map]" Layer="layer"/>
+        }
+        @if (preview != null)
+        {
+            <div class="abps-pmc-ring-layer" aria-hidden="true">
+                @if (preview is { AllowWaves: true, MinimumPlayerDistance: > 0 })
+                {
+                    <span class="abps-pmc-ring wave-distance" style="@RingStyle(layer, preview, preview.MinimumPlayerDistance)"></span>
+                }
+                else
+                {
+                    <span class="abps-pmc-ring" style="@RingStyle(layer, preview, distance)"></span>
+                }
+            </div>
+        }
+        @foreach (var point in ModConfig.PmcSpawnPoints[Map])
+        {
+            var position = layer.Project(point.Position.X, point.Position.Z);
+            var marked = Selected.Contains(point.Id);
+            var startOnly = marked && !point.AllowWaves;
+            var group = preview != null && IsInGroup(preview, point);
+            var conflict = marked && !group && preview != null && (ClustersConflict(preview, point) || Distance(preview, point) < distance && !ClustersApproved(preview, point));
+            var count = _changeCounts.GetValueOrDefault(point.Id);
+            var label = $"{(marked ? "Clear" : "Select")} {count} {(count == 1 ? "point" : "points")}";
+            
+            if (Disabled)
+            {
+                label = PointName(point, marked);
+            }
+            
+            string? distanceLabel = null;
+            if (point is { AllowWaves: true, MinimumPlayerDistance: > 0 })
+            {
+                distanceLabel = $"Wave distance from PMCs: {point.MinimumPlayerDistance} m";
+                label += $" · {distanceLabel}";
+            }
+            
+            <button type="button" class="abps-pmc-marker @(group ? "group-preview" : null) @(conflict ? "spacing-conflict" : null)" @key="point.Id"
+                    disabled="@(Disabled && !ShowClusters)" aria-disabled="@(Disabled ? "true" : "false")" aria-label="@label" aria-pressed="@(marked ? "true" : "false")" style="@(FormattableString.Invariant($"left:{position.Left}%;top:{position.Top}%;--tooltip-x:{(position.Left < 15 ? 0 : position.Left > 85 ? -100 : -50)}%"))"
+                    @onmouseenter="() => _preview = point" @onmouseleave="() => _preview = null" @onfocus="() => _preview = point" @onblur="() => { if (_preview == point) _preview = null; }"
+                    data-tooltip="@(ShowClusters ? distanceLabel : label)" aria-description="@(startOnly ? "Starting position only. PMC waves disabled." : null)"
+                    @onclick="() => PointClicked.InvokeAsync(point)">
+                
+                @if (startOnly)
+                {
+                    <span class="abps-pmc-start-only" aria-hidden="true"></span>
+                }
+                
+            </button>
+        }
+        <MapCredit MapName="@BossSpawns.Maps[Map]" Credit="@layer.Credit" License="@layer.License"/>
+    </div>
+    <ul class="abps-pmc-map-guide" aria-label="Starting position map guide">
+        <li><strong>Center dash</strong> — Marked for starting PMCs only. PMC waves are disabled here.</li>
+        @if (ShowClusters)
+        {
+            <li><strong>Green line</strong> — These clusters can host separate starts within the configured spacing.</li>
+            <li><strong>Pink line</strong> — The two labelled clusters are configured to conflict.</li>
+        }
+        <li><strong>Thick amber border</strong> — Marked starting position.</li>
+        <li><strong>Amber highlight</strong> — Hover or focus a point to preview its assigned cluster or @PmcPositionPlanner.GroupDistance m group. Select it to mark or clear the group.</li>
+        <li><strong>Dashed ring</strong> — Shows the configured @distance m spawn distance for both starting PMCs and later PMC waves.</li>
+        <li><strong>Amber dashed ring</strong> — Wave distance from human and AI PMCs at this point. Scavs and raid starts use map spacing.</li>
+        <li><strong>Pink border</strong> — The marked point is too close for a separate group to start, even after accounting for elevation, or belongs to a conflicting cluster. Approved pairs can start within the ring, including when a human starts in one of the clusters.</li>
+    </ul>
+}
+
+@code {
+    [Parameter] 
+    public string Map { get; set; } = "bigmap";
+    [Parameter] 
+    public bool ShowClusters { get; set; }
+    [Parameter] 
+    public HashSet<string> Selected { get; set; } = [];
+    [Parameter]
+    public bool Disabled
+    {
+        get; set;
+    }
+    [Parameter]
+    public EventCallback<MapSpawnPoint> PointClicked
+    {
+        get; set;
+    }
+
+    private MapSpawnPoint? _preview;
+    private readonly Dictionary<string, int> _changeCounts = [];
+
+    protected override void OnParametersSet()
+    {
+        _changeCounts.Clear();
+        if (Disabled)
+        {
+            _preview = null;
+            return;
+        }
+        
+        var points = ModConfig.PmcSpawnPoints[Map];
+        foreach (var point in points)
+        {
+            var marked = Selected.Contains(point.Id);
+            _changeCounts[point.Id] = points.Count(other => IsInGroup(point, other) && Selected.Contains(other.Id) == marked);
+        }
+    }
+
+    private static string PointName(MapSpawnPoint point, bool marked)
+    {
+        return $"{point.Id}{(marked ? " · Marked starting position" : "")}";
+    }
+
+    private static string RingStyle(GroundMapLayer layer, MapSpawnPoint point, float distance)
+    {
+        var center = layer.Project(point.Position.X, point.Position.Z);
+        var edge = layer.Project(point.Position.X + distance, point.Position.Z + distance);
+        
+        return FormattableString.Invariant($"left:{center.Left}%;top:{center.Top}%;width:{2 * Math.Abs(edge.Left - center.Left)}%;height:{2 * Math.Abs(edge.Top - center.Top)}%");
+    }
+
+    internal static bool IsInGroup(MapSpawnPoint point, MapSpawnPoint other)
+    {
+        return point.ClusterId == null && other.ClusterId == null
+            ? Distance(point, other) <= PmcPositionPlanner.GroupDistance 
+            : string.Equals(point.ClusterId, other.ClusterId, StringComparison.OrdinalIgnoreCase);
+    }
+
+    internal static bool ClustersConflict(MapSpawnPoint point, MapSpawnPoint other)
+    {
+        return point.ClusterId != null && other.ClusterId != null 
+                                       && (string.Equals(point.ClusterId, other.ClusterId, StringComparison.OrdinalIgnoreCase) 
+                                           || point.ConflictingClusterIds?.Contains(other.ClusterId, StringComparer.OrdinalIgnoreCase) == true 
+                                           || other.ConflictingClusterIds?.Contains(point.ClusterId, StringComparer.OrdinalIgnoreCase) == true);
+    }
+
+    internal static bool ClustersApproved(MapSpawnPoint point, MapSpawnPoint other)
+    {
+        return point.ClusterId != null && other.ClusterId != null 
+                                       && (point.AlwaysApprovedClusterIds?.Contains(other.ClusterId, StringComparer.OrdinalIgnoreCase) == true 
+                                           || other.AlwaysApprovedClusterIds?.Contains(point.ClusterId, StringComparer.OrdinalIgnoreCase) == true);
+    }
+
+    private static float Distance(MapSpawnPoint point, MapSpawnPoint other)
+    {
+        return Vector3.Distance(
+            new Vector3((float)point.Position.X, (float)point.Position.Y, (float)point.Position.Z),
+            new Vector3((float)other.Position.X, (float)other.Position.Y, (float)other.Position.Z));
+    }
+}

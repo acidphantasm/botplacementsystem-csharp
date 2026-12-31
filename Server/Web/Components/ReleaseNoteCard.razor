@@ -1,0 +1,48 @@
+@using BotPlacementSystemServer.Models
+<MudPaper Elevation="2" Class="mb-4" Style="background-color:var(--abps-inset);">
+    <MudExpansionPanels>
+        <MudExpansionPanel Expanded="@ExpandedByDefault">
+            <TitleContent>
+                <div class="d-flex align-center justify-space-between" style="width:100%;">
+                    <div class="d-flex align-center" style="gap:0.5rem;">
+                        <MudText Typo="Typo.h6" Style="color:var(--abps-text);">Version @Release.Version</MudText>
+                        @if (IsLatestInstalled)
+                        {
+                            <MudChip T="string" Size="Size.Small" Color="Color.Dark">Current</MudChip>
+                        }
+                    </div>
+                    <MudText Typo="Typo.body2" Style="color:var(--abps-muted);">@Release.ReleaseDate</MudText>
+                </div>
+            </TitleContent>
+            <ChildContent>
+                <MudDivider Class="mb-4"/>
+
+                <ReleaseNoteSection Title="New Features" Icon="@Icons.Material.Outlined.NewReleases"
+                                    AccentColor="#b8dfff" Items="Release.NewFeatures"/>
+                <ReleaseNoteSection Title="Changes" Icon="@Icons.Material.Outlined.TrendingUp"
+                                    AccentColor="var(--abps-accent)" Items="Release.Changes"/>
+                <ReleaseNoteSection Title="Bug Fixes" Icon="@Icons.Material.Outlined.Build"
+                                    AccentColor="#adc0f1" Items="Release.BugFixes"/>
+                <ReleaseNoteSection Title="Known Issues" Icon="@Icons.Material.Outlined.BugReport"
+                                    AccentColor="#f4bb72" Items="Release.KnownIssues"/>
+            </ChildContent>
+        </MudExpansionPanel>
+    </MudExpansionPanels>
+</MudPaper>
+
+@code {
+    [Parameter, EditorRequired] 
+    public ReleaseNote Release { get; set; } = null!;
+
+    [Parameter]
+    public bool IsLatestInstalled
+    {
+        get; set;
+    }
+
+    [Parameter]
+    public bool ExpandedByDefault
+    {
+        get; set;
+    }
+}

@@ -1,0 +1,178 @@
+@using BotPlacementSystemServer.Controllers
+@using BotPlacementSystemServer.Models
+@using SPTarkov.Server.Core.Models.Eft.Common
+
+<MudDialog Class="abps-dialog">
+    <DialogContent>
+        @if (BossSpawns.IsTrigger(Wave))
+        {
+            <MudSelect T="BossTrigger" Label="Map trigger" @bind-Value="_trigger" Margin="Margin.Dense" Variant="Variant.Filled">
+                @foreach (var trigger in Triggers)
+                {
+                    <MudSelectItem Value="@trigger">@trigger</MudSelectItem>
+                }
+            </MudSelect>
+        }
+        <h3>Spawn zones</h3>
+        <BossZoneChips Zones="Zones" HiddenZones="HiddenZones" NativeZone="@Wave.BossZone" @bind-Zone="_zone"/>
+        <MudSwitch T="bool" @bind-Value="_disableFollowers" Color="Color.Primary" Label="Disable followers"/>
+        <h3>Followers</h3>
+        <MudSwitch T="bool" Value="_useRoster" ValueChanged="SetUseRoster" Disabled="_disableFollowers" Color="Color.Primary" Label="Use follower roster"/>
+        <p class="abps-dialog-description">@(_useRoster ? "Each roster row spawns its listed count." : "All followers use one type. One count is drawn per encounter.")</p>
+        @if (_useRoster)
+        {
+            @foreach (var row in _supports)
+            {
+                <div class="abps-follower-row">
+                    <MudSelect T="string" @bind-Value="row.Role" ToStringFunc="BotNames.DisplayName" Label="Follower type" Disabled="_disableFollowers" Margin="Margin.Dense" Variant="Variant.Filled">
+                        @RoleOptions
+                    </MudSelect>
+                    <MudTextField T="string" @bind-Value="row.Count" Label="Count" Immediate="true" Disabled="_disableFollowers"
+                                  Error="@(!ValidCount(row.Count))" ErrorText="Enter a non-negative whole number." Margin="Margin.Dense" Variant="Variant.Filled"/>
+                    <MudButton Variant="Variant.Filled" Color="Color.Inherit" Disabled="@(_disableFollowers || _supports.Count == 1)" OnClick="() => _supports.Remove(row)">Remove</MudButton>
+                </div>
+            }
+            <MudButton Variant="Variant.Filled" Color="Color.Inherit" Disabled="_disableFollowers" OnClick="AddFollower">Add follower type</MudButton>
+        }
+        else
+        {
+            <div class="abps-follower-row">
+                <MudSelect T="string" @bind-Value="_role" ToStringFunc="BotNames.DisplayName" Label="Follower type" Disabled="_disableFollowers" Margin="Margin.Dense" Variant="Variant.Filled">
+                    @RoleOptions
+                </MudSelect>
+                <MudTextField T="string" @bind-Value="_count" Label="Follower counts" HelperText="With 2,3,4,4, four is twice as likely as two or three." Immediate="true"
+                              Disabled="_disableFollowers" Error="@(!ValidCounts)" ErrorText="Enter non-negative whole numbers." Margin="Margin.Dense" Variant="Variant.Filled"/>
+            </div>
+        }
+    </DialogContent>
+    <DialogActions>
+        <MudButton Variant="Variant.Outlined" Color="Color.Inherit" OnClick="() => Dialog.Cancel()">Cancel</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" Disabled="@(_useRoster ? _supports.Any(row => !ValidCount(row.Count)) : !ValidCounts)" OnClick="Apply">Apply</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter]
+    private IMudDialogInstance Dialog { get; set; } = null!;
+
+    [Parameter]
+    public BossLocationSpawn Wave { get; set; } = null!;
+
+    [Parameter]
+    public BossEncounterEdit Edit { get; set; } = null!;
+
+    [Parameter]
+    public List<BossZoneEntry> Zones { get; set; } = [];
+
+    [Parameter]
+    public IReadOnlyCollection<string> HiddenZones { get; set; } = [];
+
+    [Parameter]
+    public IReadOnlyList<BossTrigger> Triggers { get; set; } = [];
+
+    private BossTrigger? _trigger;
+    private string? _zone;
+    private bool _disableFollowers;
+    private bool _useRoster;
+    private string _role = "";
+    private string _count = "";
+    private List<BossFollowerEdit> _nativeSupports = [];
+    private List<BossFollowerEdit> _supports = [];
+    private string[] _roles = [];
+    private HashSet<string> _defaultRoles = [];
+    private string NativeRole
+    {
+        get => Wave.BossEscortType ?? Wave.BossName!;
+    }
+    private string NativeCount
+    {
+        get => Wave.BossEscortAmount ?? "0";
+    }
+    private bool ValidCounts
+    {
+        get => !string.IsNullOrWhiteSpace(_count) && _count.Split(',').All(ValidCount);
+    }
+
+    private RenderFragment RoleOptions
+    {
+        get => @<text>
+            @foreach (var role in _roles)
+            {
+                <MudSelectItem T="string" Value="@role">@(_defaultRoles.Contains(role) ? $"{BotNames.DisplayName(role)} (boss default)" : BotNames.DisplayName(role))</MudSelectItem>
+            }
+        </text>;
+    }
+
+    protected override void OnInitialized()
+    {
+        _trigger = Edit.Trigger ?? new BossTrigger(Wave.TriggerName, Wave.TriggerId);
+        _zone = Edit.Zone;
+        _disableFollowers = Edit.DisableFollowers;
+        _role = Edit.EscortType ?? NativeRole;
+        _count = Edit.EscortAmount ?? NativeCount;
+        _nativeSupports = Wave.Supports?.Where(row => row.BossEscortAmount != "0")
+            .Select(row => new BossFollowerEdit { Role = row.BossEscortType, Count = row.BossEscortAmount }).ToList() ?? [];
+        _supports = [.. (Edit.Supports ?? _nativeSupports).Select(row => row with { })];
+        _useRoster = _supports.Count > 0;
+
+        if (_nativeSupports.Count > 0)
+        {
+            _defaultRoles = _nativeSupports.Where(row => int.TryParse(row.Count, out var count) && count > 0).Select(row => row.Role).ToHashSet();
+        }
+        else if (NativeCount.Split(',').Any(value => int.TryParse(value, out var count) && count > 0))
+        {
+            _defaultRoles.Add(NativeRole);
+        }
+
+        var availableRoles = new HashSet<string>(Enum.GetNames<WildSpawnType>()) { _role };
+        foreach (var support in _supports)
+        {
+            availableRoles.Add(support.Role);
+        }
+        availableRoles.RemoveWhere(role => !BotNames.CanManage(role));
+        _roles = [.. availableRoles.OrderByDescending(_defaultRoles.Contains).ThenBy(BotNames.DisplayName, StringComparer.Ordinal)];
+    }
+
+    private static bool ValidCount(string? value)
+    {
+        return int.TryParse(value, out var count) && count >= 0;
+    }
+
+    private void SetUseRoster(bool value)
+    {
+        _useRoster = value;
+        if (!value || _supports.Count != 0)
+        {
+            return;
+        }
+
+        var count = _count?.Split(',')[0].Trim();
+        _supports.Add(new BossFollowerEdit { Role = _role, Count = ValidCount(count) ? count! : "1" });
+    }
+
+    private void AddFollower()
+    {
+        _supports.Add(new BossFollowerEdit { Role = _supports[0].Role });
+    }
+
+    private string? NormalizeCount()
+    {
+        var count = string.Join(",", _count.Split(',', StringSplitOptions.TrimEntries));
+        return count == NativeCount ? null : count;
+    }
+
+    private void Apply()
+    {
+        var supports = _useRoster ? _supports : [];
+
+        Dialog.Close(DialogResult.Ok(Edit with
+        {
+            Trigger = _trigger == new BossTrigger(Wave.TriggerName, Wave.TriggerId) ? null : _trigger,
+            Zone = _zone,
+            DisableFollowers = _disableFollowers,
+            EscortType = _useRoster ? Edit.EscortType : _role == NativeRole ? null : _role,
+            EscortAmount = _useRoster ? Edit.EscortAmount : NormalizeCount(),
+            Supports = supports.SequenceEqual(_nativeSupports) ? null : supports
+        }));
+    }
+}

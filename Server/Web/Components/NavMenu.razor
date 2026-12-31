@@ -1,0 +1,28 @@
+﻿@layout MainLayout
+
+<MudNavMenu Rounded="true" Margin="Margin.Dense" Class="abps-sidebar-menu">
+    <MudNavLink Href="/botplacementsystem" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Home">Overview</MudNavLink>
+    <div class="abps-nav-section">
+        <h2 class="abps-nav-heading">General</h2>
+        <MudNavLink Href="/botplacementsystem/generalconfig" Match="NavLinkMatch.All">Spawn Limits</MudNavLink>
+        <MudNavLink Href="/botplacementsystem/fikaconfig" Match="NavLinkMatch.All">Fika Compatibility</MudNavLink>
+    </div>
+    <div class="abps-nav-section">
+        <h2 class="abps-nav-heading">PMCs</h2>
+        <MudNavLink Href="/botplacementsystem/pmcconfig" Match="NavLinkMatch.All">General Settings</MudNavLink>
+        <MudNavLink Href="/botplacementsystem/pmcconfig/spawns" Match="NavLinkMatch.All">Spawn Settings</MudNavLink>
+    </div>
+    <div class="abps-nav-section">
+        <h2 class="abps-nav-heading">Scavs</h2>
+        <MudNavLink Href="/botplacementsystem/scavconfig" Match="NavLinkMatch.All">General Settings</MudNavLink>
+        <MudNavLink Href="/botplacementsystem/scavconfig/spawns" Match="NavLinkMatch.All">Spawn Settings</MudNavLink>
+    </div>
+    <div class="abps-nav-section">
+        <h2 class="abps-nav-heading">Bosses</h2>
+        <MudNavLink Href="/botplacementsystem/bossgeneral" Match="NavLinkMatch.All">General Settings</MudNavLink>
+        <MudNavLink Href="/botplacementsystem/bossconfig" Match="NavLinkMatch.Prefix">Spawn Settings</MudNavLink>
+    </div>
+    <div class="abps-nav-return">
+        <MudNavLink Href="/" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.ArrowBack">Back to SIC</MudNavLink>
+    </div>
+</MudNavMenu>

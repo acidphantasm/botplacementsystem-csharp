@@ -1,0 +1,74 @@
+@using BotPlacementSystemServer.Models
+
+<div role="group" aria-label="Spawn zones">
+    @foreach (var zone in Zones.Select(zone => zone.Name).Concat(NativeZones).Concat(SelectedZones).Except(HiddenZones).Order(StringComparer.Ordinal))
+    {
+        var selected = SelectedZones.Contains(zone);
+        <button type="button" class="abps-zone-chip" disabled="@Disabled" aria-pressed="@(selected ? "true" : "false")" @onclick="() => ToggleZone(zone)">
+            <span class="abps-zone-chip-state" aria-hidden="true">@(selected ? "✓" : "×")</span>@zone
+        </button>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public bool Disabled
+    {
+        get; set;
+    }
+
+    [Parameter]
+    public List<BossZoneEntry> Zones { get; set; } = [];
+
+    [Parameter]
+    public IReadOnlyCollection<string> HiddenZones { get; set; } = [];
+
+    [Parameter]
+    public string? NativeZone
+    {
+        get; set;
+    }
+
+    [Parameter]
+    public string? Zone
+    {
+        get; set;
+    }
+
+    [Parameter]
+    public EventCallback<string?> ZoneChanged
+    {
+        get; set;
+    }
+
+    private string[] NativeZones
+    {
+        get => SplitZones(NativeZone);
+    }
+    private string[] SelectedZones
+    {
+        get => SplitZones(Zone ?? NativeZone);
+    }
+
+    private static string[] SplitZones(string? value)
+    {
+        return value?.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries) ?? [];
+    }
+
+    private Task ToggleZone(string zone)
+    {
+        var selected = SelectedZones.ToList();
+        if (selected.Contains(zone))
+        {
+            selected.RemoveAll(name => name == zone);
+        }
+        else
+        {
+            var count = Math.Max(1, NativeZones.Count(name => name == zone));
+            selected.AddRange(Enumerable.Repeat(zone, count));
+        }
+
+        var restored = selected.Order(StringComparer.Ordinal).SequenceEqual(NativeZones.Order(StringComparer.Ordinal));
+        return ZoneChanged.InvokeAsync(restored ? null : string.Join(",", selected));
+    }
+}

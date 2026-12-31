@@ -1,4 +1,6 @@
 using System.Reflection;
+using BotPlacementSystemClient.Spawning;
+using BotPlacementSystemClient.Utils;
 using EFT;
 using HarmonyLib;
 using JsonType;
@@ -10,6 +12,15 @@ namespace BotPlacementSystemClient.Patches;
 
 internal class LocalRaidStartedPatch : ModulePatch
 {
+    internal static bool BotsDisabled
+    {
+        get; private set;
+    }
+
+    internal static bool IsTutorial { get; private set; }
+    internal static bool IsTerminal { get; private set; }
+    internal static bool UseVanillaSpawns => IsTutorial || BossSelectionPatch.UseVanillaSpawns;
+
     protected override MethodBase GetTargetMethod()
     {
         return AccessTools.DeclaredMethod(typeof(EftClientBackendSession), nameof(EftClientBackendSession.LocalRaidStarted));
@@ -18,30 +29,70 @@ internal class LocalRaidStartedPatch : ModulePatch
     [PatchPostfix]
     private static void PatchPostfix(LocalRaidSettings settings, ref Il2CppSystem.Threading.Tasks.Task<LocalSettings> __result)
     {
-        __result = ApplySpawnSettings(settings, __result).ToIl2Cpp();
+        __result = PrepareRaid(settings, __result).ToIl2Cpp();
     }
 
-    private static async System.Threading.Tasks.Task<LocalSettings> ApplySpawnSettings(LocalRaidSettings settings, Il2CppSystem.Threading.Tasks.Task<LocalSettings> request)
+    private static async System.Threading.Tasks.Task<LocalSettings> PrepareRaid(LocalRaidSettings settings, Il2CppSystem.Threading.Tasks.Task<LocalSettings> request)
     {
+        BotHostilityTracePatch.Reset();
+        var debugRaid = DebugMapLauncher.RequestedLocation != null;
+        BotsDisabled = debugRaid || TarkovApplication.Exist(out var current) && current.CurrentRaidSettings?.BotSettings.BotAmount == EFT.Bots.EBotAmount.NoBots;
+        if (BotsDisabled)
+        {
+            Plugin.LogSource.LogInfo("No-bots raid: disabling PMC, scav and boss spawns.");
+        }
+
         var result = await request.AsManaged();
         var source = result?.locationLoot;
         if (source != null)
         {
+            IsTutorial = string.Equals(source.Id, "sandbox_start", System.StringComparison.OrdinalIgnoreCase);
+            IsTerminal = string.Equals(source.Id, "terminal", System.StringComparison.OrdinalIgnoreCase);
+            if (IsTutorial)
+            {
+                BossSelectionPatch.ResetRaid();
+                return result;
+            }
+
+            if (debugRaid)
+            {
+                source.EscapeTimeLimit = DebugMapLauncher.RaidMinutes;
+            }
+
+            Utility.SetHalloweenInfection(source.Id);
             await BossSelectionPatch.LoadRaid(result.serverId);
+            if (!UseVanillaSpawns)
+            {
+                await BossSpawnTracking.LoadFromServer();
+            }
+
+            ApplySpawnSettings(source, settings.selectedLocation);
+            if (TarkovApplication.Exist(out var application))
+            {
+                var selected = application.CurrentRaidSettings?.SelectedLocation;
+                if (selected != settings.selectedLocation)
+                {
+                    ApplySpawnSettings(source, selected);
+                }
+            }
         }
-        
-        ApplySpawnSettings(source, settings.selectedLocation);
+
         return result;
     }
 
-    internal static void ApplySpawnSettings(LocationSettings.Location source, LocationSettings.Location target)
+    private static void ApplySpawnSettings(LocationSettings.Location source, LocationSettings.Location target)
     {
         if (source == null || target == null || !string.Equals(source.Id, target.Id, System.StringComparison.OrdinalIgnoreCase))
+        {
             return;
+        }
 
-        if (Plugin.DebugLogging)
+        if (AbpsConfig.DebugLogging.Value)
+        {
             Plugin.LogSource.LogInfo($"{source.Id} refreshing spawn settings | Scav waves={target.waves?.Length} -> {source.waves?.Length} | Boss/PMC waves={target.BossLocationSpawn?.Length} -> {source.BossLocationSpawn?.Length} | Old spawn={source.OfflineOldSpawn} | New spawn={source.OfflineNewSpawn}");
+        }
 
+        target.SpawnPointParams = source.SpawnPointParams;
         target.waves = source.waves;
         target.BossLocationSpawn = source.BossLocationSpawn;
         target.OldSpawn = source.OldSpawn;

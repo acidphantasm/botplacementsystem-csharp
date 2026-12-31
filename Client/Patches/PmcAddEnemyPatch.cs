@@ -3,6 +3,7 @@ using EFT;
 using BotPlacementSystemClient.Spawning;
 using HarmonyLib;
 using SPTushonka.Reflection.Patching;
+// ReSharper disable InconsistentNaming
 
 namespace BotPlacementSystemClient.Patches;
 
@@ -16,14 +17,16 @@ internal class PmcAddEnemyPatch : ModulePatch
     [PatchPrefix]
     private static void PatchPrefix(BotGroupHostility __instance, IPlayer player, ref HostilityEvaluationResult status)
     {
-        var group = __instance.OwnedGroup;
-        if (status.Hostility == BotHostilityStatus.DeadTarget) return;
-
-        if (IsPlayerEnemyPatch.IsProtectedPmcTarget(group, player) ||
-            PmcGroupSpawner.AllPmcGroups.TryGetValue(group._initialBot.ProfileId, out var followers) &&
-            (player.Profile.ProfileId == group._initialBot.ProfileId || followers.Contains(player.Profile.ProfileId)))
+        if (LocalRaidStartedPatch.UseVanillaSpawns)
         {
-            status = new HostilityEvaluationResult(BotHostilityStatus.Ally, "ABPS");
+            return;
+        }
+
+        if (status.Hostility != BotHostilityStatus.DeadTarget
+            && PmcGroupSpawner.TryGetSquadHostility(__instance.OwnedGroup, player, out var squadStatus)
+            && status.Hostility != squadStatus)
+        {
+            status = new HostilityEvaluationResult(squadStatus, "ABPS");
         }
     }
 }

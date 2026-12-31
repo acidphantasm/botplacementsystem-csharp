@@ -1,0 +1,2559 @@
+{
+  "map": "terminal",
+  "zones": [
+    {
+      "name": "Zone1BD1HangarAmbush11",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 275.63,
+        "y": -60.28134,
+        "z": -170.15997
+      },
+      "pointBounds": {
+        "min": {
+          "x": 269.26,
+          "y": -60.28134,
+          "z": -189.54999
+        },
+        "max": {
+          "x": 283.71008,
+          "y": -60.20134,
+          "z": -170.15997
+        }
+      }
+    },
+    {
+      "name": "Zone1BD1HangarBD11",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 274.13,
+        "y": -60.293343,
+        "z": -218.76697
+      },
+      "pointBounds": {
+        "min": {
+          "x": 273.95703,
+          "y": -60.325905,
+          "z": -266.97797
+        },
+        "max": {
+          "x": 274.13,
+          "y": -60.293343,
+          "z": -218.76697
+        }
+      }
+    },
+    {
+      "name": "Zone1BD1PortAmbush1",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 20.01001,
+        "y": -60.431343,
+        "z": -347.08997
+      },
+      "pointBounds": {
+        "min": {
+          "x": -1.3399658,
+          "y": -60.431343,
+          "z": -353.92996
+        },
+        "max": {
+          "x": 21.77002,
+          "y": -60.22134,
+          "z": -313.30997
+        }
+      }
+    },
+    {
+      "name": "Zone1BDGateAmbush13",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 41.5,
+        "y": -60.411343,
+        "z": -154.11298
+      },
+      "pointBounds": {
+        "min": {
+          "x": 38.192993,
+          "y": -60.447342,
+          "z": -156.48999
+        },
+        "max": {
+          "x": 41.5,
+          "y": -60.411343,
+          "z": -144.87195
+        }
+      }
+    },
+    {
+      "name": "Zone1ScavEnterStorm4",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 125.660034,
+        "y": -60.38134,
+        "z": -331.16998
+      },
+      "pointBounds": {
+        "min": {
+          "x": 112.21008,
+          "y": -60.411343,
+          "z": -331.16998
+        },
+        "max": {
+          "x": 133.26001,
+          "y": -60.38134,
+          "z": -317.86996
+        }
+      }
+    },
+    {
+      "name": "Zone1ScavEnterStorm7",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 217.08008,
+        "y": -60.02134,
+        "z": -354.56998
+      },
+      "pointBounds": {
+        "min": {
+          "x": 193.96008,
+          "y": -60.15134,
+          "z": -365.83997
+        },
+        "max": {
+          "x": 221.25,
+          "y": -60.02134,
+          "z": -350.97998
+        }
+      }
+    },
+    {
+      "name": "Zone1ScavHangarStorm14",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 290.68005,
+        "y": -60.28134,
+        "z": -298.14996
+      },
+      "pointBounds": {
+        "min": {
+          "x": 279.2301,
+          "y": -60.28134,
+          "z": -308.53998
+        },
+        "max": {
+          "x": 292.25,
+          "y": -60.28134,
+          "z": -298.14996
+        }
+      }
+    },
+    {
+      "name": "Zone1ScavMiddleAmbush5",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 128.70007,
+        "y": -60.38134,
+        "z": -293.58
+      },
+      "pointBounds": {
+        "min": {
+          "x": 128.70007,
+          "y": -60.38134,
+          "z": -298.24
+        },
+        "max": {
+          "x": 128.96008,
+          "y": -60.38134,
+          "z": -293.58
+        }
+      }
+    },
+    {
+      "name": "Zone1ScavMiddleAmbush8",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 181.79004,
+        "y": -60.431343,
+        "z": -318.78998
+      },
+      "pointBounds": {
+        "min": {
+          "x": 181.52002,
+          "y": -60.431343,
+          "z": -323.61
+        },
+        "max": {
+          "x": 181.79004,
+          "y": -60.431343,
+          "z": -318.78998
+        }
+      }
+    },
+    {
+      "name": "Zone1ScavPortStorm6",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 74.79004,
+        "y": -60.46134,
+        "z": -239.63998
+      },
+      "pointBounds": {
+        "min": {
+          "x": 65.6001,
+          "y": -60.47134,
+          "z": -250.05997
+        },
+        "max": {
+          "x": 81.28003,
+          "y": -60.37134,
+          "z": -239.63998
+        }
+      }
+    },
+    {
+      "name": "Zone1ScavStoreStorm9",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 121.02905,
+        "y": -60.48534,
+        "z": -176.57797
+      },
+      "pointBounds": {
+        "min": {
+          "x": 118.400024,
+          "y": -60.48534,
+          "z": -243.23999
+        },
+        "max": {
+          "x": 121.02905,
+          "y": -60.28134,
+          "z": -168.09998
+        }
+      }
+    },
+    {
+      "name": "Zone1VSRF1Spawn3",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 133.81006,
+        "y": -60.46134,
+        "z": -392.24997
+      },
+      "pointBounds": {
+        "min": {
+          "x": 133.81006,
+          "y": -60.46134,
+          "z": -402.65997
+        },
+        "max": {
+          "x": 136.63,
+          "y": -60.02134,
+          "z": -387.86996
+        }
+      }
+    },
+    {
+      "name": "Zone1VSRFSnipeRoofPort2",
+      "isSnipeZone": true,
+      "marker": {
+        "x": 9.070068,
+        "y": -51.841343,
+        "z": -212.47998
+      },
+      "pointBounds": {
+        "min": {
+          "x": 9.070068,
+          "y": -51.841343,
+          "z": -212.47998
+        },
+        "max": {
+          "x": 20.160034,
+          "y": -51.841343,
+          "z": -211.71997
+        }
+      }
+    },
+    {
+      "name": "Zone1VSRFStoreAmbush10",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 186.76404,
+        "y": -60.244343,
+        "z": -240.26898
+      },
+      "pointBounds": {
+        "min": {
+          "x": 164.7201,
+          "y": -60.27134,
+          "z": -241.82697
+        },
+        "max": {
+          "x": 196.693,
+          "y": -60.216343,
+          "z": -213.26999
+        }
+      }
+    },
+    {
+      "name": "Zone2BDColumns23",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 87.58899,
+        "y": -60.263,
+        "z": 133.88904
+      },
+      "pointBounds": {
+        "min": {
+          "x": 82.35901,
+          "y": -60.303,
+          "z": 105.468994
+        },
+        "max": {
+          "x": 87.58899,
+          "y": -60.263,
+          "z": 140.63904
+        }
+      }
+    },
+    {
+      "name": "Zone2BDPort28",
+      "isSnipeZone": false,
+      "marker": {
+        "x": -6.7509766,
+        "y": -60.413002,
+        "z": 202.56903
+      },
+      "pointBounds": {
+        "min": {
+          "x": -12.72998,
+          "y": -60.413002,
+          "z": 202.56903
+        },
+        "max": {
+          "x": 3.2490234,
+          "y": -59.373,
+          "z": 235.841
+        }
+      }
+    },
+    {
+      "name": "Zone2BDPort30",
+      "isSnipeZone": false,
+      "marker": {
+        "x": -85.96802,
+        "y": -60.421,
+        "z": 396.534
+      },
+      "pointBounds": {
+        "min": {
+          "x": -88.06091,
+          "y": -60.421,
+          "z": 396.534
+        },
+        "max": {
+          "x": -77.19092,
+          "y": -60.421,
+          "z": 406.07904
+        }
+      }
+    },
+    {
+      "name": "Zone2BDPort31",
+      "isSnipeZone": false,
+      "marker": {
+        "x": -181.16101,
+        "y": -60.433002,
+        "z": 293.239
+      },
+      "pointBounds": {
+        "min": {
+          "x": -181.16101,
+          "y": -60.433002,
+          "z": 293.239
+        },
+        "max": {
+          "x": -176.67102,
+          "y": -60.383003,
+          "z": 299.219
+        }
+      }
+    },
+    {
+      "name": "Zone2BDPort32",
+      "isSnipeZone": false,
+      "marker": {
+        "x": -361.261,
+        "y": -60.373,
+        "z": 326.289
+      },
+      "pointBounds": {
+        "min": {
+          "x": -372.021,
+          "y": -60.373,
+          "z": 326.289
+        },
+        "max": {
+          "x": -349.68103,
+          "y": -60.373,
+          "z": 337.84906
+        }
+      }
+    },
+    {
+      "name": "Zone2BDWarehouse18",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 182.80005,
+        "y": -60.40134,
+        "z": -34.27997
+      },
+      "pointBounds": {
+        "min": {
+          "x": 176.65002,
+          "y": -60.40134,
+          "z": -41.319946
+        },
+        "max": {
+          "x": 189.5,
+          "y": -60.40134,
+          "z": -34.27997
+        }
+      }
+    },
+    {
+      "name": "Zone2BDWarehouse19",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 210.25,
+        "y": -60.46134,
+        "z": 40.090027
+      },
+      "pointBounds": {
+        "min": {
+          "x": 197.77002,
+          "y": -60.46134,
+          "z": 29.230042
+        },
+        "max": {
+          "x": 211,
+          "y": -60.46134,
+          "z": 43.54004
+        }
+      }
+    },
+    {
+      "name": "Zone2CivGate36",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 79.71008,
+        "y": -60.251343,
+        "z": -101.94995
+      },
+      "pointBounds": {
+        "min": {
+          "x": 78.48999,
+          "y": -60.251343,
+          "z": -114.97998
+        },
+        "max": {
+          "x": 82,
+          "y": -60.251343,
+          "z": -90.91998
+        }
+      }
+    },
+    {
+      "name": "Zone2CivPump35",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 132.38208,
+        "y": -60.320343,
+        "z": 235.45001
+      },
+      "pointBounds": {
+        "min": {
+          "x": 129.74109,
+          "y": -60.320343,
+          "z": 228.55505
+        },
+        "max": {
+          "x": 139.66602,
+          "y": -60.320343,
+          "z": 235.45001
+        }
+      }
+    },
+    {
+      "name": "Zone2CivShip34",
+      "isSnipeZone": false,
+      "marker": {
+        "x": -295.57996,
+        "y": -61.35134,
+        "z": 58.77002
+      },
+      "pointBounds": {
+        "min": {
+          "x": -299.12,
+          "y": -61.39534,
+          "z": 58.77002
+        },
+        "max": {
+          "x": -279.92896,
+          "y": -61.35134,
+          "z": 71.11005
+        }
+      }
+    },
+    {
+      "name": "Zone2ScavContainers17",
+      "isSnipeZone": false,
+      "marker": {
+        "x": -67.73999,
+        "y": -60.419342,
+        "z": 5.330017
+      },
+      "pointBounds": {
+        "min": {
+          "x": -86.01001,
+          "y": -60.44134,
+          "z": -12.669983
+        },
+        "max": {
+          "x": -67.73999,
+          "y": -60.40134,
+          "z": 5.330017
+        }
+      }
+    },
+    {
+      "name": "Zone2ScavContainers25",
+      "isSnipeZone": false,
+      "marker": {
+        "x": -134.56995,
+        "y": -60.321342,
+        "z": 131.18005
+      },
+      "pointBounds": {
+        "min": {
+          "x": -134.56995,
+          "y": -60.391342,
+          "z": 109.72003
+        },
+        "max": {
+          "x": -125.73999,
+          "y": -60.321342,
+          "z": 132.80005
+        }
+      }
+    },
+    {
+      "name": "Zone2ScavContainers26",
+      "isSnipeZone": false,
+      "marker": {
+        "x": -124.84009,
+        "y": -60.411343,
+        "z": 206.56995
+      },
+      "pointBounds": {
+        "min": {
+          "x": -134.63013,
+          "y": -60.44134,
+          "z": 198.48999
+        },
+        "max": {
+          "x": -122.53003,
+          "y": -60.29134,
+          "z": 206.56995
+        }
+      }
+    },
+    {
+      "name": "Zone2ScavPort29",
+      "isSnipeZone": false,
+      "marker": {
+        "x": -73.276,
+        "y": -60.24734,
+        "z": 190.63
+      },
+      "pointBounds": {
+        "min": {
+          "x": -77.77991,
+          "y": -60.411343,
+          "z": 181.90002
+        },
+        "max": {
+          "x": -60.98999,
+          "y": -60.24734,
+          "z": 197.92004
+        }
+      }
+    },
+    {
+      "name": "Zone2ScavsColumns20",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 175.70007,
+        "y": -61.38134,
+        "z": 54.090027
+      },
+      "pointBounds": {
+        "min": {
+          "x": 164.01001,
+          "y": -61.38134,
+          "z": 30.550049
+        },
+        "max": {
+          "x": 181.32007,
+          "y": -60.071342,
+          "z": 80.35004
+        }
+      }
+    },
+    {
+      "name": "Zone2ScavsColumns21",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 173.28003,
+        "y": -61.53134,
+        "z": 198.57
+      },
+      "pointBounds": {
+        "min": {
+          "x": 172.29004,
+          "y": -61.53134,
+          "z": 159.47003
+        },
+        "max": {
+          "x": 175.52002,
+          "y": -61.53134,
+          "z": 237.56
+        }
+      }
+    },
+    {
+      "name": "Zone2ScavsWarehouse16",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 82.04004,
+        "y": -60.36134,
+        "z": -27.569946
+      },
+      "pointBounds": {
+        "min": {
+          "x": 80.670044,
+          "y": -60.4723,
+          "z": -79.67999
+        },
+        "max": {
+          "x": 85.75,
+          "y": -60.36134,
+          "z": -13.759949
+        }
+      }
+    },
+    {
+      "name": "Zone2VSRFColumns22",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 129.7301,
+        "y": -60.37134,
+        "z": 241.10004
+      },
+      "pointBounds": {
+        "min": {
+          "x": 129.7301,
+          "y": -60.37134,
+          "z": 235.79004
+        },
+        "max": {
+          "x": 141.07007,
+          "y": -60.37134,
+          "z": 247.79004
+        }
+      }
+    },
+    {
+      "name": "Zone2VSRFContainers24",
+      "isSnipeZone": false,
+      "marker": {
+        "x": -155.19995,
+        "y": -60.40134,
+        "z": 38.900024
+      },
+      "pointBounds": {
+        "min": {
+          "x": -161.97998,
+          "y": -60.40134,
+          "z": 34.410034
+        },
+        "max": {
+          "x": -136.07996,
+          "y": -60.19134,
+          "z": 44.910034
+        }
+      }
+    },
+    {
+      "name": "Zone2VSRFExit33",
+      "isSnipeZone": false,
+      "marker": {
+        "x": -283.4099,
+        "y": -61.36434,
+        "z": 60.150024
+      },
+      "pointBounds": {
+        "min": {
+          "x": -289.43604,
+          "y": -61.36434,
+          "z": 58.88501
+        },
+        "max": {
+          "x": -282.19495,
+          "y": -61.36034,
+          "z": 76.515015
+        }
+      }
+    },
+    {
+      "name": "Zone2VSRFPassMiddle15",
+      "isSnipeZone": false,
+      "marker": {
+        "x": -18.769897,
+        "y": -60.251343,
+        "z": -113.25995
+      },
+      "pointBounds": {
+        "min": {
+          "x": -18.769897,
+          "y": -60.251343,
+          "z": -147.06097
+        },
+        "max": {
+          "x": -14.536011,
+          "y": -60.24034,
+          "z": -113.25995
+        }
+      }
+    }
+  ],
+  "spawnPoints": [
+    {
+      "id": "08564644-6e26-47f0-ae4f-e0171295dba1",
+      "botZoneName": "Zone1BD1PortAmbush1",
+      "position": {
+        "x": 21.77002,
+        "y": -60.42134,
+        "z": -353.92996
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "0b417e77-8338-463e-ab19-f3756d831f13",
+      "botZoneName": "Zone1ScavEnterStorm7",
+      "position": {
+        "x": 221.25,
+        "y": -60.02134,
+        "z": -350.97998
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "0e020a9c-77eb-4f9a-85b4-ebf9a534245c",
+      "botZoneName": null,
+      "position": {
+        "x": 125.918,
+        "y": -60.073,
+        "z": -419.36395
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "Old Station",
+      "isSnipeZone": false
+    },
+    {
+      "id": "0f761d4a-8d5f-4677-b27c-4389551634b2",
+      "botZoneName": "Zone1ScavHangarStorm14",
+      "position": {
+        "x": 290.68005,
+        "y": -60.28134,
+        "z": -298.14996
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "117ecb43-ac66-4304-a539-4cccb9c6fa69",
+      "botZoneName": "Zone2ScavPort29",
+      "position": {
+        "x": -73.276,
+        "y": -60.24734,
+        "z": 190.63
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "11f9853d-27c9-4250-95f7-9fece9e49bc0",
+      "botZoneName": "Zone2ScavContainers17",
+      "position": {
+        "x": -74.41992,
+        "y": -60.44134,
+        "z": -12.669983
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "12f34226-1c1b-417d-8ac1-617ed5bde60a",
+      "botZoneName": "Zone2ScavsColumns21",
+      "position": {
+        "x": 172.29004,
+        "y": -61.53134,
+        "z": 159.47003
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "13c29856-5b7b-4d51-8e01-3fb76aec44b4",
+      "botZoneName": "Zone1BD1PortAmbush1",
+      "position": {
+        "x": 20.01001,
+        "y": -60.431343,
+        "z": -347.08997
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "1817e847-5267-4549-9d5d-25f335c070c2",
+      "botZoneName": "Zone2CivGate36",
+      "position": {
+        "x": 79.71008,
+        "y": -60.251343,
+        "z": -101.94995
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "1de95e7e-a349-4cb1-a3d9-dfa95db7097b",
+      "botZoneName": "Zone2VSRFPassMiddle15",
+      "position": {
+        "x": -18.769897,
+        "y": -60.251343,
+        "z": -113.25995
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "2475fa7c-2ae5-43ef-b614-4ecf3d568d02",
+      "botZoneName": "Zone1BD1PortAmbush1",
+      "position": {
+        "x": -1.3399658,
+        "y": -60.391342,
+        "z": -313.30997
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "27071e5c-902d-41df-9751-8d27be2dfca2",
+      "botZoneName": "Zone1VSRFSnipeRoofPort2",
+      "position": {
+        "x": 9.070068,
+        "y": -51.841343,
+        "z": -212.47998
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": true
+    },
+    {
+      "id": "28b2d4d6-dbfa-4fe6-8257-57380cbfbef5",
+      "botZoneName": "Zone2BDPort28",
+      "position": {
+        "x": -6.7509766,
+        "y": -60.413002,
+        "z": 202.56903
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "2a0506f3-9435-4c1a-8071-2f0a00d4d50b",
+      "botZoneName": null,
+      "position": {
+        "x": 127.574005,
+        "y": -60.067,
+        "z": -417.34894
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "Old Station",
+      "isSnipeZone": false
+    },
+    {
+      "id": "2d632192-1324-4c8d-94e6-c531275773c5",
+      "botZoneName": "Zone2ScavsColumns21",
+      "position": {
+        "x": 175.52002,
+        "y": -61.53134,
+        "z": 237.56
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "2e52ceb4-5491-4a44-bfe4-a658f87271ff",
+      "botZoneName": null,
+      "position": {
+        "x": 125.01102,
+        "y": -60.07,
+        "z": -418.75897
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "Old Station",
+      "isSnipeZone": false
+    },
+    {
+      "id": "345e6a91-37f1-4edc-b69b-3eeb43822dec",
+      "botZoneName": "Zone1ScavMiddleAmbush8",
+      "position": {
+        "x": 181.79004,
+        "y": -60.431343,
+        "z": -318.78998
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "392d2a97-51f4-4a6e-8a1d-bc0f8278d231",
+      "botZoneName": "Zone2BDPort31",
+      "position": {
+        "x": -181.16101,
+        "y": -60.433002,
+        "z": 293.239
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "3a94078e-a71a-44d8-bf08-4e31adc4a7aa",
+      "botZoneName": "Zone2ScavContainers25",
+      "position": {
+        "x": -127.63989,
+        "y": -60.391342,
+        "z": 109.72003
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "3b7125d9-5e54-4d39-8bcf-fa1a1794a2e5",
+      "botZoneName": "Zone1VSRFStoreAmbush10",
+      "position": {
+        "x": 186.76404,
+        "y": -60.244343,
+        "z": -240.26898
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "3dfd0d40-340f-4372-ab55-9da1e94097c1",
+      "botZoneName": "Zone2ScavContainers26",
+      "position": {
+        "x": -122.53003,
+        "y": -60.44134,
+        "z": 198.48999
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "405d2d64-b799-4526-8a8d-d83473fa3d0c",
+      "botZoneName": "Zone2VSRFExit33",
+      "position": {
+        "x": -289.43604,
+        "y": -61.36434,
+        "z": 58.88501
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "405f283d-b760-4aea-adf2-fd47b1dea6e3",
+      "botZoneName": "Zone2CivShip34",
+      "position": {
+        "x": -295.57996,
+        "y": -61.35134,
+        "z": 58.77002
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "40ba8216-eba1-4d0d-ab89-6a7989d88efb",
+      "botZoneName": "Zone2BDWarehouse18",
+      "position": {
+        "x": 189.5,
+        "y": -60.40134,
+        "z": -41.319946
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "40ce6564-5e58-42e0-825b-fbcaaac683f7",
+      "botZoneName": "Zone1ScavHangarStorm14",
+      "position": {
+        "x": 292.25,
+        "y": -60.28134,
+        "z": -308.53998
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "42721f9a-8705-4ebd-b47e-438224feed18",
+      "botZoneName": "Zone1ScavPortStorm6",
+      "position": {
+        "x": 74.79004,
+        "y": -60.46134,
+        "z": -239.63998
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "42c4d181-c51d-49ec-b845-d83c21368950",
+      "botZoneName": "Zone1ScavStoreStorm9",
+      "position": {
+        "x": 118.400024,
+        "y": -60.37134,
+        "z": -168.09998
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "49a6e5b0-2671-4211-8be0-e12521213b92",
+      "botZoneName": "Zone2BDWarehouse18",
+      "position": {
+        "x": 182.80005,
+        "y": -60.40134,
+        "z": -34.27997
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "4a1ed661-b0b3-406c-ae53-247930a17fe6",
+      "botZoneName": "Zone2CivGate36",
+      "position": {
+        "x": 82,
+        "y": -60.251343,
+        "z": -114.97998
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "4ddd864b-197e-4814-a246-8aa5e07dcb75",
+      "botZoneName": "Zone2VSRFContainers24",
+      "position": {
+        "x": -161.97998,
+        "y": -60.19134,
+        "z": 44.910034
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "57044305-3957-4ae7-b2b3-ead320f57d6d",
+      "botZoneName": "Zone2CivPump35",
+      "position": {
+        "x": 132.38208,
+        "y": -60.320343,
+        "z": 235.45001
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "58077f3c-db3f-4e6f-90f5-00aa4a71b307",
+      "botZoneName": "Zone1BD1HangarAmbush11",
+      "position": {
+        "x": 275.63,
+        "y": -60.28134,
+        "z": -170.15997
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "58efcc2a-5ec6-4946-9afc-d36c2dd22cc9",
+      "botZoneName": "Zone2CivGate36",
+      "position": {
+        "x": 78.48999,
+        "y": -60.251343,
+        "z": -90.91998
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "5b423cad-7a8d-4d07-afd0-263d7940e9aa",
+      "botZoneName": "Zone1BDGateAmbush13",
+      "position": {
+        "x": 38.192993,
+        "y": -60.431343,
+        "z": -144.87195
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "5c974c3d-2a75-4c6a-a5a2-a52e21e34cb4",
+      "botZoneName": "Zone2VSRFColumns22",
+      "position": {
+        "x": 132.29004,
+        "y": -60.37134,
+        "z": 235.79004
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "600028be-2605-4650-b582-e2ad01528b71",
+      "botZoneName": "Zone2ScavContainers25",
+      "position": {
+        "x": -134.56995,
+        "y": -60.321342,
+        "z": 131.18005
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "625a0629-db16-4063-bcf4-36157d3e40ee",
+      "botZoneName": "Zone2VSRFColumns22",
+      "position": {
+        "x": 141.07007,
+        "y": -60.37134,
+        "z": 247.79004
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "63a43a9a-d40a-4788-b8c4-cf39e084e781",
+      "botZoneName": "Zone2BDPort30",
+      "position": {
+        "x": -85.96802,
+        "y": -60.421,
+        "z": 396.534
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "64f11987-c7d1-4669-b1f9-885e4cd7dca2",
+      "botZoneName": "Zone2VSRFContainers24",
+      "position": {
+        "x": -155.19995,
+        "y": -60.40134,
+        "z": 38.900024
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "64f12bce-db2f-4976-824b-43f0d15b93c7",
+      "botZoneName": "Zone1VSRFStoreAmbush10",
+      "position": {
+        "x": 196.693,
+        "y": -60.216343,
+        "z": -241.82697
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "64f49ed5-5c11-4273-b86a-c2e965615b9c",
+      "botZoneName": "Zone1ScavMiddleAmbush5",
+      "position": {
+        "x": 128.70007,
+        "y": -60.38134,
+        "z": -293.58
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "67758a64-0568-4588-bc7a-7cbaf5f29cee",
+      "botZoneName": "Zone1BD1HangarAmbush11",
+      "position": {
+        "x": 281.62,
+        "y": -60.20134,
+        "z": -189.54999
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "6866b586-eab2-420f-b38a-7a1f22271cea",
+      "botZoneName": "Zone2BDWarehouse19",
+      "position": {
+        "x": 210.25,
+        "y": -60.46134,
+        "z": 40.090027
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "69ca0c0b-4aac-4af2-be7d-f67648a15d2c",
+      "botZoneName": "Zone1ScavEnterStorm7",
+      "position": {
+        "x": 193.96008,
+        "y": -60.15134,
+        "z": -352.52997
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "6ddfa840-6425-47ed-b688-b6cf9cc78380",
+      "botZoneName": "Zone1ScavEnterStorm4",
+      "position": {
+        "x": 112.21008,
+        "y": -60.411343,
+        "z": -322.65997
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "6fac676e-ed7c-4b45-a935-0e8632c23d39",
+      "botZoneName": "Zone2VSRFContainers24",
+      "position": {
+        "x": -136.07996,
+        "y": -60.40134,
+        "z": 34.410034
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "738953c1-a044-4c4d-bc99-ea0536a8cb74",
+      "botZoneName": "Zone2BDWarehouse18",
+      "position": {
+        "x": 176.65002,
+        "y": -60.40134,
+        "z": -34.69995
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "76fe1452-d1f9-4511-adda-c4ed98b46950",
+      "botZoneName": "Zone1VSRF1Spawn3",
+      "position": {
+        "x": 133.81006,
+        "y": -60.46134,
+        "z": -392.24997
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "7ab9788e-3ced-4094-a291-435ae50f3f9c",
+      "botZoneName": "Zone2BDPort32",
+      "position": {
+        "x": -372.021,
+        "y": -60.373,
+        "z": 328.85907
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "7e5d19eb-61a7-4020-8239-24b413c33d61",
+      "botZoneName": "Zone1BD1HangarBD11",
+      "position": {
+        "x": 274.13,
+        "y": -60.293343,
+        "z": -218.76697
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "7fdc5fcd-13d1-4b18-bd0c-1ae2615b9342",
+      "botZoneName": "Zone1ScavEnterStorm7",
+      "position": {
+        "x": 197.76001,
+        "y": -60.051342,
+        "z": -365.83997
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "8187ab81-462b-4201-8b67-e2c50934fad1",
+      "botZoneName": "Zone2CivShip34",
+      "position": {
+        "x": -299.12,
+        "y": -61.35134,
+        "z": 71.11005
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "855df45d-2130-4222-83e6-5d05f38d724e",
+      "botZoneName": "Zone2ScavsColumns20",
+      "position": {
+        "x": 181.32007,
+        "y": -61.251343,
+        "z": 80.35004
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "89aafce3-54ce-46e9-b7e9-349b8aee8752",
+      "botZoneName": null,
+      "position": {
+        "x": 127.62302,
+        "y": -60.066,
+        "z": -419.16394
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "Old Station",
+      "isSnipeZone": false
+    },
+    {
+      "id": "8a74f69d-9b38-4e46-9f35-1a223c7b3dc8",
+      "botZoneName": "Zone1BDGateAmbush13",
+      "position": {
+        "x": 41.5,
+        "y": -60.411343,
+        "z": -154.11298
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "8cc78764-dfb4-4c82-9598-4bdec4ea85e3",
+      "botZoneName": "Zone2BDPort31",
+      "position": {
+        "x": -176.67102,
+        "y": -60.383003,
+        "z": 299.219
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "8f3ebd59-47a7-49db-ba5c-b32055334dac",
+      "botZoneName": "Zone2VSRFExit33",
+      "position": {
+        "x": -283.4099,
+        "y": -61.36434,
+        "z": 60.150024
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "9053b96f-a4c8-4af6-87f5-eade402c04ad",
+      "botZoneName": "Zone2CivPump35",
+      "position": {
+        "x": 129.74109,
+        "y": -60.320343,
+        "z": 231.98804
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "9099badc-6316-482b-bb85-67c34c2ff63d",
+      "botZoneName": "Zone2ScavContainers26",
+      "position": {
+        "x": -134.63013,
+        "y": -60.29134,
+        "z": 199.42004
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "91512397-ec2c-4ff2-8dcb-3b07b4cbb563",
+      "botZoneName": "Zone2ScavsWarehouse16",
+      "position": {
+        "x": 85.75,
+        "y": -60.391342,
+        "z": -13.759949
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "924bf559-f136-4720-a128-4382585b93fd",
+      "botZoneName": "Zone1BDGateAmbush13",
+      "position": {
+        "x": 40.01001,
+        "y": -60.447342,
+        "z": -156.48999
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "92c32a02-1050-4a9e-a8d2-3a82eda81f0a",
+      "botZoneName": "Zone1BD1HangarAmbush11",
+      "position": {
+        "x": 269.26,
+        "y": -60.20134,
+        "z": -171.17996
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "950e379c-a3b8-43e5-b5a1-2b6e257d644d",
+      "botZoneName": "Zone1ScavEnterStorm4",
+      "position": {
+        "x": 127.890015,
+        "y": -60.411343,
+        "z": -317.86996
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "96c819bb-c911-41f5-a4df-ae97ea427263",
+      "botZoneName": "Zone1BD1HangarBD11",
+      "position": {
+        "x": 273.95703,
+        "y": -60.325905,
+        "z": -266.97797
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "99bd43d0-ba19-4989-9f9d-a4a5bda6dfa8",
+      "botZoneName": "Zone2VSRFPassMiddle15",
+      "position": {
+        "x": -14.536011,
+        "y": -60.24034,
+        "z": -147.06097
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "9b2c1125-16f3-4efb-bfba-d0691343fe50",
+      "botZoneName": "Zone2VSRFColumns22",
+      "position": {
+        "x": 129.7301,
+        "y": -60.37134,
+        "z": 241.10004
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "9c197423-e224-4774-a5d0-bb20153fe80c",
+      "botZoneName": "Zone2ScavContainers26",
+      "position": {
+        "x": -124.84009,
+        "y": -60.411343,
+        "z": 206.56995
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "9ec7b689-f774-40d4-b861-302c946a299d",
+      "botZoneName": "Zone2BDColumns23",
+      "position": {
+        "x": 86.39905,
+        "y": -60.263,
+        "z": 105.468994
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "a13b2d1f-0b98-460d-9450-dcd36014c0f3",
+      "botZoneName": "Zone1VSRFStoreAmbush10",
+      "position": {
+        "x": 168.71008,
+        "y": -60.27134,
+        "z": -213.26999
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "a3586118-2e07-4f4e-82e1-bc2fdeb80acf",
+      "botZoneName": "Zone2BDPort28",
+      "position": {
+        "x": -12.72998,
+        "y": -59.373,
+        "z": 235.841
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "a5746b20-a27e-4fa8-8dfe-cb75274c116d",
+      "botZoneName": "Zone2BDWarehouse19",
+      "position": {
+        "x": 197.77002,
+        "y": -60.46134,
+        "z": 43.54004
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "a6475c25-885c-4a59-893b-f509911f21f6",
+      "botZoneName": "Zone2ScavContainers25",
+      "position": {
+        "x": -125.73999,
+        "y": -60.38134,
+        "z": 132.80005
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "aa68dccd-d8be-4441-ad55-25dbd4c6d9fd",
+      "botZoneName": "Zone2ScavsColumns21",
+      "position": {
+        "x": 173.28003,
+        "y": -61.53134,
+        "z": 198.57
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "acc12080-d0df-4d6e-82d2-0fa51b791701",
+      "botZoneName": "Zone2ScavPort29",
+      "position": {
+        "x": -77.77991,
+        "y": -60.411343,
+        "z": 197.92004
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "b24f8cdb-15d6-4475-ab8e-c26c2178fd3b",
+      "botZoneName": "Zone1VSRFSnipeRoofPort2",
+      "position": {
+        "x": 20.160034,
+        "y": -51.841343,
+        "z": -211.71997
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": true
+    },
+    {
+      "id": "b4ccf8a0-c7a2-4b06-9b39-38a2d3d06398",
+      "botZoneName": "Zone2CivShip34",
+      "position": {
+        "x": -279.92896,
+        "y": -61.39534,
+        "z": 60.532043
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "b4e1ec4e-bdf6-465a-8f34-7f48c1593f30",
+      "botZoneName": "Zone2ScavPort29",
+      "position": {
+        "x": -60.98999,
+        "y": -60.39234,
+        "z": 181.90002
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "b7c6c7ec-6611-4d4c-bc25-9ae95d6293d2",
+      "botZoneName": "Zone1BD1HangarAmbush11",
+      "position": {
+        "x": 283.71008,
+        "y": -60.20134,
+        "z": -171.77997
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "b99604e4-a075-4a45-98ed-34269a12e5a0",
+      "botZoneName": "Zone2BDPort30",
+      "position": {
+        "x": -88.06091,
+        "y": -60.421,
+        "z": 406.07904
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "bc9a293f-8826-438c-bd45-f8fe68f64815",
+      "botZoneName": "Zone2BDWarehouse19",
+      "position": {
+        "x": 211,
+        "y": -60.46134,
+        "z": 29.230042
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "c19937e3-7ec9-4df6-9d37-adb209d0a13a",
+      "botZoneName": "Zone1ScavEnterStorm7",
+      "position": {
+        "x": 217.08008,
+        "y": -60.02134,
+        "z": -354.56998
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "c52d708c-f761-42ad-a761-ef90bb43e788",
+      "botZoneName": "Zone1ScavEnterStorm4",
+      "position": {
+        "x": 133.26001,
+        "y": -60.38134,
+        "z": -326.34998
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "c5b9522e-10ec-4afe-b198-f7002f31e943",
+      "botZoneName": "Zone2BDPort32",
+      "position": {
+        "x": -349.68103,
+        "y": -60.373,
+        "z": 337.84906
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "c6a803cc-ef57-483a-b936-f4d051f66c55",
+      "botZoneName": "Zone2VSRFExit33",
+      "position": {
+        "x": -282.19495,
+        "y": -61.36034,
+        "z": 76.515015
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "c6b07bf8-f55a-4c62-885a-e811b1005291",
+      "botZoneName": "Zone1VSRFStoreAmbush10",
+      "position": {
+        "x": 164.7201,
+        "y": -60.251343,
+        "z": -217.99997
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "c6ddc7c1-edba-4cb4-b1f2-e87295560179",
+      "botZoneName": "Zone2BDColumns23",
+      "position": {
+        "x": 87.58899,
+        "y": -60.263,
+        "z": 133.88904
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "c6f78677-a705-48df-a28b-06c651c48621",
+      "botZoneName": "Zone2ScavsWarehouse16",
+      "position": {
+        "x": 80.670044,
+        "y": -60.4723,
+        "z": -79.67999
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "c7dd9055-c363-42d6-baad-5d4cab32b5e0",
+      "botZoneName": "Zone2BDPort32",
+      "position": {
+        "x": -361.261,
+        "y": -60.373,
+        "z": 326.289
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "c98322da-72bb-4298-a9d7-af80bdefc05f",
+      "botZoneName": "Zone1ScavPortStorm6",
+      "position": {
+        "x": 81.28003,
+        "y": -60.47134,
+        "z": -250.05997
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "c9b6eb43-b612-4d5c-ab4a-acaad887a8c2",
+      "botZoneName": "Zone1ScavStoreStorm9",
+      "position": {
+        "x": 119.390015,
+        "y": -60.28134,
+        "z": -243.23999
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "cecf7861-5f1a-43b8-a9ea-f974e479aeec",
+      "botZoneName": "Zone2CivPump35",
+      "position": {
+        "x": 139.66602,
+        "y": -60.320343,
+        "z": 228.55505
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "cfb8f630-ec83-41c1-b848-ce00b4148619",
+      "botZoneName": "Zone1ScavEnterStorm4",
+      "position": {
+        "x": 125.660034,
+        "y": -60.38134,
+        "z": -331.16998
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "d1d73c98-b3fa-4917-8f56-f6cec66d8c09",
+      "botZoneName": "Zone1BD1PortAmbush1",
+      "position": {
+        "x": 20.380005,
+        "y": -60.22134,
+        "z": -348.45996
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "d24d4361-2fe5-447a-ac1a-e16b31f97586",
+      "botZoneName": "Zone1ScavMiddleAmbush8",
+      "position": {
+        "x": 181.52002,
+        "y": -60.431343,
+        "z": -323.61
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "d44c600c-d070-4a80-a628-7bfd958f4485",
+      "botZoneName": "Zone1VSRF1Spawn3",
+      "position": {
+        "x": 135.53003,
+        "y": -60.02134,
+        "z": -387.86996
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "d59b0058-c9bf-470b-b63e-0704fa72f466",
+      "botZoneName": "Zone1ScavStoreStorm9",
+      "position": {
+        "x": 121.02905,
+        "y": -60.48534,
+        "z": -176.57797
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "d6cbad71-6264-44d0-bf03-97105e28890b",
+      "botZoneName": "Zone2ScavsWarehouse16",
+      "position": {
+        "x": 82.04004,
+        "y": -60.36134,
+        "z": -27.569946
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "d736ede6-64cc-4d98-8a65-eec5ee58552b",
+      "botZoneName": "Zone2ScavContainers17",
+      "position": {
+        "x": -86.01001,
+        "y": -60.40134,
+        "z": 4.2400513
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "db9dc773-1f4e-43cd-b2cb-eb40d4fb1418",
+      "botZoneName": "Zone2ScavsColumns20",
+      "position": {
+        "x": 175.70007,
+        "y": -61.38134,
+        "z": 54.090027
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "def2e10a-b6ac-4f35-9573-1896c4dd1fab",
+      "botZoneName": "Zone2BDPort28",
+      "position": {
+        "x": 3.2490234,
+        "y": -60.413002,
+        "z": 204.669
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "df10c44a-ade3-4357-8c8f-195c8700671a",
+      "botZoneName": "Zone1ScavPortStorm6",
+      "position": {
+        "x": 65.6001,
+        "y": -60.37134,
+        "z": -240.48999
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "e0be38f9-6a45-4403-be3b-eb9fe6ce7cad",
+      "botZoneName": "Zone1ScavMiddleAmbush5",
+      "position": {
+        "x": 128.96008,
+        "y": -60.38134,
+        "z": -298.24
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "e4de4650-66b5-4dc3-8b56-d5b30f1d5dde",
+      "botZoneName": "Zone1VSRF1Spawn3",
+      "position": {
+        "x": 136.63,
+        "y": -60.45134,
+        "z": -402.65997
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "e614e03b-6779-446c-ac08-85c8ed284294",
+      "botZoneName": "Zone2ScavContainers17",
+      "position": {
+        "x": -67.73999,
+        "y": -60.419342,
+        "z": 5.330017
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "e854a957-70bf-4606-a2e4-ed9893561dea",
+      "botZoneName": "Zone1ScavHangarStorm14",
+      "position": {
+        "x": 279.2301,
+        "y": -60.28134,
+        "z": -304.17996
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "eb593d7d-ce9c-4a4a-abad-07e66f5204ee",
+      "botZoneName": null,
+      "position": {
+        "x": 128.89902,
+        "y": -60.067,
+        "z": -420.03595
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "Old Station",
+      "isSnipeZone": false
+    },
+    {
+      "id": "f75fe6ef-4caa-451c-84f0-cea11c727895",
+      "botZoneName": "Zone2ScavsColumns20",
+      "position": {
+        "x": 164.01001,
+        "y": -60.071342,
+        "z": 30.550049
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "fb6445bd-de11-44b1-9e90-c226f6bd8757",
+      "botZoneName": "Zone2BDColumns23",
+      "position": {
+        "x": 82.35901,
+        "y": -60.303,
+        "z": 140.63904
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "fc8f6387-3bd1-4286-88e7-85f0d2b4e07a",
+      "botZoneName": "Zone2BDPort30",
+      "position": {
+        "x": -77.19092,
+        "y": -60.421,
+        "z": 400.289
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    }
+  ],
+  "triggers": [
+    {
+      "triggerName": "botEvent",
+      "triggerId": "T0",
+      "sources": [
+        "raid wave: assault",
+        "raid wave: blackDivision",
+        "raid wave: civilian",
+        "raid wave: vsRF",
+        "scene emitter: T0",
+        "vanilla wave"
+      ]
+    },
+    {
+      "triggerName": "botEvent",
+      "triggerId": "T1",
+      "sources": [
+        "raid wave: assault",
+        "raid wave: civilian",
+        "raid wave: vsRF",
+        "scene emitter: T1",
+        "vanilla wave"
+      ]
+    },
+    {
+      "triggerName": "botEvent",
+      "triggerId": "T2",
+      "sources": [
+        "raid wave: assault",
+        "raid wave: vsRF",
+        "scene emitter: T2",
+        "vanilla wave"
+      ]
+    },
+    {
+      "triggerName": "botEvent",
+      "triggerId": "T3",
+      "sources": [
+        "raid wave: blackDivision",
+        "scene emitter: T3",
+        "vanilla wave"
+      ]
+    },
+    {
+      "triggerName": "botEvent",
+      "triggerId": "T4",
+      "sources": [
+        "raid wave: assault",
+        "raid wave: blackDivision",
+        "raid wave: bossGluhar",
+        "scene emitter: T4",
+        "vanilla wave"
+      ]
+    },
+    {
+      "triggerName": "botEvent",
+      "triggerId": "T5",
+      "sources": [
+        "raid wave: blackDivision",
+        "raid wave: civilian",
+        "raid wave: vsRF",
+        "scene emitter: T5",
+        "vanilla wave"
+      ]
+    },
+    {
+      "triggerName": "botEvent",
+      "triggerId": "TB1",
+      "sources": [
+        "raid wave: blackDivision",
+        "scene emitter: TB1",
+        "vanilla wave"
+      ]
+    },
+    {
+      "triggerName": "botEvent",
+      "triggerId": "TB2",
+      "sources": [
+        "observed in raid",
+        "raid wave: assault",
+        "scene emitter: TB2",
+        "vanilla wave"
+      ]
+    },
+    {
+      "triggerName": "botEvent",
+      "triggerId": "TB3",
+      "sources": [
+        "observed in raid",
+        "raid wave: assault",
+        "scene emitter: TB3",
+        "vanilla wave"
+      ]
+    },
+    {
+      "triggerName": "botEvent",
+      "triggerId": "TB4",
+      "sources": [
+        "observed in raid",
+        "raid wave: assault",
+        "raid wave: blackDivision",
+        "raid wave: vsRF",
+        "scene emitter: TB4",
+        "vanilla wave"
+      ]
+    },
+    {
+      "triggerName": "botEvent",
+      "triggerId": "TB5",
+      "sources": [
+        "observed in raid",
+        "raid wave: assault",
+        "scene emitter: TB5",
+        "vanilla wave"
+      ]
+    },
+    {
+      "triggerName": "botEvent",
+      "triggerId": "TB8",
+      "sources": [
+        "raid wave: blackDivision",
+        "scene emitter: TB8",
+        "vanilla wave"
+      ]
+    },
+    {
+      "triggerName": "interactObject",
+      "triggerId": "container_Terminal_Area_03_Substation_Courtyard_00058",
+      "sources": [
+        "observed in raid",
+        "scene candidate: LootableContainer (Corpse_RUAF_01_LOOTABLE)"
+      ]
+    },
+    {
+      "triggerName": "interactObject",
+      "triggerId": "container_Terminal_Design_Stuff_00160",
+      "sources": [
+        "observed in raid",
+        "scene candidate: PrivateLootableContainer (scontainer_gunsafe_valberg_Door)"
+      ]
+    },
+    {
+      "triggerName": "interactObject",
+      "triggerId": "container_Terminal_Design_Stuff_00161",
+      "sources": [
+        "observed in raid",
+        "scene candidate: PrivateLootableContainer (scontainer_gunsafe_valberg_Door)"
+      ]
+    },
+    {
+      "triggerName": "interactObject",
+      "triggerId": "container_Terminal_Design_Stuff_00166",
+      "sources": [
+        "observed in raid",
+        "scene candidate: PrivateLootableContainer (scontainer_gunsafe_valberg_Door)"
+      ]
+    },
+    {
+      "triggerName": "interactObject",
+      "triggerId": "container_Terminal_Design_Stuff_00167",
+      "sources": [
+        "observed in raid",
+        "scene candidate: PrivateLootableContainer (scontainer_gunsafe_valberg_Door)"
+      ]
+    },
+    {
+      "triggerName": "interactObject",
+      "triggerId": "door_Terminal_Area_01_CutScene_00000",
+      "sources": [
+        "observed in raid",
+        "scene candidate: Door (Inside_Door_Plastic_07_R_210-100_Door)"
+      ]
+    },
+    {
+      "triggerName": "interactObject",
+      "triggerId": "door_Terminal_Area_05_Administration_00003",
+      "sources": [
+        "observed in raid",
+        "scene candidate: Door (Outside_Door_Metal_03_R_210-140_door_02)"
+      ]
+    }
+  ]
+}

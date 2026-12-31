@@ -32,12 +32,6 @@ public class BossSpawnTracking
         WildSpawnType.sectantPriest
     ];
 
-    /*
-     *
-     *  (WildSpawnType) 199,                // Legion
-     *  (WildSpawnType) 801,                // Punisher
-     */
-
     public static void UpdateBossSpawnChance(WildSpawnType boss)
     {
         var bossName = boss.ToString();
@@ -46,7 +40,7 @@ public class BossSpawnTracking
         {
             info = new CustomizedObject
             {
-                Chance = Plugin.MinimumChance,
+                Chance = Plugin.RaidSettings.MinimumChance,
                 SpawnedLastRaid = true
             };
 
@@ -64,21 +58,19 @@ public class BossSpawnTracking
         SaveRaidEndInServer();
     }
 
-    public static void SaveRaidEndInServer()
+    private static void SaveRaidEndInServer()
     {
         try
         {
             var profile = Utility.GetPlayerProfile().ProfileId;
-                
-            var jsonString = JsonSerializer.Serialize(
-                new RequestData() { Data = BossInfoOutOfRaid, ProfileId = profile }, new JsonSerializerOptions { IncludeFields = true });
-                
+            var jsonString = JsonSerializer.Serialize(new RequestData { Data = BossInfoOutOfRaid, ProfileId = profile }, new JsonSerializerOptions { IncludeFields = true });
+
             RequestHandler.PutJsonAsync("/botplacementsystem/save", jsonString);
             BossInfoForProfile.Clear();
         }
         catch (Exception ex)
         {
-            Plugin.LogSource.LogError("Failed to save: " + ex.ToString());
+            Plugin.LogSource.LogError("Failed to save: " + ex);
             NotificationManager.DisplayWarningNotification("Failed to save ABPS Progressive Boss data - check the server");
         }
     }
@@ -88,16 +80,14 @@ public class BossSpawnTracking
         try
         {
             var profile = Utility.GetPlayerProfile().ProfileId;
-                
             var payload = await RequestHandler.GetJsonAsync("/botplacementsystem/load");
-            var retrievedData =
-                JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, CustomizedObject>>>(payload, new JsonSerializerOptions { IncludeFields = true, PropertyNameCaseInsensitive = true });
+            var retrievedData = JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, CustomizedObject>>>(payload, new JsonSerializerOptions { IncludeFields = true, PropertyNameCaseInsensitive = true });
 
             BossInfoForProfile = retrievedData.TryGetValue(profile, out var value) ? value : new Dictionary<string, CustomizedObject>();
         }
         catch (Exception ex)
         {
-            Plugin.LogSource.LogError("Failed to load: " + ex.ToString());
+            Plugin.LogSource.LogError("Failed to load: " + ex);
             NotificationManager.DisplayWarningNotification("Failed to load ABPS Progressive Boss data - check the server");
         }
     }
@@ -107,10 +97,16 @@ public class BossSpawnTracking
         public bool SpawnedLastRaid;
         public int Chance;
     }
-        
+
     private struct RequestData
     {
-        public string ProfileId;
-        public Dictionary<string, CustomizedObject> Data;
+        public string ProfileId
+        {
+            get; set;
+        }
+        public Dictionary<string, CustomizedObject> Data
+        {
+            get; set;
+        }
     }
 }

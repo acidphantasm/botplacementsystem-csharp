@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
-using System.Linq;
 using System.Text;
 using Comfort.Common;
 using EFT;
@@ -19,14 +18,18 @@ public class SpawnPointGetter : MonoBehaviour
     {
     }
 
-    private List<SpawnPointInfo> _spawnPointInfo = [];
+    private readonly List<SpawnPointInfo> _spawnPointInfo = [];
+    private readonly RaidTriggerCatalog _triggers = new();
 
-    private StringBuilder _sb = new();
-    private GUIStyle guiStyle;
+    private readonly StringBuilder _sb = new();
+    private GUIStyle _guiStyle;
     private float _screenScale = 1.0f;
 
 
-    private static Player _player => Singleton<GameWorld>.Instance.MainPlayer;
+    private static Player Player
+    {
+        get => Singleton<GameWorld>.Instance.MainPlayer;
+    }
 
     public void DumpBossZones()
     {
@@ -34,11 +37,28 @@ public class SpawnPointGetter : MonoBehaviour
         {
             var map = Utility.CurrentLocation;
             List<ISpawnPoint> spawnPoints = [.. SpawnPointsCollection.CreateFromScene()];
-            var assignments = spawnPoints.Where(point => point != null)
-                .Select(point => (Name: point.BotZoneName, Point: point)).ToList();
+            List<(string Name, ISpawnPoint Point)> assignments = [];
+            foreach (var point in spawnPoints)
+            {
+                if (point != null)
+                {
+                    assignments.Add((point.BotZoneName, point));
+                }
+            }
+            var sceneZones = new Dictionary<string, bool>(StringComparer.Ordinal);
             foreach (var zone in LocationScene.GetAllObjectsAndWhenISayAllIActuallyMeanIt<BotZone>())
             {
-                if (zone == null || !zone.gameObject.scene.isLoaded || zone.SpawnPoints == null)
+                if (zone == null || !zone.gameObject.scene.isLoaded)
+                {
+                    continue;
+                }
+
+                if (!string.IsNullOrWhiteSpace(zone.NameZone))
+                {
+                    sceneZones[zone.NameZone] = zone.SnipeZone || sceneZones.GetValueOrDefault(zone.NameZone);
+                }
+
+                if (zone.SpawnPoints == null)
                 {
                     continue;
                 }
@@ -53,54 +73,90 @@ public class SpawnPointGetter : MonoBehaviour
                 }
             }
 
-            var points = assignments
-                .Select(assignment => new { name = assignment.Name, id = assignment.Point.Id, position = assignment.Point.Position, source = assignment.Point })
-                .Where(point => float.IsFinite(point.position.x) && float.IsFinite(point.position.y) && float.IsFinite(point.position.z))
-                .DistinctBy(point => (point.name, point.id, point.position))
-                .OrderBy(point => point.id, StringComparer.Ordinal)
-                .ThenBy(point => point.position.x)
-                .ThenBy(point => point.position.y)
-                .ThenBy(point => point.position.z)
-                .ToList();
+            var seen = new HashSet<(string Zone, string Id, Vector3 Position)>();
+            var assigned = new HashSet<(string Id, Vector3 Position)>();
+            List<(string Zone, ISpawnPoint Point)> points = [];
+            foreach (var (zone, point) in assignments)
+            {
+                var position = point.Position;
+                if (!float.IsFinite(position.x) || !float.IsFinite(position.y) || !float.IsFinite(position.z))
+                {
+                    continue;
+                }
 
+                if (!seen.Add((zone, point.Id, position)))
+                {
+                    continue;
+                }
+
+                points.Add((zone, point));
+                if (!string.IsNullOrWhiteSpace(zone))
+                {
+                    assigned.Add((point.Id, position));
+                }
+            }
+            points.Sort((first, second) =>
+            {
+                var byId = string.CompareOrdinal(first.Point.Id, second.Point.Id);
+                var a = first.Point.Position;
+                var b = second.Point.Position;
+                return byId != 0 ? byId : (a.x, a.y, a.z).CompareTo((b.x, b.y, b.z));
+            });
+            
             if (points.Count == 0)
             {
                 Plugin.LogSource.LogWarning($"No spawn points found on {map}.");
-                return;
             }
 
-            var assigned = points.Where(point => !string.IsNullOrWhiteSpace(point.name)).ToList();
-            var assignedKeys = assigned.Select(point => (point.id, point.position)).ToHashSet();
-            var unassignedSpawnPoints = points.Where(point => string.IsNullOrWhiteSpace(point.name) && !assignedKeys.Contains((point.id, point.position)))
-                .DistinctBy(point => (point.id, point.position))
-                .Select(point => DescribeSpawnPoint(point.source)).ToList();
+            List<object> allSpawnPoints = [];
+            var zonePoints = new SortedDictionary<string, List<Vector3>>(StringComparer.Ordinal);
+            foreach (var name in sceneZones.Keys)
+            {
+                zonePoints.Add(name, []);
+            }
 
-            var zones = assigned.GroupBy(point => point.name, StringComparer.Ordinal)
-                .OrderBy(group => group.Key, StringComparer.Ordinal)
-                .Select(group =>
+            foreach (var (zone, point) in points)
+            {
+                if (string.IsNullOrWhiteSpace(zone))
                 {
-                    var center = new Vector3(group.Average(point => point.position.x), group.Average(point => point.position.y), group.Average(point => point.position.z));
-                    var anchor = group.OrderBy(point => (point.position - center).sqrMagnitude).First();
-                    return new
+                    if (assigned.Contains((point.Id, point.Position)))
                     {
-                        name = group.Key,
-                        marker = Coordinates(anchor.position),
-                        pointBounds = new
-                        {
-                            min = new { x = group.Min(point => point.position.x), y = group.Min(point => point.position.y), z = group.Min(point => point.position.z) },
-                            max = new { x = group.Max(point => point.position.x), y = group.Max(point => point.position.y), z = group.Max(point => point.position.z) }
-                        },
-                        spawnPoints = group.Select(point => DescribeSpawnPoint(point.source))
-                    };
-                }).ToList();
+                        continue;
+                    }
+                }
+                else
+                {
+                    if (!zonePoints.TryGetValue(zone, out var positions))
+                    {
+                        zonePoints[zone] = positions = [];
+                    }
+
+                    positions.Add(point.Position);
+                }
+                allSpawnPoints.Add(DescribeSpawnPoint(point, zone));
+            }
+
+            List<object> zones = [];
+            foreach (var (name, positions) in zonePoints)
+            {
+                zones.Add(DescribeZone(name, sceneZones.TryGetValue(name, out var sniper) ? sniper : null, positions));
+            }
 
             var directory = Path.Combine(Path.GetDirectoryName(typeof(Plugin).Assembly.Location), "BossZones");
             Directory.CreateDirectory(directory);
             var path = Path.Combine(directory, $"{map}.json");
-            var json = JsonSerializer.Serialize(new { map, zones, unassignedSpawnPoints }, new JsonSerializerOptions { WriteIndented = true });
+            var triggers = _triggers.Collect(Singleton<GameWorld>.Instance);
+            var json = JsonSerializer.Serialize(new
+            {
+                map,
+                zones,
+                spawnPoints = allSpawnPoints,
+                triggers
+            }, new JsonSerializerOptions { WriteIndented = true });
+            
             File.WriteAllText(path + ".tmp", json);
             File.Move(path + ".tmp", path, true);
-            Plugin.LogSource.LogInfo($"Dumped {assigned.Count} assigned spawn points in {zones.Count} zones and {unassignedSpawnPoints.Count} unassigned spawn points to {path}");
+            Plugin.LogSource.LogInfo($"Dumped {zones.Count} zones, {allSpawnPoints.Count} spawn points and {triggers.Count} triggers to {path}");
         }
         catch (Exception ex)
         {
@@ -108,13 +164,72 @@ public class SpawnPointGetter : MonoBehaviour
         }
     }
 
-    private static object DescribeSpawnPoint(ISpawnPoint point)
+    private static object DescribeZone(string name, bool? isSnipeZone, List<Vector3> positions)
+    {
+        object marker = null;
+        object pointBounds = null;
+        if (positions.Count > 0)
+        {
+            double sumX = 0, sumY = 0, sumZ = 0;
+            var minimum = positions[0];
+            var maximum = positions[0];
+            foreach (var position in positions)
+            {
+                sumX += position.x;
+                sumY += position.y;
+                sumZ += position.z;
+                minimum = Vector3.Min(minimum, position);
+                maximum = Vector3.Max(maximum, position);
+            }
+            
+            var center = new Vector3((float)(sumX / positions.Count), (float)(sumY / positions.Count), (float)(sumZ / positions.Count));
+            var nearest = float.PositiveInfinity;
+            foreach (var position in positions)
+            {
+                var distance = (position - center).sqrMagnitude;
+                if (distance < nearest)
+                {
+                    nearest = distance;
+                    marker = Coordinates(position);
+                }
+            }
+            
+            pointBounds = new
+            {
+                min = Coordinates(minimum),
+                max = Coordinates(maximum)
+            };
+        }
+        return new
+        {
+            name,
+            isSnipeZone,
+            marker,
+            pointBounds
+        };
+    }
+
+    public void ListenForTriggers()
+    {
+        _triggers.Listen();
+    }
+
+    private void OnDestroy()
+    {
+        _triggers.Stop();
+    }
+
+    private static object DescribeSpawnPoint(ISpawnPoint point, string zone)
     {
         var categories = point.Categories;
         var sides = point.Sides;
         return new
         {
             id = point.Id,
+            cluster = Patches.BossSelectionPatch.GetSpawnPointCluster(point.Id),
+            isStartingPoint = SpawnPointAuthor.IsStartingPoint(point.Id),
+            corePointId = point.CorePointId,
+            botZoneName = string.IsNullOrWhiteSpace(zone) ? null : zone,
             position = Coordinates(point.Position),
             categories = categories.ToString(),
             categoryMask = (int)categories,
@@ -127,7 +242,12 @@ public class SpawnPointGetter : MonoBehaviour
 
     private static object Coordinates(Vector3 position)
     {
-        return new { position.x, position.y, position.z };
+        return new
+        {
+            position.x,
+            position.y,
+            position.z
+        };
     }
 
     private void OnEnable()
@@ -154,12 +274,12 @@ public class SpawnPointGetter : MonoBehaviour
 
     private void OnGUI()
     {
-        if (Camera.main == null || _player == null || _player.CameraPosition == null)
+        if (Camera.main == null || Player == null || Player.CameraPosition == null)
         {
             return;
         }
 
-        if (guiStyle is null)
+        if (_guiStyle is null)
         {
             CreateGuiStyle();
         }
@@ -168,24 +288,28 @@ public class SpawnPointGetter : MonoBehaviour
         {
             var pos = spawnPoint.Position;
             var dist = Mathf.RoundToInt(
-                (spawnPoint.Position - _player.CameraPosition.position).magnitude
+                (spawnPoint.Position - Player.CameraPosition.position).magnitude
             );
 
             if (spawnPoint.GUIContent.text.Length <= 0 || !(dist < 300f))
+            {
                 continue;
+            }
 
             var screenPos = Camera.main!.WorldToScreenPoint(pos + (Vector3.up * 1.5f));
 
             // Skip points behind the camera.
             if (screenPos.z <= 0)
+            {
                 continue;
+            }
 
-            var guiSize = guiStyle.CalcSize(spawnPoint.GUIContent);
+            var guiSize = _guiStyle.CalcSize(spawnPoint.GUIContent);
             spawnPoint.GUIRect.x = (screenPos.x * _screenScale) - (guiSize.x / 2);
             spawnPoint.GUIRect.y = Screen.height - ((screenPos.y * _screenScale) + guiSize.y);
             spawnPoint.GUIRect.size = guiSize;
 
-            GUI.Box(spawnPoint.GUIRect, spawnPoint.GUIContent, guiStyle);
+            GUI.Box(spawnPoint.GUIRect, spawnPoint.GUIContent, _guiStyle);
         }
     }
 
@@ -246,13 +370,31 @@ public class SpawnPointGetter : MonoBehaviour
         var corePointId = spawnPoint.CorePointId;
         var isSniper = spawnPoint.IsSnipeZone;
 
-        if (id != null) AppendLabeledValue("Id", spawnPoint.Id, Color.gray, Color.green);
-        if (botZoneName != null) AppendLabeledValue("BotZoneName", spawnPoint.BotZoneName, Color.gray, Color.green);
-        if (position != null) AppendLabeledValue("Position", spawnPoint.Position.ToString(), Color.gray, Color.green);
-        if (rotation != null) AppendLabeledValue("Rotation", spawnPoint.Rotation.ToString(), Color.gray, Color.green);
+        if (id != null)
+        {
+            AppendLabeledValue("Id", spawnPoint.Id, Color.gray, Color.green);
+        }
+
+        var cluster = Patches.BossSelectionPatch.GetSpawnPointCluster(id);
+        if (cluster != null)
+        {
+            AppendLabeledValue("Cluster", cluster, Color.gray, Color.green);
+        }
+
+        if (botZoneName != null)
+        {
+            AppendLabeledValue("BotZoneName", spawnPoint.BotZoneName, Color.gray, Color.green);
+        }
+
+        AppendLabeledValue("Position", spawnPoint.Position.ToString(), Color.gray, Color.green);
+        AppendLabeledValue("Rotation", spawnPoint.Rotation.ToString(), Color.gray, Color.green);
         AppendLabeledValue("Side", spawnPoint.Sides.ToString(), Color.gray, Color.green);
         AppendLabeledValue("Categories", spawnPoint.Categories.ToString(), Color.gray, Color.green);
-        if (infiltration != null) AppendLabeledValue("Infiltration", spawnPoint.Infiltration.ToString(), Color.gray, Color.green);
+        if (infiltration != null)
+        {
+            AppendLabeledValue("Infiltration", spawnPoint.Infiltration.ToString(), Color.gray, Color.green);
+        }
+
         AppendLabeledValue("DelayToCanSpawnSec", spawnPoint.DelayToCanSpawnSec.ToString(), Color.gray, Color.green);
         AppendLabeledValue("CorePointId", spawnPoint.CorePointId.ToString(), Color.gray, Color.green);
         AppendLabeledValue("IsSniper", spawnPoint.IsSnipeZone.ToString(), Color.gray, Color.green);
@@ -262,7 +404,7 @@ public class SpawnPointGetter : MonoBehaviour
 
     private void CreateGuiStyle()
     {
-        guiStyle = new GUIStyle(GUI.skin.box)
+        _guiStyle = new GUIStyle(GUI.skin.box)
         {
             alignment = TextAnchor.MiddleLeft,
             fontSize = 12,
@@ -304,25 +446,55 @@ public class SpawnPointGetter : MonoBehaviour
     private static string GetColorString(Color color)
     {
         if (color == Color.black)
+        {
             return "black";
+        }
+
         if (color == Color.white)
+        {
             return "white";
+        }
+
         if (color == Color.yellow)
+        {
             return "yellow";
+        }
+
         if (color == Color.red)
+        {
             return "red";
+        }
+
         if (color == Color.green)
+        {
             return "green";
+        }
+
         if (color == Color.blue)
+        {
             return "blue";
+        }
+
         if (color == Color.cyan)
+        {
             return "cyan";
+        }
+
         if (color == Color.magenta)
+        {
             return "magenta";
+        }
+
         if (color == Color.gray)
+        {
             return "gray";
+        }
+
         if (color == Color.clear)
+        {
             return "clear";
+        }
+
         return "#" + ColorUtility.ToHtmlStringRGB(color);
     }
 

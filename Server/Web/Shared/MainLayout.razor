@@ -54,10 +54,15 @@
             </nav>
         </aside>
         <div class="abps-editor">
-            <div class="abps-content">
-                <CascadingValue Value="this">
-                    @Body
-                </CascadingValue>
+            <div class="abps-heading">
+                <h1 class="abps-page-title"><SectionOutlet SectionName="abps-page-heading"/></h1>
+            </div>
+            <div class="abps-page-scroll">
+                <div class="abps-content">
+                    <CascadingValue Value="this">
+                        @Body
+                    </CascadingValue>
+                </div>
             </div>
         </div>
     </div>
@@ -89,7 +94,7 @@
 @code {
     private string? BackgroundStyle
     {
-        get => WebBackground.ImageUrl is {} url ? $"--abps-background-image: url('{url}');" : null;
+        get => WebBackground.ImageUrl is { } url ? $"--abps-background-image: url('{url}');" : null;
     }
 
     private readonly string _editorStylesheet = GetEditorStylesheet();
@@ -97,7 +102,7 @@
     private static string GetEditorStylesheet()
     {
         const string stylesheetUrl = "/acidphantasm-botplacementsystem/css/app.css";
-        var stylesheetPath = Path.Combine(ModConfig._modPath!, "wwwroot", "css", "app.css");
+        var stylesheetPath = Path.Combine(ModConfig.ModPath, "wwwroot", "css", "app.css");
 
         try
         {
@@ -113,49 +118,56 @@
 
     bool _drawerOpen;
     static bool _unsavedChanges;
-    
+
     private static bool _isSaving;
     private static bool _isReloading;
-    public static DateTimeOffset? LastUpdateCheck { get; set; }
-    public static string? LatestReleaseVersion { get; set; }
+    public static DateTimeOffset? LastUpdateCheck
+    {
+        get; set;
+    }
+    public static string? LatestReleaseVersion
+    {
+        get; set;
+    }
     public static bool UpdateAvailable = false;
-    
+
     public static bool AppUndoButtonToggle
     {
-        get => ModConfig.Config.ConfigAppSettings.ShowUndo; 
-        set { 
-            ModConfig.Config.ConfigAppSettings.ShowUndo = value;
+        get => ModConfig.EditorConfig.ConfigAppSettings.ShowUndo;
+        set
+        {
+            ModConfig.EditorConfig.ConfigAppSettings.ShowUndo = value;
             Utils.UpdateView(value, ModConfig.OriginalConfig.ConfigAppSettings.ShowUndo, nameof(AppUndoButtonToggle));
         }
     }
     public static bool AppDefaultButtonToggle
     {
-        get => ModConfig.Config.ConfigAppSettings.ShowDefault;
+        get => ModConfig.EditorConfig.ConfigAppSettings.ShowDefault;
         set
         {
-            ModConfig.Config.ConfigAppSettings.ShowDefault = value;
+            ModConfig.EditorConfig.ConfigAppSettings.ShowDefault = value;
             Utils.UpdateView(value, ModConfig.OriginalConfig.ConfigAppSettings.ShowDefault, nameof(AppDefaultButtonToggle));
         }
     }
     public static bool AppDisableAnimations
     {
-        get => ModConfig.Config.ConfigAppSettings.DisableAnimations;
+        get => ModConfig.EditorConfig.ConfigAppSettings.DisableAnimations;
         set
         {
-            ModConfig.Config.ConfigAppSettings.DisableAnimations = value;
+            ModConfig.EditorConfig.ConfigAppSettings.DisableAnimations = value;
             Utils.UpdateView(value, ModConfig.OriginalConfig.ConfigAppSettings.DisableAnimations, nameof(AppDisableAnimations));
         }
     }
     public static bool AppAllowUpdateChecks
     {
-        get => ModConfig.Config.ConfigAppSettings.AllowUpdateChecks;
+        get => ModConfig.EditorConfig.ConfigAppSettings.AllowUpdateChecks;
         set
         {
-            ModConfig.Config.ConfigAppSettings.AllowUpdateChecks = value;
+            ModConfig.EditorConfig.ConfigAppSettings.AllowUpdateChecks = value;
             Utils.UpdateView(value, ModConfig.OriginalConfig.ConfigAppSettings.AllowUpdateChecks, nameof(AppAllowUpdateChecks));
         }
     }
-    
+
     readonly MudTheme _abpsThemeAdjustments = new MudTheme()
     {
         PaletteDark = new PaletteDark()
@@ -199,16 +211,22 @@
             DrawerIcon = "#aeb7c1",
             DrawerText = "#d5dbe1",
         },
-        Typography = new Typography()
-        {
-            Default = new DefaultTypography()
-            {
-                FontFamily = ["Titillium Web", "sans-serif"]
-            }
-        }
+        Typography = CreateTypography()
     };
 
-    public static HashSet<string> PendingChanges = new HashSet<string>();
+    private static Typography CreateTypography()
+    {
+        var typography = new Typography();
+        BaseTypography[] styles = [typography.Default, typography.H1, typography.H2, typography.H3, typography.H4, typography.H5, typography.H6, typography.Subtitle1, typography.Subtitle2, typography.Body1, typography.Body2, typography.Button, typography.Caption, typography.Overline];
+        foreach (var style in styles)
+        {
+            style.FontFamily = ["Titillium Web", "sans-serif"];
+        }
+        
+        return typography;
+    }
+
+    public static HashSet<string> PendingChanges = [];
 
     private static MainLayout? _app;
 
@@ -242,13 +260,17 @@
     public void Dispose()
     {
         Navigation.LocationChanged -= OnLocationChanged;
-        if (_app == this) _app = null;
+        if (_app == this)
+        {
+            _app = null;
+        }
     }
 
     void DrawerToggle()
     {
         _drawerOpen = !_drawerOpen;
     }
+
     private async Task<bool> IsAdministrator()
     {
         var authenticationState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
@@ -257,7 +279,10 @@
 
     private async Task SaveData()
     {
-        if (!await IsAdministrator()) return;
+        if (!await IsAdministrator())
+        {
+            return;
+        }
 
         try
         {
@@ -272,7 +297,6 @@
                 case ConfigOperationResult.Success:
                     Snackbar.Add("Config saved successfully.", Severity.Info, config => { config.ShowCloseIcon = false; });
                     PendingChanges.Clear();
-                    Utils.callerList.Clear();
                     _unsavedChanges = false;
                     break;
                 case ConfigOperationResult.ActiveProcess:
@@ -294,10 +318,13 @@
             StateHasChanged();
         }
     }
-    
+
     private async Task RefreshData()
     {
-        if (!await IsAdministrator()) return;
+        if (!await IsAdministrator())
+        {
+            return;
+        }
 
         if (_unsavedChanges || PendingChanges.Count > 0)
         {
@@ -322,7 +349,9 @@
             var result = await dialog.Result;
 
             if (result is not null && !result.Canceled)
+            {
                 await DiscardChangesAndReload();
+            }
 
             return;
         }
@@ -341,7 +370,6 @@
                     Snackbar.Add("Config reloaded successfully.", Severity.Info, cfg => cfg.ShowCloseIcon = false);
                     _unsavedChanges = false;
                     PendingChanges.Clear();
-                    Utils.callerList.Clear();
                     break;
                 case ConfigOperationResult.ActiveProcess:
                     Snackbar.Add("Another process is already running.", Severity.Warning, cfg => cfg.ShowCloseIcon = false);
@@ -386,7 +414,10 @@
 
     private async Task DiscardChangesAndReload()
     {
-        if (!await IsAdministrator()) return;
+        if (!await IsAdministrator())
+        {
+            return;
+        }
 
         var changeCount = PendingChanges.Count switch
         {
@@ -407,7 +438,6 @@
                 case ConfigOperationResult.Success:
                     Snackbar.Add($"{changeCount} discarded and config reloaded.", Severity.Warning, cfg => cfg.ShowCloseIcon = false);
                     PendingChanges.Clear();
-                    Utils.callerList.Clear();
                     _unsavedChanges = false;
                     break;
 

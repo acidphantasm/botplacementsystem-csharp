@@ -199,29 +199,6 @@
   "sandbox": [],
   "sandbox_high": [
     {
-      "BossChance": 0,
-      "BossDifficult": "normal",
-      "BossEscortAmount": "2",
-      "BossEscortDifficult": "normal",
-      "BossEscortType": "followerKolontaySecurity",
-      "BossName": "bossKolontay",
-      "BossPlayer": false,
-      "BossZone": "ZoneSandbox",
-      "IgnoreMaxBots": true,
-      "RandomTimeSpawn": false,
-      "ShowOnTarkovMap": false,
-      "ShowOnTarkovMapPvE": false,
-      "SpawnMode": [
-        "pve",
-        "regular",
-        "pvp-season"
-      ],
-      "Supports": null,
-      "Time": -1,
-      "TriggerId": "",
-      "TriggerName": ""
-    },
-    {
       "BossChance": 2,
       "BossDifficult": "normal",
       "BossEscortAmount": "3,4",
@@ -934,106 +911,6 @@
       "Time": 1500,
       "TriggerId": "MASS_HELPERS_EVENT",
       "TriggerName": "botEvent"
-    },
-    {
-      "BossChance": 100,
-      "BossDifficult": "impossible",
-      "BossEscortAmount": "0",
-      "BossEscortDifficult": "normal",
-      "BossEscortType": "pmcBEAR",
-      "BossName": "pmcBEAR",
-      "BossPlayer": false,
-      "BossZone": "",
-      "Delay": 0,
-      "DependKarma": false,
-      "DependKarmaPVE": false,
-      "ForceSpawn": true,
-      "IgnoreMaxBots": true,
-      "RandomTimeSpawn": false,
-      "ShowOnTarkovMap": false,
-      "ShowOnTarkovMapPvE": false,
-      "SpawnMode": [
-        "pve"
-      ],
-      "Supports": [],
-      "Time": 119999,
-      "TriggerId": "pmcEvent",
-      "TriggerName": "botEvent"
-    },
-    {
-      "BossChance": 100,
-      "BossDifficult": "impossible",
-      "BossEscortAmount": "0",
-      "BossEscortDifficult": "normal",
-      "BossEscortType": "pmcBEAR",
-      "BossName": "pmcBEAR",
-      "BossPlayer": false,
-      "BossZone": "",
-      "Delay": 0,
-      "DependKarma": false,
-      "DependKarmaPVE": false,
-      "ForceSpawn": true,
-      "IgnoreMaxBots": true,
-      "RandomTimeSpawn": false,
-      "ShowOnTarkovMap": false,
-      "ShowOnTarkovMapPvE": false,
-      "SpawnMode": [
-        "pve"
-      ],
-      "Supports": [],
-      "Time": 119999,
-      "TriggerId": "pmcEvent",
-      "TriggerName": "botEvent"
-    },
-    {
-      "BossChance": 100,
-      "BossDifficult": "hard",
-      "BossEscortAmount": "0",
-      "BossEscortDifficult": "normal",
-      "BossEscortType": "pmcUSEC",
-      "BossName": "pmcUSEC",
-      "BossPlayer": false,
-      "BossZone": "",
-      "Delay": 0,
-      "DependKarma": false,
-      "DependKarmaPVE": false,
-      "ForceSpawn": true,
-      "IgnoreMaxBots": true,
-      "RandomTimeSpawn": false,
-      "ShowOnTarkovMap": false,
-      "ShowOnTarkovMapPvE": false,
-      "SpawnMode": [
-        "pve"
-      ],
-      "Supports": [],
-      "Time": 119999,
-      "TriggerId": "pmcEvent",
-      "TriggerName": "botEvent"
-    },
-    {
-      "BossChance": 0,
-      "BossDifficult": "hard",
-      "BossEscortAmount": "0",
-      "BossEscortDifficult": "normal",
-      "BossEscortType": "pmcUSEC",
-      "BossName": "pmcUSEC",
-      "BossPlayer": false,
-      "BossZone": "",
-      "Delay": 0,
-      "DependKarma": false,
-      "DependKarmaPVE": false,
-      "ForceSpawn": true,
-      "IgnoreMaxBots": true,
-      "RandomTimeSpawn": false,
-      "ShowOnTarkovMap": false,
-      "ShowOnTarkovMapPvE": false,
-      "SpawnMode": [
-        "pve"
-      ],
-      "Supports": [],
-      "Time": 119999,
-      "TriggerId": "pmcEvent",
-      "TriggerName": "botEvent"
     }
   ],
   "lighthouse": [
@@ -1140,39 +1017,14 @@
       "TriggerName": "botEvent"
     },
     {
-      "BossChance": 0,
-      "BossDifficult": "normal",
-      "BossEscortAmount": "0",
-      "BossEscortDifficult": "normal",
-      "BossEscortType": "exUsec",
-      "BossName": "exUsec",
-      "BossPlayer": false,
-      "BossZone": "",
-      "Delay": 0,
-      "DependKarma": false,
-      "DependKarmaPVE": false,
-      "ForceSpawn": false,
-      "IgnoreMaxBots": true,
-      "RandomTimeSpawn": false,
-      "ShowOnTarkovMap": false,
-      "ShowOnTarkovMapPvE": false,
-      "SpawnMode": [
-        "pve"
-      ],
-      "Supports": null,
-      "Time": -1,
-      "TriggerId": "",
-      "TriggerName": ""
-    },
-    {
-      "BossChance": 0,
+      "BossChance": 100,
       "BossDifficult": "normal",
       "BossEscortAmount": "1",
       "BossEscortDifficult": "normal",
-      "BossEscortType": "exUsec",
-      "BossName": "exUsec",
+      "BossEscortType": "exUsecFree",
+      "BossName": "exUsecFree",
       "BossPlayer": false,
-      "BossZone": "",
+      "BossZone": "Zone_Chalet",
       "Delay": 0,
       "DependKarma": false,
       "DependKarmaPVE": false,
@@ -1182,7 +1034,9 @@
       "ShowOnTarkovMap": false,
       "ShowOnTarkovMapPvE": false,
       "SpawnMode": [
-        "pve"
+        "regular",
+        "pve",
+        "pvp-season"
       ],
       "Supports": null,
       "Time": -1,
@@ -1190,14 +1044,14 @@
       "TriggerName": ""
     },
     {
-      "BossChance": 0,
+      "BossChance": 90,
       "BossDifficult": "normal",
-      "BossEscortAmount": "1,2",
+      "BossEscortAmount": "1",
       "BossEscortDifficult": "normal",
-      "BossEscortType": "exUsec",
-      "BossName": "exUsec",
+      "BossEscortType": "exUsecFree",
+      "BossName": "exUsecFree",
       "BossPlayer": false,
-      "BossZone": "",
+      "BossZone": "Zone_Chalet",
       "Delay": 0,
       "DependKarma": false,
       "DependKarmaPVE": false,
@@ -1207,7 +1061,90 @@
       "ShowOnTarkovMap": false,
       "ShowOnTarkovMapPvE": false,
       "SpawnMode": [
-        "pve"
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": -1,
+      "TriggerId": "",
+      "TriggerName": ""
+    },
+    {
+      "BossChance": 50,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "2",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "exUsecFree",
+      "BossName": "exUsecFree",
+      "BossPlayer": false,
+      "BossZone": "Zone_Chalet",
+      "Delay": 0,
+      "DependKarma": false,
+      "DependKarmaPVE": false,
+      "ForceSpawn": false,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": -1,
+      "TriggerId": "",
+      "TriggerName": ""
+    },
+    {
+      "BossChance": 50,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "2",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "exUsecFree",
+      "BossName": "exUsecFree",
+      "BossPlayer": false,
+      "BossZone": "Zone_Chalet",
+      "Delay": 0,
+      "DependKarma": false,
+      "DependKarmaPVE": false,
+      "ForceSpawn": false,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": -1,
+      "TriggerId": "",
+      "TriggerName": ""
+    },
+    {
+      "BossChance": 70,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "2",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "exUsecFree",
+      "BossName": "exUsecFree",
+      "BossPlayer": false,
+      "BossZone": "Zone_Rocks",
+      "Delay": 0,
+      "DependKarma": false,
+      "DependKarmaPVE": false,
+      "ForceSpawn": false,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
       ],
       "Supports": null,
       "Time": -1,
@@ -1336,31 +1273,6 @@
       "Time": -1,
       "TriggerId": "autoId_00000_D2_LEVER",
       "TriggerName": "interactObject"
-    },
-    {
-      "BossChance": 0,
-      "BossDifficult": "normal",
-      "BossEscortAmount": "2,2,2,2,3",
-      "BossEscortDifficult": "normal",
-      "BossEscortType": "pmcBot",
-      "BossName": "pmcBot",
-      "BossPlayer": false,
-      "BossZone": "ZoneSubCommand",
-      "Delay": 0,
-      "ForceSpawn": false,
-      "IgnoreMaxBots": true,
-      "RandomTimeSpawn": false,
-      "ShowOnTarkovMap": false,
-      "ShowOnTarkovMapPvE": false,
-      "SpawnMode": [
-        "pve",
-        "regular",
-        "pvp-season"
-      ],
-      "Supports": null,
-      "Time": 3,
-      "TriggerId": "raider_simple_patroling",
-      "TriggerName": "interactObject"
     }
   ],
   "shoreline": [
@@ -1485,6 +1397,60 @@
       "SpawnMode": [
         "pve",
         "regular"
+      ],
+      "Supports": null,
+      "Time": -1,
+      "TriggerId": "",
+      "TriggerName": ""
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "0",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "sentry",
+      "BossName": "sentry",
+      "BossPlayer": false,
+      "BossZone": "ZoneGateTowerRight",
+      "Delay": 0,
+      "DependKarma": false,
+      "DependKarmaPVE": false,
+      "ForceSpawn": false,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": -1,
+      "TriggerId": "",
+      "TriggerName": ""
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "0",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "sentry",
+      "BossName": "sentry",
+      "BossPlayer": false,
+      "BossZone": "ZoneGateTowerLeft",
+      "Delay": 0,
+      "DependKarma": false,
+      "DependKarmaPVE": false,
+      "ForceSpawn": false,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
       ],
       "Supports": null,
       "Time": -1,
@@ -1738,6 +1704,2062 @@
       "Time": -1,
       "TriggerId": "",
       "TriggerName": ""
+    }
+  ],
+  "factory_event": [],
+  "laboratory_dark": [
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "1,1,2",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "pmcBot",
+      "BossName": "pmcBot",
+      "BossPlayer": false,
+      "BossZone": "BotZoneFloor2",
+      "Delay": 0,
+      "IgnoreMaxBots": false,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve"
+      ],
+      "Supports": null,
+      "Time": -1,
+      "TriggerId": "",
+      "TriggerName": ""
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "1,1,2",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "pmcBot",
+      "BossName": "pmcBot",
+      "BossPlayer": false,
+      "BossZone": "BotZoneFloor1",
+      "Delay": 0,
+      "IgnoreMaxBots": false,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve"
+      ],
+      "Supports": null,
+      "Time": -1,
+      "TriggerId": "",
+      "TriggerName": ""
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "3",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "followerWedgeLab",
+      "BossName": "bossWedgeLab",
+      "BossPlayer": false,
+      "BossZone": "BotZoneArmory,BotZoneGreenOffice,BotZoneGate1,BotZoneGate2",
+      "Delay": 0,
+      "IgnoreMaxBots": false,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve"
+      ],
+      "Supports": null,
+      "Time": -1,
+      "TriggerId": "",
+      "TriggerName": ""
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "hard",
+      "BossEscortAmount": "2,2,1,1",
+      "BossEscortDifficult": "hard",
+      "BossEscortType": "pmcBotBlackDiv",
+      "BossName": "pmcBotBlackDiv",
+      "BossPlayer": false,
+      "BossZone": "BotZoneFloor1",
+      "Delay": 0,
+      "IgnoreMaxBots": false,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "pve"
+      ],
+      "Supports": null,
+      "Time": 420,
+      "TriggerId": "",
+      "TriggerName": ""
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "hard",
+      "BossEscortAmount": "2,2,1,1",
+      "BossEscortDifficult": "hard",
+      "BossEscortType": "pmcBotBlackDiv",
+      "BossName": "pmcBotBlackDiv",
+      "BossPlayer": false,
+      "BossZone": "BotZoneFloor1",
+      "Delay": 0,
+      "IgnoreMaxBots": false,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "pve"
+      ],
+      "Supports": null,
+      "Time": 840,
+      "TriggerId": "",
+      "TriggerName": ""
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "hard",
+      "BossEscortAmount": "2,2,1,1",
+      "BossEscortDifficult": "hard",
+      "BossEscortType": "pmcBotBlackDiv",
+      "BossName": "pmcBotBlackDiv",
+      "BossPlayer": false,
+      "BossZone": "BotZoneFloor1",
+      "Delay": 0,
+      "IgnoreMaxBots": false,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "pve"
+      ],
+      "Supports": null,
+      "Time": -1,
+      "TriggerId": "",
+      "TriggerName": ""
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "hard",
+      "BossEscortAmount": "2,2,1,1",
+      "BossEscortDifficult": "hard",
+      "BossEscortType": "pmcBotBlackDiv",
+      "BossName": "pmcBotBlackDiv",
+      "BossPlayer": false,
+      "BossZone": "BotZoneFloor2",
+      "Delay": 0,
+      "IgnoreMaxBots": false,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "pve"
+      ],
+      "Supports": null,
+      "Time": -1,
+      "TriggerId": "",
+      "TriggerName": ""
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "hard",
+      "BossEscortAmount": "2,2,1,1",
+      "BossEscortDifficult": "hard",
+      "BossEscortType": "pmcBotBlackDiv",
+      "BossName": "pmcBotBlackDiv",
+      "BossPlayer": false,
+      "BossZone": "BotZoneFloor1",
+      "Delay": 0,
+      "IgnoreMaxBots": false,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "pve"
+      ],
+      "Supports": null,
+      "Time": -1,
+      "TriggerId": "",
+      "TriggerName": ""
+    }
+  ],
+  "laboratory_event": [],
+  "icebreaker": [
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "2",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "exUsec",
+      "BossName": "bossKnight",
+      "BossPlayer": false,
+      "BossZone": "BotZoneMash_t1",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "pve",
+        "regular",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "T1",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "1",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "exUsec",
+      "BossName": "exUsec",
+      "BossPlayer": false,
+      "BossZone": "BotZoneFront",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "pve",
+        "regular",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": -1,
+      "TriggerId": "",
+      "TriggerName": ""
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "1",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "exUsec",
+      "BossName": "exUsec",
+      "BossPlayer": false,
+      "BossZone": "BotZoneKitchen",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": -1,
+      "TriggerId": "",
+      "TriggerName": ""
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "3",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "followerBullyBlackDiv",
+      "BossName": "bossBullyBlackDiv",
+      "BossPlayer": false,
+      "BossZone": "BotZoneEngineHide",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "hides0",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "2",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "followerBullyBlackDiv",
+      "BossName": "bossBullyBlackDiv",
+      "BossPlayer": false,
+      "BossZone": "BotZoneEngineHide",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "hides1",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "3",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "followerBullyBlackDiv",
+      "BossName": "bossBullyBlackDiv",
+      "BossPlayer": false,
+      "BossZone": "BotZoneEngineHide",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "hides2",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "2",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "followerBullyBlackDiv",
+      "BossName": "bossBullyBlackDiv",
+      "BossPlayer": false,
+      "BossZone": "BotZoneEngineHide",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "hides1",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "3",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "followerBullyBlackDiv",
+      "BossName": "bossBullyBlackDiv",
+      "BossPlayer": false,
+      "BossZone": "BotZoneEngineHide",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "hides2",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "2",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "pmcBotBlackDiv",
+      "BossName": "pmcBotBlackDiv",
+      "BossPlayer": false,
+      "BossZone": "BotZoneSternTop",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "stern0",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "3",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "pmcBotBlackDiv",
+      "BossName": "pmcBotBlackDiv",
+      "BossPlayer": false,
+      "BossZone": "BotZoneSternTop",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "stern1",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "4",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "pmcBotBlackDiv",
+      "BossName": "pmcBotBlackDiv",
+      "BossPlayer": false,
+      "BossZone": "BotZoneSternTop",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "stern2",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "2",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "pmcBotBlackDiv",
+      "BossName": "pmcBotBlackDiv",
+      "BossPlayer": false,
+      "BossZone": "BotZoneStern",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "stern0",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "3",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "pmcBotBlackDiv",
+      "BossName": "pmcBotBlackDiv",
+      "BossPlayer": false,
+      "BossZone": "BotZoneStern",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "stern1",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "4",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "pmcBotBlackDiv",
+      "BossName": "pmcBotBlackDiv",
+      "BossPlayer": false,
+      "BossZone": "BotZoneStern",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "stern2",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "2",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "followerBullyBlackDiv",
+      "BossName": "bossBullyBlackDiv",
+      "BossPlayer": false,
+      "BossZone": "BotZoneStern",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "stern0",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "3",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "followerBullyBlackDiv",
+      "BossName": "bossBullyBlackDiv",
+      "BossPlayer": false,
+      "BossZone": "BotZoneStern",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "stern1",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "4",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "followerBullyBlackDiv",
+      "BossName": "bossBullyBlackDiv",
+      "BossPlayer": false,
+      "BossZone": "BotZoneStern",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "stern2",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "4",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "followerBullyBlackDiv",
+      "BossName": "bossBullyBlackDiv",
+      "BossPlayer": false,
+      "BossZone": "BotZoneStern",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "stern3",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "2",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "pmcBotBlackDiv",
+      "BossName": "pmcBotBlackDiv",
+      "BossPlayer": false,
+      "BossZone": "BotZoneOutside_t3",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "T3",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "4",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "pmcBotBlackDiv",
+      "BossName": "pmcBotBlackDiv",
+      "BossPlayer": false,
+      "BossZone": "BotZoneInside_t4",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "T4",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "easy",
+      "BossEscortAmount": "0",
+      "BossEscortDifficult": "easy",
+      "BossEscortType": "bossWedge",
+      "BossName": "bossWedge",
+      "BossPlayer": false,
+      "BossZone": "BotZoneRoomsFour",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "wedges1",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "easy",
+      "BossEscortAmount": "1",
+      "BossEscortDifficult": "easy",
+      "BossEscortType": "bossWedge",
+      "BossName": "bossWedge",
+      "BossPlayer": false,
+      "BossZone": "BotZoneRoomsThird",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "wedges1",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "0",
+      "BossEscortDifficult": "easy",
+      "BossEscortType": "bossWedge",
+      "BossName": "bossWedge",
+      "BossPlayer": false,
+      "BossZone": "BotZoneRoomsThirdKitchen",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "wedges1",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "easy",
+      "BossEscortAmount": "0",
+      "BossEscortDifficult": "easy",
+      "BossEscortType": "bossWedge",
+      "BossName": "bossWedge",
+      "BossPlayer": false,
+      "BossZone": "BotZoneRoomsFour",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "wedges2",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "1",
+      "BossEscortDifficult": "easy",
+      "BossEscortType": "bossWedge",
+      "BossName": "bossWedge",
+      "BossPlayer": false,
+      "BossZone": "BotZoneRoomsThirdKitchen",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "wedges2",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "easy",
+      "BossEscortAmount": "1",
+      "BossEscortDifficult": "easy",
+      "BossEscortType": "bossWedge",
+      "BossName": "bossWedge",
+      "BossPlayer": false,
+      "BossZone": "BotZoneRoomsThird",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "wedges2",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "easy",
+      "BossEscortAmount": "1",
+      "BossEscortDifficult": "easy",
+      "BossEscortType": "bossWedge",
+      "BossName": "bossWedge",
+      "BossPlayer": false,
+      "BossZone": "BotZoneRoomsFour",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "wedges3",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "easy",
+      "BossEscortAmount": "1",
+      "BossEscortDifficult": "easy",
+      "BossEscortType": "bossWedge",
+      "BossName": "bossWedge",
+      "BossPlayer": false,
+      "BossZone": "BotZoneRoomsThirdKitchen",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "wedges3",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "2",
+      "BossEscortDifficult": "easy",
+      "BossEscortType": "bossWedge",
+      "BossName": "bossWedge",
+      "BossPlayer": false,
+      "BossZone": "BotZoneRoomsThird",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "wedges3",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "easy",
+      "BossEscortAmount": "1",
+      "BossEscortDifficult": "easy",
+      "BossEscortType": "bossWedge",
+      "BossName": "bossWedge",
+      "BossPlayer": false,
+      "BossZone": "BotZoneRoomsFour",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "wedges4",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "easy",
+      "BossEscortAmount": "1",
+      "BossEscortDifficult": "easy",
+      "BossEscortType": "bossWedge",
+      "BossName": "bossWedge",
+      "BossPlayer": false,
+      "BossZone": "BotZoneRoomsThirdKitchen",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "wedges4",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "2",
+      "BossEscortDifficult": "easy",
+      "BossEscortType": "bossWedge",
+      "BossName": "bossWedge",
+      "BossPlayer": false,
+      "BossZone": "BotZoneRoomsThird",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "wedges4",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "4",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "pmcBotBlackDiv",
+      "BossName": "pmcBotBlackDiv",
+      "BossPlayer": false,
+      "BossZone": "BotZoneStern",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "stern3",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "4",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "pmcBotBlackDiv",
+      "BossName": "pmcBotBlackDiv",
+      "BossPlayer": false,
+      "BossZone": "BotZoneSternTop",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "stern3",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "4",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "followerBullyBlackDiv",
+      "BossName": "bossBullyBlackDiv",
+      "BossPlayer": false,
+      "BossZone": "BotZoneEngineHide",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "hides3",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "4",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "followerBullyBlackDiv",
+      "BossName": "bossBullyBlackDiv",
+      "BossPlayer": false,
+      "BossZone": "BotZoneEngineHide",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "hides3",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 50,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "1",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "exUsec",
+      "BossName": "exUsec",
+      "BossPlayer": false,
+      "BossZone": "BotZoneKorrDown1",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": -1,
+      "TriggerId": "",
+      "TriggerName": ""
+    },
+    {
+      "BossChance": 50,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "1",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "exUsec",
+      "BossName": "exUsec",
+      "BossPlayer": false,
+      "BossZone": "BotZoneRoom_Eng",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": -1,
+      "TriggerId": "",
+      "TriggerName": ""
+    },
+    {
+      "BossChance": 50,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "1",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "exUsec",
+      "BossName": "exUsec",
+      "BossPlayer": false,
+      "BossZone": "BotZoneRoom_Eng2",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": -1,
+      "TriggerId": "",
+      "TriggerName": ""
+    },
+    {
+      "BossChance": 50,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "1",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "exUsec",
+      "BossName": "exUsec",
+      "BossPlayer": false,
+      "BossZone": "BotZoneFront2",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": -1,
+      "TriggerId": "",
+      "TriggerName": ""
+    }
+  ],
+  "terminal": [
+    {
+      "BossChance": 100,
+      "BossDifficult": "impossible",
+      "BossEscortAmount": "3",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "blackDivision",
+      "BossName": "blackDivision",
+      "BossZone": "Zone1BD1PortAmbush1",
+      "Delay": 0,
+      "ForceSpawn": false,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": true,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": [
+        {
+          "BossEscortType": "blackDivision",
+          "BossEscortDifficult": [
+            "hard"
+          ],
+          "BossEscortAmount": "1"
+        },
+        {
+          "BossEscortType": "blackDivision",
+          "BossEscortDifficult": [
+            "normal"
+          ],
+          "BossEscortAmount": "1"
+        }
+      ],
+      "Time": 5820,
+      "TriggerId": "TB1",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "impossible",
+      "BossEscortAmount": "2",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "blackDivision",
+      "BossName": "blackDivision",
+      "BossZone": "Zone1BD1PortAmbush1",
+      "Delay": 0,
+      "ForceSpawn": false,
+      "IgnoreMaxBots": false,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": [
+        {
+          "BossEscortType": "blackDivision",
+          "BossEscortDifficult": [
+            "normal"
+          ],
+          "BossEscortAmount": "1"
+        }
+      ],
+      "Time": 5860,
+      "TriggerId": "TB1",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "1",
+      "BossEscortDifficult": "hard",
+      "BossEscortType": "blackDivision",
+      "BossName": "blackDivision",
+      "BossZone": "Zone1BDGateAmbush13",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "pve",
+        "regular",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 950,
+      "TriggerId": "",
+      "TriggerName": ""
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "0",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "vsRFSniper",
+      "BossName": "vsRFSniper",
+      "BossZone": "Zone1VSRFSnipeRoofPort2",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": false,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "pve",
+        "regular",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 600,
+      "TriggerId": "",
+      "TriggerName": ""
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "hard",
+      "BossEscortAmount": "4",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "vsRF",
+      "BossName": "vsRF",
+      "BossZone": "Zone1VSRF1Spawn3",
+      "Delay": 0,
+      "ForceSpawn": false,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": [
+        {
+          "BossEscortType": "vsRF",
+          "BossEscortDifficult": [
+            "normal"
+          ],
+          "BossEscortAmount": "1"
+        },
+        {
+          "BossEscortType": "vsRF",
+          "BossEscortDifficult": [
+            "easy"
+          ],
+          "BossEscortAmount": "1"
+        }
+      ],
+      "Time": -1,
+      "TriggerId": "",
+      "TriggerName": ""
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "hard",
+      "BossEscortAmount": "3",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "vsRF",
+      "BossName": "vsRF",
+      "BossZone": "Zone1VSRF1Spawn3",
+      "Delay": 0,
+      "ForceSpawn": false,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": [
+        {
+          "BossEscortType": "vsRF",
+          "BossEscortDifficult": [
+            "impossible"
+          ],
+          "BossEscortAmount": "1"
+        },
+        {
+          "BossEscortType": "vsRF",
+          "BossEscortDifficult": [
+            "normal"
+          ],
+          "BossEscortAmount": "1"
+        }
+      ],
+      "Time": 40,
+      "TriggerId": "",
+      "TriggerName": ""
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "hard",
+      "BossEscortAmount": "4",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "vsRF",
+      "BossName": "vsRF",
+      "BossZone": "Zone1VSRFStoreAmbush10",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": [
+        {
+          "BossEscortType": "vsRF",
+          "BossEscortDifficult": [
+            "normal"
+          ],
+          "BossEscortAmount": "1"
+        },
+        {
+          "BossEscortType": "vsRF",
+          "BossEscortDifficult": [
+            "easy"
+          ],
+          "BossEscortAmount": "1"
+        }
+      ],
+      "Time": 750,
+      "TriggerId": "TB4",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "hard",
+      "BossEscortAmount": "2",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "vsRF",
+      "BossName": "vsRF",
+      "BossZone": "Zone1VSRFStoreAmbush10",
+      "Delay": 10,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": [
+        {
+          "BossEscortType": "vsRF",
+          "BossEscortDifficult": [
+            "impossible"
+          ],
+          "BossEscortAmount": "1"
+        },
+        {
+          "BossEscortType": "vsRF",
+          "BossEscortDifficult": [
+            "normal"
+          ],
+          "BossEscortAmount": "1"
+        }
+      ],
+      "Time": 770,
+      "TriggerId": "TB4",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "impossible",
+      "BossEscortAmount": "2",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "blackDivision",
+      "BossName": "blackDivision",
+      "BossZone": "Zone1BD1HangarAmbush11",
+      "Delay": 30,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": [
+        {
+          "BossEscortType": "blackDivision",
+          "BossEscortDifficult": [
+            "normal"
+          ],
+          "BossEscortAmount": "1"
+        },
+        {
+          "BossEscortType": "blackDivision",
+          "BossEscortDifficult": [
+            "easy"
+          ],
+          "BossEscortAmount": "1"
+        }
+      ],
+      "Time": 835,
+      "TriggerId": "TB4",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "impossible",
+      "BossEscortAmount": "2",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "blackDivision",
+      "BossName": "blackDivision",
+      "BossZone": "Zone1BD1HangarAmbush11",
+      "Delay": 22,
+      "ForceSpawn": false,
+      "IgnoreMaxBots": false,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": [
+        {
+          "BossEscortType": "blackDivision",
+          "BossEscortDifficult": [
+            "normal"
+          ],
+          "BossEscortAmount": "1"
+        }
+      ],
+      "Time": 890,
+      "TriggerId": "TB4",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "impossible",
+      "BossEscortAmount": "2",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "blackDivision",
+      "BossName": "blackDivision",
+      "BossZone": "Zone1BD1HangarAmbush11",
+      "Delay": 18,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": [
+        {
+          "BossEscortType": "blackDivision",
+          "BossEscortDifficult": [
+            "hard"
+          ],
+          "BossEscortAmount": "1"
+        },
+        {
+          "BossEscortType": "blackDivision",
+          "BossEscortDifficult": [
+            "easy"
+          ],
+          "BossEscortAmount": "1"
+        }
+      ],
+      "Time": 810,
+      "TriggerId": "TB4",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "hard",
+      "BossEscortAmount": "4",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "vsRF",
+      "BossName": "vsRF",
+      "BossZone": "Zone2VSRFPassMiddle15",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": true,
+      "ShowOnTarkovMapPvE": true,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": [
+        {
+          "BossEscortType": "vsRF",
+          "BossEscortDifficult": [
+            "impossible"
+          ],
+          "BossEscortAmount": "1"
+        },
+        {
+          "BossEscortType": "vsRF",
+          "BossEscortDifficult": [
+            "normal"
+          ],
+          "BossEscortAmount": "1"
+        },
+        {
+          "BossEscortType": "vsRF",
+          "BossEscortDifficult": [
+            "easy"
+          ],
+          "BossEscortAmount": "1"
+        }
+      ],
+      "Time": 1700,
+      "TriggerId": "T0",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "impossible",
+      "BossEscortAmount": "2",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "blackDivision",
+      "BossName": "blackDivision",
+      "BossZone": "Zone2BDWarehouse18",
+      "Delay": 0,
+      "ForceSpawn": false,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "pve",
+        "regular",
+        "pvp-season"
+      ],
+      "Supports": [
+        {
+          "BossEscortType": "blackDivision",
+          "BossEscortDifficult": [
+            "hard"
+          ],
+          "BossEscortAmount": "1"
+        }
+      ],
+      "Time": 1800,
+      "TriggerId": "T0",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "impossible",
+      "BossEscortAmount": "2",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "blackDivision",
+      "BossName": "blackDivision",
+      "BossZone": "Zone2BDWarehouse19",
+      "Delay": 0,
+      "ForceSpawn": false,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": [
+        {
+          "BossEscortType": "blackDivision",
+          "BossEscortDifficult": [
+            "normal"
+          ],
+          "BossEscortAmount": "1"
+        }
+      ],
+      "Time": 1810,
+      "TriggerId": "T0",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "hard",
+      "BossEscortAmount": "2",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "vsRF",
+      "BossName": "vsRF",
+      "BossZone": "Zone2VSRFColumns22",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "pve",
+        "regular",
+        "pvp-season"
+      ],
+      "Supports": [
+        {
+          "BossEscortType": "vsRF",
+          "BossEscortDifficult": [
+            "normal"
+          ],
+          "BossEscortAmount": "1"
+        }
+      ],
+      "Time": 1850,
+      "TriggerId": "T1",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "easy",
+      "BossEscortAmount": "1",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "blackDivision",
+      "BossName": "blackDivision",
+      "BossZone": "Zone2BDColumns23",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "pve",
+        "regular",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 1840,
+      "TriggerId": "T3",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "hard",
+      "BossEscortAmount": "2",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "vsRF",
+      "BossName": "vsRF",
+      "BossZone": "Zone2VSRFContainers24",
+      "Delay": 0,
+      "ForceSpawn": false,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": [
+        {
+          "BossEscortType": "vsRF",
+          "BossEscortDifficult": [
+            "easy"
+          ],
+          "BossEscortAmount": "1"
+        }
+      ],
+      "Time": 1880,
+      "TriggerId": "T2",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "impossible",
+      "BossEscortAmount": "3",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "blackDivision",
+      "BossName": "blackDivision",
+      "BossZone": "Zone2BDPort28",
+      "Delay": 0,
+      "ForceSpawn": false,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": [
+        {
+          "BossEscortType": "blackDivision",
+          "BossEscortDifficult": [
+            "hard"
+          ],
+          "BossEscortAmount": "1"
+        },
+        {
+          "BossEscortType": "blackDivision",
+          "BossEscortDifficult": [
+            "normal"
+          ],
+          "BossEscortAmount": "1"
+        }
+      ],
+      "Time": 1890,
+      "TriggerId": "T4",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "impossible",
+      "BossEscortAmount": "3",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "blackDivision",
+      "BossName": "blackDivision",
+      "BossZone": "Zone2BDPort30",
+      "Delay": 10,
+      "ForceSpawn": false,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": [
+        {
+          "BossEscortType": "blackDivision",
+          "BossEscortDifficult": [
+            "hard"
+          ],
+          "BossEscortAmount": "1"
+        },
+        {
+          "BossEscortType": "blackDivision",
+          "BossEscortDifficult": [
+            "normal"
+          ],
+          "BossEscortAmount": "1"
+        },
+        {
+          "BossEscortType": "blackDivision",
+          "BossEscortDifficult": [
+            "easy"
+          ],
+          "BossEscortAmount": "1"
+        }
+      ],
+      "Time": 1900,
+      "TriggerId": "T4",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "impossible",
+      "BossEscortAmount": "2",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "blackDivision",
+      "BossName": "blackDivision",
+      "BossZone": "Zone2BDPort31",
+      "Delay": 15,
+      "ForceSpawn": false,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": [
+        {
+          "BossEscortType": "blackDivision",
+          "BossEscortDifficult": [
+            "hard"
+          ],
+          "BossEscortAmount": "1"
+        },
+        {
+          "BossEscortType": "blackDivision",
+          "BossEscortDifficult": [
+            "normal"
+          ],
+          "BossEscortAmount": "1"
+        },
+        {
+          "BossEscortType": "blackDivision",
+          "BossEscortDifficult": [
+            "easy"
+          ],
+          "BossEscortAmount": "1"
+        }
+      ],
+      "Time": 1920,
+      "TriggerId": "T4",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "impossible",
+      "BossEscortAmount": "2",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "blackDivision",
+      "BossName": "blackDivision",
+      "BossZone": "Zone2BDPort32",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": [
+        {
+          "BossEscortType": "blackDivision",
+          "BossEscortDifficult": [
+            "hard"
+          ],
+          "BossEscortAmount": "1"
+        },
+        {
+          "BossEscortType": "blackDivision",
+          "BossEscortDifficult": [
+            "normal"
+          ],
+          "BossEscortAmount": "1"
+        }
+      ],
+      "Time": 2000,
+      "TriggerId": "T5",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "hard",
+      "BossEscortAmount": "4",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "vsRF",
+      "BossName": "vsRF",
+      "BossZone": "Zone2VSRFExit33",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": [
+        {
+          "BossEscortType": "vsRF",
+          "BossEscortDifficult": [
+            "impossible"
+          ],
+          "BossEscortAmount": "1"
+        },
+        {
+          "BossEscortType": "vsRF",
+          "BossEscortDifficult": [
+            "normal"
+          ],
+          "BossEscortAmount": "2"
+        },
+        {
+          "BossEscortType": "vsRF",
+          "BossEscortDifficult": [
+            "easy"
+          ],
+          "BossEscortAmount": "1"
+        }
+      ],
+      "Time": 2100,
+      "TriggerId": "T5",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "impossible",
+      "BossEscortAmount": "3",
+      "BossEscortDifficult": "impossible",
+      "BossEscortType": "blackDivision",
+      "BossName": "blackDivision",
+      "BossZone": "Zone1BD1HangarBD11",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": [
+        {
+          "BossEscortType": "blackDivision",
+          "BossEscortDifficult": [
+            "hard"
+          ],
+          "BossEscortAmount": "1"
+        },
+        {
+          "BossEscortType": "blackDivision",
+          "BossEscortDifficult": [
+            "normal"
+          ],
+          "BossEscortAmount": "1"
+        },
+        {
+          "BossEscortType": "blackDivision",
+          "BossEscortDifficult": [
+            "easy"
+          ],
+          "BossEscortAmount": "1"
+        }
+      ],
+      "Time": 2845,
+      "TriggerId": "TB8",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "0",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "bossKilla",
+      "BossName": "bossTagilla",
+      "BossZone": "Zone2ScavPort29",
+      "Delay": 40,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": true,
+      "ShowOnTarkovMapPvE": true,
+      "SpawnMode": [
+        "pve",
+        "regular",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 5790,
+      "TriggerId": "T4",
+      "TriggerName": "botEvent"
     }
   ]
 }

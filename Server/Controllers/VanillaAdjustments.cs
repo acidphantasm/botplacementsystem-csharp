@@ -6,15 +6,12 @@ using SPTarkov.Server.Core.Utils.Cloners;
 
 namespace BotPlacementSystemServer.Controllers;
 
-using SPTarkov.Server.Core.Models.Spt.Tables;
-
 [Injectable]
 public class VanillaAdjustments(
     ICloner cloner,
     LocationConfig locationConfig,
     PmcConfig pmcConfig,
-    BotConfig botConfig,
-    BotTable botTable)
+    BotConfig botConfig)
 {
 
     public void DisableVanillaSettings()
@@ -22,7 +19,6 @@ public class VanillaAdjustments(
         // LocationConfig.SplitWaveIntoSingleSpawnSettins.Enabled = false;
         locationConfig.RogueLighthouseSpawnTimeSettings.Enabled = false;
         locationConfig.AddOpenZonesToAllMaps = false;
-        locationConfig.AddCustomBotWavesToMaps = false;
         locationConfig.EnableBotTypeLimits = false;
     }
 
@@ -36,10 +32,6 @@ public class VanillaAdjustments(
 
     public void DisableOldSpawnSystem(LocationBase locationBase)
     {
-        if (locationBase.Id.ToLowerInvariant() == "laboratory" && !ModConfig.Config.ScavConfig.Waves.AllowScavsOnLaboratory || 
-            (locationBase.Id.Equals("labyrinth", StringComparison.InvariantCultureIgnoreCase) && !ModConfig.Config.ScavConfig.Waves.AllowScavsOnLabyrinth)) 
-            return;
-        
         locationBase.NewSpawn = true;
         locationBase.OfflineNewSpawn = true;
         locationBase.OldSpawn = false;
@@ -48,10 +40,6 @@ public class VanillaAdjustments(
 
     public void EnableAllSpawnSystems(LocationBase locationBase)
     {
-        if ((locationBase.Id.Equals("laboratory", StringComparison.InvariantCultureIgnoreCase) && !ModConfig.Config.ScavConfig.Waves.AllowScavsOnLaboratory) || 
-            (locationBase.Id.Equals("labyrinth", StringComparison.InvariantCultureIgnoreCase) && !ModConfig.Config.ScavConfig.Waves.AllowScavsOnLabyrinth)) 
-            return;
-        
         locationBase.NewSpawn = true;
         locationBase.OfflineNewSpawn = true;
         locationBase.OldSpawn = true;
@@ -67,17 +55,13 @@ public class VanillaAdjustments(
         locationBase.OfflineOldSpawn = false;
     }
 
-    public void AdjustNewWaveSettings(LocationBase locationBase)
+    public void AdjustNewWaveSettings(LocationBase locationBase, Models.ScavWaveConfig settings)
     {
-        if ((locationBase.Id.Equals("laboratory", StringComparison.InvariantCultureIgnoreCase) && !ModConfig.Config.ScavConfig.Waves.AllowScavsOnLaboratory) || 
-            (locationBase.Id.Equals("labyrinth", StringComparison.InvariantCultureIgnoreCase) && !ModConfig.Config.ScavConfig.Waves.AllowScavsOnLabyrinth)) 
-            return;
-
-        var stopTime = (int)Math.Clamp(Math.Truncate(locationBase.EscapeTimeLimit) * 60 - ModConfig.Config.ScavConfig.Waves.StopSpawns, 0, int.MaxValue);
-        if (ModConfig.Config.ScavConfig.Waves.EnableCustomTimers && (locationBase.Id.Contains("factory") || locationBase.Id.Contains("labyrinth") || locationBase.Id.Contains("laboratory")))
+        var stopTime = (int)Math.Clamp(Math.Truncate(locationBase.EscapeTimeLimit) * 60 - settings.StopSpawns, 0, int.MaxValue);
+        if (settings.EnableCustomTimers && (locationBase.Id.Contains("factory") || locationBase.Id.Contains("labyrinth") || locationBase.Id.Contains("laboratory")))
         {
             // Start-Stop Time for spawns
-            locationBase.BotStart = ModConfig.Config.ScavConfig.Waves.StartSpawns;
+            locationBase.BotStart = settings.StartSpawns;
             locationBase.BotStop = stopTime;
 
             // Start-Stop wave times for active spawning
@@ -97,43 +81,50 @@ public class VanillaAdjustments(
         else
         {
             // Start-Stop Time for spawns
-            locationBase.BotStart = ModConfig.Config.ScavConfig.Waves.StartSpawns;
+            locationBase.BotStart = settings.StartSpawns;
             locationBase.BotStop = stopTime;
 
             // Start-Stop wave times for active spawning
-            locationBase.BotSpawnTimeOnMin = ModConfig.Config.ScavConfig.Waves.ActiveTimeMin;
-            locationBase.BotSpawnTimeOnMax = ModConfig.Config.ScavConfig.Waves.ActiveTimeMax;
+            locationBase.BotSpawnTimeOnMin = settings.ActiveTimeMin;
+            locationBase.BotSpawnTimeOnMax = settings.ActiveTimeMax;
 
             // Start-Stop wave wait times between active spawning
-            locationBase.BotSpawnTimeOffMin = ModConfig.Config.ScavConfig.Waves.QuietTimeMin;
-            locationBase.BotSpawnTimeOffMax = ModConfig.Config.ScavConfig.Waves.QuietTimeMax;
+            locationBase.BotSpawnTimeOffMin = settings.QuietTimeMin;
+            locationBase.BotSpawnTimeOffMax = settings.QuietTimeMax;
 
             // Probably how often it checks to spawn while active spawning
-            locationBase.BotSpawnPeriodCheck = ModConfig.Config.ScavConfig.Waves.CheckToSpawnTimer;
+            locationBase.BotSpawnPeriodCheck = settings.CheckToSpawnTimer;
 
             // Bot count required to trigger a spawn
-            locationBase.BotSpawnCountStep = ModConfig.Config.ScavConfig.Waves.PendingBotsToTrigger;
+            locationBase.BotSpawnCountStep = settings.PendingBotsToTrigger;
         }
-        
-        locationBase.BotLocationModifier.NonWaveSpawnBotsLimitPerPlayer = ModConfig.Config.ScavConfig.Waves.NonWaveSpawnBotsLimitPerPlayer;
-        locationBase.BotLocationModifier.NonWaveSpawnBotsLimitPerPlayerPvE = ModConfig.Config.ScavConfig.Waves.NonWaveSpawnBotsLimitPerPlayer;
+
+        locationBase.BotLocationModifier.NonWaveSpawnBotsLimitPerPlayer = settings.NonWaveSpawnBotsLimitPerPlayer;
+        locationBase.BotLocationModifier.NonWaveSpawnBotsLimitPerPlayerPvE = settings.NonWaveSpawnBotsLimitPerPlayer;
     }
 
-    public void RemoveExistingWaves(LocationBase locationBase)
-    {
-        locationBase.Waves = [];
-    }
 
     public void CheckAndAddScavBrainTypes()
     {
-        if (!botConfig.PlayerScavBrainType.ContainsKey("labyrinth"))
+        foreach (var (map, source) in new[] { ("labyrinth", "laboratory"), ("icebreaker", "shoreline"), ("terminal", "shoreline") })
         {
-            botConfig.PlayerScavBrainType["labyrinth"] = cloner.Clone(botConfig.PlayerScavBrainType["laboratory"])!;
-        }
-        
-        if (!botConfig.AssaultBrainType.ContainsKey("labyrinth"))
-        {
-            botConfig.AssaultBrainType["labyrinth"] = cloner.Clone(botConfig.AssaultBrainType["laboratory"])!;
+            foreach (var brains in pmcConfig.PmcType.Values)
+            {
+                if (!brains.ContainsKey(map))
+                {
+                    brains[map] = cloner.Clone(brains[source])!;
+                }
+            }
+
+            if (!botConfig.PlayerScavBrainType.ContainsKey(map))
+            {
+                botConfig.PlayerScavBrainType[map] = cloner.Clone(botConfig.PlayerScavBrainType[source])!;
+            }
+
+            if (!botConfig.AssaultBrainType.ContainsKey(map))
+            {
+                botConfig.AssaultBrainType[map] = cloner.Clone(botConfig.AssaultBrainType[source])!;
+            }
         }
     }
 
@@ -144,39 +135,26 @@ public class VanillaAdjustments(
             var hostility = settings.ToList();
             for (var bot = 0; bot < hostility.Count; bot++)
             {
-                if (hostility[bot].BotRole == "pmcUSEC" || hostility[bot].BotRole == "pmcBEAR")
+                if (hostility[bot].BotRole != "pmcUSEC" && hostility[bot].BotRole != "pmcBEAR")
                 {
-                    var newHostilitySettings = cloner.Clone(ModConfig.HostilityDefaults)!;
-                    newHostilitySettings.BotRole = hostility[bot].BotRole;
-                    hostility[bot] = newHostilitySettings;
+                    continue;
                 }
+                
+                var newHostilitySettings = cloner.Clone(ModConfig.HostilityDefaults)!;
+                newHostilitySettings.BotRole = hostility[bot].BotRole;
+                newHostilitySettings.AlwaysEnemies = hostility[bot].AlwaysEnemies ?? newHostilitySettings.AlwaysEnemies;
+                newHostilitySettings.AlwaysFriends = hostility[bot].AlwaysFriends ?? newHostilitySettings.AlwaysFriends;
+                hostility[bot] = newHostilitySettings;
             }
             locationBase.BotLocationModifier.AdditionalHostilitySettings = hostility;
         }
+    }
 
-        foreach (var (bot, data) in botTable.Types)
+    public static void ApplyPmcHostility(LocationBase location)
+    {
+        foreach (var data in location.BotLocationModifier.AdditionalHostilitySettings ?? [])
         {
-            if (bot == "assault" || bot == "marksman")
-            {
-                foreach (var dataSet in data!.BotDifficulty.Values)
-                {
-                    var enemyBotTypes = dataSet.Mind.EnemyBotTypes ??= [];
-                    if (!enemyBotTypes.Contains(WildSpawnType.pmcUSEC))
-                    {
-                        enemyBotTypes.Add(WildSpawnType.pmcUSEC);
-                    }
-
-                    if (!enemyBotTypes.Contains(WildSpawnType.pmcBEAR))
-                    {
-                        enemyBotTypes.Add(WildSpawnType.pmcBEAR);
-                    }
-                }
-            }
-        }
-
-        foreach (var (bot, data) in pmcConfig.HostilitySettings)
-        {
-            if (!bot.Equals("pmcUSEC", StringComparison.OrdinalIgnoreCase) && !bot.Equals("pmcBEAR", StringComparison.OrdinalIgnoreCase))
+            if (data.BotRole is not ("pmcUSEC" or "pmcBEAR"))
             {
                 continue;
             }
@@ -186,9 +164,9 @@ public class VanillaAdjustments(
             data.UsecEnemyChance = 100;
             data.SavagePlayerBehaviour = "AlwaysEnemies";
 
-            foreach (var chancedEnemy in data.ChancedEnemies!)
+            if (data.ChancedEnemies != null)
             {
-                chancedEnemy.EnemyChance = 100;
+                data.ChancedEnemies = data.ChancedEnemies.ConvertAll(enemy => enemy with { EnemyChance = 100 });
             }
         }
     }

@@ -16,10 +16,15 @@ internal class BossSpawnScenarioStopPatch : ModulePatch
     [PatchPostfix]
     private static void PatchPostfix()
     {
+        BotHostilityTracePatch.Reset();
         Utility.StoppedSpawner = Plugin.BotSpawnerInstance;
         PmcGroupSpawner.Initialized = false;
         Utility.Initialized = false;
         Utility.StopWaitingForHumanPlayer();
-        BossSpawnTracking.EndRaidMergeData();
+        
+        if (!LocalRaidStartedPatch.BotsDisabled && !LocalRaidStartedPatch.UseVanillaSpawns)
+        {
+            BossSpawnTracking.EndRaidMergeData();
+        }
     }
 }

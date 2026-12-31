@@ -1,0 +1,1375 @@
+{
+  "map": "icebreaker",
+  "zones": [
+    {
+      "name": "BotZoneBack",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 0.68,
+        "y": 16.090137,
+        "z": -78.33
+      },
+      "pointBounds": {
+        "min": {
+          "x": 0.68,
+          "y": 15.971251,
+          "z": -78.33
+        },
+        "max": {
+          "x": 6.092072,
+          "y": 16.090137,
+          "z": -72.37866
+        }
+      }
+    },
+    {
+      "name": "BotZoneEngineCenter",
+      "isSnipeZone": false,
+      "marker": {
+        "x": -5.6,
+        "y": 10.319131,
+        "z": -6.05
+      },
+      "pointBounds": {
+        "min": {
+          "x": -6.99,
+          "y": 10.27125,
+          "z": -16.65
+        },
+        "max": {
+          "x": 5.53,
+          "y": 10.321249,
+          "z": -6.05
+        }
+      }
+    },
+    {
+      "name": "BotZoneEngineHide",
+      "isSnipeZone": false,
+      "marker": {
+        "x": -0.388,
+        "y": 17.040936,
+        "z": -21.36
+      },
+      "pointBounds": {
+        "min": {
+          "x": -9.818,
+          "y": 15.721251,
+          "z": -22.577
+        },
+        "max": {
+          "x": 9.405,
+          "y": 18.421251,
+          "z": -14.7
+        }
+      }
+    },
+    {
+      "name": "BotZoneFront",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 2.767,
+        "y": 15.671251,
+        "z": 37.432
+      },
+      "pointBounds": {
+        "min": {
+          "x": -0.598,
+          "y": 15.671251,
+          "z": 37.432
+        },
+        "max": {
+          "x": 2.767,
+          "y": 15.671251,
+          "z": 38.703
+        }
+      }
+    },
+    {
+      "name": "BotZoneFront2",
+      "isSnipeZone": false,
+      "marker": {
+        "x": -4.469,
+        "y": 18.371248,
+        "z": 36.782
+      },
+      "pointBounds": {
+        "min": {
+          "x": -4.469,
+          "y": 18.371248,
+          "z": 36.782
+        },
+        "max": {
+          "x": -2.525,
+          "y": 18.371248,
+          "z": 39.045
+        }
+      }
+    },
+    {
+      "name": "BotZoneInside_t4",
+      "isSnipeZone": false,
+      "marker": {
+        "x": -1.7563615,
+        "y": 34.67604,
+        "z": 37.1968
+      },
+      "pointBounds": {
+        "min": {
+          "x": -6.1473618,
+          "y": 34.57721,
+          "z": 36.219803
+        },
+        "max": {
+          "x": -1.7563615,
+          "y": 34.67604,
+          "z": 37.1968
+        }
+      }
+    },
+    {
+      "name": "BotZoneKitchen",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 3.13,
+        "y": 15.7749195,
+        "z": 43.55
+      },
+      "pointBounds": {
+        "min": {
+          "x": -3.987,
+          "y": 15.671251,
+          "z": 43.55
+        },
+        "max": {
+          "x": 3.13,
+          "y": 15.7749195,
+          "z": 47.583
+        }
+      }
+    },
+    {
+      "name": "BotZoneKorrDown1",
+      "isSnipeZone": false,
+      "marker": {
+        "x": -11.697,
+        "y": 15.721251,
+        "z": 44.672
+      },
+      "pointBounds": {
+        "min": {
+          "x": -11.697,
+          "y": 15.721251,
+          "z": 43.346
+        },
+        "max": {
+          "x": -11.611,
+          "y": 15.721251,
+          "z": 44.672
+        }
+      }
+    },
+    {
+      "name": "BotZoneKorr_t2",
+      "isSnipeZone": false,
+      "marker": {
+        "x": -8.340362,
+        "y": 18.421251,
+        "z": 5.175802
+      },
+      "pointBounds": {
+        "min": {
+          "x": -8.340362,
+          "y": 18.421251,
+          "z": 5.175802
+        },
+        "max": {
+          "x": -8.340362,
+          "y": 18.421251,
+          "z": 5.175802
+        }
+      }
+    },
+    {
+      "name": "BotZoneMash_t1",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 0.433,
+        "y": 15.671251,
+        "z": 26.77
+      },
+      "pointBounds": {
+        "min": {
+          "x": -1.628,
+          "y": 15.671251,
+          "z": 26.435
+        },
+        "max": {
+          "x": 0.433,
+          "y": 15.671251,
+          "z": 26.77
+        }
+      }
+    },
+    {
+      "name": "BotZoneOutside_t3",
+      "isSnipeZone": false,
+      "marker": {
+        "x": -10.558361,
+        "y": 21.071249,
+        "z": 16.847801
+      },
+      "pointBounds": {
+        "min": {
+          "x": -11.172361,
+          "y": 21.071249,
+          "z": 13.696802
+        },
+        "max": {
+          "x": -10.558361,
+          "y": 21.073336,
+          "z": 16.847801
+        }
+      }
+    },
+    {
+      "name": "BotZoneRoom_Eng",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 0.912,
+        "y": 18.384306,
+        "z": 29.047
+      },
+      "pointBounds": {
+        "min": {
+          "x": -0.169,
+          "y": 18.371248,
+          "z": 27.321
+        },
+        "max": {
+          "x": 0.912,
+          "y": 18.384306,
+          "z": 29.047
+        }
+      }
+    },
+    {
+      "name": "BotZoneRoom_Eng2",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 8.523,
+        "y": 18.421251,
+        "z": 31.459
+      },
+      "pointBounds": {
+        "min": {
+          "x": 6.768,
+          "y": 18.421251,
+          "z": 31.459
+        },
+        "max": {
+          "x": 8.523,
+          "y": 18.421251,
+          "z": 32.749
+        }
+      }
+    },
+    {
+      "name": "BotZoneRooms",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 6.27,
+        "y": 34.57125,
+        "z": 29.836
+      },
+      "pointBounds": {
+        "min": {
+          "x": 3.4446206,
+          "y": 34.57125,
+          "z": 29.836
+        },
+        "max": {
+          "x": 6.27,
+          "y": 34.57125,
+          "z": 36.76255
+        }
+      }
+    },
+    {
+      "name": "BotZoneRoomsFour",
+      "isSnipeZone": false,
+      "marker": {
+        "x": -3.65,
+        "y": 26.47125,
+        "z": 37.14
+      },
+      "pointBounds": {
+        "min": {
+          "x": -6.7,
+          "y": 26.47125,
+          "z": 31.2
+        },
+        "max": {
+          "x": 3.623,
+          "y": 26.534887,
+          "z": 37.14
+        }
+      }
+    },
+    {
+      "name": "BotZoneRoomsThird",
+      "isSnipeZone": false,
+      "marker": {
+        "x": -2.695,
+        "y": 23.77125,
+        "z": 37.047
+      },
+      "pointBounds": {
+        "min": {
+          "x": -2.695,
+          "y": 23.77125,
+          "z": 26.93
+        },
+        "max": {
+          "x": 3.41,
+          "y": 23.775415,
+          "z": 43.387
+        }
+      }
+    },
+    {
+      "name": "BotZoneRoomsThirdKitchen",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 3.857,
+        "y": 23.77125,
+        "z": 48.769
+      },
+      "pointBounds": {
+        "min": {
+          "x": -1.48,
+          "y": 23.77125,
+          "z": 45.21
+        },
+        "max": {
+          "x": 6.43,
+          "y": 23.77125,
+          "z": 48.769
+        }
+      }
+    },
+    {
+      "name": "BotZoneStern",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 2.34,
+        "y": 15.971251,
+        "z": -69.37
+      },
+      "pointBounds": {
+        "min": {
+          "x": -1.53,
+          "y": 15.971251,
+          "z": -75.23
+        },
+        "max": {
+          "x": 2.34,
+          "y": 16.149618,
+          "z": -69.02
+        }
+      }
+    },
+    {
+      "name": "BotZoneSternTop",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 11.63,
+        "y": 21.090803,
+        "z": -65.58
+      },
+      "pointBounds": {
+        "min": {
+          "x": -7.67,
+          "y": 21.090803,
+          "z": -68.16
+        },
+        "max": {
+          "x": 11.63,
+          "y": 21.114862,
+          "z": -65.58
+        }
+      }
+    }
+  ],
+  "spawnPoints": [
+    {
+      "id": "01a95486-c180-4d1d-a08d-bf78df376fbd",
+      "botZoneName": "BotZoneStern",
+      "position": {
+        "x": -0.14,
+        "y": 16.149618,
+        "z": -75.23
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "03858ccf-4cad-4678-839e-1396c9c67336",
+      "botZoneName": "BotZoneEngineHide",
+      "position": {
+        "x": 2.168,
+        "y": 15.721251,
+        "z": -22.101
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "044504dc-18aa-4efd-9e39-d0ccc0c4141b",
+      "botZoneName": "BotZoneRoomsThird",
+      "position": {
+        "x": 3.41,
+        "y": 23.77125,
+        "z": 37.047
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "06d180b8-9ad3-4226-9cff-6ed5ca3a6cef",
+      "botZoneName": "BotZoneSternTop",
+      "position": {
+        "x": 11.63,
+        "y": 21.090803,
+        "z": -65.58
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "09424c78-525e-4aa8-be94-63250580f117",
+      "botZoneName": "BotZoneStern",
+      "position": {
+        "x": 2.34,
+        "y": 15.971251,
+        "z": -69.37
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "09900e09-9755-4736-b384-0f08b38520a8",
+      "botZoneName": "BotZoneRoomsFour",
+      "position": {
+        "x": -3.65,
+        "y": 26.47125,
+        "z": 37.14
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "0bbadd9e-ce90-4043-af7c-a40685543c4d",
+      "botZoneName": "BotZoneFront2",
+      "position": {
+        "x": -2.525,
+        "y": 18.371248,
+        "z": 39.045
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "0e2602c6-63f2-4575-a96b-2cb8db199982",
+      "botZoneName": "BotZoneRoomsThird",
+      "position": {
+        "x": -1.86,
+        "y": 23.77125,
+        "z": 43.09
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "10a2b21a-60fb-495c-8f57-aa85a6d6ef85",
+      "botZoneName": "BotZoneKorrDown1",
+      "position": {
+        "x": -11.697,
+        "y": 15.721251,
+        "z": 44.672
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "18a06a09-c27e-4c96-a007-a55c685a1f5e",
+      "botZoneName": "BotZoneEngineHide",
+      "position": {
+        "x": -9.818,
+        "y": 18.421251,
+        "z": -14.7
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "18b75b13-0e7f-447d-9224-d07e8588be61",
+      "botZoneName": "BotZoneEngineHide",
+      "position": {
+        "x": -3.235,
+        "y": 15.721251,
+        "z": -21.542
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "256f7b1c-69fe-41df-bf15-a05257d4f50e",
+      "botZoneName": "BotZoneRoomsFour",
+      "position": {
+        "x": -6.7,
+        "y": 26.534887,
+        "z": 31.2
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "278c578a-226f-47a9-ad61-214342c8fcc2",
+      "botZoneName": "BotZoneRoom_Eng",
+      "position": {
+        "x": 0.912,
+        "y": 18.384306,
+        "z": 29.047
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "2b32547d-1469-40f5-9cfc-190b40b7020e",
+      "botZoneName": "BotZoneRoomsFour",
+      "position": {
+        "x": 3.623,
+        "y": 26.47125,
+        "z": 37.14
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "2c313d46-b35d-47fc-ac0e-f54c67186d95",
+      "botZoneName": "BotZoneRoomsThirdKitchen",
+      "position": {
+        "x": 3.857,
+        "y": 23.77125,
+        "z": 48.769
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "2e87ed2c-1a9a-438e-8d6a-f1caccfb77a9",
+      "botZoneName": "BotZoneEngineCenter",
+      "position": {
+        "x": 5.53,
+        "y": 10.321249,
+        "z": -6.05
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "35a4e458-3ead-4782-9bca-d76d9191a219",
+      "botZoneName": "BotZoneKorr_t2",
+      "position": {
+        "x": -8.340362,
+        "y": 18.421251,
+        "z": 5.175802
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "38b3f15a-f327-4e6f-82e6-a85940321a15",
+      "botZoneName": "BotZoneRoomsThird",
+      "position": {
+        "x": 2.018,
+        "y": 23.77125,
+        "z": 43.387
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "41ea3510-c310-45b5-954e-828df53f29f4",
+      "botZoneName": "BotZoneRoomsThird",
+      "position": {
+        "x": -2.02,
+        "y": 23.77125,
+        "z": 42.95
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "473aa57c-0ba1-44a7-a16c-135503a92695",
+      "botZoneName": "BotZoneEngineHide",
+      "position": {
+        "x": -9.818,
+        "y": 18.421251,
+        "z": -19.052
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "4dc066f6-5b5d-4803-b0f5-80421086313e",
+      "botZoneName": "BotZoneRoom_Eng",
+      "position": {
+        "x": -0.169,
+        "y": 18.371248,
+        "z": 27.321
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "4e5f8ffa-2d8c-4337-b659-53cd50c05f29",
+      "botZoneName": "BotZoneKorrDown1",
+      "position": {
+        "x": -11.611,
+        "y": 15.721251,
+        "z": 43.346
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "561aa5c2-aa17-4870-9a21-9194cfcc7c4c",
+      "botZoneName": "BotZoneBack",
+      "position": {
+        "x": 6.092072,
+        "y": 15.971251,
+        "z": -72.37866
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "58e31091-ef19-48a6-874d-240df8b5230c",
+      "botZoneName": "BotZoneMash_t1",
+      "position": {
+        "x": 0.433,
+        "y": 15.671251,
+        "z": 26.77
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "67879e68-b560-4144-bab3-ad802159dc03",
+      "botZoneName": "BotZoneEngineHide",
+      "position": {
+        "x": -0.388,
+        "y": 17.040936,
+        "z": -21.36
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "698b0cea-682d-44e8-9e5e-35bbcb29acb9",
+      "botZoneName": null,
+      "position": {
+        "x": -1.3544693,
+        "y": 19.477999,
+        "z": 81.6578
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "start",
+      "isSnipeZone": false
+    },
+    {
+      "id": "6ce7a9db-7099-4637-88b0-302b2da99702",
+      "botZoneName": "BotZoneBack",
+      "position": {
+        "x": 0.68,
+        "y": 16.090137,
+        "z": -78.33
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "6cf0e747-6d97-4891-9976-962cdce39569",
+      "botZoneName": "BotZoneRooms",
+      "position": {
+        "x": 6.27,
+        "y": 34.57125,
+        "z": 29.836
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "6d512708-386c-46fb-ab3d-a08a5662f688",
+      "botZoneName": "BotZoneFront",
+      "position": {
+        "x": -0.598,
+        "y": 15.671251,
+        "z": 38.703
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "7018dec6-8816-4846-9cb5-425ae1f18bab",
+      "botZoneName": "BotZoneMash_t1",
+      "position": {
+        "x": -1.628,
+        "y": 15.671251,
+        "z": 26.435
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "72906229-a74a-40e6-881c-62ccdbd3f1e3",
+      "botZoneName": "BotZoneFront",
+      "position": {
+        "x": 2.767,
+        "y": 15.671251,
+        "z": 37.432
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "73109cc5-0d67-4758-9b46-cc57f528d7fd",
+      "botZoneName": "BotZoneRoomsThirdKitchen",
+      "position": {
+        "x": 6.43,
+        "y": 23.77125,
+        "z": 45.21
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "7abbc9ff-6233-4b23-a076-d4a60c4f373b",
+      "botZoneName": "BotZoneOutside_t3",
+      "position": {
+        "x": -10.558361,
+        "y": 21.071249,
+        "z": 16.847801
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "7e919d40-cf17-473a-b73b-95b2ff412027",
+      "botZoneName": "BotZoneKitchen",
+      "position": {
+        "x": -3.987,
+        "y": 15.671251,
+        "z": 47.583
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "819bd0ef-85d6-48c9-953f-7a3e7cac11fc",
+      "botZoneName": "BotZoneEngineHide",
+      "position": {
+        "x": -1.826,
+        "y": 15.721251,
+        "z": -22.577
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "8dcd5584-72bb-43a3-b385-bf26b434b565",
+      "botZoneName": "BotZoneEngineHide",
+      "position": {
+        "x": 9.405,
+        "y": 18.421251,
+        "z": -19.359
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "914628ed-f921-4ab1-a599-f408fbcdb6d3",
+      "botZoneName": "BotZoneEngineCenter",
+      "position": {
+        "x": -6.99,
+        "y": 10.27125,
+        "z": -16.65
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "9639fed9-d32b-44be-9c5d-c1feda2824fc",
+      "botZoneName": "BotZoneInside_t4",
+      "position": {
+        "x": -1.7563615,
+        "y": 34.67604,
+        "z": 37.1968
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "984f816f-a68f-43d1-9e27-b72fdf3e6053",
+      "botZoneName": "BotZoneRoomsThird",
+      "position": {
+        "x": -2.695,
+        "y": 23.775415,
+        "z": 26.93
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "9992d0b2-2156-4b51-b474-f16cc06f9ee3",
+      "botZoneName": "BotZoneOutside_t3",
+      "position": {
+        "x": -11.172361,
+        "y": 21.073336,
+        "z": 13.696802
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "9c1c888e-8b0e-459e-8245-f7e3885b1c47",
+      "botZoneName": "BotZoneRoom_Eng2",
+      "position": {
+        "x": 8.523,
+        "y": 18.421251,
+        "z": 31.459
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "9f78bd20-b196-43e7-974f-fc4dd25f3757",
+      "botZoneName": "BotZoneInside_t4",
+      "position": {
+        "x": -6.1473618,
+        "y": 34.57721,
+        "z": 36.219803
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "a3228dec-57d6-4082-80ea-f927e8ca8c9f",
+      "botZoneName": "BotZoneRoom_Eng2",
+      "position": {
+        "x": 6.768,
+        "y": 18.421251,
+        "z": 32.749
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "af7c0dfc-61e4-4cc1-a9c7-b75de54021a7",
+      "botZoneName": "BotZoneRoomsThird",
+      "position": {
+        "x": -2.695,
+        "y": 23.77125,
+        "z": 37.047
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "af850fca-bf63-4f5b-a940-9f4f552719d1",
+      "botZoneName": "BotZoneEngineHide",
+      "position": {
+        "x": 3.269,
+        "y": 18.421251,
+        "z": -21.36
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "b383fe17-4abf-4348-8024-1028f8aa914d",
+      "botZoneName": "BotZoneFront2",
+      "position": {
+        "x": -4.469,
+        "y": 18.371248,
+        "z": 36.782
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "bbe4d6ac-fb30-4e3e-8970-6e04aea44b94",
+      "botZoneName": "BotZoneSternTop",
+      "position": {
+        "x": -7.67,
+        "y": 21.114862,
+        "z": -68.16
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "bdf8f046-7da9-411d-85a4-aff5333f350b",
+      "botZoneName": "BotZoneEngineHide",
+      "position": {
+        "x": -3.219,
+        "y": 15.721251,
+        "z": -22.577
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "c154737d-0d5b-4248-aa36-8ee18ea0af62",
+      "botZoneName": "BotZoneRoomsThirdKitchen",
+      "position": {
+        "x": -1.48,
+        "y": 23.77125,
+        "z": 48.26
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "ca93781e-0b11-4e79-9a79-ae3554dc5101",
+      "botZoneName": "BotZoneRooms",
+      "position": {
+        "x": 3.4446206,
+        "y": 34.57125,
+        "z": 36.76255
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "cb079961-9fe6-4cd2-9b26-36f2568dece1",
+      "botZoneName": "BotZoneKitchen",
+      "position": {
+        "x": 3.13,
+        "y": 15.7749195,
+        "z": 43.55
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "dc7c3106-1ba7-47ff-a352-5c4dcdca728c",
+      "botZoneName": "BotZoneEngineHide",
+      "position": {
+        "x": 3.145,
+        "y": 15.721251,
+        "z": -21.79
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "ddfe3599-306d-4a83-8b3f-6fbfb4429055",
+      "botZoneName": "BotZoneRoomsThird",
+      "position": {
+        "x": 3.21,
+        "y": 23.77125,
+        "z": 26.93
+      },
+      "categories": "Bot, Boss",
+      "categoryMask": 6,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "de5d4dfd-7ed6-4178-9c2a-a63004f90da1",
+      "botZoneName": "BotZoneStern",
+      "position": {
+        "x": -1.53,
+        "y": 15.978894,
+        "z": -69.02
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "deb43977-c795-4dc1-8f5a-d96a0adf133f",
+      "botZoneName": null,
+      "position": {
+        "x": -0.35427856,
+        "y": 19.477999,
+        "z": 82.33914
+      },
+      "categories": "Player",
+      "categoryMask": 1,
+      "sides": "Pmc",
+      "sideMask": 3,
+      "infiltration": "start",
+      "isSnipeZone": false
+    },
+    {
+      "id": "df3cc316-c9b0-4ebe-be20-323f48805944",
+      "botZoneName": "BotZoneEngineCenter",
+      "position": {
+        "x": -5.6,
+        "y": 10.319131,
+        "z": -6.05
+      },
+      "categories": "Bot",
+      "categoryMask": 2,
+      "sides": "Savage",
+      "sideMask": 4,
+      "infiltration": null,
+      "isSnipeZone": false
+    }
+  ],
+  "triggers": [
+    {
+      "triggerName": "botEvent",
+      "triggerId": "T1",
+      "sources": [
+        "raid wave: bossKnight",
+        "scene emitter: T1",
+        "vanilla wave"
+      ]
+    },
+    {
+      "triggerName": "botEvent",
+      "triggerId": "T3",
+      "sources": [
+        "raid wave: pmcBotBlackDiv",
+        "scene emitter: T3",
+        "vanilla wave"
+      ]
+    },
+    {
+      "triggerName": "botEvent",
+      "triggerId": "T4",
+      "sources": [
+        "raid wave: pmcBotBlackDiv",
+        "scene emitter: T4",
+        "vanilla wave"
+      ]
+    },
+    {
+      "triggerName": "botEvent",
+      "triggerId": "hides0",
+      "sources": [
+        "raid wave: bossBullyBlackDiv",
+        "vanilla wave"
+      ]
+    },
+    {
+      "triggerName": "botEvent",
+      "triggerId": "hides1",
+      "sources": [
+        "raid wave: bossBullyBlackDiv",
+        "vanilla wave"
+      ]
+    },
+    {
+      "triggerName": "botEvent",
+      "triggerId": "hides2",
+      "sources": [
+        "raid wave: bossBullyBlackDiv",
+        "vanilla wave"
+      ]
+    },
+    {
+      "triggerName": "botEvent",
+      "triggerId": "hides3",
+      "sources": [
+        "raid wave: bossBullyBlackDiv",
+        "vanilla wave"
+      ]
+    },
+    {
+      "triggerName": "botEvent",
+      "triggerId": "stern0",
+      "sources": [
+        "raid wave: bossBullyBlackDiv",
+        "raid wave: pmcBotBlackDiv",
+        "vanilla wave"
+      ]
+    },
+    {
+      "triggerName": "botEvent",
+      "triggerId": "stern1",
+      "sources": [
+        "raid wave: bossBullyBlackDiv",
+        "raid wave: pmcBotBlackDiv",
+        "vanilla wave"
+      ]
+    },
+    {
+      "triggerName": "botEvent",
+      "triggerId": "stern2",
+      "sources": [
+        "raid wave: bossBullyBlackDiv",
+        "raid wave: pmcBotBlackDiv",
+        "vanilla wave"
+      ]
+    },
+    {
+      "triggerName": "botEvent",
+      "triggerId": "stern3",
+      "sources": [
+        "raid wave: bossBullyBlackDiv",
+        "raid wave: pmcBotBlackDiv",
+        "vanilla wave"
+      ]
+    },
+    {
+      "triggerName": "botEvent",
+      "triggerId": "wedges1",
+      "sources": [
+        "raid wave: bossWedge",
+        "vanilla wave"
+      ]
+    },
+    {
+      "triggerName": "botEvent",
+      "triggerId": "wedges2",
+      "sources": [
+        "raid wave: bossWedge",
+        "vanilla wave"
+      ]
+    },
+    {
+      "triggerName": "botEvent",
+      "triggerId": "wedges3",
+      "sources": [
+        "raid wave: bossWedge",
+        "vanilla wave"
+      ]
+    },
+    {
+      "triggerName": "botEvent",
+      "triggerId": "wedges4",
+      "sources": [
+        "raid wave: bossWedge",
+        "vanilla wave"
+      ]
+    }
+  ]
+}

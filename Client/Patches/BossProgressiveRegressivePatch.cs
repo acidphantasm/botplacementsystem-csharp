@@ -18,16 +18,17 @@ internal class BossProgressiveRegressivePatch : ModulePatch
     [PatchPostfix]
     private static void PatchPostfix(BotCreationData data)
     {
-        if (!data.Profiles[0].Info.Settings.Role.IsBoss())
+        if (LocalRaidStartedPatch.UseVanillaSpawns || !data.Profiles[0].Info.Settings.Role.IsBoss())
         {
             return;
         }
-        
+
         var bossName = data.Profiles[0].Info.Settings.Role;
-        if (!BossSpawnTracking.TrackedBosses.Contains(bossName) || (!Plugin.ProgressiveChances && !Plugin.RegressiveChances))
+        if (!BossSelectionPatch.CanManage(bossName.ToString()) || !BossSpawnTracking.TrackedBosses.Contains(bossName) || (!Plugin.RaidSettings.ProgressiveChances && !Plugin.RaidSettings.RegressiveChances))
         {
             return;
         }
+
         Plugin.LogSource.LogInfo($"Saving boss as spawned: {bossName}");
         BossSpawnTracking.UpdateBossSpawnChance(bossName);
     }

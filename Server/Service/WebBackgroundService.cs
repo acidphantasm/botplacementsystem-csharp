@@ -8,10 +8,13 @@ namespace BotPlacementSystemServer.Service;
 [Injectable(InjectionType.Singleton, TypePriority = OnLoadOrder.Preload + 2)]
 public class WebBackgroundService(ISptLogger<WebBackgroundService> logger) : IOnLoad
 {
-    private static readonly string[] _imageExtensions = [".jpg", ".jpeg", ".png", ".webp", ".avif"];
+    private static readonly string[] ImageExtensions = [".jpg", ".jpeg", ".png", ".webp", ".avif"];
     private bool _initialized;
 
-    public string? ImageUrl { get; private set; }
+    public string? ImageUrl
+    {
+        get; private set;
+    }
 
     public Task OnLoadAsync(CancellationToken cancellationToken)
     {
@@ -21,7 +24,7 @@ public class WebBackgroundService(ISptLogger<WebBackgroundService> logger) : IOn
         }
         _initialized = true;
 
-        var directory = Path.Combine(ModConfig._modPath!, "wwwroot", "images");
+        var directory = Path.Combine(ModConfig.ModPath, "wwwroot", "images");
         try
         {
             if (!Directory.Exists(directory))
@@ -30,8 +33,9 @@ public class WebBackgroundService(ISptLogger<WebBackgroundService> logger) : IOn
             }
 
             var images = Directory.EnumerateFiles(directory)
-                .Where(path => _imageExtensions.Contains(Path.GetExtension(path), StringComparer.OrdinalIgnoreCase))
+                .Where(path => ImageExtensions.Contains(Path.GetExtension(path), StringComparer.OrdinalIgnoreCase))
                 .ToArray();
+            
             if (images.Length > 0)
             {
                 var name = Path.GetFileName(images[Random.Shared.Next(images.Length)]);

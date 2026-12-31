@@ -8,7 +8,7 @@ public class RaidLifecycleService
 {
     public event Action<string>? RaidFinished;
 
-    public bool CacheRebuilt { get; private set; } = false;
+    public bool CacheRebuilt { get; private set; }
     public string CurrentMap { get; private set; } = string.Empty;
 
     public void RaidStarted(string map)
@@ -20,7 +20,9 @@ public class RaidLifecycleService
     public void RaidEnded()
     {
         if (CacheRebuilt)
+        {
             return;
+        }
 
         if (!string.IsNullOrWhiteSpace(CurrentMap))
         {

@@ -1,0 +1,108 @@
+@using BotPlacementSystemServer.Models
+
+<svg class="abps-cluster-links" aria-hidden="true">
+    @foreach (var (first, second) in _approvals)
+    {
+        <line class="abps-approved-link" x1="@first.Left" y1="@first.Top" x2="@second.Left" y2="@second.Top"/>
+    }
+    @foreach (var (first, second) in _links)
+    {
+        <line x1="@first.Left" y1="@first.Top" x2="@second.Left" y2="@second.Top"/>
+    }
+</svg>
+@foreach (var point in _humanMarkers)
+{
+    <span class="abps-human-marker" style="left:@point.Left;top:@point.Top" aria-label="@point.Label"></span>
+    @if (point.Unclustered)
+    {
+        <span class="abps-cluster-id" style="left:@point.Left;top:@point.Top">@point.Label</span>
+    }
+}
+@foreach (var cluster in _markers.Values)
+{
+    <span class="abps-cluster-id" style="left:@cluster.Left;top:@cluster.Top">@cluster.Label</span>
+}
+
+@code {
+    [Parameter, EditorRequired] 
+    public List<MapSpawnPoint> Points { get; set; } = [];
+    
+    [Parameter, EditorRequired] 
+    public GroundMapLayer Layer { get; set; } = null!;
+    
+    [Parameter, EditorRequired] 
+    public BossZoneCatalog Catalog { get; set; } = null!;
+
+    private sealed record ClusterMarker(string Id, string Left, string Top, string Label);
+    private sealed record HumanMarker(string Left, string Top, string Label, bool Unclustered);
+    private readonly List<HumanMarker> _humanMarkers = [];
+    private BossZoneCatalog? _lastCatalog;
+    private readonly Dictionary<string, ClusterMarker> _markers = new(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<(ClusterMarker, ClusterMarker)> _links = [];
+    private readonly HashSet<(ClusterMarker, ClusterMarker)> _approvals = [];
+    private List<MapSpawnPoint>? _lastPoints;
+    private GroundMapLayer? _lastLayer;
+
+    protected override void OnParametersSet()
+    {
+        if (_lastPoints == Points && _lastLayer == Layer && _lastCatalog == Catalog)
+        {
+            return;
+        }
+        _lastPoints = Points;
+        _lastLayer = Layer;
+        _lastCatalog = Catalog;
+        _humanMarkers.Clear();
+        _markers.Clear();
+        _links.Clear();
+        _approvals.Clear();
+
+        var humanPoints = Catalog.SpawnPoints.Where(point => point.HumanOnly).ToList();
+        foreach (var point in humanPoints)
+        {
+            var position = Layer.Project(point.Position.X, point.Position.Z);
+            var label = $"{point.ClusterId ?? "Unassigned"} · Human only";
+            _humanMarkers.Add(new HumanMarker(FormattableString.Invariant($"{position.Left}%"), FormattableString.Invariant($"{position.Top}%"), label, point.ClusterId == null));
+        }
+
+        var visiblePoints = Points.Concat(humanPoints);
+        var clusters = visiblePoints.Where(point => !string.IsNullOrWhiteSpace(point.ClusterId))
+            .GroupBy(point => point.ClusterId!, StringComparer.OrdinalIgnoreCase);
+        
+        foreach (var cluster in clusters)
+        {
+            var centre = Layer.Project(cluster.Average(point => point.Position.X), cluster.Average(point => point.Position.Z));
+            var label = cluster.Any(point => point.HumanOnly) ? $"{cluster.Key} · Human only" : cluster.Key;
+            _markers.Add(cluster.Key, new ClusterMarker(cluster.Key, FormattableString.Invariant($"{centre.Left}%"), FormattableString.Invariant($"{centre.Top}%"), label));
+        }
+
+        foreach (var point in visiblePoints)
+        {
+            if (point.ClusterId == null || !_markers.TryGetValue(point.ClusterId, out var first))
+            {
+                continue;
+            }
+            
+            AddLinks(first, point.ConflictingClusterIds, _links);
+            AddLinks(first, point.AlwaysApprovedClusterIds, _approvals);
+        }
+    }
+
+    private void AddLinks(ClusterMarker first, string[]? ids, HashSet<(ClusterMarker, ClusterMarker)> links)
+    {
+        if (ids == null)
+        {
+            return;
+        }
+
+        foreach (var id in ids)
+        {
+            if (!_markers.TryGetValue(id, out var second) || first == second)
+            {
+                continue;
+            }
+
+            links.Add(string.CompareOrdinal(first.Id, second.Id) < 0 ? (first, second) : (second, first));
+        }
+    }
+}
