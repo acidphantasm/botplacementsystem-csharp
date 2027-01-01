@@ -1,0 +1,192 @@
+{
+  "bossPovadyr": {
+    "BossChance": 100,
+    "BossDifficult": "normal",
+    "BossEscortAmount": "5",
+    "BossEscortDifficult": "normal",
+    "BossEscortType": "followerPovadyr",
+    "BossName": "bossPovadyr",
+    "BossPlayer": false,
+    "BossZone": "",
+    "Delay": 0,
+    "ForceSpawn": false,
+    "IgnoreMaxBots": true,
+    "RandomTimeSpawn": false,
+    "ShowOnTarkovMap": false,
+    "ShowOnTarkovMapPvE": false,
+    "SpawnMode": [
+      "regular",
+      "pve",
+      "pvp-season"
+    ],
+    "Supports": [
+      {
+        "BossEscortType": "followerPovadyr",
+        "BossEscortAmount": "2",
+        "BossEscortDifficult": [
+          "normal"
+        ]
+      },
+      {
+        "BossEscortType": "followerPovadyrPhantom",
+        "BossEscortAmount": "5",
+        "BossEscortDifficult": [
+          "normal"
+        ]
+      }
+    ],
+    "Time": -1,
+    "TriggerId": "",
+    "TriggerName": ""
+  },
+  "followerPovadyr": {
+    "BossChance": 100,
+    "BossDifficult": "normal",
+    "BossEscortAmount": "4",
+    "BossEscortDifficult": "normal",
+    "BossEscortType": "followerPovadyr",
+    "BossName": "followerPovadyr",
+    "BossPlayer": false,
+    "BossZone": "",
+    "Delay": 0,
+    "ForceSpawn": false,
+    "IgnoreMaxBots": true,
+    "RandomTimeSpawn": false,
+    "ShowOnTarkovMap": false,
+    "ShowOnTarkovMapPvE": false,
+    "SpawnMode": [
+      "regular",
+      "pve",
+      "pvp-season"
+    ],
+    "Supports": null,
+    "Time": -1,
+    "TriggerId": "",
+    "TriggerName": ""
+  },
+  "followerPovadyrPhantom": {
+    "BossChance": 100,
+    "BossDifficult": "normal",
+    "BossEscortAmount": "0",
+    "BossEscortDifficult": "normal",
+    "BossEscortType": "followerPovadyrPhantom",
+    "BossName": "followerPovadyrPhantom",
+    "BossPlayer": false,
+    "BossZone": "",
+    "Delay": 0,
+    "ForceSpawn": false,
+    "IgnoreMaxBots": true,
+    "RandomTimeSpawn": false,
+    "ShowOnTarkovMap": false,
+    "ShowOnTarkovMapPvE": false,
+    "SpawnMode": [
+      "regular",
+      "pve",
+      "pvp-season"
+    ],
+    "Supports": null,
+    "Time": -1,
+    "TriggerId": "",
+    "TriggerName": ""
+  },
+  "untarPatrolman": {
+    "BossChance": 100,
+    "BossDifficult": "normal",
+    "BossEscortAmount": "0",
+    "BossEscortDifficult": "normal",
+    "BossEscortType": "untarPatrolman",
+    "BossName": "untarPatrolman",
+    "BossPlayer": false,
+    "BossZone": "",
+    "Delay": 0,
+    "ForceSpawn": false,
+    "IgnoreMaxBots": true,
+    "RandomTimeSpawn": false,
+    "ShowOnTarkovMap": false,
+    "ShowOnTarkovMapPvE": false,
+    "SpawnMode": [
+      "regular",
+      "pve",
+      "pvp-season"
+    ],
+    "Supports": null,
+    "Time": -1,
+    "TriggerId": "",
+    "TriggerName": ""
+  },
+  "untarSecurity": {
+    "BossChance": 100,
+    "BossDifficult": "normal",
+    "BossEscortAmount": "0",
+    "BossEscortDifficult": "normal",
+    "BossEscortType": "untarSecurity",
+    "BossName": "untarSecurity",
+    "BossPlayer": false,
+    "BossZone": "",
+    "Delay": 0,
+    "ForceSpawn": false,
+    "IgnoreMaxBots": true,
+    "RandomTimeSpawn": false,
+    "ShowOnTarkovMap": false,
+    "ShowOnTarkovMapPvE": false,
+    "SpawnMode": [
+      "regular",
+      "pve",
+      "pvp-season"
+    ],
+    "Supports": null,
+    "Time": -1,
+    "TriggerId": "",
+    "TriggerName": ""
+  },
+  "untarSniper": {
+    "BossChance": 100,
+    "BossDifficult": "normal",
+    "BossEscortAmount": "0",
+    "BossEscortDifficult": "normal",
+    "BossEscortType": "untarSniper",
+    "BossName": "untarSniper",
+    "BossPlayer": false,
+    "BossZone": "",
+    "Delay": 0,
+    "ForceSpawn": false,
+    "IgnoreMaxBots": true,
+    "RandomTimeSpawn": false,
+    "ShowOnTarkovMap": false,
+    "ShowOnTarkovMapPvE": false,
+    "SpawnMode": [
+      "regular",
+      "pve",
+      "pvp-season"
+    ],
+    "Supports": null,
+    "Time": -1,
+    "TriggerId": "",
+    "TriggerName": ""
+  },
+  "untarQRF": {
+    "BossChance": 100,
+    "BossDifficult": "normal",
+    "BossEscortAmount": "0",
+    "BossEscortDifficult": "normal",
+    "BossEscortType": "untarQRF",
+    "BossName": "untarQRF",
+    "BossPlayer": false,
+    "BossZone": "",
+    "Delay": 0,
+    "ForceSpawn": false,
+    "IgnoreMaxBots": true,
+    "RandomTimeSpawn": false,
+    "ShowOnTarkovMap": false,
+    "ShowOnTarkovMapPvE": false,
+    "SpawnMode": [
+      "regular",
+      "pve",
+      "pvp-season"
+    ],
+    "Supports": null,
+    "Time": -1,
+    "TriggerId": "",
+    "TriggerName": ""
+  }
+}

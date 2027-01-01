@@ -47,11 +47,25 @@ public class ScavSpawns(
         return scavSpawnInfo;
     }
 
+    public static IEnumerable<BossZoneEntry> GetScavZones(string location, bool isMarksman)
+    {
+        var catalog = ModConfig.BossZones[location];
+        var zones = catalog.Zones.Where(zone => zone.IsSnipeZone == isMarksman);
+        if (!location.Equals("end_of_line", StringComparison.OrdinalIgnoreCase))
+        {
+            return zones;
+        }
+
+        var botZones = catalog.SpawnPoints.Where(point => (point.CategoryMask & 2) != 0)
+            .Select(point => point.BotZoneName).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        return zones.Where(zone => botZones.Contains(zone.Name));
+    }
+
     private List<Wave> GenerateStartingScavs(string location, ScavStartingConfig settings, string? botRole = "assault", int currentCount = 0)
     {
         var scavWaveSpawnInfo = new List<Wave>();
         
-        if (!locationTable.GetDictionary().TryGetValue(locationTable.GetMappedKey(location), out var _))
+        if (!locationTable.GetDictionary().TryGetValue(MapSpawns.LocationKey(locationTable, location), out var _))
         {
             logger.Error($"unable to find location: {location}");
             return scavWaveSpawnInfo;
@@ -64,7 +78,7 @@ public class ScavSpawns(
         }
 
         var isMarksman = botRole == "marksman";
-        var zones = ModConfig.BossZones[location].Zones.Where(zone => zone.IsSnipeZone == isMarksman).Select(zone => zone.Name).ToList();
+        var zones = GetScavZones(location, isMarksman).Select(zone => zone.Name).ToList();
         if (zones.Count == 0)
         {
             return scavWaveSpawnInfo;

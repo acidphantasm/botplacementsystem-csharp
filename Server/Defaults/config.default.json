@@ -15,6 +15,7 @@
     "LaboratoryDarkMapLimit": 19,
     "LaboratoryEventMapLimit": 19,
     "IcebreakerMapLimit": 20,
+    "EndOfLineMapLimit": 25,
     "TerminalMapLimit": 22,
     "LabyrinthMapLimit": 13,
     "RegressiveChances": false,
@@ -37,6 +38,7 @@
     "LaboratoryDarkPmcSpawnDistanceCheck": 40,
     "LaboratoryEventPmcSpawnDistanceCheck": 40,
     "IcebreakerPmcSpawnDistanceCheck": 50,
+    "EndOfLinePmcSpawnDistanceCheck": 50,
     "TerminalPmcSpawnDistanceCheck": 50,
     "LabyrinthPmcSpawnDistanceCheck": 20,
     "SoftCap": 3,
@@ -62,6 +64,7 @@
     "LaboratoryDarkScavSpawnDistanceCheck": 40,
     "LaboratoryEventScavSpawnDistanceCheck": 40,
     "IcebreakerScavSpawnDistanceCheck": 45,
+    "EndOfLineScavSpawnDistanceCheck": 45,
     "TerminalScavSpawnDistanceCheck": 45,
     "LabyrinthScavSpawnDistanceCheck": 45,
     "DespawnScavs": false,
@@ -155,6 +158,10 @@
           "Min": 0,
           "Max": 0
         },
+        "EndOfLine": {
+          "Min": 4,
+          "Max": 10
+        },
         "Terminal": {
           "Min": 0,
           "Max": 0
@@ -199,6 +206,7 @@
         "LaboratoryDark": 0,
         "LaboratoryEvent": 0,
         "Icebreaker": 0,
+        "EndOfLine": 0,
         "Terminal": 0,
         "Labyrinth": 0
       },

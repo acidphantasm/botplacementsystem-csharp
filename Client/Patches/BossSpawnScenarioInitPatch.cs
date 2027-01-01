@@ -63,6 +63,21 @@ internal class BossSpawnScenarioInitPatch : ModulePatch
         get => _limits.SpawnClusterOptions;
     }
 
+    internal static PmcWavePool GetPmcWavePool(string pointId)
+    {
+        if (_limits.PmcWavePoints == null)
+        {
+            return PmcWavePool.Both;
+        }
+
+        if (Guid.TryParse(pointId, out var id) && _limits.PmcWavePoints.TryGetValue(id, out var pool))
+        {
+            return pool;
+        }
+
+        return PmcWavePool.None;
+    }
+
     internal static IReadOnlySet<string> ExcludedBotSpawns
     {
         get => _limits.ExcludedBotSpawns;
@@ -281,6 +296,7 @@ internal class BossSpawnScenarioInitPatch : ModulePatch
             get; set;
         }
         public Dictionary<string, SpawnClusterOptions> SpawnClusterOptions { get; set; } = [];
+        public Dictionary<Guid, PmcWavePool> PmcWavePoints { get; set; }
         public HashSet<string> ExcludedBotSpawns { get; set; } = [];
         public HashSet<string> ExcludedHumanSpawns { get; set; } = [];
         public HashSet<string> MovedSpawnPointIds

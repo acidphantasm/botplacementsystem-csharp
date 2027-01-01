@@ -68,6 +68,7 @@ public class RaidBossLimitsPatch : AbstractPatch
             ScavWaveArea = BossSpawns.Maps.ContainsKey(map)
                 ? limits.ClientSettings?.ScavWaveAreas.GetValueOrDefault(map) ?? ScavWaveAreaDefaults.ForMap(map)
                 : null,
+            PmcWavePoints = CustomSpawnPoints.GetPmcWavePoints(map, response.LocationLoot, excludedBotSpawns),
             OpeningPmcIndices = opening,
             SpawnPointClusters = clusters,
             MovedSpawnPointIds = movedIds,

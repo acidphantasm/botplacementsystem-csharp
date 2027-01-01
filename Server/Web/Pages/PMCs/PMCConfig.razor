@@ -717,6 +717,43 @@
                         </div>
                     </div>
 
+                    @if (ModConfig.SeasonBackportInstalled)
+                    {
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">End of the Line Map Limits</div>
+                                <div class="abps-setting-description">PMC Map Limits, minimum amount and maximum.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                    <MudTooltip Text="Minimum starting PMCs." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                        <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsEndOfLineMin" Label="Min Limit" Variant="Variant.Filled"
+                                                         Min="0"
+                                                         Max="PmcStartingMapLimitsEndOfLineMax" />
+                                    </MudTooltip>
+                                </MudPaper>
+
+
+                                <MudPaper Class="abps-pmc-limit-field" Elevation="0">
+                                    <MudTooltip Text="Maximum starting PMCs." Color="Color.Primary" Placement="Placement.Bottom" Arrow="true">
+                                        <MudNumericField Disabled="!PmcStartingPmCsEnabled" Margin="Margin.Dense" HideSpinButtons="true" @bind-Value="PmcStartingMapLimitsEndOfLineMax" Label="Max Limit" Variant="Variant.Filled"
+                                                         Min="PmcStartingMapLimitsEndOfLineMin"
+                                                         Max="15" />
+                                    </MudTooltip>
+                                </MudPaper>
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle && (MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsEndOfLineMin)) || MainLayout.PendingChanges.Contains(nameof(PmcStartingMapLimitsEndOfLineMax))))
+                                {
+                                    <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsEndOfLine" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsEndOfLineMin != 4 || PmcStartingMapLimitsEndOfLineMax != 10))
+                                {
+                                    <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsEndOfLine" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                    }
                     <div class="abps-setting">
                         <div class="abps-setting-copy">
                             <div class="abps-setting-label">Terminal Map Limits</div>
@@ -1404,6 +1441,38 @@
     #endregion
 
     #region MapLimits_Terminal
+    private int PmcStartingMapLimitsEndOfLineMin
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.EndOfLine.Min;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.EndOfLine.Min, nameof(PmcStartingMapLimitsEndOfLineMin));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.EndOfLine.Min = value;
+        }
+    }
+
+    private int PmcStartingMapLimitsEndOfLineMax
+    {
+        get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.EndOfLine.Max;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.EndOfLine.Max, nameof(PmcStartingMapLimitsEndOfLineMax));
+            ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.EndOfLine.Max = value;
+        }
+    }
+
+    private void UndoPmcStartingMapLimitsEndOfLine()
+    {
+        PmcStartingMapLimitsEndOfLineMin = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.EndOfLine.Min;
+        PmcStartingMapLimitsEndOfLineMax = ModConfig.OriginalConfig.PmcConfig.StartingPmcs.MapLimits.EndOfLine.Max;
+    }
+
+    private void DefaultPmcStartingMapLimitsEndOfLine()
+    {
+        PmcStartingMapLimitsEndOfLineMin = 4;
+        PmcStartingMapLimitsEndOfLineMax = 10;
+    }
+
     private int PmcStartingMapLimitsTerminalMin
     {
         get => ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits.Terminal.Min;

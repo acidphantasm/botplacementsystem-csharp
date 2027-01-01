@@ -1,0 +1,1683 @@
+{
+  "map": "end_of_line",
+  "zones": [
+    {
+      "name": "BotZoneDepotAmbushCrate",
+      "isSnipeZone": false,
+      "marker": {
+        "x": -16.67,
+        "y": -27.21526625,
+        "z": 186.685
+      },
+      "pointBounds": {
+        "min": {
+          "x": -70.9,
+          "y": -27.25,
+          "z": 157.29
+        },
+        "max": {
+          "x": 37.56,
+          "y": -27.1805325,
+          "z": 216.08
+        }
+      }
+    },
+    {
+      "name": "BotZoneDepotEnter3",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 6.050000000000001,
+        "y": -20.875,
+        "z": -4.460000000000001
+      },
+      "pointBounds": {
+        "min": {
+          "x": 1.96,
+          "y": -20.9,
+          "z": -18.42
+        },
+        "max": {
+          "x": 10.14,
+          "y": -20.85,
+          "z": 9.5
+        }
+      }
+    },
+    {
+      "name": "BotZoneDepotLadderGuard",
+      "isSnipeZone": false,
+      "marker": {
+        "x": -40.94,
+        "y": -20.85,
+        "z": 5.86
+      },
+      "pointBounds": {
+        "min": {
+          "x": -40.94,
+          "y": -20.85,
+          "z": 5.86
+        },
+        "max": {
+          "x": -40.94,
+          "y": -20.85,
+          "z": 5.86
+        }
+      }
+    },
+    {
+      "name": "BotZoneDepotParapet2",
+      "isSnipeZone": false,
+      "marker": {
+        "x": -22.0604782,
+        "y": -11.1499977,
+        "z": -20.032
+      },
+      "pointBounds": {
+        "min": {
+          "x": -22.0604782,
+          "y": -11.1499977,
+          "z": -20.032
+        },
+        "max": {
+          "x": -22.0604782,
+          "y": -11.1499977,
+          "z": -20.032
+        }
+      }
+    },
+    {
+      "name": "BotZoneDepotTopLadder1",
+      "isSnipeZone": false,
+      "marker": {
+        "x": -55.5253372,
+        "y": 6.155397,
+        "z": 6.928
+      },
+      "pointBounds": {
+        "min": {
+          "x": -55.5253372,
+          "y": 6.155397,
+          "z": 6.928
+        },
+        "max": {
+          "x": -55.5253372,
+          "y": 6.155397,
+          "z": 6.928
+        }
+      }
+    },
+    {
+      "name": "BotZoneEol_spawn1",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 3.199998449999999,
+        "y": 5.05029631,
+        "z": 32.450002
+      },
+      "pointBounds": {
+        "min": {
+          "x": -31.6999931,
+          "y": 4.63059235,
+          "z": -7.699996
+        },
+        "max": {
+          "x": 38.09999,
+          "y": 5.47000027,
+          "z": 72.6
+        }
+      }
+    },
+    {
+      "name": "BotZoneEol_spawn2",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 12.900304222,
+        "y": 9.5249995,
+        "z": 9.699998350000001
+      },
+      "pointBounds": {
+        "min": {
+          "x": -0.499391556,
+          "y": 9.5,
+          "z": -12.4000006
+        },
+        "max": {
+          "x": 26.3,
+          "y": 9.549999,
+          "z": 31.7999973
+        }
+      }
+    },
+    {
+      "name": "BotZoneEol_spawn3",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 17.5535535,
+        "y": 17.5500031,
+        "z": 5.542646315000001
+      },
+      "pointBounds": {
+        "min": {
+          "x": 0.807107,
+          "y": 17.5500031,
+          "z": -7.21470737
+        },
+        "max": {
+          "x": 34.3,
+          "y": 17.5500031,
+          "z": 18.3
+        }
+      }
+    },
+    {
+      "name": "BotZoneEol_spawn4",
+      "isSnipeZone": false,
+      "marker": {
+        "x": -13.65000043,
+        "y": 18.5500031,
+        "z": 15.500000499999999
+      },
+      "pointBounds": {
+        "min": {
+          "x": -28.3000011,
+          "y": 15.5500031,
+          "z": 10.000001
+        },
+        "max": {
+          "x": 1.00000024,
+          "y": 21.5500031,
+          "z": 21
+        }
+      }
+    },
+    {
+      "name": "BotZoneEol_spawn5",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 6.37006236,
+        "y": 25.625,
+        "z": 17.949703145
+      },
+      "pointBounds": {
+        "min": {
+          "x": 1.50000572,
+          "y": 25.5500031,
+          "z": 2.79940629
+        },
+        "max": {
+          "x": 11.240119,
+          "y": 25.6999969,
+          "z": 33.1
+        }
+      }
+    },
+    {
+      "name": "BotZonePmc1",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 1.57,
+        "y": -20.9,
+        "z": -56.82
+      },
+      "pointBounds": {
+        "min": {
+          "x": 1.57,
+          "y": -20.9,
+          "z": -56.82
+        },
+        "max": {
+          "x": 1.57,
+          "y": -20.9,
+          "z": -56.82
+        }
+      }
+    },
+    {
+      "name": "BotZonePmc2",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 2.3,
+        "y": -20.9,
+        "z": 45.6
+      },
+      "pointBounds": {
+        "min": {
+          "x": 2.3,
+          "y": -20.9,
+          "z": 45.6
+        },
+        "max": {
+          "x": 2.3,
+          "y": -20.9,
+          "z": 45.6
+        }
+      }
+    },
+    {
+      "name": "BotZonePmc3",
+      "isSnipeZone": false,
+      "marker": {
+        "x": -104.06,
+        "y": -22.1999989,
+        "z": -42.1
+      },
+      "pointBounds": {
+        "min": {
+          "x": -104.06,
+          "y": -22.1999989,
+          "z": -42.1
+        },
+        "max": {
+          "x": -104.06,
+          "y": -22.1999989,
+          "z": -42.1
+        }
+      }
+    },
+    {
+      "name": "BotZonePmc4",
+      "isSnipeZone": false,
+      "marker": {
+        "x": -100.309,
+        "y": -22.186554,
+        "z": 21.68
+      },
+      "pointBounds": {
+        "min": {
+          "x": -100.309,
+          "y": -22.186554,
+          "z": 21.68
+        },
+        "max": {
+          "x": -100.309,
+          "y": -22.186554,
+          "z": 21.68
+        }
+      }
+    },
+    {
+      "name": "BotZonePmc5",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 34.4400635,
+        "y": -20.8822422,
+        "z": 40.75
+      },
+      "pointBounds": {
+        "min": {
+          "x": 34.4400635,
+          "y": -20.8822422,
+          "z": 40.75
+        },
+        "max": {
+          "x": 34.4400635,
+          "y": -20.8822422,
+          "z": 40.75
+        }
+      }
+    },
+    {
+      "name": "BotZonePmc6",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 6.763,
+        "y": -20.85,
+        "z": -28.66
+      },
+      "pointBounds": {
+        "min": {
+          "x": 6.763,
+          "y": -20.85,
+          "z": -28.66
+        },
+        "max": {
+          "x": 6.763,
+          "y": -20.85,
+          "z": -28.66
+        }
+      }
+    },
+    {
+      "name": "BotZoneUpper",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 13.770000000000001,
+        "y": 17.571371550000002,
+        "z": 16.3
+      },
+      "pointBounds": {
+        "min": {
+          "x": -3.72,
+          "y": 17.5500031,
+          "z": 4.72
+        },
+        "max": {
+          "x": 31.26,
+          "y": 17.59274,
+          "z": 27.88
+        }
+      }
+    },
+    {
+      "name": "BotZoneUpperLabs",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 14.784999999999998,
+        "y": 9.198877,
+        "z": 18.720000000000002
+      },
+      "pointBounds": {
+        "min": {
+          "x": -3.55,
+          "y": 8.799999,
+          "z": -9.44
+        },
+        "max": {
+          "x": 33.12,
+          "y": 9.597755,
+          "z": 46.88
+        }
+      }
+    },
+    {
+      "name": "BotZoneUpperLiving",
+      "isSnipeZone": false,
+      "marker": {
+        "x": 16.915,
+        "y": 11.451942445,
+        "z": 33.98
+      },
+      "pointBounds": {
+        "min": {
+          "x": -3.07,
+          "y": 5.35000229,
+          "z": -1.61
+        },
+        "max": {
+          "x": 36.9,
+          "y": 17.5538826,
+          "z": 69.57
+        }
+      }
+    }
+  ],
+  "spawnPoints": [
+    {
+      "id": "032ce7b6-5439-4897-bc97-099cbe2138d9",
+      "position": {
+        "x": 84.387,
+        "y": -22.02,
+        "z": -25.4839973
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "083dde2b-11ff-445c-8e41-63ce4e7f9704",
+      "position": {
+        "x": 82.15,
+        "y": -22.1519279,
+        "z": -25.89
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "0b0b898a-34ec-4fd4-b5d2-099e55e3384b",
+      "position": {
+        "x": 3.775,
+        "y": -20.796,
+        "z": -80.537
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "0de4621f-9263-44e7-a0ce-9ecbc4c60805",
+      "position": {
+        "x": -2.70000076,
+        "y": 5.35000229,
+        "z": 42.2
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneEol_spawn1",
+      "isSnipeZone": false
+    },
+    {
+      "id": "0f170e79-8c67-4f2c-8b9f-8f3629a4b0f4",
+      "position": {
+        "x": 23.29,
+        "y": -27.2258949,
+        "z": 200.12
+      },
+      "categoryMask": 64,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneDepotAmbushCrate",
+      "isSnipeZone": false
+    },
+    {
+      "id": "1780dcd1-a1f3-4408-afa0-385f51463107",
+      "position": {
+        "x": -125.496,
+        "y": -27.2216988,
+        "z": 65.851
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "1a2d1959-8708-4938-af6f-8a64a2710ae9",
+      "position": {
+        "x": 76.04,
+        "y": -22.09,
+        "z": 18.21
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "1f7f62f0-6d22-40a3-ac09-f5d5fd19d324",
+      "position": {
+        "x": 31.26,
+        "y": 17.5500031,
+        "z": 4.72
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneUpper",
+      "isSnipeZone": false
+    },
+    {
+      "id": "220cfb8c-6991-4383-9c12-be7ecc88886f",
+      "position": {
+        "x": 26.3,
+        "y": 9.5,
+        "z": 17.9
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneEol_spawn2",
+      "isSnipeZone": false
+    },
+    {
+      "id": "361dfd18-0d60-474a-9f69-905f7b1104ce",
+      "position": {
+        "x": 23.89,
+        "y": 17.5500031,
+        "z": 25.28
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneUpper",
+      "isSnipeZone": false
+    },
+    {
+      "id": "398e6d01-6bcf-453e-b8cc-b3c8a2639c08",
+      "position": {
+        "x": 5.61500025,
+        "y": -20.796,
+        "z": -80.717
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "3a369d5c-287c-40f0-a873-ff3e86c293c8",
+      "position": {
+        "x": 80.0320053,
+        "y": -22.1519279,
+        "z": -23.8689976
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "40d9324b-9301-4202-99d0-cad0ace5d3a6",
+      "position": {
+        "x": 6.545,
+        "y": -20.796,
+        "z": -81.68301
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "41e784c5-95c3-498d-a4a6-d631e17c4098",
+      "position": {
+        "x": 79.119,
+        "y": -21.865,
+        "z": 16.852
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "437b3f92-d0c9-41c2-b030-5e6965700330",
+      "position": {
+        "x": 10.018,
+        "y": -26.44,
+        "z": 89.304
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "447df648-cfc8-46b5-909f-3aca769c76e2",
+      "position": {
+        "x": 6.763,
+        "y": -20.85,
+        "z": -28.66
+      },
+      "categoryMask": 64,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZonePmc6",
+      "isSnipeZone": false
+    },
+    {
+      "id": "44bb506a-d4fc-4ee3-a994-8499bed4a2db",
+      "position": {
+        "x": 1.96,
+        "y": -20.85,
+        "z": 9.5
+      },
+      "categoryMask": 64,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneDepotEnter3",
+      "isSnipeZone": false
+    },
+    {
+      "id": "45bac996-10f4-43d4-9c37-e9ea23491a01",
+      "position": {
+        "x": 21.3551712,
+        "y": 9.549999,
+        "z": 1.76206946
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneEol_spawn2",
+      "isSnipeZone": false
+    },
+    {
+      "id": "49497b9e-80ce-424f-9ba2-301c07738326",
+      "position": {
+        "x": -43.98,
+        "y": -20.8487988,
+        "z": -92.62
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "4a8b1be0-a242-44e7-b0c7-733f3928d362",
+      "position": {
+        "x": 79.8540039,
+        "y": -22.127,
+        "z": -25.487
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "4a91faf6-0228-4eeb-ae5d-c54d597ede73",
+      "position": {
+        "x": 43.66,
+        "y": -20.8502045,
+        "z": 59.11
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "4b310572-fb38-4273-ad7a-d8c5202a20ea",
+      "position": {
+        "x": 6.9088254,
+        "y": 5.35000229,
+        "z": 66.78529
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneEol_spawn1",
+      "isSnipeZone": false
+    },
+    {
+      "id": "4f7ada69-9612-4218-a36e-f848a7342ba6",
+      "position": {
+        "x": -70.9,
+        "y": -27.1805325,
+        "z": 157.29
+      },
+      "categoryMask": 64,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneDepotAmbushCrate",
+      "isSnipeZone": false
+    },
+    {
+      "id": "50c7b241-a202-4efc-b00b-34d676227ea2",
+      "position": {
+        "x": 11.240119,
+        "y": 25.6098824,
+        "z": 2.79940629
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneEol_spawn5",
+      "isSnipeZone": false
+    },
+    {
+      "id": "51feb013-db1c-4b8b-9743-5d7cd8fcab8a",
+      "position": {
+        "x": -189.11,
+        "y": -22.151989,
+        "z": -28.44
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "5382242f-f998-4f4f-96eb-6f69e8d0fa93",
+      "position": {
+        "x": -28.3000011,
+        "y": 15.5500031,
+        "z": 10.000001
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneEol_spawn4",
+      "isSnipeZone": false
+    },
+    {
+      "id": "5c4990d9-5ca6-403b-8cbc-b9e4b8e967e2",
+      "position": {
+        "x": 25.1,
+        "y": 17.5500031,
+        "z": 18.3
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneEol_spawn3",
+      "isSnipeZone": false
+    },
+    {
+      "id": "5f122251-be2b-4638-9626-9aa72ecc4baa",
+      "position": {
+        "x": 22.5911789,
+        "y": 17.5500031,
+        "z": -7.21470737
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneEol_spawn3",
+      "isSnipeZone": false
+    },
+    {
+      "id": "66708f8e-6465-4ef8-9733-f61410c88287",
+      "position": {
+        "x": 16.45,
+        "y": 9.597755,
+        "z": 21.82
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneUpperLabs",
+      "isSnipeZone": false
+    },
+    {
+      "id": "67ba2432-723f-4605-8160-1b795a93d739",
+      "position": {
+        "x": 6.83400249,
+        "y": -26.255,
+        "z": 88.554
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "680fc7f7-067a-4061-8644-085b65f544fa",
+      "position": {
+        "x": 34.4400635,
+        "y": -20.8822422,
+        "z": 40.75
+      },
+      "categoryMask": 64,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZonePmc5",
+      "isSnipeZone": false
+    },
+    {
+      "id": "6a592372-f36d-4369-8239-68c40a5c038f",
+      "position": {
+        "x": -31.6999931,
+        "y": 5.35000229,
+        "z": 72.6
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneEol_spawn1",
+      "isSnipeZone": false
+    },
+    {
+      "id": "6c7f365c-073f-4129-8174-bb4cd9d87b66",
+      "position": {
+        "x": 57.735,
+        "y": -20.8502045,
+        "z": 69.467
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "6d2b0cb2-c128-45dd-b612-87fb67c7a436",
+      "position": {
+        "x": 30.5999928,
+        "y": 5.35000229,
+        "z": 10.5000019
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneEol_spawn1",
+      "isSnipeZone": false
+    },
+    {
+      "id": "6d6cc0cf-8961-4629-9372-080baf836151",
+      "position": {
+        "x": -100.309,
+        "y": -22.186554,
+        "z": 21.68
+      },
+      "categoryMask": 64,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZonePmc4",
+      "isSnipeZone": false
+    },
+    {
+      "id": "7444e19a-4fb6-4233-a3b8-6e2f3a5d7908",
+      "position": {
+        "x": 16.71,
+        "y": 17.5538826,
+        "z": 20.34
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneUpperLiving",
+      "isSnipeZone": false
+    },
+    {
+      "id": "74769bf9-d020-4783-ad81-dd67ea7f55b7",
+      "position": {
+        "x": -126.16,
+        "y": -27.2216988,
+        "z": 68.61
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "74c420e1-4d8b-4e7f-8e3e-9f2c096f04d5",
+      "position": {
+        "x": 78.926,
+        "y": -21.865,
+        "z": 18.826
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "782589d3-2961-4f7f-b683-8a35681bf3e6",
+      "position": {
+        "x": 0.807107,
+        "y": 17.5500031,
+        "z": 10.6
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneEol_spawn3",
+      "isSnipeZone": false
+    },
+    {
+      "id": "7ad0d5fe-b9e3-4f37-a984-cf108e778207",
+      "position": {
+        "x": 1.57,
+        "y": -20.9,
+        "z": -56.82
+      },
+      "categoryMask": 64,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZonePmc1",
+      "isSnipeZone": false
+    },
+    {
+      "id": "86616ae4-833a-432a-a8e5-d6f6cafb95e0",
+      "position": {
+        "x": 10.0840006,
+        "y": -25.9502659,
+        "z": 86.804
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "89db15cc-e461-4b42-bf14-5a03f956df48",
+      "position": {
+        "x": -42.95,
+        "y": -20.8487968,
+        "z": -91.87
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "8a8b2704-55f6-4b1e-ac5c-ce988112715a",
+      "position": {
+        "x": 56.53,
+        "y": -20.8502045,
+        "z": 68.26
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "8acdd087-99a7-46dd-bf7b-2fcb2f378ec0",
+      "position": {
+        "x": 2.3,
+        "y": -20.9,
+        "z": 45.6
+      },
+      "categoryMask": 64,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZonePmc2",
+      "isSnipeZone": false
+    },
+    {
+      "id": "8c372862-27dd-4e9a-b9c7-ff524eff9887",
+      "position": {
+        "x": 19.18,
+        "y": 9.56826,
+        "z": 46.88
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneUpperLabs",
+      "isSnipeZone": false
+    },
+    {
+      "id": "8f97127d-62a5-493e-816a-e752e438d157",
+      "position": {
+        "x": 84.39,
+        "y": -22.15193,
+        "z": -24.0299988
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "913c43fb-c7b1-4b60-9e63-0a5e47464345",
+      "position": {
+        "x": 76.328,
+        "y": -22.139,
+        "z": 20.185
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "92bb69ad-0fee-4d90-901b-e620e911df30",
+      "position": {
+        "x": 11.9,
+        "y": 9.5,
+        "z": 9.4
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneEol_spawn2",
+      "isSnipeZone": false
+    },
+    {
+      "id": "92ccb9cc-0ce0-469c-8d29-d56ff6ca4c6b",
+      "position": {
+        "x": -3.72,
+        "y": 17.59274,
+        "z": 27.88
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneUpper",
+      "isSnipeZone": false
+    },
+    {
+      "id": "96b4fe6b-79e6-4af7-aa75-3df5b67737a8",
+      "position": {
+        "x": -188.181,
+        "y": -22.1519871,
+        "z": -27.437
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "9a242751-a180-4381-b7fa-9142f976b877",
+      "position": {
+        "x": -22.0604782,
+        "y": -11.1499977,
+        "z": -20.032
+      },
+      "categoryMask": 64,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneDepotParapet2",
+      "isSnipeZone": false
+    },
+    {
+      "id": "9c0e31a8-2008-41ef-b42b-b8888cc523ba",
+      "position": {
+        "x": 45.72,
+        "y": -20.8502045,
+        "z": 65.47
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "9ff6bcc0-d01e-4cb9-887a-42818a5b0269",
+      "position": {
+        "x": 5.40000057,
+        "y": 5.415501,
+        "z": -7.699996
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneEol_spawn1",
+      "isSnipeZone": false
+    },
+    {
+      "id": "a08e1ecd-aa92-4421-b3ff-a2c0378e75ad",
+      "position": {
+        "x": 1.50000572,
+        "y": 25.5500031,
+        "z": 18.4000015
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneEol_spawn5",
+      "isSnipeZone": false
+    },
+    {
+      "id": "a628bb96-1890-4092-b2cf-b58aa4d9c339",
+      "position": {
+        "x": 7.83400249,
+        "y": -25.97,
+        "z": 86.554
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "a79f7d96-f775-4ba3-b868-48b22f97a2bd",
+      "position": {
+        "x": 30.248,
+        "y": 5.38658047,
+        "z": 20.37
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneUpperLiving",
+      "isSnipeZone": false
+    },
+    {
+      "id": "a911177b-02ed-410c-a9c9-c67edccb7973",
+      "position": {
+        "x": -29.39999,
+        "y": 5.35000229,
+        "z": 47.6
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneEol_spawn1",
+      "isSnipeZone": false
+    },
+    {
+      "id": "aaed13fe-3490-4902-a684-f3e83dac606e",
+      "position": {
+        "x": -3.07,
+        "y": 5.35000229,
+        "z": -1.61
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneUpperLiving",
+      "isSnipeZone": false
+    },
+    {
+      "id": "aeb2b586-e208-478e-ae1d-d00c89448773",
+      "position": {
+        "x": 34.25,
+        "y": 5.35000229,
+        "z": 39.29
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneUpperLiving",
+      "isSnipeZone": false
+    },
+    {
+      "id": "b08f77f4-2ea3-4e33-a214-b6d2ed431c68",
+      "position": {
+        "x": -43.835,
+        "y": -20.843,
+        "z": -90.532
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "b1355b49-f4d7-4012-bfcb-eca12f0b8e45",
+      "position": {
+        "x": -122.95,
+        "y": -27.2216988,
+        "z": 66.41
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "b1ec6e3f-8c27-4d3e-889c-6fcc8964d7f8",
+      "position": {
+        "x": 36.9,
+        "y": 5.37650156,
+        "z": 6.87
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneUpperLiving",
+      "isSnipeZone": false
+    },
+    {
+      "id": "b3d1301a-fed2-489e-baf8-36435c89128e",
+      "position": {
+        "x": -2.96,
+        "y": 17.554203,
+        "z": 10
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneUpper",
+      "isSnipeZone": false
+    },
+    {
+      "id": "b4a4324f-036e-4744-9ed5-683ee666999e",
+      "position": {
+        "x": -124.75,
+        "y": -27.2216988,
+        "z": 67.85
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "b67f27bc-1d30-4e46-a373-d85bef84deeb",
+      "position": {
+        "x": 76.17,
+        "y": -22.09,
+        "z": 16.83
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "b996442c-e542-4d1b-adc2-578c8e8a2d93",
+      "position": {
+        "x": 28.1999989,
+        "y": 5.38775969,
+        "z": 52.6
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneEol_spawn1",
+      "isSnipeZone": false
+    },
+    {
+      "id": "bdd443e6-cf7d-4cbd-9161-4a4af7f6004f",
+      "position": {
+        "x": 36.16,
+        "y": 5.35000229,
+        "z": 47.67
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneUpperLiving",
+      "isSnipeZone": false
+    },
+    {
+      "id": "c13251ee-d58f-4d16-8fa5-602a83577294",
+      "position": {
+        "x": -45.68,
+        "y": -20.8488045,
+        "z": -93.35
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "c2b38f2e-151d-49e5-a1ba-e590fbf46671",
+      "position": {
+        "x": -55.5253372,
+        "y": 6.155397,
+        "z": 6.928
+      },
+      "categoryMask": 64,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneDepotTopLadder1",
+      "isSnipeZone": false
+    },
+    {
+      "id": "c3b01ade-a458-47b4-9b4a-b5a13591ccae",
+      "position": {
+        "x": -126.525,
+        "y": -27.2216988,
+        "z": 67.217
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "c700fe3d-804c-453e-9c8c-cc37a7cf6836",
+      "position": {
+        "x": -185.49,
+        "y": -22.1519871,
+        "z": -29.185
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "c9230626-85a4-4181-a1c3-bc96493c9948",
+      "position": {
+        "x": -187.251,
+        "y": -22.151989,
+        "z": -29.335
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "c9e58556-6c65-4708-a41a-671d83e55833",
+      "position": {
+        "x": 38.09999,
+        "y": 5.47000027,
+        "z": 33
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneEol_spawn1",
+      "isSnipeZone": false
+    },
+    {
+      "id": "cccd4077-1f51-4458-8286-29ef22f3e019",
+      "position": {
+        "x": 4.755,
+        "y": -20.796,
+        "z": -81.5470047
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "cf9c1917-03e5-4339-bd53-853603a08493",
+      "position": {
+        "x": -43.66,
+        "y": -20.8487968,
+        "z": -94.2
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "d1ab9c41-bacc-475d-afb7-857709bc3e89",
+      "position": {
+        "x": -104.06,
+        "y": -22.1999989,
+        "z": -42.1
+      },
+      "categoryMask": 64,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZonePmc3",
+      "isSnipeZone": false
+    },
+    {
+      "id": "d78b7d11-3e3e-4262-951b-939cc42dd3df",
+      "position": {
+        "x": 37.56,
+        "y": -27.1999989,
+        "z": 216.08
+      },
+      "categoryMask": 64,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneDepotAmbushCrate",
+      "isSnipeZone": false
+    },
+    {
+      "id": "d8f310a4-0f9c-4bde-a619-f738b62f459b",
+      "position": {
+        "x": 21.7,
+        "y": 9.5,
+        "z": -12.4000006
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneEol_spawn2",
+      "isSnipeZone": false
+    },
+    {
+      "id": "da79cf38-2bc8-422b-bbfc-47ccd3785310",
+      "position": {
+        "x": -3.55,
+        "y": 8.799999,
+        "z": -5.69
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneUpperLabs",
+      "isSnipeZone": false
+    },
+    {
+      "id": "dad6f8b9-cbe8-404e-812c-d82b8b8c2c27",
+      "position": {
+        "x": 20.1,
+        "y": 9.501199,
+        "z": 31.7999973
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneEol_spawn2",
+      "isSnipeZone": false
+    },
+    {
+      "id": "db01a76f-2528-4a7f-a4c5-d8a83af87b24",
+      "position": {
+        "x": 15.9999971,
+        "y": 4.63059235,
+        "z": 32.6
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneEol_spawn1",
+      "isSnipeZone": false
+    },
+    {
+      "id": "e112a04e-4dda-4e39-a9d9-4edd1ca4fac8",
+      "position": {
+        "x": 8,
+        "y": 5.35000229,
+        "z": 52.9
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneEol_spawn1",
+      "isSnipeZone": false
+    },
+    {
+      "id": "e23e9633-b79a-4004-9ca6-6b1b47a0ceab",
+      "position": {
+        "x": 5.36,
+        "y": -25.61,
+        "z": 83.73
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "e3177126-c646-4e17-be69-4aa03cd2f639",
+      "position": {
+        "x": 29,
+        "y": 5.35000229,
+        "z": 69.57
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneUpperLiving",
+      "isSnipeZone": false
+    },
+    {
+      "id": "e322c3b2-900c-4941-9a89-b7c169e8e280",
+      "position": {
+        "x": 10.14,
+        "y": -20.9,
+        "z": -18.42
+      },
+      "categoryMask": 64,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneDepotEnter3",
+      "isSnipeZone": false
+    },
+    {
+      "id": "e5f6a3f7-a4e4-4f1f-a5bf-1e832dbd61e1",
+      "position": {
+        "x": 34.3,
+        "y": 17.5500031,
+        "z": 7.70000029
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneEol_spawn3",
+      "isSnipeZone": false
+    },
+    {
+      "id": "e86176c3-7cd3-4486-8372-621df702fc01",
+      "position": {
+        "x": 5.8,
+        "y": -20.796,
+        "z": -82.4
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "ee205144-92e0-430f-a64a-13c40f11d5de",
+      "position": {
+        "x": 1.00000024,
+        "y": 21.5500031,
+        "z": 21
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneEol_spawn4",
+      "isSnipeZone": false
+    },
+    {
+      "id": "f0900bf6-41ea-4322-a696-eb8787a8747a",
+      "position": {
+        "x": 33.12,
+        "y": 9.5,
+        "z": 32.07
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneUpperLabs",
+      "isSnipeZone": false
+    },
+    {
+      "id": "f0b00bed-c566-4a80-9404-a154d62d2ec2",
+      "position": {
+        "x": -40.94,
+        "y": -20.85,
+        "z": 5.86
+      },
+      "categoryMask": 64,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneDepotLadderGuard",
+      "isSnipeZone": false
+    },
+    {
+      "id": "f245f919-af36-4196-8fd4-c5bed939b06d",
+      "position": {
+        "x": -41.82,
+        "y": -27.1999989,
+        "z": 215.6
+      },
+      "categoryMask": 64,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneDepotAmbushCrate",
+      "isSnipeZone": false
+    },
+    {
+      "id": "f24a98b1-a40e-48e5-834c-77da31c32839",
+      "position": {
+        "x": 20.28,
+        "y": 9.549999,
+        "z": -9.44
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneUpperLabs",
+      "isSnipeZone": false
+    },
+    {
+      "id": "f595e942-6e2f-41b9-99bf-8886fe44531c",
+      "position": {
+        "x": -70.773,
+        "y": -27.25,
+        "z": 182.997
+      },
+      "categoryMask": 64,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneDepotAmbushCrate",
+      "isSnipeZone": false
+    },
+    {
+      "id": "f71ada7b-f6e8-4962-91bb-5fc66261f4bc",
+      "position": {
+        "x": -184.078,
+        "y": -22.151989,
+        "z": -27.842
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    },
+    {
+      "id": "fc54923a-5be0-4a38-956a-da3f76118336",
+      "position": {
+        "x": -0.499391556,
+        "y": 9.544054,
+        "z": 1.47621942
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneEol_spawn2",
+      "isSnipeZone": false
+    },
+    {
+      "id": "fc6ee8d5-501d-4473-a745-bc8445da144c",
+      "position": {
+        "x": 7.599999,
+        "y": 25.6999969,
+        "z": 33.1
+      },
+      "categoryMask": 6,
+      "sideMask": 4,
+      "infiltration": "",
+      "botZoneName": "BotZoneEol_spawn5",
+      "isSnipeZone": false
+    },
+    {
+      "id": "fdbbea4e-240d-4b96-bfb8-f63d346f3a30",
+      "position": {
+        "x": 44.54,
+        "y": -20.8502045,
+        "z": 60.838
+      },
+      "categoryMask": 1,
+      "sideMask": 7,
+      "infiltration": "eol_common",
+      "botZoneName": null,
+      "isSnipeZone": false
+    }
+  ],
+  "triggers": [
+    {
+      "triggerName": "botEvent",
+      "triggerId": "PovadyrState2",
+      "sources": [
+        "vanilla wave"
+      ]
+    },
+    {
+      "triggerName": "botEvent",
+      "triggerId": "AmbushCrate1",
+      "sources": [
+        "vanilla wave"
+      ]
+    }
+  ]
+}

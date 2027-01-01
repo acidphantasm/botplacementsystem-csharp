@@ -73,7 +73,13 @@ public class VanillaAdjustments(
 
     public void CheckAndAddScavBrainTypes()
     {
-        foreach (var (map, source) in new[] { ("labyrinth", "laboratory"), ("icebreaker", "shoreline"), ("terminal", "shoreline") })
+        List<(string Map, string Source)> brainDefaults = [("labyrinth", "laboratory"), ("icebreaker", "shoreline"), ("terminal", "shoreline")];
+        if (ModConfig.SeasonBackportInstalled)
+        {
+            brainDefaults.Add(("end_of_line", "laboratory"));
+        }
+
+        foreach (var (map, source) in brainDefaults)
         {
             foreach (var brains in pmcConfig.PmcType.Values)
             {

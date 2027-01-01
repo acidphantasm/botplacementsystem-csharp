@@ -36,9 +36,9 @@ internal class BossSpawnScenarioSpawnProgressPatch : ModulePatch
             }
 
             var currentBossLocationSpawn = wave;
-            var bossName = currentBossLocationSpawn.BossType.ToString();
+            var bossName = TrackedName(currentBossLocationSpawn.BossType);
 
-            if (!TrackedBosses.Contains(currentBossLocationSpawn.BossType))
+            if (bossName == null)
             {
                 continue;
             }

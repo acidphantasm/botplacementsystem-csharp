@@ -264,6 +264,8 @@ public class ValidLocationsMinMax
         get; set;
     }
 
+    public PmcCountRange EndOfLine { get; set; } = new() { Min = 4, Max = 10 };
+
     public required PmcCountRange Terminal
     {
         get; set;
@@ -294,6 +296,7 @@ public class ValidLocationsMinMax
             "laboratory_dark" => LaboratoryDark,
             "laboratory_event" => LaboratoryEvent,
             "icebreaker" => Icebreaker,
+            "end_of_line" => EndOfLine,
             "terminal" => Terminal,
             "labyrinth" => Labyrinth,
             _ => throw new KeyNotFoundException($"Map key '{key}' not found.")
@@ -349,6 +352,9 @@ public class ValidLocationsMinMax
                     break;
                 case "icebreaker":
                     Icebreaker = value;
+                    break;
+                case "end_of_line":
+                    EndOfLine = value;
                     break;
                 case "terminal":
                     Terminal = value;
@@ -445,6 +451,8 @@ public class ValidLocationInt
         get; set;
     }
 
+    public int EndOfLine { get; set; }
+
     public int Terminal
     {
         get; set;
@@ -476,6 +484,7 @@ public class ValidLocationInt
             "laboratory_dark" => LaboratoryDark,
             "laboratory_event" => LaboratoryEvent,
             "icebreaker" => Icebreaker,
+            "end_of_line" => EndOfLine,
             "terminal" => Terminal,
             "labyrinth" => Labyrinth,
             _ => throw new KeyNotFoundException($"Map key '{key}' not found.")
@@ -531,6 +540,9 @@ public class ValidLocationInt
                     break;
                 case "icebreaker":
                     Icebreaker = value;
+                    break;
+                case "end_of_line":
+                    EndOfLine = value;
                     break;
                 case "terminal":
                     Terminal = value;
@@ -757,7 +769,7 @@ public record ScavConfig
     {
         var enabled = map switch
         {
-            "icebreaker" or "terminal" or "labyrinth" or "laboratory" or "laboratory_dark" or "laboratory_event" => false,
+            "end_of_line" or "icebreaker" or "terminal" or "labyrinth" or "laboratory" or "laboratory_dark" or "laboratory_event" => false,
             _ => true
         };
 

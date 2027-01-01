@@ -2,6 +2,15 @@ using System.Collections.Generic;
 
 namespace BotPlacementSystemServer.Models;
 
+[System.Flags]
+public enum PmcWavePool
+{
+    None = 0,
+    Player = 1,
+    Fallback = 2,
+    Both = Player | Fallback
+}
+
 public sealed record SpawnClusterOptions(bool AllowWaves = true, int MinimumPlayerDistance = 0, string Name = "")
 {
     public static string Key(string cluster, string pointId)
@@ -61,6 +70,7 @@ public class RaidClientSettings
             "tarkovstreets" => StreetsScavSpawnDistanceCheck,
             "woods" => WoodsScavSpawnDistanceCheck,
             "icebreaker" => IcebreakerScavSpawnDistanceCheck,
+            "end_of_line" => EndOfLineScavSpawnDistanceCheck,
             "terminal" => TerminalScavSpawnDistanceCheck,
             "labyrinth" => LabyrinthScavSpawnDistanceCheck,
             _ => 10f,
@@ -95,6 +105,8 @@ public class RaidClientSettings
     public int LaboratoryEventMapLimit { get; set; } = 19;
     public int IcebreakerMapLimit { get; set; } = 20;
     public int TerminalMapLimit { get; set; } = 22;
+
+    public int EndOfLineMapLimit { get; set; } = 25;
     public int LabyrinthMapLimit { get; set; } = 13;
 
     public bool RegressiveChances { get; set; }
@@ -135,6 +147,8 @@ public class RaidClientSettings
     public float LaboratoryEventPmcSpawnDistanceCheck { get; set; } = 40f;
     public float IcebreakerPmcSpawnDistanceCheck { get; set; } = 50f;
     public float TerminalPmcSpawnDistanceCheck { get; set; } = 50f;
+
+    public float EndOfLinePmcSpawnDistanceCheck { get; set; } = 50f;
     public float LabyrinthPmcSpawnDistanceCheck { get; set; } = 20f;
 
     public int SoftCap { get; set; } = 3;
@@ -199,6 +213,8 @@ public class RaidClientSettings
     public float LaboratoryEventScavSpawnDistanceCheck { get; set; } = 40f;
     public float IcebreakerScavSpawnDistanceCheck { get; set; } = 45f;
     public float TerminalScavSpawnDistanceCheck { get; set; } = 45f;
+
+    public float EndOfLineScavSpawnDistanceCheck { get; set; } = 45f;
     public float LabyrinthScavSpawnDistanceCheck { get; set; } = 45f;
 
     public bool DespawnScavs { get; set; }
@@ -240,6 +256,7 @@ public class RaidClientSettings
             "tarkovstreets" => StreetsPmcSpawnDistanceCheck,
             "woods" => WoodsPmcSpawnDistanceCheck,
             "icebreaker" => IcebreakerPmcSpawnDistanceCheck,
+            "end_of_line" => EndOfLinePmcSpawnDistanceCheck,
             "terminal" => TerminalPmcSpawnDistanceCheck,
             "labyrinth" => LabyrinthPmcSpawnDistanceCheck,
             _ => 50f,

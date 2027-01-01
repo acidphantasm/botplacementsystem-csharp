@@ -23,8 +23,8 @@ internal class BossProgressiveRegressivePatch : ModulePatch
             return;
         }
 
-        var bossName = data.Profiles[0].Info.Settings.Role;
-        if (!BossSpawnScenarioInitPatch.CanManage(bossName.ToString()) || !BossSpawnTracking.TrackedBosses.Contains(bossName) || (!Plugin.RaidSettings.ProgressiveChances && !Plugin.RaidSettings.RegressiveChances))
+        var bossName = BossSpawnTracking.TrackedName(data.Profiles[0].Info.Settings.Role);
+        if (bossName == null || !BossSpawnScenarioInitPatch.CanManage(bossName) || (!Plugin.RaidSettings.ProgressiveChances && !Plugin.RaidSettings.RegressiveChances))
         {
             return;
         }

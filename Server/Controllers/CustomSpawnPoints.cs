@@ -722,6 +722,56 @@ internal static class CustomSpawnPoints
         }
     }
 
+    public static Dictionary<Guid, PmcWavePool>? GetPmcWavePoints(string map, LocationBase location, HashSet<string> excludedBotSpawns)
+    {
+        if (!ModConfig.SeasonBackportInstalled || map == "end_of_line" || !ModConfig.BossZones.TryGetValue(map, out var catalog))
+        {
+            return null;
+        }
+
+        const int playerCategory = 1;
+        const int botCategory = 2;
+        const int bossCategory = 4;
+        const double positionTolerance = 0.001;
+
+        var authoredPoints = catalog.SpawnPoints.ToDictionary(point => point.Id, StringComparer.OrdinalIgnoreCase);
+        var sniperZones = catalog.Zones.Where(zone => zone.IsSnipeZone == true).Select(zone => zone.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var allowed = new Dictionary<Guid, PmcWavePool>();
+        foreach (var livePoint in location.SpawnPointParams)
+        {
+            if (!authoredPoints.TryGetValue(livePoint.Id, out var point) || !point.AllowWaves || excludedBotSpawns.Contains(point.Id))
+            {
+                continue;
+            }
+
+            // A backport move can retain the GUID while pointing at a different spawn location.
+            if (Math.Abs(livePoint.Position.X - point.Position.X) > positionTolerance
+                || Math.Abs(livePoint.Position.Y - point.Position.Y) > positionTolerance
+                || Math.Abs(livePoint.Position.Z - point.Position.Z) > positionTolerance)
+            {
+                continue;
+            }
+
+            var pool = PmcWavePool.None;
+            if ((point.CategoryMask & playerCategory) != 0 && !string.IsNullOrWhiteSpace(point.Infiltration))
+            {
+                pool |= PmcWavePool.Player;
+            }
+
+            if ((point.CategoryMask & botCategory) != 0 && (point.CategoryMask & bossCategory) == 0 && !sniperZones.Contains(point.BotZoneName ?? ""))
+            {
+                pool |= PmcWavePool.Fallback;
+            }
+
+            if (pool != PmcWavePool.None && Guid.TryParse(point.Id, out var id))
+            {
+                allowed[id] = pool;
+            }
+        }
+
+        return allowed;
+    }
+
     public static Dictionary<string, string> Apply(LocationBase location, out List<string> movedIds, out Dictionary<string, string[]> conflicts, out Dictionary<string, string[]> approvals, out Dictionary<string, bool> startingPoints, out HashSet<string> excludedHumanSpawns, out HashSet<string> excludedBotSpawns, out Dictionary<string, SpawnClusterOptions> clusterOptions)
     {
         clusterOptions = new(StringComparer.OrdinalIgnoreCase);

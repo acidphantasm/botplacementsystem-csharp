@@ -12,7 +12,7 @@ using SPTarkov.Server.Core.Utils.Json;
 [Injectable(InjectionType = InjectionType.Singleton)]
 public class BossSpawns
 {
-    public static readonly Dictionary<string, string> Maps = new()
+    public static Dictionary<string, string> Maps { get; private set; } = new(StringComparer.OrdinalIgnoreCase)
     {
         ["bigmap"] = "Customs",
         ["factory4_day"] = "Factory Day",
@@ -33,6 +33,13 @@ public class BossSpawns
         ["terminal"] = "Terminal",
         ["woods"] = "Woods"
     };
+
+    public static void RegisterEndOfLine()
+    {
+        Maps["end_of_line"] = "End of the Line";
+        Maps = Maps.OrderBy(entry => entry.Value, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(entry => entry.Key, entry => entry.Value, StringComparer.OrdinalIgnoreCase);
+    }
 
     private readonly Dictionary<string, List<(string Key, BossLocationSpawn Wave)>> _native = [];
 

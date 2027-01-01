@@ -32,10 +32,21 @@ public class BossSpawnTracking
         WildSpawnType.sectantPriest
     ];
 
-    public static void UpdateBossSpawnChance(WildSpawnType boss)
-    {
-        var bossName = boss.ToString();
+    // SeasonBackport injects this role into the IL2CPP enum at runtime.
+    private const WildSpawnType Povodyr = (WildSpawnType)86;
 
+    public static string TrackedName(WildSpawnType role)
+    {
+        if (role == Povodyr && Patches.BossSpawnScenarioInitPatch.CanManage("bossPovadyr"))
+        {
+            return "bossPovadyr";
+        }
+
+        return TrackedBosses.Contains(role) ? role.ToString() : null;
+    }
+
+    public static void UpdateBossSpawnChance(string bossName)
+    {
         if (!BossInfoForProfile.TryGetValue(bossName, out var info))
         {
             info = new CustomizedObject

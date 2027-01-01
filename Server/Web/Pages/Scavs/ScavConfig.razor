@@ -44,6 +44,18 @@
                     }
                     else if (ScavHotzonesEnabled)
                     {
+                        @if (GroundMapLayer.ForMap(_map) == null)
+                        {
+                            <div role="group" aria-label="Hotzones">
+                                @foreach (var zone in HotzoneChoices)
+                                {
+                                    var selected = SelectedHotzones.Contains(zone.Name);
+                                    <button type="button" class="abps-zone-chip" aria-pressed="@(selected ? "true" : "false")" @onclick="() => ToggleHotzone(zone.Name)">
+                                        <span class="abps-zone-chip-state" aria-hidden="true">@(selected ? "✓" : "×")</span>@zone.Name
+                                    </button>
+                                }
+                            </div>
+                        }
                         <small class="abps-hotzone-hint">Select a zone to add or remove it as a hotzone.</small>
                         @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(HotzonesChange))
                         {
@@ -58,7 +70,10 @@
                     {
                         <section class="abps-wave-area-controls" aria-label="Scav wave area">
                             <h3>Wave area</h3>
-                            <p>Drag the center to move, an axis to resize, or the diamond to rotate. Highlighted points are inside the ellipse.</p>
+                            @if (GroundMapLayer.ForMap(_map) != null)
+                            {
+                                <p>Drag the center to move, an axis to resize, or the diamond to rotate. Highlighted points are inside the ellipse.</p>
+                            }
                             <div class="abps-wave-area-fields">
                                 <MudNumericField T="double" Format="0.##" Step="0.01" Label="Center X (m)" Value="WaveArea.CenterX" ValueChanged="value => SetWaveArea(WaveArea with { CenterX = value })"/>
                                 <MudNumericField T="double" Format="0.##" Step="0.01" Label="Center Z (m)" Value="WaveArea.CenterZ" ValueChanged="value => SetWaveArea(WaveArea with { CenterZ = value })"/>
@@ -586,6 +601,31 @@
                         </div>
                     </div>
 
+                    @if (ModConfig.SeasonBackportInstalled)
+                    {
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">End of the Line Map Limit</div>
+                                <div class="abps-setting-description">The limit to the total starting scavs spawned.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ScavStartingMapLimitsEndOfLine</span>
+
+
+                                <MudSlider @bind-Value="ScavStartingMapLimitsEndOfLine" ValueLabel="true" Min="0" Max="10" Color="Color.Info" Size="Size.Medium" Disabled="!ScavStartingEnabled" />
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavStartingMapLimitsEndOfLine)))
+                                {
+                                    <MudButton @onclick="UndoScavStartingMapLimitsEndOfLine" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsEndOfLine != 0)
+                                {
+                                    <MudButton @onclick="DefaultScavStartingMapLimitsEndOfLine" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                    }
                     <div class="abps-setting">
                         <div class="abps-setting-copy">
                             <div class="abps-setting-label">Terminal Map Limit</div>
@@ -984,7 +1024,7 @@
     }
     private IEnumerable<BossZoneEntry> HotzoneChoices
     {
-        get => ModConfig.BossZones[_map].Zones.Where(zone => zone is { IsSnipeZone: false, Marker: not null });
+        get => BotPlacementSystemServer.Controllers.ScavSpawns.GetScavZones(_map, false).Where(zone => zone.Marker != null);
     }
     private string[] SelectedHotzones
     {
@@ -1444,6 +1484,26 @@
     private void DefaultScavStartingMapLimitsIcebreaker()
     {
         ScavStartingMapLimitsIcebreaker = 0;
+    }
+
+    private int ScavStartingMapLimitsEndOfLine
+    {
+        get => ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.EndOfLine;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.EndOfLine, nameof(ScavStartingMapLimitsEndOfLine));
+            ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.EndOfLine = value;
+        }
+    }
+
+    private void UndoScavStartingMapLimitsEndOfLine()
+    {
+        ScavStartingMapLimitsEndOfLine = ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.EndOfLine;
+    }
+
+    private void DefaultScavStartingMapLimitsEndOfLine()
+    {
+        ScavStartingMapLimitsEndOfLine = 0;
     }
 
     private int ScavStartingMapLimitsTerminal

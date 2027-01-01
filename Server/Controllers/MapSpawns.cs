@@ -24,7 +24,11 @@ public class MapSpawns(
     RaidLifecycleService raidLifecycleService)
     : IOnLoad
 {
-    private readonly List<string> _validMaps = [.. BossSpawns.Maps.Keys];
+    public static string LocationKey(LocationTable locations, string map)
+    {
+        // SeasonBackport registers its location directly under this dictionary key.
+        return map.Equals("end_of_line", StringComparison.OrdinalIgnoreCase) ? "end_of_line" : locations.GetMappedKey(map);
+    }
 
     public static bool UsesNativeSpawns(string location)
     {
@@ -63,20 +67,20 @@ public class MapSpawns(
     {
         _locationData = locationTable.GetDictionary();
 
-        foreach (var map in _validMaps)
+        foreach (var map in BossSpawns.Maps.Keys)
         {
             if (UsesNativeSpawns(map))
             {
                 continue;
             }
 
-            var actualKey = locationTable.GetMappedKey(map);
+            var actualKey = LocationKey(locationTable, map);
             vanillaAdjustments.FixPmcHostility(_locationData[actualKey].Base);
         }
 
         vanillaAdjustments.CheckAndAddScavBrainTypes();
         vanillaAdjustments.DisableVanillaSettings();
-        foreach (var map in _validMaps)
+        foreach (var map in BossSpawns.Maps.Keys)
         {
             RebuildMap(map);
         }
@@ -84,14 +88,15 @@ public class MapSpawns(
 
     private void RebuildMap(string location)
     {
-        if (!_validMaps.Contains(location))
+        location = location.ToLowerInvariant();
+        if (!BossSpawns.Maps.ContainsKey(location))
         {
             return;
         }
 
         lock (_rebuildLock)
         {
-            var map = _locationData[locationTable.GetMappedKey(location)].Base;
+            var map = _locationData[LocationKey(locationTable, location)].Base;
             var config = ModConfig.OriginalConfig;
             if (UsesNativeSpawns(location))
             {
@@ -190,7 +195,7 @@ public class MapSpawns(
                 return;
             }
 
-            var map = _locationData[locationTable.GetMappedKey(location)].Base;
+            var map = _locationData[LocationKey(locationTable, location)].Base;
             locationBase.OldSpawn = map.OldSpawn;
             locationBase.OfflineOldSpawn = map.OfflineOldSpawn;
             locationBase.NewSpawn = map.NewSpawn;

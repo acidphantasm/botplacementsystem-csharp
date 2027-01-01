@@ -49,7 +49,7 @@ public static class ConfigHelper
                     return false;
                 }
             }
-            else if (property.Name is not ("HotzoneSelections" or "ScavWaveAreas" or "ScavSpacingByMap" or "ScavWavesByMap"))
+            else if (property.Name is not ("EndOfLine" or "EndOfLineMapLimit" or "EndOfLinePmcSpawnDistanceCheck" or "EndOfLineScavSpawnDistanceCheck" or "HotzoneSelections" or "ScavWaveAreas" or "ScavSpacingByMap" or "ScavWavesByMap"))
             {
                 return false;
             }

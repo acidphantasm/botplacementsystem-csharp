@@ -1,0 +1,292 @@
+{
+  "end_of_line": [
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "5",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "followerPovadyr",
+      "BossName": "bossPovadyr",
+      "BossPlayer": false,
+      "BossZone": "BotZoneUpper",
+      "Delay": 0,
+      "ForceSpawn": false,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": [
+        {
+          "BossEscortType": "followerPovadyr",
+          "BossEscortAmount": "2",
+          "BossEscortDifficult": [
+            "normal"
+          ]
+        },
+        {
+          "BossEscortType": "followerPovadyrPhantom",
+          "BossEscortAmount": "5",
+          "BossEscortDifficult": [
+            "normal"
+          ]
+        }
+      ],
+      "Time": 3,
+      "TriggerId": "",
+      "TriggerName": ""
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "4",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "followerPovadyr",
+      "BossName": "followerPovadyr",
+      "BossPlayer": false,
+      "BossZone": "BotZoneEol_spawn1",
+      "Delay": 0,
+      "ForceSpawn": false,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 2,
+      "TriggerId": "",
+      "TriggerName": ""
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "2",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "followerPovadyr",
+      "BossName": "followerPovadyr",
+      "BossPlayer": false,
+      "BossZone": "BotZoneEol_spawn2",
+      "Delay": 0,
+      "ForceSpawn": false,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "PovadyrState2",
+      "TriggerName": "botEvent"
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "1",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "followerPovadyr",
+      "BossName": "followerPovadyr",
+      "BossPlayer": false,
+      "BossZone": "BotZoneEol_spawn3",
+      "Delay": 0,
+      "ForceSpawn": false,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 2,
+      "TriggerId": "",
+      "TriggerName": ""
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "0",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "followerPovadyr",
+      "BossName": "followerPovadyr",
+      "BossPlayer": false,
+      "BossZone": "BotZoneEol_spawn4",
+      "Delay": 0,
+      "ForceSpawn": false,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 2,
+      "TriggerId": "",
+      "TriggerName": ""
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "1",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "followerPovadyr",
+      "BossName": "followerPovadyr",
+      "BossPlayer": false,
+      "BossZone": "BotZoneEol_spawn5",
+      "Delay": 0,
+      "ForceSpawn": false,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "regular",
+        "pve",
+        "pvp-season"
+      ],
+      "Supports": null,
+      "Time": 2,
+      "TriggerId": "",
+      "TriggerName": ""
+    },
+    {
+      "BossChance": 75,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "0",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "followerPovadyr",
+      "BossName": "followerPovadyr",
+      "BossPlayer": false,
+      "BossZone": "BotZoneDepotTopLadder1",
+      "Delay": 0,
+      "ForceSpawn": false,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "pve",
+        "pvp-season",
+        "regular"
+      ],
+      "Supports": null,
+      "Time": -1,
+      "TriggerId": "",
+      "TriggerName": ""
+    },
+    {
+      "BossChance": 0,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "0",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "followerPovadyr",
+      "BossName": "followerPovadyr",
+      "BossPlayer": false,
+      "BossZone": "BotZoneDepotParapet2",
+      "Delay": 0,
+      "ForceSpawn": false,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "pve",
+        "regular"
+      ],
+      "Supports": null,
+      "Time": -1,
+      "TriggerId": "",
+      "TriggerName": ""
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "1,1,1,0,2",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "followerPovadyr",
+      "BossName": "followerPovadyr",
+      "BossPlayer": false,
+      "BossZone": "BotZoneDepotEnter3",
+      "Delay": 0,
+      "ForceSpawn": false,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "pve",
+        "regular"
+      ],
+      "Supports": null,
+      "Time": -1,
+      "TriggerId": "",
+      "TriggerName": ""
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "0",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "followerPovadyr",
+      "BossName": "followerPovadyr",
+      "BossPlayer": false,
+      "BossZone": "BotZoneDepotLadderGuard",
+      "Delay": 0,
+      "ForceSpawn": false,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "pve",
+        "pvp-season",
+        "regular"
+      ],
+      "Supports": null,
+      "Time": -1,
+      "TriggerId": "",
+      "TriggerName": ""
+    },
+    {
+      "BossChance": 100,
+      "BossDifficult": "normal",
+      "BossEscortAmount": "2,2,2,1",
+      "BossEscortDifficult": "normal",
+      "BossEscortType": "followerPovadyr",
+      "BossName": "followerPovadyr",
+      "BossPlayer": false,
+      "BossZone": "BotZoneDepotAmbushCrate",
+      "Delay": 0,
+      "ForceSpawn": true,
+      "IgnoreMaxBots": true,
+      "RandomTimeSpawn": false,
+      "ShowOnTarkovMap": false,
+      "ShowOnTarkovMapPvE": false,
+      "SpawnMode": [
+        "pve",
+        "pvp-season",
+        "regular"
+      ],
+      "Supports": null,
+      "Time": 9999,
+      "TriggerId": "AmbushCrate1",
+      "TriggerName": "botEvent"
+    }
+  ]
+}

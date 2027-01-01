@@ -32,7 +32,7 @@
     <Content Update="Defaults\SpawnPoints\*.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Update="Defaults\BossZones\*.json">
+    <Content Update="Defaults\BossZones\*.json;Defaults\SeasonBackport\*.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Update="Defaults\BotNames.json">

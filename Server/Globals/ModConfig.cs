@@ -1,4 +1,5 @@
 ﻿using System.Reflection;
+using SPTarkov.Server.Core.Models.Spt.Mod;
 using BotPlacementSystemServer.Helpers;
 using BotPlacementSystemServer.Models;
 using BotPlacementSystemServer.Models.Enums;
@@ -14,6 +15,9 @@ using SPTarkov.Server.Core.Helpers.Server;
 [Injectable(InjectionType.Singleton, TypePriority = OnLoadOrder.Preload)]
 public class ModConfig : IOnLoad
 {
+    private readonly IReadOnlyList<SptMod> _installedMods;
+    public static bool SeasonBackportInstalled { get; private set; }
+
     private static JsonUtil _jsonUtil = null!;
     private static FileUtil _fileUtil = null!;
     private static ISptLogger<ModConfig> _logger = null!;
@@ -52,12 +56,14 @@ public class ModConfig : IOnLoad
     public static event Action? ConfigChanged;
 
     public ModConfig(
+        IReadOnlyList<SptMod> installedMods,
         JsonUtil jsonUtil,
         FileUtil fileUtil,
         ModHelper modHelper,
         ISptLogger<ModConfig> logger)
     {
         ModPath = modHelper.GetAbsolutePathToModFolder(Assembly.GetExecutingAssembly());
+        _installedMods = installedMods;
         _jsonUtil = jsonUtil;
         _fileUtil = fileUtil;
         _logger = logger;
@@ -73,14 +79,31 @@ public class ModConfig : IOnLoad
         var botNames = await _jsonUtil.DeserializeFromFileAsync<Dictionary<string, BotRoleDefinition>>(Path.Combine(ModPath, "Defaults", "BotNames.json"), token) ?? throw new ArgumentNullException();
         BotRoleNames = new(botNames, StringComparer.OrdinalIgnoreCase);
         BossWaveDefaults = await _jsonUtil.DeserializeFromFileAsync<BossWaveDefaults>(Path.Combine(ModPath, "Defaults", "Bosses.json"), token) ?? throw new ArgumentNullException();
+        MapBossSpawnDefaults = await _jsonUtil.DeserializeFromFileAsync<MapBossSpawnDefaults>(Path.Combine(ModPath, "Defaults", "MapBossSpawns.json"), token) ?? throw new ArgumentNullException();
+        SeasonBackportInstalled = _installedMods.Any(mod => mod.ModMetadata.ModGuid == "com.sptushonka.seasonbackport.server");
+        if (SeasonBackportInstalled)
+        {
+            var folder = Path.Combine(ModPath, "Defaults", "SeasonBackport");
+            var names = await _jsonUtil.DeserializeFromFileAsync<Dictionary<string, BotRoleDefinition>>(Path.Combine(folder, "BotNames.json"), token) ?? throw new InvalidDataException();
+            var templates = await _jsonUtil.DeserializeFromFileAsync<BossWaveDefaults>(Path.Combine(folder, "Bosses.json"), token) ?? throw new InvalidDataException();
+            var encounters = await _jsonUtil.DeserializeFromFileAsync<MapBossSpawnDefaults>(Path.Combine(folder, "MapBossSpawns.json"), token) ?? throw new InvalidDataException();
+            foreach (var (role, name) in names)
+            {
+                BotRoleNames.Add(role, name);
+                BossWaveDefaults.Add(role, templates[role]);
+            }
+
+            MapBossSpawnDefaults.Add("end_of_line", encounters["end_of_line"]);
+            Controllers.BossSpawns.RegisterEndOfLine();
+        }
+
         foreach (var role in BossWaveDefaults.Keys.Where(role => !BotNames.CanManage(role)).ToList())
         {
             BossWaveDefaults.Remove(role);
         }
-        MapBossSpawnDefaults = await _jsonUtil.DeserializeFromFileAsync<MapBossSpawnDefaults>(Path.Combine(ModPath, "Defaults", "MapBossSpawns.json"), token) ?? throw new ArgumentNullException();
         foreach (var map in Controllers.BossSpawns.Maps.Keys)
         {
-            var catalog = await _jsonUtil.DeserializeFromFileAsync<BossZoneCatalog>(Path.Combine(ModPath, "Defaults", "BossZones", $"{map}.json"), token) ?? throw new ArgumentNullException();
+            var catalog = await _jsonUtil.DeserializeFromFileAsync<BossZoneCatalog>(Path.Combine(ModPath, "Defaults", map == "end_of_line" ? "SeasonBackport" : "BossZones", $"{map}.json"), token) ?? throw new ArgumentNullException();
             BossZones[map] = catalog;
             Controllers.CustomSpawnPoints.Load(map);
         }

@@ -50,6 +50,7 @@ internal class SetMaxBotCountPatch : ModulePatch
             "laboratory_dark" => Plugin.RaidSettings.LaboratoryDarkMapLimit,
             "laboratory_event" => Plugin.RaidSettings.LaboratoryEventMapLimit,
             "icebreaker" => Plugin.RaidSettings.IcebreakerMapLimit,
+            "end_of_line" => Plugin.RaidSettings.EndOfLineMapLimit,
             "terminal" => Plugin.RaidSettings.TerminalMapLimit,
             "labyrinth" => Plugin.RaidSettings.LabyrinthMapLimit,
             _ => 0

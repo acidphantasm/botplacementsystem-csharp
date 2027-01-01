@@ -325,6 +325,29 @@
                         </div>
                     </div>
 
+                    @if (ModConfig.SeasonBackportInstalled)
+                    {
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">End of the Line</div>
+                                <div class="abps-setting-description">Maximum bots on this map. Encounters configured to ignore the cap can exceed it.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@MapBotLimitEndOfLine</span>
+                                <MudSlider T="int" @bind-Value="MapBotLimitEndOfLine" ValueLabel="true" Min="1" Max="50" Step="1" Color="Color.Info" Size="Size.Medium" aria-label="End of the Line" />
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(MapBotLimitEndOfLine)))
+                                {
+                                    <MudButton @onclick="UndoMapBotLimitEndOfLine" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && MapBotLimitEndOfLine != 25)
+                                {
+                                    <MudButton @onclick="DefaultMapBotLimitEndOfLine" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                    }
                     <div class="abps-setting">
                         <div class="abps-setting-copy">
                             <div class="abps-setting-label">Terminal</div>
@@ -701,6 +724,26 @@
     private void DefaultMapBotLimitIcebreaker()
     {
         MapBotLimitIcebreaker = 20;
+    }
+
+    private int MapBotLimitEndOfLine
+    {
+        get => ModConfig.EditorConfig.ClientSettings.EndOfLineMapLimit;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.EndOfLineMapLimit, nameof(MapBotLimitEndOfLine));
+            ModConfig.EditorConfig.ClientSettings.EndOfLineMapLimit = value;
+        }
+    }
+
+    private void UndoMapBotLimitEndOfLine()
+    {
+        MapBotLimitEndOfLine = ModConfig.OriginalConfig.ClientSettings.EndOfLineMapLimit;
+    }
+
+    private void DefaultMapBotLimitEndOfLine()
+    {
+        MapBotLimitEndOfLine = 25;
     }
 
     private int MapBotLimitTerminal

@@ -57,7 +57,7 @@ public class AdjustWavesPatch : AbstractPatch
         }
 
         var mapBase = locationData;
-        var simulatedStart = (_locationTable.GetLocation(location)!.Base.EscapeTimeLimit - mapBase.EscapeTimeLimit) * 60d;
+        var simulatedStart = (_locationTable.GetDictionary()[MapSpawns.LocationKey(_locationTable, location)].Base.EscapeTimeLimit - mapBase.EscapeTimeLimit) * 60d;
         if (simulatedStart <= 0)
         {
             return;

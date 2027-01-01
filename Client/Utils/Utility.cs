@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using BotPlacementSystemClient.Patches;
+using BotPlacementSystemServer.Models;
 using Comfort.Common;
 using EFT;
 using EFT.Game.Spawning;
@@ -259,12 +260,13 @@ internal static class Utility
                 }
             }
 
-            if (playerPoint)
+            var wavePool = BossSpawnScenarioInitPatch.GetPmcWavePool(point.Id);
+            if (playerPoint && (wavePool & PmcWavePool.Player) != 0)
             {
                 WavePlayerSpawnPoints.Add(point);
             }
 
-            if (point.Categories.ContainBotCategory() && !point.Categories.ContainBossCategory() && !point.IsSnipeZone)
+            if ((wavePool & PmcWavePool.Fallback) != 0 && point.Categories.ContainBotCategory() && !point.Categories.ContainBossCategory() && !point.IsSnipeZone)
             {
                 BackupPlayerSpawnPoints.Add(point);
             }

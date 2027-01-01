@@ -17,10 +17,13 @@
         <MudSwitch T="bool" @bind-Value="ShowPmcSpawnPoints" Label="Debug" Color="Color.Primary"/>
     </div>
 </div>
-@if (GroundMapLayer.ForMap(Map) != null)
+@if (ModConfig.PmcSpawnPoints.ContainsKey(Map))
 {
     var selected = Selection.Enabled ? Selection.PointIds.Intersect(Points.Select(point => point.Id)).ToHashSet() : Points.Where(point => point.IsStartingPoint).Select(point => point.Id).ToHashSet();
-    <PmcPointMap @key="Points" Map="@Map" Selected="selected" Disabled="@(!CanSelect)" PointClicked="TogglePoint" ShowClusters="ShowPmcSpawnPoints"/>
+    @if (GroundMapLayer.ForMap(Map) != null)
+    {
+        <PmcPointMap @key="Points" Map="@Map" Selected="selected" Disabled="@(!CanSelect)" PointClicked="TogglePoint" ShowClusters="ShowPmcSpawnPoints"/>
+    }
     <MudSelect T="string" Label="Marked starting positions" MultiSelection="true" Disabled="@(!CanSelect)" SelectedValues="selected" SelectedValuesChanged="SelectGroups"
                MultiSelectionTextFunc="@(ids => $"{ids.Count} marked")" Margin="Margin.Dense" Variant="Variant.Filled">
         @foreach (var point in Points)

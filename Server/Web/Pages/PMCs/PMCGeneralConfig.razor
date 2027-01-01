@@ -478,6 +478,29 @@
                         </div>
                     </div>
 
+                    @if (ModConfig.SeasonBackportInstalled)
+                    {
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">End of the Line</div>
+                                <div class="abps-setting-description">Minimum distance in metres between PMCs and a PMC spawn point.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@PmcSpawnDistanceEndOfLine</span>
+                                <MudSlider T="float" @bind-Value="PmcSpawnDistanceEndOfLine" ValueLabel="true" Min="10" Max="175" Step="0.1f" Color="Color.Info" Size="Size.Medium" aria-label="End of the Line" />
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(PmcSpawnDistanceEndOfLine)))
+                                {
+                                    <MudButton @onclick="UndoPmcSpawnDistanceEndOfLine" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceEndOfLine, 50f))
+                                {
+                                    <MudButton @onclick="DefaultPmcSpawnDistanceEndOfLine" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+                    }
                     <div class="abps-setting">
                         <div class="abps-setting-copy">
                             <div class="abps-setting-label">Terminal</div>
@@ -987,6 +1010,26 @@
     private void DefaultPmcSpawnDistanceIcebreaker()
     {
         PmcSpawnDistanceIcebreaker = 50f;
+    }
+
+    private float PmcSpawnDistanceEndOfLine
+    {
+        get => ModConfig.EditorConfig.ClientSettings.EndOfLinePmcSpawnDistanceCheck;
+        set
+        {
+            Utils.UpdateView(value, ModConfig.OriginalConfig.ClientSettings.EndOfLinePmcSpawnDistanceCheck, nameof(PmcSpawnDistanceEndOfLine));
+            ModConfig.EditorConfig.ClientSettings.EndOfLinePmcSpawnDistanceCheck = value;
+        }
+    }
+
+    private void UndoPmcSpawnDistanceEndOfLine()
+    {
+        PmcSpawnDistanceEndOfLine = ModConfig.OriginalConfig.ClientSettings.EndOfLinePmcSpawnDistanceCheck;
+    }
+
+    private void DefaultPmcSpawnDistanceEndOfLine()
+    {
+        PmcSpawnDistanceEndOfLine = 50f;
     }
 
     private float PmcSpawnDistanceTerminal

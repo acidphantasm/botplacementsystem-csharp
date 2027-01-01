@@ -48,6 +48,7 @@ public record GroundMapLayer(string Image, string Credit, string License, double
         return map switch
         {
             "bigmap" => new GroundMapLayer("Customs-Ground_Level.svg", "Shebuka / Tarkov.dev, modified by acidphantasm", "Shebuka-LICENSE.txt", -372, -306, 698, 235, 180, 1062.48 / 535.17),
+            "end_of_line" => new GroundMapLayer("EndOfLine-Ground.svg", "acidphantasm", "acidphantasm-LICENSE.txt", -208.5, -193.25, 222.75, 257.25, 0, 1725.0 / 1802, Deck: "Ground Level"),
             "factory4_day" or "factory4_night" or "factory_event" => new GroundMapLayer("Factory-Ground_Floor.svg", "Shebuka / Tarkov.dev, modified by dirtbikercj", "Shebuka-LICENSE.txt", -65, -64.5, 77.6, 67.2, 90, 130.82 / 141.23, 0.8),
             "sandbox" or "sandbox_high" => new GroundMapLayer("GroundZero-Ground_Level.svg", "Shebuka / Tarkov.dev", "Shebuka-LICENSE.txt", -99, -124, 249, 364, 90, 488.45 / 348.93),
             "interchange" => new GroundMapLayer("Interchange-Ground_Level.svg", "Shebuka / Tarkov.dev, modified by acidphantasm", "Shebuka-LICENSE.txt", -477.51, -446.57, 610.59, 438.49, 180, 1190.14 / 965.65),
@@ -71,6 +72,7 @@ public record GroundMapLayer(string Image, string Credit, string License, double
 
         var (left, top) = Rotation switch
         {
+            0 => (100 * horizontal, 100 * (1 - vertical)),
             90 => (100 * (1 - vertical), 100 * (1 - horizontal)),
             180 => (100 * (1 - horizontal), 100 * vertical),
             270 => (100 * vertical, 100 * horizontal),
