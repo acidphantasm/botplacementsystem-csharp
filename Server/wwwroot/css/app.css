@@ -387,7 +387,7 @@
     border-radius: 50%;
 }
 
-.abps-pmc-marker[aria-pressed="true"] {
+.abps-pmc-marker[aria-pressed="true"], .abps-legend-symbol .abps-pmc-marker.marked {
     border: 3px solid #ffcb74;
 }
 
@@ -467,6 +467,40 @@
     list-style: none;
 }
 
+.abps-pmc-map-guide li {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    align-items: baseline;
+    gap: .5rem;
+}
+
+.abps-legend-symbol {
+    align-self: start;
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 1.5rem;
+    pointer-events: none;
+}
+
+.abps-legend-symbol > span {
+    position: static;
+    transform: none;
+}
+
+.abps-legend-symbol .abps-human-marker {
+    transform: rotate(45deg);
+}
+
+.abps-legend-symbol .abps-pmc-ring {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.abps-legend-symbol .abps-pmc-marker::before {
+    content: none;
+}
+
 .abps-pmc-ring {
     position: absolute;
     transform: translate(-50%, -50%);
@@ -481,12 +515,14 @@
     background: transparent;
 }
 
-.abps-pmc-map:has(.abps-pmc-marker:is(:hover, :focus-visible)) .abps-pmc-marker.group-preview {
+.abps-pmc-map:has(.abps-pmc-marker:is(:hover, :focus-visible)) .abps-pmc-marker.group-preview,
+.abps-legend-symbol .group-preview {
     outline: 2px solid #ffcb74;
     outline-offset: 3px;
 }
 
-.abps-pmc-map:has(.abps-pmc-marker:is(:hover, :focus-visible)) .abps-pmc-marker.spacing-conflict {
+.abps-pmc-map:has(.abps-pmc-marker:is(:hover, :focus-visible)) .abps-pmc-marker.spacing-conflict,
+.abps-legend-symbol .spacing-conflict {
     box-shadow: 0 0 0 3px #ea8993;
 }
 

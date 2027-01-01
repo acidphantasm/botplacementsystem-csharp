@@ -72,17 +72,20 @@
         <MapCredit MapName="@BossSpawns.Maps[Map]" Credit="@layer.Credit" License="@layer.License"/>
     </div>
     <ul class="abps-pmc-map-guide" aria-label="Starting position map guide">
-        <li><strong>Center dash</strong> — Marked for starting PMCs only. PMC waves are disabled here.</li>
+        <li><span class="abps-legend-symbol" aria-hidden="true"><span class="abps-pmc-marker"></span></span><span><strong>Unmarked point</strong>   Available to select for starting PMCs.</span></li>
+        <li><span class="abps-legend-symbol" aria-hidden="true"><span class="abps-pmc-marker marked"></span></span><span><strong>Amber border</strong>   Marked starting position.</span></li>
+        <li><span class="abps-legend-symbol" aria-hidden="true"><span class="abps-pmc-marker marked"><span class="abps-pmc-start-only"></span></span></span><span><strong>Center dash</strong>   Marked for starting PMCs only. Waves are disabled here.</span></li>
+        <li><span class="abps-legend-symbol" aria-hidden="true"><span class="abps-pmc-marker group-preview"></span></span><span><strong>Amber highlight</strong>   Hover or focus to preview the cluster or @PmcPositionPlanner.GroupDistance m group. Select to mark or clear it.</span></li>
+        <li><span class="abps-legend-symbol" aria-hidden="true"><span class="abps-pmc-ring"></span></span><span><strong>Dashed ring</strong>   Map spacing for starting PMCs and waves (@distance m).</span></li>
+        <li><span class="abps-legend-symbol" aria-hidden="true"><span class="abps-pmc-ring wave-distance"></span></span><span><strong>Amber dashed ring</strong>   This point overrides wave spacing from human and AI PMCs. Scavs and raid starts use map spacing.</span></li>
+        <li><span class="abps-legend-symbol" aria-hidden="true"><span class="abps-pmc-marker marked spacing-conflict"></span></span><span><strong>Pink border</strong>   Too close for a separate start, including elevation, or in a conflicting cluster. Approved pairs can start inside the ring.</span></li>
         @if (ShowClusters)
         {
-            <li><strong>Green line</strong> — These clusters can host separate starts within the configured spacing.</li>
-            <li><strong>Pink line</strong> — The two labelled clusters are configured to conflict.</li>
+            <li><span class="abps-legend-symbol" aria-hidden="true"><span class="abps-cluster-id">12</span></span><span><strong>Cluster ID</strong>   Points with this ID belong to the same cluster.</span></li>
+            <li><span class="abps-legend-symbol" aria-hidden="true"><span class="abps-human-marker"></span></span><span><strong>Purple diamond</strong>   Human-only spawn point.</span></li>
+            <li><span class="abps-legend-symbol" aria-hidden="true"><svg class="abps-cluster-links" viewBox="0 0 32 20"><line class="abps-approved-link" x1="2" y1="16" x2="30" y2="4"/></svg></span><span><strong>Green line</strong>   Approved pair. These clusters can start inside the normal spacing, including human starts.</span></li>
+            <li><span class="abps-legend-symbol" aria-hidden="true"><svg class="abps-cluster-links" viewBox="0 0 32 20"><line x1="2" y1="16" x2="30" y2="4"/></svg></span><span><strong>Pink line</strong>   Conflicting pair. These clusters cannot both be used for starting PMCs.</span></li>
         }
-        <li><strong>Thick amber border</strong> — Marked starting position.</li>
-        <li><strong>Amber highlight</strong> — Hover or focus a point to preview its assigned cluster or @PmcPositionPlanner.GroupDistance m group. Select it to mark or clear the group.</li>
-        <li><strong>Dashed ring</strong> — Shows the configured @distance m spawn distance for both starting PMCs and later PMC waves.</li>
-        <li><strong>Amber dashed ring</strong> — Wave distance from human and AI PMCs at this point. Scavs and raid starts use map spacing.</li>
-        <li><strong>Pink border</strong> — The marked point is too close for a separate group to start, even after accounting for elevation, or belongs to a conflicting cluster. Approved pairs can start within the ring, including when a human starts in one of the clusters.</li>
     </ul>
 }
 
