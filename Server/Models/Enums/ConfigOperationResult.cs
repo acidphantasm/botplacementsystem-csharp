@@ -4,5 +4,6 @@ public enum ConfigOperationResult
 {
     Success,
     Failure,
-    ActiveProcess
+    ActiveProcess,
+    RestoredDefaults
 }

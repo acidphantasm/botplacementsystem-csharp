@@ -46,10 +46,11 @@ public class ModConfig : IOnLoad
     {
         get; private set;
     }
+    public static ScavConfig DefaultScavConfig { get; private set; } = null!;
     public static AbpsConfig EditorConfig { get; private set; } = null!;
     public static AbpsConfig OriginalConfig { get; private set; } = null!;
 
-    private static int _isActivelyProcessingFlag = 0;
+    private static int _isActivelyProcessingFlag;
 
     public static string ModPath = null!;
 
@@ -71,7 +72,7 @@ public class ModConfig : IOnLoad
 
     public async Task OnLoadAsync(CancellationToken token)
     {
-        EditorConfig = await ReadConfig(token);
+        (EditorConfig, _) = await ReadConfig(token);
         OriginalConfig = DeepClone(EditorConfig);
 
         DefaultScavWaveAreas = await _jsonUtil.DeserializeFromFileAsync<Dictionary<string, ScavWaveArea>>(Path.Combine(ModPath, "Defaults", "ScavWaveAreas.json"), token) ?? throw new ArgumentNullException();
@@ -112,23 +113,62 @@ public class ModConfig : IOnLoad
         HostilityDefaults = await _jsonUtil.DeserializeFromFileAsync<HostilityDefaults>(Path.Combine(ModPath, "Defaults", "Hostility.json"), token) ?? throw new ArgumentNullException();
     }
 
-    private static async Task<AbpsConfig> ReadConfig(CancellationToken token)
+    private static async Task<(AbpsConfig Config, ConfigOperationResult Result)> ReadConfig(CancellationToken token)
     {
         var configPath = Path.Combine(ModPath, "config.json");
         var defaultConfigPath = Path.Combine(ModPath, "Defaults", "config.default.json");
         var defaults = await _fileUtil.ReadFileAsync(defaultConfigPath, token);
-        if (File.Exists(configPath))
+        
+        var shipped = _jsonUtil.Deserialize<AbpsConfig>(defaults) ?? throw new InvalidDataException("Invalid ABPS defaults.");
+        DefaultScavConfig = shipped.ScavConfig;
+        if (!File.Exists(configPath))
         {
-            var config = await _fileUtil.ReadFileAsync(configPath, token);
-            if (!ConfigHelper.IsJsonOutdated(config, defaults))
-            {
-                return _jsonUtil.Deserialize<AbpsConfig>(config) ?? throw new ArgumentNullException();
-            }
-            _logger.Warning("[ABPS] Config schema mismatch. Replacing config.json with the shipped defaults.");
+            File.Copy(defaultConfigPath, configPath);
+            return (shipped, ConfigOperationResult.Success);
+        }
+
+        var defaultSettings = ConfigHelper.ParseConfig(defaults);
+        var saved = await _fileUtil.ReadFileAsync(configPath, token);
+        System.Text.Json.Nodes.JsonObject original;
+        AbpsConfig config;
+        try
+        {
+            original = ConfigHelper.ParseConfig(saved);
+            var merged = original.DeepClone().AsObject();
+            ConfigHelper.ApplyMissingDefaults(merged, defaultSettings);
+            config = _jsonUtil.Deserialize<AbpsConfig>(merged.ToJsonString()) ?? throw new System.Text.Json.JsonException("The saved settings could not be deserialized.");
+        }
+        catch (System.Text.Json.JsonException error)
+        {
+            var backupPath = Path.Combine(ModPath, $"config.invalid.{DateTime.UtcNow:yyyyMMdd-HHmmss-fffffff}.bak");
+            await ReplaceConfig(configPath, defaults, backupPath, token);
+            _logger.Warning($"[ABPS] Could not read config.json. Restored the bundled defaults. Original file saved to {backupPath}. Details: {error.Message}");
+            return (shipped, ConfigOperationResult.RestoredDefaults);
         }
         
-        File.Copy(defaultConfigPath, configPath, true);
-        return _jsonUtil.Deserialize<AbpsConfig>(defaults) ?? throw new ArgumentNullException();
+        var updated = _jsonUtil.Serialize(config, true) ?? throw new InvalidDataException("Unable to serialize the updated ABPS config.");
+        if (!System.Text.Json.Nodes.JsonNode.DeepEquals(original, ConfigHelper.ParseConfig(updated)))
+        {
+            await ReplaceConfig(configPath, updated, configPath + ".bak", token);
+            _logger.Warning("[ABPS] Updated config.json to the current model. Previous settings file saved as config.json.bak.");
+        }
+        
+        return (config, ConfigOperationResult.Success);
+    }
+
+    private static async Task ReplaceConfig(string configPath, string contents, string backupPath, CancellationToken token)
+    {
+        var temporaryPath = Path.Combine(ModPath, $"config.{Guid.NewGuid():N}.tmp");
+        try
+        {
+            await File.WriteAllTextAsync(temporaryPath, contents, token);
+            token.ThrowIfCancellationRequested();
+            File.Replace(temporaryPath, configPath, backupPath);
+        }
+        finally
+        {
+            File.Delete(temporaryPath);
+        }
     }
 
     public static async Task<ConfigOperationResult> ReloadConfig(CancellationToken token = default)
@@ -140,12 +180,13 @@ public class ModConfig : IOnLoad
 
         try
         {
-            EditorConfig = await ReadConfig(token);
+            var (config, result) = await ReadConfig(token);
+            EditorConfig = config;
             OriginalConfig = DeepClone(EditorConfig);
 
             ConfigChanged?.Invoke();
 
-            return ConfigOperationResult.Success;
+            return result;
         }
         catch (Exception ex)
         {

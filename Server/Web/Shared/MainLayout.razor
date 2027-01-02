@@ -371,6 +371,11 @@
                     _unsavedChanges = false;
                     PendingChanges.Clear();
                     break;
+                case ConfigOperationResult.RestoredDefaults:
+                    PendingChanges.Clear();
+                    _unsavedChanges = false;
+                    Snackbar.Add("Could not read config.json. Defaults restored. See the server log for the backup file in the ABPS folder.", Severity.Warning);
+                    break;
                 case ConfigOperationResult.ActiveProcess:
                     Snackbar.Add("Another process is already running.", Severity.Warning, cfg => cfg.ShowCloseIcon = false);
                     break;
@@ -441,6 +446,11 @@
                     _unsavedChanges = false;
                     break;
 
+                case ConfigOperationResult.RestoredDefaults:
+                    PendingChanges.Clear();
+                    _unsavedChanges = false;
+                    Snackbar.Add("Could not read config.json. Defaults restored. See the server log for the backup file in the ABPS folder.", Severity.Warning);
+                    break;
                 case ConfigOperationResult.ActiveProcess:
                     Snackbar.Add("Another process is already running.", Severity.Warning, cfg => cfg.ShowCloseIcon = false);
                     break;
