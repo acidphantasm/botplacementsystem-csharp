@@ -50,11 +50,11 @@ internal static partial class SpawnPointAuthor
         }
         catch (Exception ex)
         {
+            Plugin.LogSource.LogError(ex);
             if (_nameWorld == world)
             {
                 _nameWorld = null;
                 _status = "Could not load cluster names. Reopen the editor to retry.";
-                Plugin.LogSource.LogError(ex);
             }
         }
     }

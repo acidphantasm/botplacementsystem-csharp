@@ -24,10 +24,7 @@ internal class BotsControllerInitPatch : ModulePatch
             return;
         }
 
-        if (AbpsConfig.DebugLogging.Value)
-        {
-            Plugin.LogSource.LogInfo($"Scav controller initialized | Bots enabled={botEnable} | Wave control={enableWaveControl}");
-        }
+        Plugin.DebugLog?.LogInfo($"Scav controller initialized | Bots enabled={botEnable} | Wave control={enableWaveControl}");
 
         if (LocalRaidStartedPatch.BotsDisabled)
         {
@@ -47,10 +44,7 @@ internal class BotsControllerInitPatch : ModulePatch
 
         if (!Utility.Initialized)
         {
-            if (AbpsConfig.DebugLogging.Value)
-            {
-                Plugin.LogSource.LogInfo($"Resetting Cached Client Data");
-            }
+            Plugin.DebugLog?.LogInfo($"Resetting Cached Client Data");
 
             Utility.InitializeSpawnPoints(__instance.BotSpawner._allBotZones);
             CentralScavWaves.CacheInsidePoints(__instance.BotSpawner._allBotZones);
@@ -64,10 +58,7 @@ internal class BotsControllerInitPatch : ModulePatch
 
         Plugin.BotSpawnerInstance = __instance.BotSpawner;
 
-        if (AbpsConfig.DebugLogging.Value)
-        {
-            Plugin.LogSource.LogInfo($"Resetting PmcGroupSpawner");
-        }
+        Plugin.DebugLog?.LogInfo($"Resetting PmcGroupSpawner");
 
         PmcGroupSpawner.InitializePmcSpawner(__instance.BotSpawner.BossSpawner, __instance.BotSpawner, __instance.BotSpawner._botCreator);
     }

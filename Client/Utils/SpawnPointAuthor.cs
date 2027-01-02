@@ -603,12 +603,12 @@ internal static partial class SpawnPointAuthor
             }
 
             _status = $"Deleted {id} for future raids.";
-            Plugin.LogSource.LogInfo(_status);
+            Plugin.DebugLog?.LogInfo(_status);
         }
         catch (Exception ex)
         {
             _status = $"Delete failed: {ex.Message}";
-            Plugin.LogSource.LogError(_status);
+            Plugin.LogSource.LogError($"Unable to delete spawn point {id}: {ex}");
         }
         finally
         {
@@ -646,12 +646,12 @@ internal static partial class SpawnPointAuthor
             _draft = null;
             _status = _batch.Count == 0 ? $"Saved {_pendingId} for the next raid." : $"Saved {_batch.Count} points in cluster {_cluster} for the next raid.";
             ClearBatch();
-            Plugin.LogSource.LogInfo(_status);
+            Plugin.DebugLog?.LogInfo(_status);
         }
         catch (Exception ex)
         {
             _status = $"Save failed: {ex.Message}";
-            Plugin.LogSource.LogError(_status);
+            Plugin.LogSource.LogError($"Unable to save spawn points: {ex}");
         }
         finally
         {

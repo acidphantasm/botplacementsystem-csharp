@@ -58,10 +58,7 @@ internal class PmcSpawnHookPatch : ModulePatch
             var location = Utility.CurrentLocation;
             var leaderName = creationData.Profiles[0].Nickname;
 
-            if (AbpsConfig.DebugLogging.Value)
-            {
-                Plugin.LogSource.LogInfo($"{leaderName} | WildSpawnType: {wave.BossType} | Count: {1 + wave.EscortCount} | {location}");
-            }
+            Plugin.DebugLog?.LogInfo($"{leaderName} | WildSpawnType: {wave.BossType} | Count: {1 + wave.EscortCount} | {location}");
 
             var soloPointCount = 1;
             var escortPointCount = 1 + wave.EscortCount;
@@ -128,10 +125,7 @@ internal class PmcSpawnHookPatch : ModulePatch
             if (validSpawnLocations.Count >= soloPointCount)
             {
 
-                if (AbpsConfig.DebugLogging.Value)
-                {
-                    Plugin.LogSource.LogInfo($"{leaderName} | ValidLocations: {validSpawnLocations.Count} needed: {escortPointCount}");
-                }
+                Plugin.DebugLog?.LogInfo($"{leaderName} | ValidLocations: {validSpawnLocations.Count} needed: {escortPointCount}");
 
                 if (validSpawnLocations.Count >= escortPointCount)
                 {
@@ -143,10 +137,7 @@ internal class PmcSpawnHookPatch : ModulePatch
 
                     if (creationData.SpawnStopped)
                     {
-                        if (AbpsConfig.DebugLogging.Value)
-                        {
-                            Plugin.LogSource.LogInfo($"{leaderName} | SpawnStopped before StartSpawnPMCGroup");
-                        }
+                        Plugin.DebugLog?.LogInfo($"{leaderName} | SpawnStopped before StartSpawnPMCGroup");
 
                         __result = false;
                         return false;
@@ -155,7 +146,7 @@ internal class PmcSpawnHookPatch : ModulePatch
                     if (AbpsConfig.DebugLogging.Value && StartingPmcPositions.IsOpening(wave))
                     {
                         var point = validSpawnLocations[0];
-                        Plugin.LogSource.LogInfo($"Starting PMC placement | Leader={leaderName} | Cluster={BossSpawnScenarioInitPatch.GetSpawnPointCluster(point.Id) ?? "unassigned"} | Point={point.Id}");
+                        Plugin.DebugLog?.LogInfo($"Starting PMC placement | Leader={leaderName} | Cluster={BossSpawnScenarioInitPatch.GetSpawnPointCluster(point.Id) ?? "unassigned"} | Point={point.Id}");
                     }
 
                     PmcGroupSpawner.StartSpawnPmcGroup(creationData, wave, spawnParams, followersCount, botZone,
@@ -168,19 +159,13 @@ internal class PmcSpawnHookPatch : ModulePatch
         }
         catch (Exception ex)
         {
-            if (AbpsConfig.DebugLogging.Value)
-            {
-                Plugin.LogSource.LogError($"{creationData.Profiles[0].Nickname} | PatchPrefix EXCEPTION {ex.GetType().Name}: {ex.Message}\n{ex.StackTrace}");
-            }
+            Plugin.LogSource.LogError($"PMC spawn failed: {ex}");
 
             __result = true;
             return false;
         }
 
-        if (AbpsConfig.DebugLogging.Value)
-        {
-            Plugin.LogSource.LogInfo($"{creationData.Profiles[0].Nickname} | No valid spawnpoints found - skipping spawn | WildSpawnType: {wave.BossType} | Count: {1 + wave.EscortCount}");
-        }
+        Plugin.DebugLog?.LogInfo($"{creationData.Profiles[0].Nickname} | No valid spawnpoints found - skipping spawn | WildSpawnType: {wave.BossType} | Count: {1 + wave.EscortCount}");
 
         __result = true;
         return false;
@@ -197,10 +182,7 @@ internal class PmcSpawnHookPatch : ModulePatch
                 return validPlayerSpawnPoints;
             }
 
-            if (AbpsConfig.DebugLogging.Value)
-            {
-                Plugin.LogSource.LogInfo($"{leaderName} | Falling back to any spawn points, couldn't get enough points");
-            }
+            Plugin.DebugLog?.LogInfo($"{leaderName} | Falling back to any spawn points, couldn't get enough points");
 
             var fallbackSpawnPoints = GetAnySpawnPoints(pmcPlayers, scavPlayers, distance, scavDistance, neededPoints, true, leaderName);
             return fallbackSpawnPoints;
@@ -237,7 +219,7 @@ internal class PmcSpawnHookPatch : ModulePatch
             if (validSpawnPoints.Count == 1 && AbpsConfig.DebugLogging.Value)
             {
                 var closestPmcDistance = NearestPmcDistance(checkPoint.Position, pmcPlayers);
-                Plugin.LogSource.LogInfo($"{leaderName} | PMC Initial SpawnPoint selected | Distance to nearest PMC: {closestPmcDistance:F1}m | Pmc Total: {pmcPlayers.Count}");
+                Plugin.DebugLog?.LogInfo($"{leaderName} | PMC Initial SpawnPoint selected | Distance to nearest PMC: {closestPmcDistance:F1}m | Pmc Total: {pmcPlayers.Count}");
             }
         }
 
@@ -271,7 +253,7 @@ internal class PmcSpawnHookPatch : ModulePatch
                 if (AbpsConfig.DebugLogging.Value)
                 {
                     var closestPmcDistance = NearestPmcDistance(checkPoint.Position, pmcPlayers);
-                    Plugin.LogSource.LogInfo($"{leaderName} | PMC Initial SpawnPoint selected (AnySpawnPoints) | Fallback: {backupToPlayer} | Distance to nearest PMC: {closestPmcDistance:F1}m | Pmc Total: {pmcPlayers.Count}");
+                    Plugin.DebugLog?.LogInfo($"{leaderName} | PMC Initial SpawnPoint selected (AnySpawnPoints) | Fallback: {backupToPlayer} | Distance to nearest PMC: {closestPmcDistance:F1}m | Pmc Total: {pmcPlayers.Count}");
                 }
                 continue;
             }
@@ -364,9 +346,9 @@ internal class PmcSpawnHookPatch : ModulePatch
             {
                 playerPosition = player.Position;
             }
-            catch
+            catch (Exception exception)
             {
-                Plugin.LogSource.LogInfo($"Player Position is Null when checking Pmc.IsValid()");
+                Plugin.LogSource.LogError($"Unable to read player position during PMC placement: {exception}");
                 continue;
             }
 

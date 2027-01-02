@@ -105,7 +105,7 @@ public class SpawnPointGetter : MonoBehaviour
             
             if (points.Count == 0)
             {
-                Plugin.LogSource.LogWarning($"No spawn points found on {map}.");
+                Plugin.DebugLog?.LogWarning($"No spawn points found on {map}.");
             }
 
             List<object> allSpawnPoints = [];
@@ -156,7 +156,7 @@ public class SpawnPointGetter : MonoBehaviour
             
             File.WriteAllText(path + ".tmp", json);
             File.Move(path + ".tmp", path, true);
-            Plugin.LogSource.LogInfo($"Dumped {zones.Count} zones, {allSpawnPoints.Count} spawn points and {triggers.Count} triggers to {path}");
+            Plugin.DebugLog?.LogInfo($"Dumped {zones.Count} zones, {allSpawnPoints.Count} spawn points and {triggers.Count} triggers to {path}");
         }
         catch (Exception ex)
         {

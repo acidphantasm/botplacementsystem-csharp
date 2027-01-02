@@ -254,7 +254,7 @@ internal static partial class SpawnPointAuthor
         _status = $"Layout canceled. {reason}";
         if (logFailure)
         {
-            Plugin.LogSource.LogWarning($"Spawn point formation | Map={Utility.CurrentLocation} | {_status}");
+            Plugin.DebugLog?.LogWarning($"Spawn point formation | Map={Utility.CurrentLocation} | {_status}");
         }
         
         if (!_cursorPlacement || Event.current?.type == EventType.MouseDown)

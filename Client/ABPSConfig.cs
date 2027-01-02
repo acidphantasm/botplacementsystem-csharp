@@ -71,7 +71,7 @@ internal static class AbpsConfig
             DebugSettings,
             "Enable Debug Logging",
             false,
-            new ConfigDescription("Enabling this will turn on Bepinex logging for debug.",
+            new ConfigDescription("Log ABPS client diagnostics. Exceptions, map caps, human raid starts, and connection wait status are always logged.",
                 null,
                 new ConfigurationManagerAttributes { IsAdvanced = true, Order = _loadOrder-- }));
 

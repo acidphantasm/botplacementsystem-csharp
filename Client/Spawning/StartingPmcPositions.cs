@@ -70,7 +70,7 @@ internal static class StartingPmcPositions
     {
         if (AbpsConfig.DebugLogging.Value && actual < required && LoggedApprovals.Add((cluster, other, source, profile)))
         {
-            Plugin.LogSource.LogInfo($"Starting PMC spacing bypass | Candidate cluster={cluster} | Approved with={other} | Source={source} | Profile={profile ?? "n/a"} | Distance={actual:F1} m | Minimum={required:F1} m");
+            Plugin.DebugLog?.LogInfo($"Starting PMC spacing bypass | Candidate cluster={cluster} | Approved with={other} | Source={source} | Profile={profile ?? "n/a"} | Distance={actual:F1} m | Minimum={required:F1} m");
         }
     }
 
@@ -193,10 +193,7 @@ internal static class StartingPmcPositions
                 _planned = plan.ConvertAll(index => points[index].Id);
             }
 
-            if (AbpsConfig.DebugLogging.Value)
-            {
-                Plugin.LogSource.LogInfo($"Starting PMC positions | {selected.Count} marked, {eligible.Count} eligible, {_planned.Count} group starts planned at {spacing}m for {Opening.Count - Placed.Count} pending groups.");
-            }
+            Plugin.DebugLog?.LogInfo($"Starting PMC positions | {selected.Count} marked, {eligible.Count} eligible, {_planned.Count} group starts planned at {spacing}m for {Opening.Count - Placed.Count} pending groups.");
         }
 
         Placed.Add(wave.Pointer);

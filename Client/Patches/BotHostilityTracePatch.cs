@@ -29,7 +29,7 @@ internal class BotHostilityTracePatch : ModulePatch
         {
             if (count > 1)
             {
-                Plugin.LogSource.LogInfo($"Bot hostility failure summary | Group=0x{key.Group:X} | Key={key.Player} | Repeats={count - 1}");
+                Plugin.DebugLog?.LogInfo($"Bot hostility failure summary | Group=0x{key.Group:X} | Key={key.Player} | Repeats={count - 1}");
             }
         }
 
@@ -99,6 +99,6 @@ internal class BotHostilityTracePatch : ModulePatch
         var identity = Bots.TryGetValue(name, out var bot)
             ? $" | Profile={bot.ProfileId} | Role={bot.Role} | BotOwner=0x{bot.Owner:X} | LocalPlayer=0x{bot.Player:X}"
             : string.Empty;
-        Plugin.LogSource.LogWarning($"Bot hostility refresh failed | Frame={Time.frameCount} | Group=0x{__instance.Pointer:X} | GroupLeader={__instance.OwnedGroup?._initialBot?.ProfileId} | Key={playerKey}{identity}");
+        Plugin.DebugLog?.LogWarning($"Bot hostility refresh failed | Frame={Time.frameCount} | Group=0x{__instance.Pointer:X} | GroupLeader={__instance.OwnedGroup?._initialBot?.ProfileId} | Key={playerKey}{identity}");
     }
 }

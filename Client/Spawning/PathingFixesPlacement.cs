@@ -91,6 +91,7 @@ internal sealed class PathingFixesPlacement
         catch (Exception error)
         {
             _unavailable = $"unable to read map fill: {error.Message}";
+            Plugin.LogSource.LogError($"Unable to read Pathing Fixes map fill: {error}");
         }
     }
 
@@ -110,7 +111,7 @@ internal sealed class PathingFixesPlacement
         Initialize(map);
         if (_unavailable != null)
         {
-            Plugin.LogSource.LogInfo($"Pathing Fixes starting PMCs | Map={map} | {_unavailable}");
+            Plugin.DebugLog?.LogInfo($"Pathing Fixes starting PMCs | Map={map} | {_unavailable}");
             return;
         }
 
@@ -139,7 +140,7 @@ internal sealed class PathingFixesPlacement
             members.Add(point);
         }
 
-        Plugin.LogSource.LogInfo($"Pathing Fixes starting PMCs | Map={map} | Fill active | Mode={(marked == null ? "automatic" : "marked")} | Eligible={ApprovedStarts.Count}");
+        Plugin.DebugLog?.LogInfo($"Pathing Fixes starting PMCs | Map={map} | Fill active | Mode={(marked == null ? "automatic" : "marked")} | Eligible={ApprovedStarts.Count}");
     }
 
     internal static bool SampleEditorPosition(Vector3 position, float radius, out NavMeshHit hit)
@@ -201,6 +202,7 @@ internal sealed class PathingFixesPlacement
                     catch (Exception error)
                     {
                         reason = $"path query failed: {error.Message}";
+                        Plugin.LogSource.LogError($"Pathing Fixes path query failed for point {id}: {error}");
                         break;
                     }
 
@@ -215,7 +217,7 @@ internal sealed class PathingFixesPlacement
         }
 
         var cluster = BossSpawnScenarioInitPatch.GetSpawnPointCluster(id);
-        Plugin.LogSource.LogInfo($"Pathing Fixes path check | Map={map} | Cluster={cluster} | Point={id} | Stage={stage} | Position={position} | Pass={passed} | {reason}");
+        Plugin.DebugLog?.LogInfo($"Pathing Fixes path check | Map={map} | Cluster={cluster} | Point={id} | Stage={stage} | Position={position} | Pass={passed} | {reason}");
         return passed;
     }
 }

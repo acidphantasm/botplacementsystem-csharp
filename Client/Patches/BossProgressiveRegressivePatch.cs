@@ -29,7 +29,7 @@ internal class BossProgressiveRegressivePatch : ModulePatch
             return;
         }
 
-        Plugin.LogSource.LogInfo($"Saving boss as spawned: {bossName}");
+        Plugin.DebugLog?.LogInfo($"Saving boss as spawned: {bossName}");
         BossSpawnTracking.UpdateBossSpawnChance(bossName);
     }
 }

@@ -45,7 +45,7 @@ internal class BossSpawnScenarioSpawnProgressPatch : ModulePatch
 
             if (currentBossLocationSpawn.BossChance >= 99.9f)
             {
-                Plugin.LogSource.LogInfo($"{bossName} is 100% chance. Skipping progressive/regressive changes. Probably a weekly boss? Or you set it to 100% in the config.");
+                Plugin.DebugLog?.LogInfo($"{bossName} is 100% chance. Skipping progressive/regressive changes. Probably a weekly boss? Or you set it to 100% in the config.");
                 continue;
             }
 
@@ -58,13 +58,13 @@ internal class BossSpawnScenarioSpawnProgressPatch : ModulePatch
                     info.Chance = Plugin.RaidSettings.RegressiveChances ? Math.Max(Plugin.RaidSettings.MinimumChance, info.Chance - Plugin.RaidSettings.ChanceStep) : Plugin.RaidSettings.MinimumChance;
 
                     currentBossLocationSpawn.BossChance = info.Chance;
-                    Plugin.LogSource.LogInfo($"{bossName} spawned last raid. New Chance: {currentBossLocationSpawn.BossChance}");
+                    Plugin.DebugLog?.LogInfo($"{bossName} spawned last raid. New Chance: {currentBossLocationSpawn.BossChance}");
                 }
                 else if (Plugin.RaidSettings.ProgressiveChances)
                 {
                     info.Chance = Math.Min(Plugin.RaidSettings.MaximumChance, info.Chance + Plugin.RaidSettings.ChanceStep);
                     currentBossLocationSpawn.BossChance = info.Chance;
-                    Plugin.LogSource.LogInfo($"{bossName} did not spawn last raid. New Chance: {currentBossLocationSpawn.BossChance}");
+                    Plugin.DebugLog?.LogInfo($"{bossName} did not spawn last raid. New Chance: {currentBossLocationSpawn.BossChance}");
                 }
 
                 info.SpawnedLastRaid = false;
@@ -73,7 +73,7 @@ internal class BossSpawnScenarioSpawnProgressPatch : ModulePatch
             {
                 var initialChance = UnityEngine.Mathf.RoundToInt(currentBossLocationSpawn.BossChance);
 
-                Plugin.LogSource.LogInfo($"Storing {bossName} with existing chance {initialChance}");
+                Plugin.DebugLog?.LogInfo($"Storing {bossName} with existing chance {initialChance}");
 
                 CustomizedObject values = new CustomizedObject
                 {

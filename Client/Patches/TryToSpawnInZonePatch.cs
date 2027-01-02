@@ -42,6 +42,7 @@ internal class TryToSpawnInZonePatch : ModulePatch
 
             if (data.IsValidSpawnType(WildSpawnType.marksman) && (botZone == null || !botZone.SnipeZone))
             {
+                Plugin.DebugLog?.LogInfo($"Marksman placement skipped | Zone={botZone?.NameZone ?? "missing"} | Requires a sniper zone");
                 return false;
             }
 
@@ -151,7 +152,7 @@ internal class TryToSpawnInZonePatch : ModulePatch
                     }
                 }
 
-                Plugin.LogSource.LogInfo($"{data.Profiles[0].Nickname} - {botZone.NameZone} - Returning null points, no valid points in distance");
+                Plugin.DebugLog?.LogInfo($"{data.Profiles[0].Nickname} - {botZone.NameZone} - Returning null points, no valid points in distance");
                 pointsToSpawn = null;
                 if (hotZoneSelected)
                 {
@@ -161,17 +162,14 @@ internal class TryToSpawnInZonePatch : ModulePatch
         }
         catch (Exception ex)
         {
-            Plugin.LogSource.LogError($"TryToSpawnInZonePatch EXCEPTION: {ex.GetType().Name}: {ex.Message}\n{ex.StackTrace}");
+            Plugin.LogSource.LogError($"Zone spawn failed: {ex}");
         }
         return true;
     }
 
     private static void LogZoneRedirect(string map, string nickname, BotZone requested, BotZone selected)
     {
-        if (AbpsConfig.DebugLogging.Value)
-        {
-            Plugin.LogSource.LogInfo($"Scav zone redirect | Map={map} | Nickname={nickname} | RequestedZone={requested.NameZone} | SelectedZone={selected.NameZone} | IsHotzone={DoesMapHaveHotzones(map) && IsZoneHotzone(map, selected.NameZone)}");
-        }
+        Plugin.DebugLog?.LogInfo($"Scav zone redirect | Map={map} | Nickname={nickname} | RequestedZone={requested.NameZone} | SelectedZone={selected.NameZone} | IsHotzone={DoesMapHaveHotzones(map) && IsZoneHotzone(map, selected.NameZone)}");
     }
 
     private static List<ISpawnPoint> GetValidSpawnPoints(BotZone botZone, string location, IReadOnlyCollection<Player> pmcList, float pmcDistance, IReadOnlyCollection<Player> scavList, float scavDistance, WildSpawnType botType)
@@ -229,9 +227,9 @@ internal class TryToSpawnInZonePatch : ModulePatch
             {
                 playerPosition = player.Position;
             }
-            catch
+            catch (Exception exception)
             {
-                Plugin.LogSource.LogInfo($"Player Position is Null when checking Scav.IsValid()");
+                Plugin.LogSource.LogError($"Unable to read player position during scav placement: {exception}");
                 continue;
             }
 

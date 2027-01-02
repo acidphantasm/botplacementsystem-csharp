@@ -39,7 +39,7 @@ internal class LocalRaidStartedPatch : ModulePatch
         BotsDisabled = debugRaid || TarkovApplication.Exist(out var current) && current.CurrentRaidSettings?.BotSettings.BotAmount == EFT.Bots.EBotAmount.NoBots;
         if (BotsDisabled)
         {
-            Plugin.LogSource.LogInfo("No-bots raid: disabling PMC, scav and boss spawns.");
+            Plugin.DebugLog?.LogInfo("No-bots raid: disabling PMC, scav and boss spawns.");
         }
 
         var result = await request.AsManaged();
@@ -87,10 +87,7 @@ internal class LocalRaidStartedPatch : ModulePatch
             return;
         }
 
-        if (AbpsConfig.DebugLogging.Value)
-        {
-            Plugin.LogSource.LogInfo($"{source.Id} refreshing spawn settings | Scav waves={target.waves?.Length} -> {source.waves?.Length} | Boss/PMC waves={target.BossLocationSpawn?.Length} -> {source.BossLocationSpawn?.Length} | Old spawn={source.OfflineOldSpawn} | New spawn={source.OfflineNewSpawn}");
-        }
+        Plugin.DebugLog?.LogInfo($"{source.Id} refreshing spawn settings | Scav waves={target.waves?.Length} -> {source.waves?.Length} | Boss/PMC waves={target.BossLocationSpawn?.Length} -> {source.BossLocationSpawn?.Length} | Old spawn={source.OfflineOldSpawn} | New spawn={source.OfflineNewSpawn}");
 
         target.SpawnPointParams = source.SpawnPointParams;
         target.waves = source.waves;

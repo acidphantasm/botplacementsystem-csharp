@@ -155,15 +155,12 @@ internal static class Utility
         var infection = Singleton<GlobalConfiguration>.Instance?.SeasonEventsConfig?.InfectionHalloweenConfig;
         if (infection == null)
         {
-            Plugin.LogSource.LogWarning($"Could not set InfectionHalloween.Enabled for {map}: client globals unavailable.");
+            Plugin.DebugLog?.LogWarning($"Could not set InfectionHalloween.Enabled for {map}: client globals unavailable.");
             return;
         }
 
         infection.Enabled = string.Equals(map, "factory_event", StringComparison.OrdinalIgnoreCase) || string.Equals(map, "laboratory_event", StringComparison.OrdinalIgnoreCase);
-        if (AbpsConfig.DebugLogging.Value)
-        {
-            Plugin.LogSource.LogInfo($"{map} | InfectionHalloween.Enabled={infection.Enabled}");
-        }
+        Plugin.DebugLog?.LogInfo($"{map} | InfectionHalloween.Enabled={infection.Enabled}");
     }
 
     internal static string FindHumanStartCluster(Vector3 position, EPlayerSide side)
@@ -399,10 +396,7 @@ internal static class Utility
         {
             if (!Spawning.HumanRaidRegistration.WaitingForOpeningRoster && RefreshConnectedPlayers())
             {
-                if (AbpsConfig.DebugLogging.Value)
-                {
-                    Plugin.LogSource.LogInfo("Human player ready, resuming pending spawns");
-                }
+                Plugin.LogSource.LogInfo("Human player ready, resuming pending spawns");
 
                 return true;
             }

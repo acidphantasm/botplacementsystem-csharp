@@ -14,6 +14,10 @@ namespace BotPlacementSystemClient;
 public class Plugin : BasePlugin
 {
     public static ManualLogSource LogSource;
+    internal static ManualLogSource DebugLog
+    {
+        get => AbpsConfig.DebugLogging?.Value == true ? LogSource : null;
+    }
 
     internal static BotPlacementSystemServer.Models.RaidClientSettings RaidSettings { get; set; } = new();
 
@@ -23,11 +27,12 @@ public class Plugin : BasePlugin
     public override void Load()
     {
         LogSource = Log;
+        AbpsConfig.InitAdvancedSettings(Config);
+        
         if (IL2CPPChainloader.Instance.Plugins.ContainsKey("com.fika.core"))
         {
             EnableFikaRegistration();
         }
-        AbpsConfig.InitAdvancedSettings(Config);
 
         // This is all debug stuff
         ClassInjector.RegisterTypeInIl2Cpp<SpawnPointGetter>();
@@ -66,7 +71,7 @@ public class Plugin : BasePlugin
         var path = System.IO.Path.Combine(directory, "acidphantasm-botplacementsystem.net.dll");
         if (!System.IO.File.Exists(path))
         {
-            LogSource.LogWarning("Fika is loaded but acidphantasm-botplacementsystem.net.dll is missing. Remote human registration is unavailable.");
+            DebugLog?.LogWarning("Fika is loaded but acidphantasm-botplacementsystem.net.dll is missing. Remote human registration is unavailable.");
             return;
         }
 

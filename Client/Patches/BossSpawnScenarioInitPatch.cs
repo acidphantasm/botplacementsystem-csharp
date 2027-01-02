@@ -284,7 +284,7 @@ internal class BossSpawnScenarioInitPatch : ModulePatch
                 result = "Held back by cap";
             }
 
-            Plugin.LogSource.LogInfo($"Boss wave result | Wave={index + 1} | Role={wave.BossName} | Zones={wave.BossZone} | Trigger={wave.TriggerId} | Time={wave.Time} | Chance={wave.BossChance}% | Result={result}");
+            Plugin.DebugLog?.LogInfo($"Boss wave result | Wave={index + 1} | Role={wave.BossName} | Zones={wave.BossZone} | Trigger={wave.TriggerId} | Time={wave.Time} | Chance={wave.BossChance}% | Result={result}");
         }
     }
 

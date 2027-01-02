@@ -99,10 +99,7 @@ internal static class CentralScavWaves
         
         if (_remainingFrameTicks <= 0)
         {
-            if (AbpsConfig.DebugLogging.Value)
-            {
-                Plugin.LogSource.LogInfo($"Scav wave skipped | Requested={request.Zone} | Frame search budget exhausted | Points checked=0 | ElapsedMs=0.000");
-            }
+            Plugin.DebugLog?.LogInfo($"Scav wave skipped | Requested={request.Zone} | Frame search budget exhausted | Points checked=0 | ElapsedMs=0.000");
             return true;
         }
 
@@ -200,7 +197,7 @@ internal static class CentralScavWaves
                     cappedZones++;
                     if (zone == requestedZone && AbpsConfig.DebugLogging.Value)
                     {
-                        Plugin.LogSource.LogInfo($"Scav zone at cap | Zone={zone.NameZone} | Occupied={occupied} | Cap={cap} | Outside={outside}");
+                        Plugin.DebugLog?.LogInfo($"Scav zone at cap | Zone={zone.NameZone} | Occupied={occupied} | Cap={cap} | Outside={outside}");
                     }
                     return false;
                 }
@@ -258,7 +255,7 @@ internal static class CentralScavWaves
                 if (AbpsConfig.DebugLogging.Value)
                 {
                     var timing = SearchTiming();
-                    Plugin.LogSource.LogInfo($"Scav wave placement | Requested={request.Zone} | Selected={zone.NameZone} | Point={point.Id} | Inside={area.Contains(point.Position.x, point.Position.z)} | Hotzone roll={request.SelectedHotzone} | Points checked={pointsChecked} | OuterFallback={outerFallback} | {timing}");
+                    Plugin.DebugLog?.LogInfo($"Scav wave placement | Requested={request.Zone} | Selected={zone.NameZone} | Point={point.Id} | Inside={area.Contains(point.Position.x, point.Position.z)} | Hotzone roll={request.SelectedHotzone} | Points checked={pointsChecked} | OuterFallback={outerFallback} | {timing}");
                 }
                 return true;
             }
@@ -334,10 +331,7 @@ internal static class CentralScavWaves
                 return;
             }
         }
-        if (AbpsConfig.DebugLogging.Value)
-        {
-            Plugin.LogSource.LogInfo($"Scav wave skipped | Requested={request.Zone} | No placement within search limits | Points checked={pointsChecked} | Capped zones={cappedZones} | PMC check failures={pmcCheckFailures} | Scav check failures={scavCheckFailures} | EFT check failures={eftCheckFailures} | Delayed placements={delayedPlacements} | {SearchTiming()}");
-        }
+        Plugin.DebugLog?.LogInfo($"Scav wave skipped | Requested={request.Zone} | No placement within search limits | Points checked={pointsChecked} | Capped zones={cappedZones} | PMC check failures={pmcCheckFailures} | Scav check failures={scavCheckFailures} | EFT check failures={eftCheckFailures} | Delayed placements={delayedPlacements} | {SearchTiming()}");
     }
 
 }

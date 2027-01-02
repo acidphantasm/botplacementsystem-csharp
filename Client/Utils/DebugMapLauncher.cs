@@ -119,7 +119,8 @@ internal static class DebugMapLauncher
             application.CurrentRaidSettings.IsPveOffline = true;
             Utility.SetHalloweenInfection(map);
             application.Matchmaker.ResetMatchingTimeUI();
-            Plugin.LogSource.LogInfo($"Starting local debug raid on {map} with bot spawns disabled for {RaidMinutes} minutes");
+            
+            Plugin.DebugLog?.LogInfo($"Starting local debug raid on {map} with bot spawns disabled for {RaidMinutes} minutes");
             await application.InternalStartGame(map, isLocalGame: true, isBotEnabled: false).AsManaged();
         }
         catch (Exception ex)

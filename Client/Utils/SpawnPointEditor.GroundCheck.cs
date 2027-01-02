@@ -154,7 +154,7 @@ public partial class SpawnPointEditor
         _returnRotation = player.Rotation;
         _runIndex = 0;
         _navMeshMisses = 0;
-        Plugin.LogSource.LogInfo($"Grounding run | Map={Utility.CurrentLocation} | Filter={filter} | Points={_run.Count}");
+        Plugin.DebugLog?.LogInfo($"Grounding run | Map={Utility.CurrentLocation} | Filter={filter} | Points={_run.Count}");
         NextGroundPoint(player);
     }
 
@@ -168,7 +168,7 @@ public partial class SpawnPointEditor
                 _groundStatus += $" Pathing Fixes path failures: {_failedPaths}.";
             }
 
-            Plugin.LogSource.LogInfo(_groundStatus);
+            Plugin.DebugLog?.LogInfo(_groundStatus);
             _run.Clear();
             ReturnFromTest(player);
             return;
@@ -308,13 +308,13 @@ public partial class SpawnPointEditor
             _navMeshMisses++;
         }
         
-        Plugin.LogSource.LogWarning($"Ground check NavMesh miss | Map={Utility.CurrentLocation} | Point={_testedPoint.Id} | Eligible={_testedRoles} | Spawn={_testedPoint.Position} | Landing={landing}");
+        Plugin.DebugLog?.LogWarning($"Ground check NavMesh miss | Map={Utility.CurrentLocation} | Point={_testedPoint.Id} | Eligible={_testedRoles} | Spawn={_testedPoint.Position} | Landing={landing}");
     }
 
     private void FinishGroundCheck(string result)
     {
         _groundStatus = $"{_testedPoint.Id.ToString()[..8]}: {result} {_surface}";
-        Plugin.LogSource.LogInfo($"Ground check {_testedPoint.Id} | Map={Utility.CurrentLocation} | Eligible={_testedRoles} | Position={_testedPoint.Position}: {result} {_surface}");
+        Plugin.DebugLog?.LogInfo($"Ground check {_testedPoint.Id} | Map={Utility.CurrentLocation} | Eligible={_testedRoles} | Position={_testedPoint.Position}: {result} {_surface}");
         _testedPoint = null;
     }
 
@@ -333,7 +333,7 @@ public partial class SpawnPointEditor
         if (_run.Count > 0)
         {
             _groundStatus = $"Grounding run canceled at point {_runIndex} of {_run.Count}.";
-            Plugin.LogSource.LogInfo(_groundStatus);
+            Plugin.DebugLog?.LogInfo(_groundStatus);
             _run.Clear();
         }
 

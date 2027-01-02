@@ -69,11 +69,9 @@ internal class HumanSpawnRegistrationPatch : ModulePatch
         {
             var pointId = __0.TryCast<Player>()?.SpawnPoint?.Id;
             HumanRaidRegistration.RegisterLocal(__0.Profile.Id, __0.Position, pointId);
-            if (AbpsConfig.DebugLogging.Value)
-            {
-                var source = pointId == null ? "registration (pending lookup)" : "assigned spawn point";
-                StartingPmcPositions.LogHumanStart(__0.Profile.Id, __0.Profile.Nickname, BossSpawnScenarioInitPatch.GetSpawnPointCluster(pointId), source, pointId);
-            }
+            
+            var source = pointId == null ? "registration (pending lookup)" : "assigned spawn point";
+            StartingPmcPositions.LogHumanStart(__0.Profile.Id, __0.Profile.Nickname, BossSpawnScenarioInitPatch.GetSpawnPointCluster(pointId), source, pointId);
         }
     }
 }

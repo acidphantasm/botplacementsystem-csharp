@@ -24,7 +24,7 @@ internal class BotOwnerCreationPatch : ModulePatch
 
         if (Utility.IsPlayerHeadless(player) || !player.IsAI)
         {
-            Plugin.LogSource.LogInfo($"Player hitting botOwner.Create is a player or headless");
+            Plugin.DebugLog?.LogInfo($"Player hitting botOwner.Create is a player or headless");
             return;
         }
 
@@ -36,6 +36,10 @@ internal class BotOwnerCreationPatch : ModulePatch
         if (AbpsConfig.DebugLogging.Value && __result != null)
         {
             BotHostilityTracePatch.Track(__result, player);
+            if (player.Profile.Info.Settings.Role == WildSpawnType.marksman)
+            {
+                Plugin.DebugLog?.LogInfo($"Marksman created | Profile={player.ProfileId} | Position={player.Position}");
+            }
         }
 
         if (player.Profile.Side is EPlayerSide.Bear or EPlayerSide.Usec)

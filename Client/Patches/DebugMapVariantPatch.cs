@@ -23,7 +23,7 @@ internal class DebugMapVariantPatch : ModulePatch
             return;
         }
 
-        Plugin.LogSource.LogInfo($"Debug raid keeping requested location {requested.Id} after level selection picked {raidSettings.SelectedLocation?.Id}");
+        Plugin.DebugLog?.LogInfo($"Debug raid keeping requested location {requested.Id} after level selection picked {raidSettings.SelectedLocation?.Id}");
         raidSettings.SelectedLocation = requested;
     }
 }
