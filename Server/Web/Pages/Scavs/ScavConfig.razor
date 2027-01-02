@@ -121,7 +121,7 @@
                             {
                                 <MudButton @onclick="UndoScavZoneCap" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavZoneCap != 2)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavZoneCap != ModConfig.Defaults.ClientSettings.ZoneScavCap)
                             {
                                 <MudButton @onclick="DefaultScavZoneCap" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -142,7 +142,7 @@
                             {
                                 <MudButton @onclick="UndoScavHotzoneCap" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavHotzoneCap != 4)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavHotzoneCap != ModConfig.Defaults.ClientSettings.HotzoneScavCap)
                             {
                                 <MudButton @onclick="DefaultScavHotzoneCap" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -163,7 +163,7 @@
                             {
                                 <MudButton @onclick="UndoScavHotzoneChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavHotzoneChance != 35)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavHotzoneChance != ModConfig.Defaults.ClientSettings.HotzoneScavChance)
                             {
                                 <MudButton @onclick="DefaultScavHotzoneChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -203,7 +203,7 @@
                             {
                                 <MudButton @onclick="UndoScavStartingEnabled" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && !ScavStartingEnabled)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingEnabled != ModConfig.Defaults.ScavConfig.StartingScavs.Enable)
                             {
                                 <MudButton @onclick="DefaultScavStartingEnabled" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -226,7 +226,7 @@
                             {
                                 <MudButton @onclick="UndoScavStartingMapLimitsCustoms" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsCustoms != 5)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsCustoms != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Customs)
                             {
                                 <MudButton @onclick="DefaultScavStartingMapLimitsCustoms" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -249,7 +249,7 @@
                             {
                                 <MudButton @onclick="UndoScavStartingMapLimitsFactoryDay" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsFactoryDay != 3)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsFactoryDay != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Factory4Day)
                             {
                                 <MudButton @onclick="DefaultScavStartingMapLimitsFactoryDay" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -272,7 +272,7 @@
                             {
                                 <MudButton @onclick="UndoScavStartingMapLimitsFactoryNight" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsFactoryNight != 3)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsFactoryNight != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Factory4Night)
                             {
                                 <MudButton @onclick="DefaultScavStartingMapLimitsFactoryNight" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -295,7 +295,7 @@
                             {
                                 <MudButton @onclick="UndoScavStartingMapLimitsInterchange" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsInterchange != 5)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsInterchange != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Interchange)
                             {
                                 <MudButton @onclick="DefaultScavStartingMapLimitsInterchange" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -318,7 +318,7 @@
                             {
                                 <MudButton @onclick="UndoScavStartingMapLimitsLabs" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsLabs != 0)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsLabs != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Laboratory)
                             {
                                 <MudButton @onclick="DefaultScavStartingMapLimitsLabs" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -341,7 +341,7 @@
                             {
                                 <MudButton @onclick="UndoScavStartingMapLimitsLighthouse" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsLighthouse != 5)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsLighthouse != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Lighthouse)
                             {
                                 <MudButton @onclick="DefaultScavStartingMapLimitsLighthouse" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -364,7 +364,7 @@
                             {
                                 <MudButton @onclick="UndoScavStartingMapLimitsReserve" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsReserve != 5)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsReserve != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Reserve)
                             {
                                 <MudButton @onclick="DefaultScavStartingMapLimitsReserve" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -387,7 +387,7 @@
                             {
                                 <MudButton @onclick="UndoScavStartingMapLimitsGroundZero" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsGroundZero != 5)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsGroundZero != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.GroundZero)
                             {
                                 <MudButton @onclick="DefaultScavStartingMapLimitsGroundZero" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -410,7 +410,7 @@
                             {
                                 <MudButton @onclick="UndoScavStartingMapLimitsGroundZeroHigh" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsGroundZeroHigh != 5)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsGroundZeroHigh != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.GroundZeroHigh)
                             {
                                 <MudButton @onclick="DefaultScavStartingMapLimitsGroundZeroHigh" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -433,7 +433,7 @@
                             {
                                 <MudButton @onclick="UndoScavStartingMapLimitsShoreline" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsShoreline != 5)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsShoreline != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Shoreline)
                             {
                                 <MudButton @onclick="DefaultScavStartingMapLimitsShoreline" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -456,7 +456,7 @@
                             {
                                 <MudButton @onclick="UndoScavStartingMapLimitsStreets" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsStreets != 5)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsStreets != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.TarkovStreets)
                             {
                                 <MudButton @onclick="DefaultScavStartingMapLimitsStreets" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -479,7 +479,7 @@
                             {
                                 <MudButton @onclick="UndoScavStartingMapLimitsWoods" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsWoods != 5)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsWoods != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Woods)
                             {
                                 <MudButton @onclick="DefaultScavStartingMapLimitsWoods" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -502,7 +502,7 @@
                             {
                                 <MudButton @onclick="UndoScavStartingMapLimitsLabyrinth" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsLabyrinth != 0)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsLabyrinth != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Labyrinth)
                             {
                                 <MudButton @onclick="DefaultScavStartingMapLimitsLabyrinth" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -525,7 +525,7 @@
                             {
                                 <MudButton @onclick="UndoScavStartingMapLimitsFactoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsFactoryEvent != 3)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsFactoryEvent != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.FactoryEvent)
                             {
                                 <MudButton @onclick="DefaultScavStartingMapLimitsFactoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -548,7 +548,7 @@
                             {
                                 <MudButton @onclick="UndoScavStartingMapLimitsLaboratoryDark" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsLaboratoryDark != 0)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsLaboratoryDark != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.LaboratoryDark)
                             {
                                 <MudButton @onclick="DefaultScavStartingMapLimitsLaboratoryDark" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -571,7 +571,7 @@
                             {
                                 <MudButton @onclick="UndoScavStartingMapLimitsLaboratoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsLaboratoryEvent != 0)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsLaboratoryEvent != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.LaboratoryEvent)
                             {
                                 <MudButton @onclick="DefaultScavStartingMapLimitsLaboratoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -594,7 +594,7 @@
                             {
                                 <MudButton @onclick="UndoScavStartingMapLimitsIcebreaker" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsIcebreaker != 0)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsIcebreaker != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Icebreaker)
                             {
                                 <MudButton @onclick="DefaultScavStartingMapLimitsIcebreaker" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -619,7 +619,7 @@
                                 {
                                     <MudButton @onclick="UndoScavStartingMapLimitsEndOfLine" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                                 }
-                                else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsEndOfLine != 0)
+                                else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsEndOfLine != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.EndOfLine)
                                 {
                                     <MudButton @onclick="DefaultScavStartingMapLimitsEndOfLine" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                                 }
@@ -642,7 +642,7 @@
                             {
                                 <MudButton @onclick="UndoScavStartingMapLimitsTerminal" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsTerminal != 0)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsTerminal != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Terminal)
                             {
                                 <MudButton @onclick="DefaultScavStartingMapLimitsTerminal" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -664,7 +664,7 @@
                             {
                                 <MudButton @onclick="UndoScavStartingMarksmanEnabled" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && !ScavStartingMarksmanEnabled)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMarksmanEnabled != ModConfig.Defaults.ScavConfig.StartingScavs.StartingMarksman)
                             {
                                 <MudButton @onclick="DefaultScavStartingMarksmanEnabled" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -724,7 +724,7 @@
                             {
                                 <MudButton @onclick="UndoScavWaveStartTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavWaveStartTimer != 100)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavWaveStartTimer != DefaultWaveSettings.StartSpawns)
                             {
                                 <MudButton @onclick="DefaultScavWaveStartTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -747,7 +747,7 @@
                             {
                                 <MudButton @onclick="UndoScavWaveStopTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavWaveStopTimer != 180)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavWaveStopTimer != DefaultWaveSettings.StopSpawns)
                             {
                                 <MudButton @onclick="DefaultScavWaveStopTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -908,7 +908,7 @@
                             {
                                 <MudButton @onclick="UndoScavWaveWaveSpawnLimit" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavWaveWaveSpawnLimit != 30)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavWaveWaveSpawnLimit != DefaultWaveSettings.NonWaveSpawnBotsLimitPerPlayer)
                             {
                                 <MudButton @onclick="DefaultScavWaveWaveSpawnLimit" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -942,7 +942,7 @@
 
     private void DefaultScavZoneCap()
     {
-        ScavZoneCap = 2;
+        ScavZoneCap = ModConfig.Defaults.ClientSettings.ZoneScavCap;
     }
 
 
@@ -1095,7 +1095,7 @@
 
     private void DefaultScavHotzonesEnabled()
     {
-        ScavHotzonesEnabled = true;
+        ScavHotzonesEnabled = ModConfig.Defaults.ClientSettings.EnableHotzones;
     }
 
     private int ScavHotzoneCap
@@ -1115,7 +1115,7 @@
 
     private void DefaultScavHotzoneCap()
     {
-        ScavHotzoneCap = 4;
+        ScavHotzoneCap = ModConfig.Defaults.ClientSettings.HotzoneScavCap;
     }
 
     private int ScavHotzoneChance
@@ -1135,7 +1135,7 @@
 
     private void DefaultScavHotzoneChance()
     {
-        ScavHotzoneChance = 35;
+        ScavHotzoneChance = ModConfig.Defaults.ClientSettings.HotzoneScavChance;
     }
 
     #region StartingScavs
@@ -1156,7 +1156,7 @@
 
     private void DefaultScavStartingEnabled()
     {
-        ScavStartingEnabled = true;
+        ScavStartingEnabled = ModConfig.Defaults.ScavConfig.StartingScavs.Enable;
     }
     private int ScavStartingMapLimitsCustoms
     {
@@ -1175,7 +1175,7 @@
 
     private void DefaultScavStartingMapLimitsCustoms()
     {
-        ScavStartingMapLimitsCustoms = 5;
+        ScavStartingMapLimitsCustoms = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Customs;
     }
     private int ScavStartingMapLimitsFactoryDay
     {
@@ -1194,7 +1194,7 @@
 
     private void DefaultScavStartingMapLimitsFactoryDay()
     {
-        ScavStartingMapLimitsFactoryDay = 3;
+        ScavStartingMapLimitsFactoryDay = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Factory4Day;
     }
     private int ScavStartingMapLimitsFactoryNight
     {
@@ -1213,7 +1213,7 @@
 
     private void DefaultScavStartingMapLimitsFactoryNight()
     {
-        ScavStartingMapLimitsFactoryNight = 3;
+        ScavStartingMapLimitsFactoryNight = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Factory4Night;
     }
     private int ScavStartingMapLimitsInterchange
     {
@@ -1232,7 +1232,7 @@
 
     private void DefaultScavStartingMapLimitsInterchange()
     {
-        ScavStartingMapLimitsInterchange = 5;
+        ScavStartingMapLimitsInterchange = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Interchange;
     }
     private int ScavStartingMapLimitsLabs
     {
@@ -1251,7 +1251,7 @@
 
     private void DefaultScavStartingMapLimitsLabs()
     {
-        ScavStartingMapLimitsLabs = 0;
+        ScavStartingMapLimitsLabs = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Laboratory;
     }
     private int ScavStartingMapLimitsLighthouse
     {
@@ -1270,7 +1270,7 @@
 
     private void DefaultScavStartingMapLimitsLighthouse()
     {
-        ScavStartingMapLimitsLighthouse = 5;
+        ScavStartingMapLimitsLighthouse = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Lighthouse;
     }
     private int ScavStartingMapLimitsReserve
     {
@@ -1289,7 +1289,7 @@
 
     private void DefaultScavStartingMapLimitsReserve()
     {
-        ScavStartingMapLimitsReserve = 5;
+        ScavStartingMapLimitsReserve = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Reserve;
     }
     private int ScavStartingMapLimitsGroundZero
     {
@@ -1308,7 +1308,7 @@
 
     private void DefaultScavStartingMapLimitsGroundZero()
     {
-        ScavStartingMapLimitsGroundZero = 5;
+        ScavStartingMapLimitsGroundZero = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.GroundZero;
     }
     private int ScavStartingMapLimitsGroundZeroHigh
     {
@@ -1327,7 +1327,7 @@
 
     private void DefaultScavStartingMapLimitsGroundZeroHigh()
     {
-        ScavStartingMapLimitsGroundZeroHigh = 5;
+        ScavStartingMapLimitsGroundZeroHigh = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.GroundZeroHigh;
     }
     private int ScavStartingMapLimitsShoreline
     {
@@ -1346,7 +1346,7 @@
 
     private void DefaultScavStartingMapLimitsShoreline()
     {
-        ScavStartingMapLimitsShoreline = 5;
+        ScavStartingMapLimitsShoreline = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Shoreline;
     }
     private int ScavStartingMapLimitsStreets
     {
@@ -1365,7 +1365,7 @@
 
     private void DefaultScavStartingMapLimitsStreets()
     {
-        ScavStartingMapLimitsStreets = 5;
+        ScavStartingMapLimitsStreets = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.TarkovStreets;
     }
     private int ScavStartingMapLimitsWoods
     {
@@ -1384,7 +1384,7 @@
 
     private void DefaultScavStartingMapLimitsWoods()
     {
-        ScavStartingMapLimitsWoods = 5;
+        ScavStartingMapLimitsWoods = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Woods;
     }
     private int ScavStartingMapLimitsLabyrinth
     {
@@ -1403,7 +1403,7 @@
 
     private void DefaultScavStartingMapLimitsLabyrinth()
     {
-        ScavStartingMapLimitsLabyrinth = 0;
+        ScavStartingMapLimitsLabyrinth = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Labyrinth;
     }
 
     private int ScavStartingMapLimitsFactoryEvent
@@ -1423,7 +1423,7 @@
 
     private void DefaultScavStartingMapLimitsFactoryEvent()
     {
-        ScavStartingMapLimitsFactoryEvent = 3;
+        ScavStartingMapLimitsFactoryEvent = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.FactoryEvent;
     }
 
     private int ScavStartingMapLimitsLaboratoryDark
@@ -1443,7 +1443,7 @@
 
     private void DefaultScavStartingMapLimitsLaboratoryDark()
     {
-        ScavStartingMapLimitsLaboratoryDark = 0;
+        ScavStartingMapLimitsLaboratoryDark = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.LaboratoryDark;
     }
 
     private int ScavStartingMapLimitsLaboratoryEvent
@@ -1463,7 +1463,7 @@
 
     private void DefaultScavStartingMapLimitsLaboratoryEvent()
     {
-        ScavStartingMapLimitsLaboratoryEvent = 0;
+        ScavStartingMapLimitsLaboratoryEvent = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.LaboratoryEvent;
     }
 
     private int ScavStartingMapLimitsIcebreaker
@@ -1483,7 +1483,7 @@
 
     private void DefaultScavStartingMapLimitsIcebreaker()
     {
-        ScavStartingMapLimitsIcebreaker = 0;
+        ScavStartingMapLimitsIcebreaker = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Icebreaker;
     }
 
     private int ScavStartingMapLimitsEndOfLine
@@ -1503,7 +1503,7 @@
 
     private void DefaultScavStartingMapLimitsEndOfLine()
     {
-        ScavStartingMapLimitsEndOfLine = 0;
+        ScavStartingMapLimitsEndOfLine = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.EndOfLine;
     }
 
     private int ScavStartingMapLimitsTerminal
@@ -1523,7 +1523,7 @@
 
     private void DefaultScavStartingMapLimitsTerminal()
     {
-        ScavStartingMapLimitsTerminal = 0;
+        ScavStartingMapLimitsTerminal = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Terminal;
     }
     private bool ScavStartingMarksmanEnabled
     {
@@ -1542,15 +1542,13 @@
 
     private void DefaultScavStartingMarksmanEnabled()
     {
-        ScavStartingMarksmanEnabled = true;
+        ScavStartingMarksmanEnabled = ModConfig.Defaults.ScavConfig.StartingScavs.StartingMarksman;
     }
     #endregion
     #region ScavWaves
-    private static readonly BotPlacementSystemServer.Models.ScavConfig ShippedScavConfig = new AbpsConfig().ScavConfig;
-
     private ScavWaveConfig DefaultWaveSettings
     {
-        get => ShippedScavConfig.GetMapDefaults(_map);
+        get => ModConfig.Defaults.ScavConfig.GetMapDefaults(_map);
     }
 
     private ScavWaveConfig WaveSettings
@@ -1617,7 +1615,7 @@
 
     private void DefaultScavWaveStartTimer()
     {
-        ScavWaveStartTimer = 100;
+        ScavWaveStartTimer = DefaultWaveSettings.StartSpawns;
     }
 
     private int ScavWaveStopTimer
@@ -1637,7 +1635,7 @@
 
     private void DefaultScavWaveStopTimer()
     {
-        ScavWaveStopTimer = 180;
+        ScavWaveStopTimer = DefaultWaveSettings.StopSpawns;
     }
 
     private int ScavWaveActiveTimeMin
@@ -1777,7 +1775,7 @@
 
     private void DefaultScavWaveWaveSpawnLimit()
     {
-        ScavWaveWaveSpawnLimit = 30;
+        ScavWaveWaveSpawnLimit = DefaultWaveSettings.NonWaveSpawnBotsLimitPerPlayer;
     }
     #endregion
 

@@ -15,6 +15,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="../Tools/ConfigDefaults/ConfigDefaults.csproj" ReferenceOutputAssembly="false" Private="false" />
     <PackageReference Include="SPTushonka.Common" Version="5.0.0" />
     <PackageReference Include="SPTushonka.DI" Version="5.0.0" />
     <PackageReference Include="SPTushonka.Reflection" Version="5.0.0" />
@@ -78,4 +79,12 @@
         <StaticWebAssetsEnabled>false</StaticWebAssetsEnabled>
     </PropertyGroup>
 
+  <ItemGroup>
+    <Content Remove="Defaults/config.default.json" />
+    <Content Include="Defaults/config.default.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="GenerateConfigDefaults" AfterTargets="CoreCompile" Condition="'$(DesignTimeBuild)' != 'true'">
+    <Exec Command="dotnet &quot;$(MSBuildProjectDirectory)/../Tools/ConfigDefaults/bin/$(Configuration)/net10.0/ConfigDefaults.dll&quot; &quot;@(IntermediateAssembly)&quot; &quot;$(MSBuildProjectDirectory)/Defaults/config.default.json&quot;" />
+  </Target>
 </Project>

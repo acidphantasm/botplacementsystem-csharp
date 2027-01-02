@@ -46,7 +46,7 @@ public class ModConfig : IOnLoad
     {
         get; private set;
     }
-    public static ScavConfig DefaultScavConfig { get; private set; } = null!;
+    internal static AbpsConfig Defaults { get; } = new();
     public static AbpsConfig EditorConfig { get; private set; } = null!;
     public static AbpsConfig OriginalConfig { get; private set; } = null!;
 
@@ -120,7 +120,6 @@ public class ModConfig : IOnLoad
         var defaults = await _fileUtil.ReadFileAsync(defaultConfigPath, token);
         
         var shipped = _jsonUtil.Deserialize<AbpsConfig>(defaults) ?? throw new InvalidDataException("Invalid ABPS defaults.");
-        DefaultScavConfig = shipped.ScavConfig;
         if (!File.Exists(configPath))
         {
             File.Copy(defaultConfigPath, configPath);

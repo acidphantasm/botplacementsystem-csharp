@@ -21,11 +21,7 @@ public sealed record SpawnClusterOptions(bool AllowWaves = true, int MinimumPlay
 
 public readonly record struct ScavSpacing(int Regular, int Hotzone, float? Pmc = null)
 {
-    public static ScavSpacing ForMap(string map)
-    {
-        var smallMap = map.Contains("factory") || map.Contains("sandbox") || map.Contains("labyrinth") || map.Contains("laboratory");
-        return new ScavSpacing(smallMap ? 20 : 40, 10);
-    }
+    public static ScavSpacing Default => new(Regular: 15, Hotzone: 10);
 }
 
 public class RaidClientSettings
@@ -39,7 +35,7 @@ public class RaidClientSettings
             return spacing;
         }
 
-        return ScavSpacing.ForMap(map);
+        return ScavSpacing.Default;
     }
 
     public float GetScavDistanceFromPmcs(string mapName)

@@ -22,7 +22,7 @@
                             {
                                 <MudButton @onclick="UndoBossRegressiveChances" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && BossRegressiveChances)
+                            else if (MainLayout.AppDefaultButtonToggle && BossRegressiveChances != ModConfig.Defaults.ClientSettings.RegressiveChances)
                             {
                                 <MudButton @onclick="DefaultBossRegressiveChances" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -42,7 +42,7 @@
                             {
                                 <MudButton @onclick="UndoBossProgressiveChances" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && BossProgressiveChances)
+                            else if (MainLayout.AppDefaultButtonToggle && BossProgressiveChances != ModConfig.Defaults.ClientSettings.ProgressiveChances)
                             {
                                 <MudButton @onclick="DefaultBossProgressiveChances" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -63,7 +63,7 @@
                             {
                                 <MudButton @onclick="UndoBossChanceStep" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && BossChanceStep != 5)
+                            else if (MainLayout.AppDefaultButtonToggle && BossChanceStep != ModConfig.Defaults.ClientSettings.ChanceStep)
                             {
                                 <MudButton @onclick="DefaultBossChanceStep" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -84,7 +84,7 @@
                             {
                                 <MudButton @onclick="UndoBossMinimumChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && BossMinimumChance != 5)
+                            else if (MainLayout.AppDefaultButtonToggle && BossMinimumChance != ModConfig.Defaults.ClientSettings.MinimumChance)
                             {
                                 <MudButton @onclick="DefaultBossMinimumChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -105,7 +105,7 @@
                             {
                                 <MudButton @onclick="UndoBossMaximumChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && BossMaximumChance != 100)
+                            else if (MainLayout.AppDefaultButtonToggle && BossMaximumChance != ModConfig.Defaults.ClientSettings.MaximumChance)
                             {
                                 <MudButton @onclick="DefaultBossMaximumChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -135,7 +135,7 @@
 
     private void DefaultBossRegressiveChances()
     {
-        BossRegressiveChances = false;
+        BossRegressiveChances = ModConfig.Defaults.ClientSettings.RegressiveChances;
     }
 
     private bool BossProgressiveChances
@@ -155,7 +155,7 @@
 
     private void DefaultBossProgressiveChances()
     {
-        BossProgressiveChances = false;
+        BossProgressiveChances = ModConfig.Defaults.ClientSettings.ProgressiveChances;
     }
 
     private int BossChanceStep
@@ -175,7 +175,7 @@
 
     private void DefaultBossChanceStep()
     {
-        BossChanceStep = 5;
+        BossChanceStep = ModConfig.Defaults.ClientSettings.ChanceStep;
     }
 
     private int BossMinimumChance
@@ -195,7 +195,7 @@
 
     private void DefaultBossMinimumChance()
     {
-        BossMinimumChance = 5;
+        BossMinimumChance = ModConfig.Defaults.ClientSettings.MinimumChance;
     }
 
     private int BossMaximumChance
@@ -215,6 +215,6 @@
 
     private void DefaultBossMaximumChance()
     {
-        BossMaximumChance = 100;
+        BossMaximumChance = ModConfig.Defaults.ClientSettings.MaximumChance;
     }
 }

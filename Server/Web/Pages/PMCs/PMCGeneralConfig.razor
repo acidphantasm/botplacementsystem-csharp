@@ -31,7 +31,7 @@
                             {
                                 <MudButton @onclick="UndoPmcUsecChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcUsecChance, 50))
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcUsecChance, ModConfig.Defaults.PmcType.UsecChance))
                             {
                                 <MudButton @onclick="DefaultPmcUsecChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -54,7 +54,7 @@
                             {
                                 <MudButton @onclick="UndoPmcSpawnAnywhere" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && PmcSpawnAnywhere)
+                            else if (MainLayout.AppDefaultButtonToggle && PmcSpawnAnywhere != ModConfig.Defaults.ClientSettings.PmcSpawnAnywhere)
                             {
                                 <MudButton @onclick="DefaultPmcSpawnAnywhere" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -82,7 +82,7 @@
                             {
                                 <MudButton @onclick="UndoPmcEasyDifficulty" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcEasyDifficulty, 10))
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcEasyDifficulty, ModConfig.Defaults.PmcDifficulty["easy"]))
                             {
                                 <MudButton @onclick="DefaultPmcEasyDifficulty" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -105,7 +105,7 @@
                             {
                                 <MudButton @onclick="UndoPmcNormalDifficulty" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcNormalDifficulty, 50))
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcNormalDifficulty, ModConfig.Defaults.PmcDifficulty["normal"]))
                             {
                                 <MudButton @onclick="DefaultPmcNormalDifficulty" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -128,7 +128,7 @@
                             {
                                 <MudButton @onclick="UndoPmcHardDifficulty" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcHardDifficulty, 30))
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcHardDifficulty, ModConfig.Defaults.PmcDifficulty["hard"]))
                             {
                                 <MudButton @onclick="DefaultPmcHardDifficulty" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -151,7 +151,7 @@
                             {
                                 <MudButton @onclick="UndoPmcImpossibleDifficulty" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcImpossibleDifficulty, 10))
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcImpossibleDifficulty, ModConfig.Defaults.PmcDifficulty["impossible"]))
                             {
                                 <MudButton @onclick="DefaultPmcImpossibleDifficulty" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -177,7 +177,7 @@
                             {
                                 <MudButton @onclick="UndoPmcSpawnDistanceCustoms" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceCustoms, 100f))
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceCustoms, ModConfig.Defaults.ClientSettings.CustomsPmcSpawnDistanceCheck))
                             {
                                 <MudButton @onclick="DefaultPmcSpawnDistanceCustoms" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -198,7 +198,7 @@
                             {
                                 <MudButton @onclick="UndoPmcSpawnDistanceFactory" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceFactory, 30f))
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceFactory, ModConfig.Defaults.ClientSettings.FactoryPmcSpawnDistanceCheck))
                             {
                                 <MudButton @onclick="DefaultPmcSpawnDistanceFactory" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -219,7 +219,7 @@
                             {
                                 <MudButton @onclick="UndoPmcSpawnDistanceInterchange" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceInterchange, 125f))
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceInterchange, ModConfig.Defaults.ClientSettings.InterchangePmcSpawnDistanceCheck))
                             {
                                 <MudButton @onclick="DefaultPmcSpawnDistanceInterchange" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -240,7 +240,7 @@
                             {
                                 <MudButton @onclick="UndoPmcSpawnDistanceLabs" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceLabs, 40f))
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceLabs, ModConfig.Defaults.ClientSettings.LabsPmcSpawnDistanceCheck))
                             {
                                 <MudButton @onclick="DefaultPmcSpawnDistanceLabs" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -261,7 +261,7 @@
                             {
                                 <MudButton @onclick="UndoPmcSpawnDistanceLighthouse" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceLighthouse, 125f))
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceLighthouse, ModConfig.Defaults.ClientSettings.LighthousePmcSpawnDistanceCheck))
                             {
                                 <MudButton @onclick="DefaultPmcSpawnDistanceLighthouse" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -282,7 +282,7 @@
                             {
                                 <MudButton @onclick="UndoPmcSpawnDistanceReserve" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceReserve, 70f))
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceReserve, ModConfig.Defaults.ClientSettings.ReservePmcSpawnDistanceCheck))
                             {
                                 <MudButton @onclick="DefaultPmcSpawnDistanceReserve" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -303,7 +303,7 @@
                             {
                                 <MudButton @onclick="UndoPmcSpawnDistanceGroundZero" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceGroundZero, 65f))
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceGroundZero, ModConfig.Defaults.ClientSettings.GroundZeroPmcSpawnDistanceCheck))
                             {
                                 <MudButton @onclick="DefaultPmcSpawnDistanceGroundZero" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -324,7 +324,7 @@
                             {
                                 <MudButton @onclick="UndoPmcSpawnDistanceShoreline" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceShoreline, 120f))
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceShoreline, ModConfig.Defaults.ClientSettings.ShorelinePmcSpawnDistanceCheck))
                             {
                                 <MudButton @onclick="DefaultPmcSpawnDistanceShoreline" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -345,7 +345,7 @@
                             {
                                 <MudButton @onclick="UndoPmcSpawnDistanceStreets" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceStreets, 100f))
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceStreets, ModConfig.Defaults.ClientSettings.StreetsPmcSpawnDistanceCheck))
                             {
                                 <MudButton @onclick="DefaultPmcSpawnDistanceStreets" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -366,7 +366,7 @@
                             {
                                 <MudButton @onclick="UndoPmcSpawnDistanceWoods" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceWoods, 135f))
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceWoods, ModConfig.Defaults.ClientSettings.WoodsPmcSpawnDistanceCheck))
                             {
                                 <MudButton @onclick="DefaultPmcSpawnDistanceWoods" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -387,7 +387,7 @@
                             {
                                 <MudButton @onclick="UndoPmcSpawnDistanceLabyrinth" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceLabyrinth, 20f))
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceLabyrinth, ModConfig.Defaults.ClientSettings.LabyrinthPmcSpawnDistanceCheck))
                             {
                                 <MudButton @onclick="DefaultPmcSpawnDistanceLabyrinth" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -408,7 +408,7 @@
                             {
                                 <MudButton @onclick="UndoPmcSpawnDistanceFactoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceFactoryEvent, 30f))
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceFactoryEvent, ModConfig.Defaults.ClientSettings.FactoryEventPmcSpawnDistanceCheck))
                             {
                                 <MudButton @onclick="DefaultPmcSpawnDistanceFactoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -429,7 +429,7 @@
                             {
                                 <MudButton @onclick="UndoPmcSpawnDistanceLaboratoryDark" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceLaboratoryDark, 40f))
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceLaboratoryDark, ModConfig.Defaults.ClientSettings.LaboratoryDarkPmcSpawnDistanceCheck))
                             {
                                 <MudButton @onclick="DefaultPmcSpawnDistanceLaboratoryDark" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -450,7 +450,7 @@
                             {
                                 <MudButton @onclick="UndoPmcSpawnDistanceLaboratoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceLaboratoryEvent, 40f))
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceLaboratoryEvent, ModConfig.Defaults.ClientSettings.LaboratoryEventPmcSpawnDistanceCheck))
                             {
                                 <MudButton @onclick="DefaultPmcSpawnDistanceLaboratoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -471,7 +471,7 @@
                             {
                                 <MudButton @onclick="UndoPmcSpawnDistanceIcebreaker" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceIcebreaker, 50f))
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceIcebreaker, ModConfig.Defaults.ClientSettings.IcebreakerPmcSpawnDistanceCheck))
                             {
                                 <MudButton @onclick="DefaultPmcSpawnDistanceIcebreaker" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -494,7 +494,7 @@
                                 {
                                     <MudButton @onclick="UndoPmcSpawnDistanceEndOfLine" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                                 }
-                                else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceEndOfLine, 50f))
+                                else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceEndOfLine, ModConfig.Defaults.ClientSettings.EndOfLinePmcSpawnDistanceCheck))
                                 {
                                     <MudButton @onclick="DefaultPmcSpawnDistanceEndOfLine" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                                 }
@@ -515,7 +515,7 @@
                             {
                                 <MudButton @onclick="UndoPmcSpawnDistanceTerminal" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceTerminal, 50f))
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcSpawnDistanceTerminal, ModConfig.Defaults.ClientSettings.TerminalPmcSpawnDistanceCheck))
                             {
                                 <MudButton @onclick="DefaultPmcSpawnDistanceTerminal" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -538,7 +538,7 @@
                             {
                                 <MudButton @onclick="UndoPmcDespawnEnabled" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && PmcDespawnEnabled)
+                            else if (MainLayout.AppDefaultButtonToggle && PmcDespawnEnabled != ModConfig.Defaults.ClientSettings.DespawnPmcs)
                             {
                                 <MudButton @onclick="DefaultPmcDespawnEnabled" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -559,7 +559,7 @@
                             {
                                 <MudButton @onclick="UndoPmcDespawnDistance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcDespawnDistance, 250f))
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcDespawnDistance, ModConfig.Defaults.ClientSettings.PmcDespawnDistance))
                             {
                                 <MudButton @onclick="DefaultPmcDespawnDistance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -580,7 +580,7 @@
                             {
                                 <MudButton @onclick="UndoPmcDespawnTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcDespawnTimer, 300f))
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(PmcDespawnTimer, ModConfig.Defaults.ClientSettings.PmcDespawnTimer))
                             {
                                 <MudButton @onclick="DefaultPmcDespawnTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -611,7 +611,7 @@
 
     private void DefaultPmcUsecChance()
     {
-        PmcUsecChance = 50;
+        PmcUsecChance = ModConfig.Defaults.PmcType.UsecChance;
     }
     #region PMCDifficulty
     private double PmcEasyDifficulty
@@ -631,7 +631,7 @@
 
     private void DefaultPmcEasyDifficulty()
     {
-        PmcEasyDifficulty = 10;
+        PmcEasyDifficulty = ModConfig.Defaults.PmcDifficulty["easy"];
     }
     private double PmcNormalDifficulty
     {
@@ -650,7 +650,7 @@
 
     private void DefaultPmcNormalDifficulty()
     {
-        PmcNormalDifficulty = 50;
+        PmcNormalDifficulty = ModConfig.Defaults.PmcDifficulty["normal"];
     }
     private double PmcHardDifficulty
     {
@@ -669,7 +669,7 @@
 
     private void DefaultPmcHardDifficulty()
     {
-        PmcHardDifficulty = 30;
+        PmcHardDifficulty = ModConfig.Defaults.PmcDifficulty["hard"];
     }
     private double PmcImpossibleDifficulty
     {
@@ -688,7 +688,7 @@
 
     private void DefaultPmcImpossibleDifficulty()
     {
-        PmcImpossibleDifficulty = 10;
+        PmcImpossibleDifficulty = ModConfig.Defaults.PmcDifficulty["impossible"];
     }
     #endregion
 
@@ -709,7 +709,7 @@
 
     private void DefaultPmcSpawnAnywhere()
     {
-        PmcSpawnAnywhere = false;
+        PmcSpawnAnywhere = ModConfig.Defaults.ClientSettings.PmcSpawnAnywhere;
     }
 
     private float PmcSpawnDistanceCustoms
@@ -729,7 +729,7 @@
 
     private void DefaultPmcSpawnDistanceCustoms()
     {
-        PmcSpawnDistanceCustoms = 100f;
+        PmcSpawnDistanceCustoms = ModConfig.Defaults.ClientSettings.CustomsPmcSpawnDistanceCheck;
     }
 
     private float PmcSpawnDistanceFactory
@@ -749,7 +749,7 @@
 
     private void DefaultPmcSpawnDistanceFactory()
     {
-        PmcSpawnDistanceFactory = 30f;
+        PmcSpawnDistanceFactory = ModConfig.Defaults.ClientSettings.FactoryPmcSpawnDistanceCheck;
     }
 
     private float PmcSpawnDistanceInterchange
@@ -769,7 +769,7 @@
 
     private void DefaultPmcSpawnDistanceInterchange()
     {
-        PmcSpawnDistanceInterchange = 125f;
+        PmcSpawnDistanceInterchange = ModConfig.Defaults.ClientSettings.InterchangePmcSpawnDistanceCheck;
     }
 
     private float PmcSpawnDistanceLabs
@@ -789,7 +789,7 @@
 
     private void DefaultPmcSpawnDistanceLabs()
     {
-        PmcSpawnDistanceLabs = 40f;
+        PmcSpawnDistanceLabs = ModConfig.Defaults.ClientSettings.LabsPmcSpawnDistanceCheck;
     }
 
     private float PmcSpawnDistanceLighthouse
@@ -809,7 +809,7 @@
 
     private void DefaultPmcSpawnDistanceLighthouse()
     {
-        PmcSpawnDistanceLighthouse = 125f;
+        PmcSpawnDistanceLighthouse = ModConfig.Defaults.ClientSettings.LighthousePmcSpawnDistanceCheck;
     }
 
     private float PmcSpawnDistanceReserve
@@ -829,7 +829,7 @@
 
     private void DefaultPmcSpawnDistanceReserve()
     {
-        PmcSpawnDistanceReserve = 70f;
+        PmcSpawnDistanceReserve = ModConfig.Defaults.ClientSettings.ReservePmcSpawnDistanceCheck;
     }
 
     private float PmcSpawnDistanceGroundZero
@@ -849,7 +849,7 @@
 
     private void DefaultPmcSpawnDistanceGroundZero()
     {
-        PmcSpawnDistanceGroundZero = 65f;
+        PmcSpawnDistanceGroundZero = ModConfig.Defaults.ClientSettings.GroundZeroPmcSpawnDistanceCheck;
     }
 
     private float PmcSpawnDistanceShoreline
@@ -869,7 +869,7 @@
 
     private void DefaultPmcSpawnDistanceShoreline()
     {
-        PmcSpawnDistanceShoreline = 120f;
+        PmcSpawnDistanceShoreline = ModConfig.Defaults.ClientSettings.ShorelinePmcSpawnDistanceCheck;
     }
 
     private float PmcSpawnDistanceStreets
@@ -889,7 +889,7 @@
 
     private void DefaultPmcSpawnDistanceStreets()
     {
-        PmcSpawnDistanceStreets = 100f;
+        PmcSpawnDistanceStreets = ModConfig.Defaults.ClientSettings.StreetsPmcSpawnDistanceCheck;
     }
 
     private float PmcSpawnDistanceWoods
@@ -909,7 +909,7 @@
 
     private void DefaultPmcSpawnDistanceWoods()
     {
-        PmcSpawnDistanceWoods = 135f;
+        PmcSpawnDistanceWoods = ModConfig.Defaults.ClientSettings.WoodsPmcSpawnDistanceCheck;
     }
 
     private float PmcSpawnDistanceLabyrinth
@@ -929,7 +929,7 @@
 
     private void DefaultPmcSpawnDistanceLabyrinth()
     {
-        PmcSpawnDistanceLabyrinth = 20f;
+        PmcSpawnDistanceLabyrinth = ModConfig.Defaults.ClientSettings.LabyrinthPmcSpawnDistanceCheck;
     }
 
     private float PmcSpawnDistanceFactoryEvent
@@ -949,7 +949,7 @@
 
     private void DefaultPmcSpawnDistanceFactoryEvent()
     {
-        PmcSpawnDistanceFactoryEvent = 30f;
+        PmcSpawnDistanceFactoryEvent = ModConfig.Defaults.ClientSettings.FactoryEventPmcSpawnDistanceCheck;
     }
 
     private float PmcSpawnDistanceLaboratoryDark
@@ -969,7 +969,7 @@
 
     private void DefaultPmcSpawnDistanceLaboratoryDark()
     {
-        PmcSpawnDistanceLaboratoryDark = 40f;
+        PmcSpawnDistanceLaboratoryDark = ModConfig.Defaults.ClientSettings.LaboratoryDarkPmcSpawnDistanceCheck;
     }
 
     private float PmcSpawnDistanceLaboratoryEvent
@@ -989,7 +989,7 @@
 
     private void DefaultPmcSpawnDistanceLaboratoryEvent()
     {
-        PmcSpawnDistanceLaboratoryEvent = 40f;
+        PmcSpawnDistanceLaboratoryEvent = ModConfig.Defaults.ClientSettings.LaboratoryEventPmcSpawnDistanceCheck;
     }
 
     private float PmcSpawnDistanceIcebreaker
@@ -1009,7 +1009,7 @@
 
     private void DefaultPmcSpawnDistanceIcebreaker()
     {
-        PmcSpawnDistanceIcebreaker = 50f;
+        PmcSpawnDistanceIcebreaker = ModConfig.Defaults.ClientSettings.IcebreakerPmcSpawnDistanceCheck;
     }
 
     private float PmcSpawnDistanceEndOfLine
@@ -1029,7 +1029,7 @@
 
     private void DefaultPmcSpawnDistanceEndOfLine()
     {
-        PmcSpawnDistanceEndOfLine = 50f;
+        PmcSpawnDistanceEndOfLine = ModConfig.Defaults.ClientSettings.EndOfLinePmcSpawnDistanceCheck;
     }
 
     private float PmcSpawnDistanceTerminal
@@ -1049,7 +1049,7 @@
 
     private void DefaultPmcSpawnDistanceTerminal()
     {
-        PmcSpawnDistanceTerminal = 50f;
+        PmcSpawnDistanceTerminal = ModConfig.Defaults.ClientSettings.TerminalPmcSpawnDistanceCheck;
     }
 
     private bool PmcDespawnEnabled
@@ -1069,7 +1069,7 @@
 
     private void DefaultPmcDespawnEnabled()
     {
-        PmcDespawnEnabled = false;
+        PmcDespawnEnabled = ModConfig.Defaults.ClientSettings.DespawnPmcs;
     }
 
     private float PmcDespawnDistance
@@ -1089,7 +1089,7 @@
 
     private void DefaultPmcDespawnDistance()
     {
-        PmcDespawnDistance = 250f;
+        PmcDespawnDistance = ModConfig.Defaults.ClientSettings.PmcDespawnDistance;
     }
 
     private float PmcDespawnTimer
@@ -1109,6 +1109,6 @@
 
     private void DefaultPmcDespawnTimer()
     {
-        PmcDespawnTimer = 300f;
+        PmcDespawnTimer = ModConfig.Defaults.ClientSettings.PmcDespawnTimer;
     }
 }

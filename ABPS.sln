@@ -6,12 +6,18 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "acidphantasm-botplacementsy
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "acidphantasm-botplacementsystem-net", "Net\acidphantasm-botplacementsystem-net.csproj", "{A86D9BCA-A126-4B78-8442-D5C02EBE2805}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConfigDefaults", "Tools\ConfigDefaults\ConfigDefaults.csproj", "{919DC8BD-5AA1-44AE-ABBF-FC3EFD32CD19}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{919DC8BD-5AA1-44AE-ABBF-FC3EFD32CD19}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{919DC8BD-5AA1-44AE-ABBF-FC3EFD32CD19}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{919DC8BD-5AA1-44AE-ABBF-FC3EFD32CD19}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{919DC8BD-5AA1-44AE-ABBF-FC3EFD32CD19}.Release|Any CPU.Build.0 = Release|Any CPU
 		{A86D9BCA-A126-4B78-8442-D5C02EBE2805}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{A86D9BCA-A126-4B78-8442-D5C02EBE2805}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A86D9BCA-A126-4B78-8442-D5C02EBE2805}.Release|Any CPU.ActiveCfg = Release|Any CPU

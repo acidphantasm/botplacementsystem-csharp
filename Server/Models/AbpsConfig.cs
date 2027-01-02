@@ -758,7 +758,47 @@ public record ScavStartingConfig
 
 public record ScavConfig
 {
-    public Dictionary<string, ScavWaveConfig> ScavWavesByMap { get; set; } = [];
+    private static readonly Dictionary<string, ScavWaveConfig> MapPresets = new()
+    {
+        ["bigmap"] = WavePreset(activeMin: 160, quietMin: 160),
+        ["factory4_day"] = FactoryWavePreset(),
+        ["factory4_night"] = FactoryWavePreset(),
+        ["factory_event"] = FactoryWavePreset(),
+        ["sandbox"] = WavePreset(),
+        ["sandbox_high"] = WavePreset(),
+        ["interchange"] = WavePreset(quietMin: 120),
+        ["lighthouse"] = WavePreset(activeMin: 160, quietMin: 160, quietMax: 220),
+        ["rezervbase"] = WavePreset(limitPerPlayer: 25),
+        ["shoreline"] = WavePreset(),
+        ["tarkovstreets"] = WavePreset(quietMin: 170, quietMax: 260),
+        ["woods"] = WavePreset()
+    };
+
+    public Dictionary<string, ScavWaveConfig> ScavWavesByMap { get; set; } =
+        MapPresets.ToDictionary(pair => pair.Key, pair => pair.Value with { });
+
+    private static ScavWaveConfig FactoryWavePreset()
+    {
+        return WavePreset(activeMin: 45, activeMax: 80, quietMin: 120, limitPerPlayer: 15);
+    }
+
+    private static ScavWaveConfig WavePreset(int activeMin = 180, int activeMax = 240, int quietMin = 180,
+        int quietMax = 240, int limitPerPlayer = 30)
+    {
+        return new ScavWaveConfig
+        {
+            Enable = true,
+            StartSpawns = 100,
+            StopSpawns = 480,
+            ActiveTimeMin = activeMin,
+            ActiveTimeMax = activeMax,
+            QuietTimeMin = quietMin,
+            QuietTimeMax = quietMax,
+            CheckToSpawnTimer = 15,
+            PendingBotsToTrigger = 1,
+            NonWaveSpawnBotsLimitPerPlayer = limitPerPlayer
+        };
+    }
 
     public ScavWaveConfig GetMapWaves(string map)
     {
@@ -767,13 +807,18 @@ public record ScavConfig
 
     public ScavWaveConfig GetMapDefaults(string map)
     {
+        if (MapPresets.TryGetValue(map, out var preset))
+        {
+            return preset with { };
+        }
+
         var enabled = map switch
         {
             "end_of_line" or "icebreaker" or "terminal" or "labyrinth" or "laboratory" or "laboratory_dark" or "laboratory_event" => false,
             _ => true
         };
 
-        if (map is "factory4_day" or "factory4_night" or "factory_event" or "labyrinth" or "laboratory" or "laboratory_dark" or "laboratory_event")
+        if (map is "labyrinth" or "laboratory" or "laboratory_dark" or "laboratory_event")
         {
             return new ScavWaveConfig(Waves)
             {

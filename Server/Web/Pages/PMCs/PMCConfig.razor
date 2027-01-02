@@ -45,7 +45,7 @@
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingIgnoreMaxBotCaps" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && !PmcStartingPmCsIgnoreMaxBotCaps)
+                            else if (MainLayout.AppDefaultButtonToggle && PmcStartingPmCsIgnoreMaxBotCaps != ModConfig.Defaults.PmcConfig.StartingPmcs.IgnoreMaxBotCaps)
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingIgnoreMaxBotCaps" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -68,7 +68,7 @@
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingGroupChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && PmcStartingGroupChance != 20)
+                            else if (MainLayout.AppDefaultButtonToggle && PmcStartingGroupChance != ModConfig.Defaults.PmcConfig.StartingPmcs.GroupChance)
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingGroupChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -91,7 +91,7 @@
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMaxFollowerCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && PmcStartingMaxFollowerCount != 2)
+                            else if (MainLayout.AppDefaultButtonToggle && PmcStartingMaxFollowerCount != ModConfig.Defaults.PmcConfig.StartingPmcs.MaxFollowerCount)
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMaxFollowerCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -115,7 +115,7 @@
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingGroupCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && PmcStartingGroupCount != 3)
+                            else if (MainLayout.AppDefaultButtonToggle && PmcStartingGroupCount != ModConfig.Defaults.PmcConfig.StartingPmcs.MaxGroupCount)
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingGroupCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -150,7 +150,7 @@
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsCustoms" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsCustomsMin != 8 || PmcStartingMapLimitsCustomsMax != 10))
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsCustomsMin != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Customs.Min || PmcStartingMapLimitsCustomsMax != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Customs.Max))
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsCustoms" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -185,7 +185,7 @@
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsFactoryDay" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsFactoryDayMin != 5 || PmcStartingMapLimitsFactoryDayMax != 7))
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsFactoryDayMin != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Factory4Day.Min || PmcStartingMapLimitsFactoryDayMax != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Factory4Day.Max))
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsFactoryDay" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -220,7 +220,7 @@
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsFactoryNight" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsFactoryNightMin != 5 || PmcStartingMapLimitsFactoryNightMax != 7))
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsFactoryNightMin != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Factory4Night.Min || PmcStartingMapLimitsFactoryNightMax != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Factory4Night.Max))
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsFactoryNight" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -255,7 +255,7 @@
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsInterchange" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsInterchangeMin != 9 || PmcStartingMapLimitsInterchangeMax != 13))
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsInterchangeMin != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Interchange.Min || PmcStartingMapLimitsInterchangeMax != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Interchange.Max))
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsInterchange" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -290,7 +290,7 @@
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsLabs" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsLabsMin != 7 || PmcStartingMapLimitsLabsMax != 9))
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsLabsMin != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Laboratory.Min || PmcStartingMapLimitsLabsMax != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Laboratory.Max))
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsLabs" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -325,7 +325,7 @@
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsLighthouse" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsLighthouseMin != 7 || PmcStartingMapLimitsLighthouseMax != 10))
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsLighthouseMin != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Lighthouse.Min || PmcStartingMapLimitsLighthouseMax != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Lighthouse.Max))
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsLighthouse" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -360,7 +360,7 @@
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsReserve" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsReserveMin != 8 || PmcStartingMapLimitsReserveMax != 10))
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsReserveMin != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Reserve.Min || PmcStartingMapLimitsReserveMax != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Reserve.Max))
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsReserve" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -395,7 +395,7 @@
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsGroundZero" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsGroundZeroMin != 8 || PmcStartingMapLimitsGroundZeroMax != 11))
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsGroundZeroMin != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.GroundZero.Min || PmcStartingMapLimitsGroundZeroMax != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.GroundZero.Max))
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsGroundZero" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -430,7 +430,7 @@
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsGroundZeroHigh" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsGroundZeroHighMin != 8 || PmcStartingMapLimitsGroundZeroHighMax != 11))
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsGroundZeroHighMin != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.GroundZeroHigh.Min || PmcStartingMapLimitsGroundZeroHighMax != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.GroundZeroHigh.Max))
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsGroundZeroHigh" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -465,7 +465,7 @@
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsShoreline" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsShorelineMin != 9 || PmcStartingMapLimitsShorelineMax != 13))
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsShorelineMin != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Shoreline.Min || PmcStartingMapLimitsShorelineMax != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Shoreline.Max))
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsShoreline" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -500,7 +500,7 @@
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsStreets" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsStreetsMin != 7 || PmcStartingMapLimitsStreetsMax != 10))
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsStreetsMin != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.TarkovStreets.Min || PmcStartingMapLimitsStreetsMax != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.TarkovStreets.Max))
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsStreets" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -535,7 +535,7 @@
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsWoods" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsWoodsMin != 9 || PmcStartingMapLimitsWoodsMax != 13))
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsWoodsMin != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Woods.Min || PmcStartingMapLimitsWoodsMax != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Woods.Max))
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsWoods" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -570,7 +570,7 @@
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsLabyrinth" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsLabyrinthMin != 0 || PmcStartingMapLimitsLabyrinthMax != 0))
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsLabyrinthMin != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Labyrinth.Min || PmcStartingMapLimitsLabyrinthMax != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Labyrinth.Max))
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsLabyrinth" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -605,7 +605,7 @@
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsFactoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsFactoryEventMin != 5 || PmcStartingMapLimitsFactoryEventMax != 7))
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsFactoryEventMin != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.FactoryEvent.Min || PmcStartingMapLimitsFactoryEventMax != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.FactoryEvent.Max))
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsFactoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -640,7 +640,7 @@
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsLaboratoryDark" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsLaboratoryDarkMin != 7 || PmcStartingMapLimitsLaboratoryDarkMax != 9))
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsLaboratoryDarkMin != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.LaboratoryDark.Min || PmcStartingMapLimitsLaboratoryDarkMax != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.LaboratoryDark.Max))
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsLaboratoryDark" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -675,7 +675,7 @@
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsLaboratoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsLaboratoryEventMin != 7 || PmcStartingMapLimitsLaboratoryEventMax != 9))
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsLaboratoryEventMin != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.LaboratoryEvent.Min || PmcStartingMapLimitsLaboratoryEventMax != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.LaboratoryEvent.Max))
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsLaboratoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -710,7 +710,7 @@
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsIcebreaker" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsIcebreakerMin != 0 || PmcStartingMapLimitsIcebreakerMax != 0))
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsIcebreakerMin != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Icebreaker.Min || PmcStartingMapLimitsIcebreakerMax != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Icebreaker.Max))
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsIcebreaker" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -747,7 +747,7 @@
                                 {
                                     <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsEndOfLine" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                                 }
-                                else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsEndOfLineMin != 4 || PmcStartingMapLimitsEndOfLineMax != 10))
+                                else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsEndOfLineMin != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.EndOfLine.Min || PmcStartingMapLimitsEndOfLineMax != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.EndOfLine.Max))
                                 {
                                     <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsEndOfLine" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                                 }
@@ -782,7 +782,7 @@
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="UndoPmcStartingMapLimitsTerminal" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsTerminalMin != 0 || PmcStartingMapLimitsTerminalMax != 0))
+                            else if (MainLayout.AppDefaultButtonToggle && (PmcStartingMapLimitsTerminalMin != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Terminal.Min || PmcStartingMapLimitsTerminalMax != ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Terminal.Max))
                             {
                                 <MudButton Disabled="!PmcStartingPmCsEnabled" @onclick="DefaultPmcStartingMapLimitsTerminal" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -832,7 +832,7 @@
 
     private void DefaultPmcStartingIgnoreMaxBotCaps()
     {
-        PmcStartingPmCsIgnoreMaxBotCaps = true;
+        PmcStartingPmCsIgnoreMaxBotCaps = ModConfig.Defaults.PmcConfig.StartingPmcs.IgnoreMaxBotCaps;
     }
 
     private int PmcStartingGroupChance
@@ -852,7 +852,7 @@
 
     private void DefaultPmcStartingGroupChance()
     {
-        PmcStartingGroupChance = 20;
+        PmcStartingGroupChance = ModConfig.Defaults.PmcConfig.StartingPmcs.GroupChance;
     }
 
     private int PmcStartingMaxFollowerCount
@@ -872,7 +872,7 @@
 
     private void DefaultPmcStartingMaxFollowerCount()
     {
-        PmcStartingMaxFollowerCount = 2;
+        PmcStartingMaxFollowerCount = ModConfig.Defaults.PmcConfig.StartingPmcs.MaxFollowerCount;
     }
 
     private int PmcStartingGroupCount
@@ -892,7 +892,7 @@
 
     private void DefaultPmcStartingGroupCount()
     {
-        PmcStartingGroupCount = 3;
+        PmcStartingGroupCount = ModConfig.Defaults.PmcConfig.StartingPmcs.MaxGroupCount;
     }
 
     #region MapLimits_Customs
@@ -923,8 +923,8 @@
 
     private void DefaultPmcStartingMapLimitsCustoms()
     {
-        PmcStartingMapLimitsCustomsMin = 8;
-        PmcStartingMapLimitsCustomsMax = 10;
+        PmcStartingMapLimitsCustomsMin = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Customs.Min;
+        PmcStartingMapLimitsCustomsMax = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Customs.Max;
     }
     #endregion
     #region MapLimits_Factory
@@ -955,8 +955,8 @@
 
     private void DefaultPmcStartingMapLimitsFactoryDay()
     {
-        PmcStartingMapLimitsFactoryDayMin = 5;
-        PmcStartingMapLimitsFactoryDayMax = 7;
+        PmcStartingMapLimitsFactoryDayMin = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Factory4Day.Min;
+        PmcStartingMapLimitsFactoryDayMax = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Factory4Day.Max;
     }
     private int PmcStartingMapLimitsFactoryNightMin
     {
@@ -985,8 +985,8 @@
 
     private void DefaultPmcStartingMapLimitsFactoryNight()
     {
-        PmcStartingMapLimitsFactoryNightMin = 5;
-        PmcStartingMapLimitsFactoryNightMax = 7;
+        PmcStartingMapLimitsFactoryNightMin = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Factory4Night.Min;
+        PmcStartingMapLimitsFactoryNightMax = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Factory4Night.Max;
     }
     #endregion
     #region MapLimits_Interchange
@@ -1017,8 +1017,8 @@
 
     private void DefaultPmcStartingMapLimitsInterchange()
     {
-        PmcStartingMapLimitsInterchangeMin = 9;
-        PmcStartingMapLimitsInterchangeMax = 13;
+        PmcStartingMapLimitsInterchangeMin = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Interchange.Min;
+        PmcStartingMapLimitsInterchangeMax = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Interchange.Max;
     }
     #endregion
     #region MapLimits_Labs
@@ -1049,8 +1049,8 @@
 
     private void DefaultPmcStartingMapLimitsLabs()
     {
-        PmcStartingMapLimitsLabsMin = 7;
-        PmcStartingMapLimitsLabsMax = 9;
+        PmcStartingMapLimitsLabsMin = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Laboratory.Min;
+        PmcStartingMapLimitsLabsMax = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Laboratory.Max;
     }
     #endregion
     #region MapLimits_Lighthouse
@@ -1081,8 +1081,8 @@
 
     private void DefaultPmcStartingMapLimitsLighthouse()
     {
-        PmcStartingMapLimitsLighthouseMin = 7;
-        PmcStartingMapLimitsLighthouseMax = 10;
+        PmcStartingMapLimitsLighthouseMin = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Lighthouse.Min;
+        PmcStartingMapLimitsLighthouseMax = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Lighthouse.Max;
     }
     #endregion
     #region MapLimits_Reserve
@@ -1113,8 +1113,8 @@
 
     private void DefaultPmcStartingMapLimitsReserve()
     {
-        PmcStartingMapLimitsReserveMin = 8;
-        PmcStartingMapLimitsReserveMax = 10;
+        PmcStartingMapLimitsReserveMin = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Reserve.Min;
+        PmcStartingMapLimitsReserveMax = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Reserve.Max;
     }
     #endregion
     #region MapLimits_GroundZero
@@ -1145,8 +1145,8 @@
 
     private void DefaultPmcStartingMapLimitsGroundZero()
     {
-        PmcStartingMapLimitsGroundZeroMin = 8;
-        PmcStartingMapLimitsGroundZeroMax = 11;
+        PmcStartingMapLimitsGroundZeroMin = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.GroundZero.Min;
+        PmcStartingMapLimitsGroundZeroMax = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.GroundZero.Max;
     }
     private int PmcStartingMapLimitsGroundZeroHighMin
     {
@@ -1175,8 +1175,8 @@
 
     private void DefaultPmcStartingMapLimitsGroundZeroHigh()
     {
-        PmcStartingMapLimitsGroundZeroHighMin = 8;
-        PmcStartingMapLimitsGroundZeroHighMax = 11;
+        PmcStartingMapLimitsGroundZeroHighMin = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.GroundZeroHigh.Min;
+        PmcStartingMapLimitsGroundZeroHighMax = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.GroundZeroHigh.Max;
     }
     #endregion
     #region MapLimits_Shoreline
@@ -1207,8 +1207,8 @@
 
     private void DefaultPmcStartingMapLimitsShoreline()
     {
-        PmcStartingMapLimitsShorelineMin = 9;
-        PmcStartingMapLimitsShorelineMax = 13;
+        PmcStartingMapLimitsShorelineMin = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Shoreline.Min;
+        PmcStartingMapLimitsShorelineMax = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Shoreline.Max;
     }
     #endregion
     #region MapLimits_Streets
@@ -1239,8 +1239,8 @@
 
     private void DefaultPmcStartingMapLimitsStreets()
     {
-        PmcStartingMapLimitsStreetsMin = 7;
-        PmcStartingMapLimitsStreetsMax = 10;
+        PmcStartingMapLimitsStreetsMin = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.TarkovStreets.Min;
+        PmcStartingMapLimitsStreetsMax = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.TarkovStreets.Max;
     }
     #endregion
     #region MapLimits_Woods
@@ -1271,8 +1271,8 @@
 
     private void DefaultPmcStartingMapLimitsWoods()
     {
-        PmcStartingMapLimitsWoodsMin = 9;
-        PmcStartingMapLimitsWoodsMax = 13;
+        PmcStartingMapLimitsWoodsMin = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Woods.Min;
+        PmcStartingMapLimitsWoodsMax = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Woods.Max;
     }
     #endregion
     #region MapLimits_Labyrinth
@@ -1303,8 +1303,8 @@
 
     private void DefaultPmcStartingMapLimitsLabyrinth()
     {
-        PmcStartingMapLimitsLabyrinthMin = 0;
-        PmcStartingMapLimitsLabyrinthMax = 0;
+        PmcStartingMapLimitsLabyrinthMin = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Labyrinth.Min;
+        PmcStartingMapLimitsLabyrinthMax = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Labyrinth.Max;
     }
     #endregion
 
@@ -1336,8 +1336,8 @@
 
     private void DefaultPmcStartingMapLimitsFactoryEvent()
     {
-        PmcStartingMapLimitsFactoryEventMin = 5;
-        PmcStartingMapLimitsFactoryEventMax = 7;
+        PmcStartingMapLimitsFactoryEventMin = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.FactoryEvent.Min;
+        PmcStartingMapLimitsFactoryEventMax = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.FactoryEvent.Max;
     }
     #endregion
 
@@ -1369,8 +1369,8 @@
 
     private void DefaultPmcStartingMapLimitsLaboratoryDark()
     {
-        PmcStartingMapLimitsLaboratoryDarkMin = 7;
-        PmcStartingMapLimitsLaboratoryDarkMax = 9;
+        PmcStartingMapLimitsLaboratoryDarkMin = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.LaboratoryDark.Min;
+        PmcStartingMapLimitsLaboratoryDarkMax = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.LaboratoryDark.Max;
     }
     #endregion
 
@@ -1402,8 +1402,8 @@
 
     private void DefaultPmcStartingMapLimitsLaboratoryEvent()
     {
-        PmcStartingMapLimitsLaboratoryEventMin = 7;
-        PmcStartingMapLimitsLaboratoryEventMax = 9;
+        PmcStartingMapLimitsLaboratoryEventMin = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.LaboratoryEvent.Min;
+        PmcStartingMapLimitsLaboratoryEventMax = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.LaboratoryEvent.Max;
     }
     #endregion
 
@@ -1435,8 +1435,8 @@
 
     private void DefaultPmcStartingMapLimitsIcebreaker()
     {
-        PmcStartingMapLimitsIcebreakerMin = 0;
-        PmcStartingMapLimitsIcebreakerMax = 0;
+        PmcStartingMapLimitsIcebreakerMin = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Icebreaker.Min;
+        PmcStartingMapLimitsIcebreakerMax = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Icebreaker.Max;
     }
     #endregion
 
@@ -1469,8 +1469,8 @@
 
     private void DefaultPmcStartingMapLimitsEndOfLine()
     {
-        PmcStartingMapLimitsEndOfLineMin = 4;
-        PmcStartingMapLimitsEndOfLineMax = 10;
+        PmcStartingMapLimitsEndOfLineMin = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.EndOfLine.Min;
+        PmcStartingMapLimitsEndOfLineMax = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.EndOfLine.Max;
     }
 
     private int PmcStartingMapLimitsTerminalMin
@@ -1500,8 +1500,8 @@
 
     private void DefaultPmcStartingMapLimitsTerminal()
     {
-        PmcStartingMapLimitsTerminalMin = 0;
-        PmcStartingMapLimitsTerminalMax = 0;
+        PmcStartingMapLimitsTerminalMin = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Terminal.Min;
+        PmcStartingMapLimitsTerminalMax = ModConfig.Defaults.PmcConfig.StartingPmcs.MapLimits.Terminal.Max;
     }
     #endregion
     #endregion

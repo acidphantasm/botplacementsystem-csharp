@@ -38,7 +38,7 @@
                             {
                                 <MudButton @onclick="UndoScavSoftCap" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavSoftCap != 3)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavSoftCap != ModConfig.Defaults.ClientSettings.SoftCap)
                             {
                                 <MudButton @onclick="DefaultScavSoftCap" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -59,7 +59,7 @@
                             {
                                 <MudButton @onclick="UndoScavPlayerScavChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavPlayerScavChance != 20)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavPlayerScavChance != ModConfig.Defaults.ClientSettings.PScavChance)
                             {
                                 <MudButton @onclick="DefaultScavPlayerScavChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -152,7 +152,7 @@
                             {
                                 <MudButton @onclick="UndoScavDespawnEnabled" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavDespawnEnabled)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavDespawnEnabled != ModConfig.Defaults.ClientSettings.DespawnScavs)
                             {
                                 <MudButton @onclick="DefaultScavDespawnEnabled" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -173,7 +173,7 @@
                             {
                                 <MudButton @onclick="UndoScavDespawnDistance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(ScavDespawnDistance, 250f))
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(ScavDespawnDistance, ModConfig.Defaults.ClientSettings.ScavDespawnDistance))
                             {
                                 <MudButton @onclick="DefaultScavDespawnDistance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -194,7 +194,7 @@
                             {
                                 <MudButton @onclick="UndoScavDespawnTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(ScavDespawnTimer, 300f))
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(ScavDespawnTimer, ModConfig.Defaults.ClientSettings.ScavDespawnTimer))
                             {
                                 <MudButton @onclick="DefaultScavDespawnTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -210,7 +210,6 @@
 
 @code {
     private int _activeTab;
-    private static readonly RaidClientSettings DefaultClientSettings = new();
     private string _distanceMap = "bigmap";
 
     private ScavSpacing Spacing
@@ -225,7 +224,7 @@
 
     private ScavSpacing DefaultSpacing
     {
-        get => ScavSpacing.ForMap(_distanceMap);
+        get => ScavSpacing.Default;
     }
 
     private void SetSpacing(ScavSpacing spacing)
@@ -263,7 +262,7 @@
 
     private void DefaultScavSoftCap()
     {
-        ScavSoftCap = 3;
+        ScavSoftCap = ModConfig.Defaults.ClientSettings.SoftCap;
     }
 
     private int ScavPlayerScavChance
@@ -283,7 +282,7 @@
 
     private void DefaultScavPlayerScavChance()
     {
-        ScavPlayerScavChance = 20;
+        ScavPlayerScavChance = ModConfig.Defaults.ClientSettings.PScavChance;
     }
 
     private float MinimumPmcDistance
@@ -293,7 +292,7 @@
 
     private float DefaultPmcDistance
     {
-        get => DefaultClientSettings.GetBaseScavDistanceFromPmcs(_distanceMap);
+        get => ModConfig.Defaults.ClientSettings.GetBaseScavDistanceFromPmcs(_distanceMap);
     }
 
     private float SavedPmcDistance
@@ -338,7 +337,7 @@
 
     private void DefaultScavDespawnEnabled()
     {
-        ScavDespawnEnabled = false;
+        ScavDespawnEnabled = ModConfig.Defaults.ClientSettings.DespawnScavs;
     }
 
     private float ScavDespawnDistance
@@ -358,7 +357,7 @@
 
     private void DefaultScavDespawnDistance()
     {
-        ScavDespawnDistance = 250f;
+        ScavDespawnDistance = ModConfig.Defaults.ClientSettings.ScavDespawnDistance;
     }
 
     private float ScavDespawnTimer
@@ -378,6 +377,6 @@
 
     private void DefaultScavDespawnTimer()
     {
-        ScavDespawnTimer = 300f;
+        ScavDespawnTimer = ModConfig.Defaults.ClientSettings.ScavDespawnTimer;
     }
 }

@@ -24,7 +24,7 @@
                             {
                                 <MudButton @onclick="UndoMapBotLimitCustoms" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitCustoms != 23)
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitCustoms != ModConfig.Defaults.ClientSettings.CustomsMapLimit)
                             {
                                 <MudButton @onclick="DefaultMapBotLimitCustoms" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -45,7 +45,7 @@
                             {
                                 <MudButton @onclick="UndoMapBotLimitFactory" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitFactory != 13)
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitFactory != ModConfig.Defaults.ClientSettings.FactoryMapLimit)
                             {
                                 <MudButton @onclick="DefaultMapBotLimitFactory" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -66,7 +66,7 @@
                             {
                                 <MudButton @onclick="UndoMapBotLimitInterchange" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitInterchange != 22)
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitInterchange != ModConfig.Defaults.ClientSettings.InterchangeMapLimit)
                             {
                                 <MudButton @onclick="DefaultMapBotLimitInterchange" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -87,7 +87,7 @@
                             {
                                 <MudButton @onclick="UndoMapBotLimitLabs" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitLabs != 19)
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitLabs != ModConfig.Defaults.ClientSettings.LabsMapLimit)
                             {
                                 <MudButton @onclick="DefaultMapBotLimitLabs" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -108,7 +108,7 @@
                             {
                                 <MudButton @onclick="UndoMapBotLimitLighthouse" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitLighthouse != 22)
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitLighthouse != ModConfig.Defaults.ClientSettings.LighthouseMapLimit)
                             {
                                 <MudButton @onclick="DefaultMapBotLimitLighthouse" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -129,7 +129,7 @@
                             {
                                 <MudButton @onclick="UndoMapBotLimitReserve" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitReserve != 22)
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitReserve != ModConfig.Defaults.ClientSettings.ReserveMapLimit)
                             {
                                 <MudButton @onclick="DefaultMapBotLimitReserve" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -150,7 +150,7 @@
                             {
                                 <MudButton @onclick="UndoMapBotLimitGroundZero" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitGroundZero != 16)
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitGroundZero != ModConfig.Defaults.ClientSettings.GroundZeroMapLimit)
                             {
                                 <MudButton @onclick="DefaultMapBotLimitGroundZero" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -171,7 +171,7 @@
                             {
                                 <MudButton @onclick="UndoMapBotLimitShoreline" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitShoreline != 22)
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitShoreline != ModConfig.Defaults.ClientSettings.ShorelineMapLimit)
                             {
                                 <MudButton @onclick="DefaultMapBotLimitShoreline" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -192,7 +192,7 @@
                             {
                                 <MudButton @onclick="UndoMapBotLimitStreets" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitStreets != 23)
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitStreets != ModConfig.Defaults.ClientSettings.StreetsMapLimit)
                             {
                                 <MudButton @onclick="DefaultMapBotLimitStreets" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -213,7 +213,7 @@
                             {
                                 <MudButton @onclick="UndoMapBotLimitWoods" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitWoods != 22)
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitWoods != ModConfig.Defaults.ClientSettings.WoodsMapLimit)
                             {
                                 <MudButton @onclick="DefaultMapBotLimitWoods" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -234,7 +234,7 @@
                             {
                                 <MudButton @onclick="UndoMapBotLimitLabyrinth" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitLabyrinth != 13)
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitLabyrinth != ModConfig.Defaults.ClientSettings.LabyrinthMapLimit)
                             {
                                 <MudButton @onclick="DefaultMapBotLimitLabyrinth" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -255,7 +255,7 @@
                             {
                                 <MudButton @onclick="UndoMapBotLimitFactoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitFactoryEvent != 13)
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitFactoryEvent != ModConfig.Defaults.ClientSettings.FactoryEventMapLimit)
                             {
                                 <MudButton @onclick="DefaultMapBotLimitFactoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -276,7 +276,7 @@
                             {
                                 <MudButton @onclick="UndoMapBotLimitLaboratoryDark" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitLaboratoryDark != 19)
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitLaboratoryDark != ModConfig.Defaults.ClientSettings.LaboratoryDarkMapLimit)
                             {
                                 <MudButton @onclick="DefaultMapBotLimitLaboratoryDark" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -297,7 +297,7 @@
                             {
                                 <MudButton @onclick="UndoMapBotLimitLaboratoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitLaboratoryEvent != 19)
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitLaboratoryEvent != ModConfig.Defaults.ClientSettings.LaboratoryEventMapLimit)
                             {
                                 <MudButton @onclick="DefaultMapBotLimitLaboratoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -318,7 +318,7 @@
                             {
                                 <MudButton @onclick="UndoMapBotLimitIcebreaker" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitIcebreaker != 20)
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitIcebreaker != ModConfig.Defaults.ClientSettings.IcebreakerMapLimit)
                             {
                                 <MudButton @onclick="DefaultMapBotLimitIcebreaker" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -341,7 +341,7 @@
                                 {
                                     <MudButton @onclick="UndoMapBotLimitEndOfLine" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                                 }
-                                else if (MainLayout.AppDefaultButtonToggle && MapBotLimitEndOfLine != 25)
+                                else if (MainLayout.AppDefaultButtonToggle && MapBotLimitEndOfLine != ModConfig.Defaults.ClientSettings.EndOfLineMapLimit)
                                 {
                                     <MudButton @onclick="DefaultMapBotLimitEndOfLine" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                                 }
@@ -362,7 +362,7 @@
                             {
                                 <MudButton @onclick="UndoMapBotLimitTerminal" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitTerminal != 22)
+                            else if (MainLayout.AppDefaultButtonToggle && MapBotLimitTerminal != ModConfig.Defaults.ClientSettings.TerminalMapLimit)
                             {
                                 <MudButton @onclick="DefaultMapBotLimitTerminal" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -423,7 +423,7 @@
 
     private void DefaultMaxTimedWaves()
     {
-        MaxTimedWaves = 32;
+        MaxTimedWaves = ModConfig.Defaults.MaxTimedWaves;
     }
 
     private int MapBotLimitCustoms
@@ -443,7 +443,7 @@
 
     private void DefaultMapBotLimitCustoms()
     {
-        MapBotLimitCustoms = 23;
+        MapBotLimitCustoms = ModConfig.Defaults.ClientSettings.CustomsMapLimit;
     }
 
     private int MapBotLimitFactory
@@ -463,7 +463,7 @@
 
     private void DefaultMapBotLimitFactory()
     {
-        MapBotLimitFactory = 13;
+        MapBotLimitFactory = ModConfig.Defaults.ClientSettings.FactoryMapLimit;
     }
 
     private int MapBotLimitInterchange
@@ -483,7 +483,7 @@
 
     private void DefaultMapBotLimitInterchange()
     {
-        MapBotLimitInterchange = 22;
+        MapBotLimitInterchange = ModConfig.Defaults.ClientSettings.InterchangeMapLimit;
     }
 
     private int MapBotLimitLabs
@@ -503,7 +503,7 @@
 
     private void DefaultMapBotLimitLabs()
     {
-        MapBotLimitLabs = 19;
+        MapBotLimitLabs = ModConfig.Defaults.ClientSettings.LabsMapLimit;
     }
 
     private int MapBotLimitLighthouse
@@ -523,7 +523,7 @@
 
     private void DefaultMapBotLimitLighthouse()
     {
-        MapBotLimitLighthouse = 22;
+        MapBotLimitLighthouse = ModConfig.Defaults.ClientSettings.LighthouseMapLimit;
     }
 
     private int MapBotLimitReserve
@@ -543,7 +543,7 @@
 
     private void DefaultMapBotLimitReserve()
     {
-        MapBotLimitReserve = 22;
+        MapBotLimitReserve = ModConfig.Defaults.ClientSettings.ReserveMapLimit;
     }
 
     private int MapBotLimitGroundZero
@@ -563,7 +563,7 @@
 
     private void DefaultMapBotLimitGroundZero()
     {
-        MapBotLimitGroundZero = 16;
+        MapBotLimitGroundZero = ModConfig.Defaults.ClientSettings.GroundZeroMapLimit;
     }
 
     private int MapBotLimitShoreline
@@ -583,7 +583,7 @@
 
     private void DefaultMapBotLimitShoreline()
     {
-        MapBotLimitShoreline = 22;
+        MapBotLimitShoreline = ModConfig.Defaults.ClientSettings.ShorelineMapLimit;
     }
 
     private int MapBotLimitStreets
@@ -603,7 +603,7 @@
 
     private void DefaultMapBotLimitStreets()
     {
-        MapBotLimitStreets = 23;
+        MapBotLimitStreets = ModConfig.Defaults.ClientSettings.StreetsMapLimit;
     }
 
     private int MapBotLimitWoods
@@ -623,7 +623,7 @@
 
     private void DefaultMapBotLimitWoods()
     {
-        MapBotLimitWoods = 22;
+        MapBotLimitWoods = ModConfig.Defaults.ClientSettings.WoodsMapLimit;
     }
 
     private int MapBotLimitLabyrinth
@@ -643,7 +643,7 @@
 
     private void DefaultMapBotLimitLabyrinth()
     {
-        MapBotLimitLabyrinth = 13;
+        MapBotLimitLabyrinth = ModConfig.Defaults.ClientSettings.LabyrinthMapLimit;
     }
 
     private int MapBotLimitFactoryEvent
@@ -663,7 +663,7 @@
 
     private void DefaultMapBotLimitFactoryEvent()
     {
-        MapBotLimitFactoryEvent = 13;
+        MapBotLimitFactoryEvent = ModConfig.Defaults.ClientSettings.FactoryEventMapLimit;
     }
 
     private int MapBotLimitLaboratoryDark
@@ -683,7 +683,7 @@
 
     private void DefaultMapBotLimitLaboratoryDark()
     {
-        MapBotLimitLaboratoryDark = 19;
+        MapBotLimitLaboratoryDark = ModConfig.Defaults.ClientSettings.LaboratoryDarkMapLimit;
     }
 
     private int MapBotLimitLaboratoryEvent
@@ -703,7 +703,7 @@
 
     private void DefaultMapBotLimitLaboratoryEvent()
     {
-        MapBotLimitLaboratoryEvent = 19;
+        MapBotLimitLaboratoryEvent = ModConfig.Defaults.ClientSettings.LaboratoryEventMapLimit;
     }
 
     private int MapBotLimitIcebreaker
@@ -723,7 +723,7 @@
 
     private void DefaultMapBotLimitIcebreaker()
     {
-        MapBotLimitIcebreaker = 20;
+        MapBotLimitIcebreaker = ModConfig.Defaults.ClientSettings.IcebreakerMapLimit;
     }
 
     private int MapBotLimitEndOfLine
@@ -743,7 +743,7 @@
 
     private void DefaultMapBotLimitEndOfLine()
     {
-        MapBotLimitEndOfLine = 25;
+        MapBotLimitEndOfLine = ModConfig.Defaults.ClientSettings.EndOfLineMapLimit;
     }
 
     private int MapBotLimitTerminal
@@ -763,6 +763,6 @@
 
     private void DefaultMapBotLimitTerminal()
     {
-        MapBotLimitTerminal = 22;
+        MapBotLimitTerminal = ModConfig.Defaults.ClientSettings.TerminalMapLimit;
     }
 }

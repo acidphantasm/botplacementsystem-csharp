@@ -28,7 +28,7 @@
             {
                 <MudButton @onclick="UndoPmcWaveEnabled" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
             }
-            else if (MainLayout.AppDefaultButtonToggle && PmcWavePmcsEnabled)
+            else if (MainLayout.AppDefaultButtonToggle && PmcWavePmcsEnabled != DefaultWaveSettings.Enable)
             {
                 <MudButton @onclick="DefaultPmcWaveEnabled" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
             }
@@ -50,7 +50,7 @@
             {
                 <MudButton @onclick="UndoPmcWavesIgnoreMaxBotCaps" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
             }
-            else if (MainLayout.AppDefaultButtonToggle && PmcWavePmcsIgnoreMaxBotCaps)
+            else if (MainLayout.AppDefaultButtonToggle && PmcWavePmcsIgnoreMaxBotCaps != DefaultWaveSettings.IgnoreMaxBotCaps)
             {
                 <MudButton @onclick="DefaultPmcWavesIgnoreMaxBotCaps" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
             }
@@ -73,7 +73,7 @@
             {
                 <MudButton @onclick="UndoPmcWaveGroupChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
             }
-            else if (MainLayout.AppDefaultButtonToggle && PmcWaveGroupChance != 10)
+            else if (MainLayout.AppDefaultButtonToggle && PmcWaveGroupChance != DefaultWaveSettings.GroupChance)
             {
                 <MudButton @onclick="DefaultPmcWaveGroupChance" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
             }
@@ -96,7 +96,7 @@
             {
                 <MudButton @onclick="UndoPmcWaveMaxFollowerCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
             }
-            else if (MainLayout.AppDefaultButtonToggle && PmcWaveMaxFollowerCount != 1)
+            else if (MainLayout.AppDefaultButtonToggle && PmcWaveMaxFollowerCount != DefaultWaveSettings.MaxFollowerCount)
             {
                 <MudButton @onclick="DefaultPmcWaveMaxFollowerCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
             }
@@ -125,7 +125,7 @@
             {
                 <MudButton @onclick="UndoPmcWaveGroupCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
             }
-            else if (MainLayout.AppDefaultButtonToggle && PmcWaveGroupCount != 2)
+            else if (MainLayout.AppDefaultButtonToggle && PmcWaveGroupCount != DefaultWaveSettings.MaxGroupCount)
             {
                 <MudButton @onclick="DefaultPmcWaveGroupCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
             }
@@ -146,7 +146,7 @@
             {
                 <MudButton @onclick="UndoPmcWaveMinPmcCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
             }
-            else if (MainLayout.AppDefaultButtonToggle && PmcWaveMinBotsPerWave != Math.Min(1, PmcWaveBotsPerWave))
+            else if (MainLayout.AppDefaultButtonToggle && PmcWaveMinBotsPerWave != Math.Min(DefaultWaveSettings.MinBotsPerWave, PmcWaveBotsPerWave))
             {
                 <MudButton @onclick="DefaultPmcWaveMinPmcCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
             }
@@ -169,7 +169,7 @@
             {
                 <MudButton @onclick="UndoPmcWaveMaxPmcCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
             }
-            else if (MainLayout.AppDefaultButtonToggle && PmcWaveBotsPerWave != DefaultWaveCount)
+            else if (MainLayout.AppDefaultButtonToggle && PmcWaveBotsPerWave != DefaultWaveSettings.MaxBotsPerWave)
             {
                 <MudButton @onclick="DefaultPmcWaveMaxPmcCount" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
             }
@@ -192,7 +192,7 @@
             {
                 <MudButton @onclick="UndoPmcWaveDelayTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
             }
-            else if (MainLayout.AppDefaultButtonToggle && PmcWaveDelayTimer != 500)
+            else if (MainLayout.AppDefaultButtonToggle && PmcWaveDelayTimer != DefaultWaveSettings.DelayBeforeFirstWave)
             {
                 <MudButton @onclick="DefaultPmcWaveDelayTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
             }
@@ -215,7 +215,7 @@
             {
                 <MudButton @onclick="UndoPmcWaveTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
             }
-            else if (MainLayout.AppDefaultButtonToggle && PmcWaveTimer != 360)
+            else if (MainLayout.AppDefaultButtonToggle && PmcWaveTimer != Math.Max(PmcSpawns.MinimumWaveInterval, DefaultWaveSettings.SecondsBetweenWaves))
             {
                 <MudButton @onclick="DefaultPmcWaveTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
             }
@@ -238,7 +238,7 @@
             {
                 <MudButton @onclick="UndoPmcWaveEndTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
             }
-            else if (MainLayout.AppDefaultButtonToggle && PmcWaveEndTimer != 300)
+            else if (MainLayout.AppDefaultButtonToggle && PmcWaveEndTimer != DefaultWaveSettings.StopWavesBeforeEndOfRaidLimit)
             {
                 <MudButton @onclick="DefaultPmcWaveEndTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
             }
@@ -360,9 +360,9 @@
     {
         get => ModConfig.OriginalConfig.PmcConfig.GetMapWaves(Map);
     }
-    private int DefaultWaveCount
+    private WaveConfig DefaultWaveSettings
     {
-        get => Map is "factory4_day" or "factory4_night" or "factory_event" or "labyrinth" ? 2 : 4;
+        get => ModConfig.Defaults.PmcConfig.GetMapWaves(Map);
     }
 
     private string ChangeName(string name)
@@ -512,7 +512,7 @@
 
     private void DefaultPmcWaveEnabled()
     {
-        PmcWavePmcsEnabled = false;
+        PmcWavePmcsEnabled = DefaultWaveSettings.Enable;
     }
 
 
@@ -533,7 +533,7 @@
 
     private void DefaultPmcWavesIgnoreMaxBotCaps()
     {
-        PmcWavePmcsIgnoreMaxBotCaps = false;
+        PmcWavePmcsIgnoreMaxBotCaps = DefaultWaveSettings.IgnoreMaxBotCaps;
     }
 
     private int PmcWaveGroupChance
@@ -553,7 +553,7 @@
 
     private void DefaultPmcWaveGroupChance()
     {
-        PmcWaveGroupChance = 10;
+        PmcWaveGroupChance = DefaultWaveSettings.GroupChance;
     }
 
     private int PmcWaveMaxFollowerCount
@@ -573,7 +573,7 @@
 
     private void DefaultPmcWaveMaxFollowerCount()
     {
-        PmcWaveMaxFollowerCount = 1;
+        PmcWaveMaxFollowerCount = DefaultWaveSettings.MaxFollowerCount;
     }
 
     private int PmcWaveGroupCount
@@ -593,7 +593,7 @@
 
     private void DefaultPmcWaveGroupCount()
     {
-        PmcWaveGroupCount = 2;
+        PmcWaveGroupCount = DefaultWaveSettings.MaxGroupCount;
     }
 
     private int PmcWaveMinBotsPerWave
@@ -615,7 +615,7 @@
 
     private void DefaultPmcWaveMinPmcCount()
     {
-        PmcWaveMinBotsPerWave = Math.Min(1, PmcWaveBotsPerWave);
+        PmcWaveMinBotsPerWave = Math.Min(DefaultWaveSettings.MinBotsPerWave, PmcWaveBotsPerWave);
     }
 
     private int PmcWaveBotsPerWave
@@ -637,7 +637,7 @@
 
     private void DefaultPmcWaveMaxPmcCount()
     {
-        PmcWaveBotsPerWave = DefaultWaveCount;
+        PmcWaveBotsPerWave = DefaultWaveSettings.MaxBotsPerWave;
     }
 
     private void UpdateWaveCountChanges(WaveConfig settings)
@@ -664,7 +664,7 @@
 
     private void DefaultPmcWaveDelayTimer()
     {
-        PmcWaveDelayTimer = 500;
+        PmcWaveDelayTimer = DefaultWaveSettings.DelayBeforeFirstWave;
     }
 
     private int PmcWaveTimer
@@ -685,7 +685,7 @@
 
     private void DefaultPmcWaveTimer()
     {
-        PmcWaveTimer = 360;
+        PmcWaveTimer = Math.Max(PmcSpawns.MinimumWaveInterval, DefaultWaveSettings.SecondsBetweenWaves);
     }
 
     private int PmcWaveEndTimer
@@ -705,6 +705,6 @@
 
     private void DefaultPmcWaveEndTimer()
     {
-        PmcWaveEndTimer = 300;
+        PmcWaveEndTimer = DefaultWaveSettings.StopWavesBeforeEndOfRaidLimit;
     }
 }

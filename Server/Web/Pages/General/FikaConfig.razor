@@ -23,7 +23,7 @@
                             {
                                 <MudButton @onclick="UndoFikaConnectedPlayerTimeout" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(FikaConnectedPlayerTimeout, 3.0))
+                            else if (MainLayout.AppDefaultButtonToggle && !NumberHelper.Approximately(FikaConnectedPlayerTimeout, ModConfig.Defaults.ClientSettings.ConnectedPlayerTimeout))
                             {
                                 <MudButton @onclick="DefaultFikaConnectedPlayerTimeout" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -44,7 +44,7 @@
                             {
                                 <MudButton @onclick="UndoFikaConnectedPlayerCheckTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && FikaConnectedPlayerCheckTimer != 250)
+                            else if (MainLayout.AppDefaultButtonToggle && FikaConnectedPlayerCheckTimer != ModConfig.Defaults.ClientSettings.ConnectedPlayerCheckTimer)
                             {
                                 <MudButton @onclick="DefaultFikaConnectedPlayerCheckTimer" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -74,7 +74,7 @@
 
     private void DefaultFikaConnectedPlayerTimeout()
     {
-        FikaConnectedPlayerTimeout = 3.0;
+        FikaConnectedPlayerTimeout = ModConfig.Defaults.ClientSettings.ConnectedPlayerTimeout;
     }
 
     private int FikaConnectedPlayerCheckTimer
@@ -94,6 +94,6 @@
 
     private void DefaultFikaConnectedPlayerCheckTimer()
     {
-        FikaConnectedPlayerCheckTimer = 250;
+        FikaConnectedPlayerCheckTimer = ModConfig.Defaults.ClientSettings.ConnectedPlayerCheckTimer;
     }
 }

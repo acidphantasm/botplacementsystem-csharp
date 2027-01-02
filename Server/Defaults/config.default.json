@@ -1,5 +1,6 @@
-﻿{
+{
   "ClientSettings": {
+    "ScavSpacingByMap": {},
     "StartingPmcPositions": {},
     "CustomsMapLimit": 23,
     "FactoryMapLimit": 13,
@@ -15,8 +16,8 @@
     "LaboratoryDarkMapLimit": 19,
     "LaboratoryEventMapLimit": 19,
     "IcebreakerMapLimit": 20,
-    "EndOfLineMapLimit": 25,
     "TerminalMapLimit": 22,
+    "EndOfLineMapLimit": 25,
     "LabyrinthMapLimit": 13,
     "RegressiveChances": false,
     "ProgressiveChances": false,
@@ -38,15 +39,14 @@
     "LaboratoryDarkPmcSpawnDistanceCheck": 40,
     "LaboratoryEventPmcSpawnDistanceCheck": 40,
     "IcebreakerPmcSpawnDistanceCheck": 50,
-    "EndOfLinePmcSpawnDistanceCheck": 50,
     "TerminalPmcSpawnDistanceCheck": 50,
+    "EndOfLinePmcSpawnDistanceCheck": 50,
     "LabyrinthPmcSpawnDistanceCheck": 20,
     "SoftCap": 3,
     "PScavChance": 20,
     "ZoneScavCap": 2,
     "HotzoneSelections": {},
     "ScavWaveAreas": {},
-    "ScavSpacingByMap": {},
     "EnableHotzones": true,
     "HotzoneScavCap": 4,
     "HotzoneScavChance": 35,
@@ -64,18 +64,19 @@
     "LaboratoryDarkScavSpawnDistanceCheck": 40,
     "LaboratoryEventScavSpawnDistanceCheck": 40,
     "IcebreakerScavSpawnDistanceCheck": 45,
-    "EndOfLineScavSpawnDistanceCheck": 45,
     "TerminalScavSpawnDistanceCheck": 45,
+    "EndOfLineScavSpawnDistanceCheck": 45,
     "LabyrinthScavSpawnDistanceCheck": 45,
     "DespawnScavs": false,
-    "DespawnPmcs": false,
     "ScavDespawnDistance": 250,
     "ScavDespawnTimer": 300,
+    "DespawnPmcs": false,
     "PmcDespawnDistance": 250,
     "PmcDespawnTimer": 300,
-    "ConnectedPlayerTimeout": 3.0,
+    "ConnectedPlayerTimeout": 3,
     "ConnectedPlayerCheckTimer": 250
   },
+  "BossMaps": {},
   "MaxTimedWaves": 32,
   "PmcDifficulty": {
     "easy": 10,
@@ -84,7 +85,7 @@
     "impossible": 10
   },
   "PmcType": {
-    "UsecChance" : 50
+    "UsecChance": 50
   },
   "PmcConfig": {
     "StartingPmcs": {
@@ -186,7 +187,152 @@
     }
   },
   "ScavConfig": {
-    "ScavWavesByMap": {},
+    "ScavWavesByMap": {
+      "bigmap": {
+        "Enable": true,
+        "StartSpawns": 100,
+        "StopSpawns": 480,
+        "ActiveTimeMin": 160,
+        "ActiveTimeMax": 240,
+        "QuietTimeMin": 160,
+        "QuietTimeMax": 240,
+        "CheckToSpawnTimer": 15,
+        "PendingBotsToTrigger": 1,
+        "NonWaveSpawnBotsLimitPerPlayer": 30
+      },
+      "factory4_day": {
+        "Enable": true,
+        "StartSpawns": 100,
+        "StopSpawns": 480,
+        "ActiveTimeMin": 45,
+        "ActiveTimeMax": 80,
+        "QuietTimeMin": 120,
+        "QuietTimeMax": 240,
+        "CheckToSpawnTimer": 15,
+        "PendingBotsToTrigger": 1,
+        "NonWaveSpawnBotsLimitPerPlayer": 15
+      },
+      "factory4_night": {
+        "Enable": true,
+        "StartSpawns": 100,
+        "StopSpawns": 480,
+        "ActiveTimeMin": 45,
+        "ActiveTimeMax": 80,
+        "QuietTimeMin": 120,
+        "QuietTimeMax": 240,
+        "CheckToSpawnTimer": 15,
+        "PendingBotsToTrigger": 1,
+        "NonWaveSpawnBotsLimitPerPlayer": 15
+      },
+      "factory_event": {
+        "Enable": true,
+        "StartSpawns": 100,
+        "StopSpawns": 480,
+        "ActiveTimeMin": 45,
+        "ActiveTimeMax": 80,
+        "QuietTimeMin": 120,
+        "QuietTimeMax": 240,
+        "CheckToSpawnTimer": 15,
+        "PendingBotsToTrigger": 1,
+        "NonWaveSpawnBotsLimitPerPlayer": 15
+      },
+      "sandbox": {
+        "Enable": true,
+        "StartSpawns": 100,
+        "StopSpawns": 480,
+        "ActiveTimeMin": 180,
+        "ActiveTimeMax": 240,
+        "QuietTimeMin": 180,
+        "QuietTimeMax": 240,
+        "CheckToSpawnTimer": 15,
+        "PendingBotsToTrigger": 1,
+        "NonWaveSpawnBotsLimitPerPlayer": 30
+      },
+      "sandbox_high": {
+        "Enable": true,
+        "StartSpawns": 100,
+        "StopSpawns": 480,
+        "ActiveTimeMin": 180,
+        "ActiveTimeMax": 240,
+        "QuietTimeMin": 180,
+        "QuietTimeMax": 240,
+        "CheckToSpawnTimer": 15,
+        "PendingBotsToTrigger": 1,
+        "NonWaveSpawnBotsLimitPerPlayer": 30
+      },
+      "interchange": {
+        "Enable": true,
+        "StartSpawns": 100,
+        "StopSpawns": 480,
+        "ActiveTimeMin": 180,
+        "ActiveTimeMax": 240,
+        "QuietTimeMin": 120,
+        "QuietTimeMax": 240,
+        "CheckToSpawnTimer": 15,
+        "PendingBotsToTrigger": 1,
+        "NonWaveSpawnBotsLimitPerPlayer": 30
+      },
+      "lighthouse": {
+        "Enable": true,
+        "StartSpawns": 100,
+        "StopSpawns": 480,
+        "ActiveTimeMin": 160,
+        "ActiveTimeMax": 240,
+        "QuietTimeMin": 160,
+        "QuietTimeMax": 220,
+        "CheckToSpawnTimer": 15,
+        "PendingBotsToTrigger": 1,
+        "NonWaveSpawnBotsLimitPerPlayer": 30
+      },
+      "rezervbase": {
+        "Enable": true,
+        "StartSpawns": 100,
+        "StopSpawns": 480,
+        "ActiveTimeMin": 180,
+        "ActiveTimeMax": 240,
+        "QuietTimeMin": 180,
+        "QuietTimeMax": 240,
+        "CheckToSpawnTimer": 15,
+        "PendingBotsToTrigger": 1,
+        "NonWaveSpawnBotsLimitPerPlayer": 25
+      },
+      "shoreline": {
+        "Enable": true,
+        "StartSpawns": 100,
+        "StopSpawns": 480,
+        "ActiveTimeMin": 180,
+        "ActiveTimeMax": 240,
+        "QuietTimeMin": 180,
+        "QuietTimeMax": 240,
+        "CheckToSpawnTimer": 15,
+        "PendingBotsToTrigger": 1,
+        "NonWaveSpawnBotsLimitPerPlayer": 30
+      },
+      "tarkovstreets": {
+        "Enable": true,
+        "StartSpawns": 100,
+        "StopSpawns": 480,
+        "ActiveTimeMin": 180,
+        "ActiveTimeMax": 240,
+        "QuietTimeMin": 170,
+        "QuietTimeMax": 260,
+        "CheckToSpawnTimer": 15,
+        "PendingBotsToTrigger": 1,
+        "NonWaveSpawnBotsLimitPerPlayer": 30
+      },
+      "woods": {
+        "Enable": true,
+        "StartSpawns": 100,
+        "StopSpawns": 480,
+        "ActiveTimeMin": 180,
+        "ActiveTimeMax": 240,
+        "QuietTimeMin": 180,
+        "QuietTimeMax": 240,
+        "CheckToSpawnTimer": 15,
+        "PendingBotsToTrigger": 1,
+        "NonWaveSpawnBotsLimitPerPlayer": 30
+      }
+    },
     "StartingScavs": {
       "Enable": true,
       "MaxBotSpawns": {
@@ -224,7 +370,6 @@
       "NonWaveSpawnBotsLimitPerPlayer": 30
     }
   },
-  "BossMaps": {},
   "DebugSettings": {
     "ShowPmcSpawnPoints": false,
     "ShowScavSpawnPoints": false,
