@@ -10,6 +10,7 @@ using HarmonyLib;
 using SPTushonka.Reflection.Patching;
 using UnityEngine;
 using SPTushonka.Reflection.Il2Cpp;
+// ReSharper disable InconsistentNaming
 
 namespace BotPlacementSystemClient.Patches;
 
@@ -21,7 +22,7 @@ internal class TryToSpawnInZonePatch : ModulePatch
     }
 
     [PatchPrefix]
-    private static bool PatchPrefix(BotSpawner __instance, ref BotZone botZone, BotCreationData data, bool withCheckMinMax, bool newWave, ref Il2CppSystem.Collections.Generic.List<ISpawnPoint> pointsToSpawn, bool forcedSpawn = false)
+    private static bool PatchPrefix(BotSpawner __instance, ref BotZone botZone, BotCreationData data, ref bool withCheckMinMax, bool newWave, ref Il2CppSystem.Collections.Generic.List<ISpawnPoint> pointsToSpawn, bool forcedSpawn = false)
     {
         if (LocalRaidStartedPatch.BotsDisabled)
         {
@@ -57,8 +58,18 @@ internal class TryToSpawnInZonePatch : ModulePatch
             {
                 var requestedZone = botZone;
                 var requestedPoints = pointsToSpawn;
-                Utility.RunWhenHumanReady(__instance, data, () => __instance.TryToSpawnInZoneAndDelay(requestedZone, data, withCheckMinMax, newWave, requestedPoints, forcedSpawn)).HandleExceptions();
+                var checkLimitsWhenReady = withCheckMinMax;
+                Utility.RunWhenHumanReady(__instance, data, () => __instance.TryToSpawnInZoneAndDelay(requestedZone, data, checkLimitsWhenReady, newWave, requestedPoints, forcedSpawn)).HandleExceptions();
                 return false;
+            }
+
+            if (newWave && withCheckMinMax && data.IsValidSpawnType(WildSpawnType.marksman) &&
+                data._profileData.TryCast<GetProfileDataParams>() is { } marksmanProfile &&
+                marksmanProfile._spawnTime is >= StartingScavSchedule.EarliestSeconds and <= StartingScavSchedule.LatestSeconds)
+            {
+                OpeningMarksmanDelayPatch.Track(data);
+                withCheckMinMax = false;
+                return true;
             }
 
             if (!data.IsValidSpawnType(WildSpawnType.assault) || pointsToSpawn != null)
@@ -74,7 +85,8 @@ internal class TryToSpawnInZonePatch : ModulePatch
             if (!Utility.RefreshConnectedPlayers())
             {
                 var requestedZone = botZone;
-                Utility.RunWhenHumanReady(__instance, data, () => __instance.TryToSpawnInZoneAndDelay(requestedZone, data, withCheckMinMax, newWave, null, forcedSpawn)).HandleExceptions();
+                var checkLimitsWhenReady = withCheckMinMax;
+                Utility.RunWhenHumanReady(__instance, data, () => __instance.TryToSpawnInZoneAndDelay(requestedZone, data, checkLimitsWhenReady, newWave, null, forcedSpawn)).HandleExceptions();
                 return false;
             }
 
@@ -94,6 +106,22 @@ internal class TryToSpawnInZonePatch : ModulePatch
             lock (Utility.SpawnPointLock)
             {
                 Utility.GetPlayersForSpawnChecks(false, out pmcList, out scavList);
+            }
+
+            if (newWave && withCheckMinMax && !forcedSpawn &&
+                data._profileData.TryCast<GetProfileDataParams>() is { } profile &&
+                profile._spawnTime is >= StartingScavSchedule.EarliestSeconds and <= StartingScavSchedule.LatestSeconds)
+            {
+                var point = StartingScavPositions.Select(ref botZone, pmcList, scavList);
+                if (point == null)
+                {
+                    return false;
+                }
+
+                pointsToSpawn = new();
+                pointsToSpawn.Add(point);
+                withCheckMinMax = false;
+                return true;
             }
 
             pointsToSpawn = GetValidSpawnPoints(botZone, mapName, pmcList, pmcDistance, scavList, scavDistance,

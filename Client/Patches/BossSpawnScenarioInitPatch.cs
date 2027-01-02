@@ -34,6 +34,7 @@ internal class BossSpawnScenarioInitPatch : ModulePatch
 
     internal static void ResetRaid()
     {
+        OpeningMarksmanDelayPatch.Reset();
         CentralScavWaves.Reset();
         _limits = new Limits();
         PathingFixesPlacement.Reset();

@@ -57,7 +57,7 @@ internal static class StartingPmcPositions
 
     internal static void LogHumanStart(string profileId, string nickname, string cluster, string source, string pointId)
     {
-        if (!AbpsConfig.DebugLogging.Value || LoggedHumanStarts.TryGetValue(profileId, out var previous) && previous == (cluster, source))
+        if (LoggedHumanStarts.TryGetValue(profileId, out var previous) && previous == (cluster, source))
         {
             return;
         }
@@ -105,6 +105,18 @@ internal static class StartingPmcPositions
     internal static string HumanStartCluster(string profileId)
     {
         return HumanStartClusters.GetValueOrDefault(profileId);
+    }
+
+    internal static Vector3 HumanStartPosition(EFT.Player human)
+    {
+        if (HumanStartPositions.TryGetValue(human.ProfileId, out var position))
+        {
+            return position;
+        }
+
+        position = human.SpawnPoint?.Position ?? human.Position;
+        RecordHumanStart(human.ProfileId, position);
+        return position;
     }
 
     internal static bool Conflict(string a, string b)

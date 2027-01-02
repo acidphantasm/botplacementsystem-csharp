@@ -105,18 +105,19 @@ public class MapSpawns(
             }
 
             var waves = config.ScavConfig.GetMapWaves(location);
+            var scavs = scavSpawns.GetCustomMapData(location, config.ScavConfig.GetMapStart(location));
             switch (waves.Enable)
             {
-                case true when config.ScavConfig.StartingScavs.Enable:
+                case true when scavs.Count > 0:
                     vanillaAdjustments.EnableAllSpawnSystems(map);
                     break;
-                case false when config.ScavConfig.StartingScavs.Enable:
+                case false when scavs.Count > 0:
                     vanillaAdjustments.DisableNewSpawnSystem(map);
                     break;
-                case false when !config.ScavConfig.StartingScavs.Enable:
+                case false:
                     vanillaAdjustments.DisableAllSpawnSystems(map);
                     break;
-                case true when !config.ScavConfig.StartingScavs.Enable:
+                case true:
                     vanillaAdjustments.DisableOldSpawnSystem(map);
                     break;
             }
@@ -128,7 +129,6 @@ public class MapSpawns(
             
             bots.AddRange(pmcSpawns.GetCustomMapData(location, map.EscapeTimeLimit, config, out var preview));
 
-            var scavs = scavSpawns.GetCustomMapData(location, config.ScavConfig.StartingScavs);
             _raidWaves[location] = (bots, scavs, new BossLimits(settings.MaximumEncounters, settings.Groups, [.. ModConfig.BotRoleNames.Keys.Where(BotNames.CanManage)], config.ClientSettings), preview);
             
             ApplyRaidWaves(location, map, false);
@@ -142,7 +142,7 @@ public class MapSpawns(
         var bots = bossSpawns.GetCustomMapData(location, settings, editBosses);
         bots.AddRange(pmcSpawns.GetCustomMapData(location, map.EscapeTimeLimit, config, out var preview));
         
-        var scavs = scavSpawns.GetCustomMapData(location, config.ScavConfig.StartingScavs);
+        var scavs = scavSpawns.GetCustomMapData(location, config.ScavConfig.GetMapStart(location));
         var timers = config.ScavConfig.GetMapWaves(location);
         var enableWaves = timers.Enable;
         var manageSpawns = bots.Count > 0 || scavs.Count > 0 || enableWaves || editBosses || settings.MaximumEncounters.HasValue || settings.Groups.Count > 0;

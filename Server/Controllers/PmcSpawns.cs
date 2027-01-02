@@ -28,7 +28,7 @@ public class PmcSpawns(
         preview = new PmcWavePreview(escapeTimeLimit, Random.Shared.Next(), []);
         var pmcSpawnInfo = new List<BossLocationSpawn>();
 
-        if (config.PmcConfig.StartingPmcs.Enable)
+        if (config.PmcConfig.StartingPmcs.MapLimits[location].Enable)
         {
             pmcSpawnInfo.AddRange(GenerateStartingPmcWaves(location, config));
         }
@@ -190,14 +190,14 @@ public class PmcSpawns(
     private List<BossLocationSpawn> GenerateStartingPmcWaves(string location, AbpsConfig config)
     {
         var startingPmcWaveInfo = new List<BossLocationSpawn>();
-        var ignoreMaxBotCaps = config.PmcConfig.StartingPmcs.IgnoreMaxBotCaps;
-        var mapAsMinMax = config.PmcConfig.StartingPmcs.MapLimits[location];
-        var minPmcCount = mapAsMinMax.Min;
-        var maxPmcCount = mapAsMinMax.Max;
+        var settings = config.PmcConfig.StartingPmcs.MapLimits[location];
+        var ignoreMaxBotCaps = settings.IgnoreMaxBotCaps;
+        var minPmcCount = settings.Min;
+        var maxPmcCount = settings.Max;
         var generatedPmcCount = randomUtil.GetInt(minPmcCount, maxPmcCount);
-        var groupChance = config.PmcConfig.StartingPmcs.GroupChance;
-        var groupLimit = config.PmcConfig.StartingPmcs.MaxGroupCount;
-        var maxFollowerCount = config.PmcConfig.StartingPmcs.MaxFollowerCount;
+        var groupChance = settings.GroupChance;
+        var groupLimit = settings.MaxGroupCount;
+        var maxFollowerCount = settings.MaxFollowerCount;
         var difficultyWeights = config.PmcDifficulty;
 
         var currentPmcCount = 0;

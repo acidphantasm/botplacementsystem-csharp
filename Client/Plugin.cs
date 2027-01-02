@@ -58,6 +58,8 @@ public class Plugin : BasePlugin
         new AssaultGroupPatch().Enable();
         new NonWavesSpawnSystemPatch().Enable();
         new TryToSpawnInZonePatch().Enable();
+        new OpeningMarksmanDelayPatch().Enable();
+        new OpeningMarksmanWavePatch().Enable();
         new IsPlayerEnemyPatch().Enable();
         new PmcHostilityEvaluationPatch().Enable();
         new PmcPlayerHostilityEvaluationPatch().Enable();

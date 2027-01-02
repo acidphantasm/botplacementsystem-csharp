@@ -219,6 +219,7 @@ internal static class Utility
 
         // Recache spawn points now
         _allSpawnPoints = [.. SpawnPointsCollection.CreateFromScene()];
+        Spawning.StartingScavPositions.Initialize(allBotZones, _allSpawnPoints);
 
         PlayerSpawnPoints = [];
         BackupPlayerSpawnPoints = [];
@@ -252,7 +253,7 @@ internal static class Utility
                 }
             }
 
-            var key = BotPlacementSystemServer.Models.SpawnClusterOptions.Key(cluster, point.Id);
+            var key = SpawnClusterOptions.Key(cluster, point.Id);
             if (BossSpawnScenarioInitPatch.ClusterOptions.TryGetValue(key, out var options))
             {
                 if (!options.AllowWaves)

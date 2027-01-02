@@ -61,7 +61,27 @@ public class ScavSpawns(
         return zones.Where(zone => botZones.Contains(zone.Name));
     }
 
-    private List<Wave> GenerateStartingScavs(string location, ScavStartingConfig settings, string? botRole = "assault", int currentCount = 0)
+    public static List<string> GetEligibleSniperZones(string location)
+    {
+        if (!ModConfig.BossZones.TryGetValue(location, out var catalog))
+        {
+            return [];
+        }
+
+        var sniperZones = catalog.Zones.Where(zone => zone.IsSnipeZone == true).Select(zone => zone.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var eligibleZones = new List<string>();
+        foreach (var point in catalog.SpawnPoints)
+        {
+            if ((point.CategoryMask & 2) != 0 && point.BotZoneName != null && sniperZones.Remove(point.BotZoneName))
+            {
+                eligibleZones.Add(point.BotZoneName);
+            }
+        }
+        
+        return eligibleZones;
+    }
+
+    private List<Wave> GenerateStartingScavs(string location, ScavStartingConfig settings, string botRole, int firstWaveNumber = 0)
     {
         var scavWaveSpawnInfo = new List<Wave>();
         
@@ -71,14 +91,8 @@ public class ScavSpawns(
             return scavWaveSpawnInfo;
         }
 
-        if (!settings.MaxBotSpawns.TryGetValue(location, out var maxStartingSpawns))
-        {
-            logger.Error($"unable to find location MaxBotSpawns: {location}");
-            return scavWaveSpawnInfo;
-        }
-
         var isMarksman = botRole == "marksman";
-        var zones = GetScavZones(location, isMarksman).Select(zone => zone.Name).ToList();
+        var zones = isMarksman ? GetEligibleSniperZones(location) : GetScavZones(location, false).Select(zone => zone.Name).ToList();
         if (zones.Count == 0)
         {
             return scavWaveSpawnInfo;
@@ -86,13 +100,9 @@ public class ScavSpawns(
 
         var availableSpawnZones = new ExhaustableArray<string>(zones, randomUtil, cloner);
 
-        while (currentCount < maxStartingSpawns)
+        var waveCount = isMarksman ? Math.Min(settings.MaxStartingMarksmen, zones.Count) : settings.MaxBotSpawns;
+        while (scavWaveSpawnInfo.Count < waveCount)
         {
-            if (isMarksman && (scavWaveSpawnInfo.Count >= 3 || !availableSpawnZones.HasValues()))
-            {
-                break;
-            }
-
             if (!availableSpawnZones.HasValues())
             {
                 availableSpawnZones = new ExhaustableArray<string>(zones, randomUtil, cloner);
@@ -102,19 +112,18 @@ public class ScavSpawns(
             var scavDefaultData = cloner.Clone(ModConfig.ScavDefaults);
             if (scavDefaultData is null)
             {
-                continue;
+                break;
             }
 
             scavDefaultData.SlotsMin = botRole == "assault" ? 0 : 1;
-            scavDefaultData.SlotsMax = botRole == "assault" ? 1 : 2;
-            scavDefaultData.TimeMin = botRole == "assault" ? 3 : -1;
-            scavDefaultData.TimeMax = botRole == "assault" ? 5 : -1;
-            scavDefaultData.Number = currentCount;
+            scavDefaultData.SlotsMax = 1;
+            scavDefaultData.TimeMin = StartingScavSchedule.EarliestSeconds;
+            scavDefaultData.TimeMax = StartingScavSchedule.LatestSeconds;
+            scavDefaultData.Number = firstWaveNumber + scavWaveSpawnInfo.Count;
             scavDefaultData.WildSpawnType = botRole == "assault" ? WildSpawnType.assault : WildSpawnType.marksman;
             scavDefaultData.IsPlayers = botRole == "assault" && randomUtil.GetChance100(10); // <- This doesn't actually matter because the client handles it in this version
             scavDefaultData.SpawnPoints = selectedSpawnZone;
 
-            currentCount++;
             scavWaveSpawnInfo.Add(scavDefaultData);
         }
 

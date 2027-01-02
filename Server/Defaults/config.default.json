@@ -89,87 +89,177 @@
   },
   "PmcConfig": {
     "StartingPmcs": {
-      "Enable": true,
-      "IgnoreMaxBotCaps": true,
-      "GroupChance": 20,
-      "MaxFollowerCount": 2,
-      "MaxGroupCount": 3,
       "MapLimits": {
         "Customs": {
+          "IgnoreMaxBotCaps": true,
+          "GroupChance": 20,
+          "MaxFollowerCount": 2,
+          "MaxGroupCount": 3,
+          "Enable": true,
           "Min": 8,
           "Max": 10
         },
         "Factory4Day": {
+          "IgnoreMaxBotCaps": true,
+          "GroupChance": 20,
+          "MaxFollowerCount": 2,
+          "MaxGroupCount": 3,
+          "Enable": true,
           "Min": 5,
           "Max": 7
         },
         "Factory4Night": {
+          "IgnoreMaxBotCaps": true,
+          "GroupChance": 20,
+          "MaxFollowerCount": 2,
+          "MaxGroupCount": 3,
+          "Enable": true,
           "Min": 5,
           "Max": 7
         },
         "Interchange": {
+          "IgnoreMaxBotCaps": true,
+          "GroupChance": 20,
+          "MaxFollowerCount": 2,
+          "MaxGroupCount": 3,
+          "Enable": true,
           "Min": 9,
           "Max": 13
         },
         "Laboratory": {
+          "IgnoreMaxBotCaps": true,
+          "GroupChance": 20,
+          "MaxFollowerCount": 2,
+          "MaxGroupCount": 3,
+          "Enable": true,
           "Min": 7,
           "Max": 9
         },
         "Lighthouse": {
+          "IgnoreMaxBotCaps": true,
+          "GroupChance": 20,
+          "MaxFollowerCount": 2,
+          "MaxGroupCount": 3,
+          "Enable": true,
           "Min": 7,
           "Max": 10
         },
         "Reserve": {
+          "IgnoreMaxBotCaps": true,
+          "GroupChance": 20,
+          "MaxFollowerCount": 2,
+          "MaxGroupCount": 3,
+          "Enable": true,
           "Min": 8,
           "Max": 10
         },
         "GroundZero": {
+          "IgnoreMaxBotCaps": true,
+          "GroupChance": 20,
+          "MaxFollowerCount": 2,
+          "MaxGroupCount": 3,
+          "Enable": true,
           "Min": 8,
           "Max": 11
         },
         "GroundZeroHigh": {
+          "IgnoreMaxBotCaps": true,
+          "GroupChance": 20,
+          "MaxFollowerCount": 2,
+          "MaxGroupCount": 3,
+          "Enable": true,
           "Min": 8,
           "Max": 11
         },
         "Shoreline": {
+          "IgnoreMaxBotCaps": true,
+          "GroupChance": 20,
+          "MaxFollowerCount": 2,
+          "MaxGroupCount": 3,
+          "Enable": true,
           "Min": 9,
           "Max": 13
         },
         "TarkovStreets": {
+          "IgnoreMaxBotCaps": true,
+          "GroupChance": 20,
+          "MaxFollowerCount": 2,
+          "MaxGroupCount": 3,
+          "Enable": true,
           "Min": 7,
           "Max": 10
         },
         "Woods": {
+          "IgnoreMaxBotCaps": true,
+          "GroupChance": 20,
+          "MaxFollowerCount": 2,
+          "MaxGroupCount": 3,
+          "Enable": true,
           "Min": 9,
           "Max": 13
         },
         "FactoryEvent": {
+          "IgnoreMaxBotCaps": true,
+          "GroupChance": 20,
+          "MaxFollowerCount": 2,
+          "MaxGroupCount": 3,
+          "Enable": true,
           "Min": 5,
           "Max": 7
         },
         "LaboratoryDark": {
+          "IgnoreMaxBotCaps": true,
+          "GroupChance": 20,
+          "MaxFollowerCount": 2,
+          "MaxGroupCount": 3,
+          "Enable": true,
           "Min": 7,
           "Max": 9
         },
         "LaboratoryEvent": {
+          "IgnoreMaxBotCaps": true,
+          "GroupChance": 20,
+          "MaxFollowerCount": 2,
+          "MaxGroupCount": 3,
+          "Enable": true,
           "Min": 7,
           "Max": 9
         },
         "Icebreaker": {
-          "Min": 0,
-          "Max": 0
+          "IgnoreMaxBotCaps": true,
+          "GroupChance": 20,
+          "MaxFollowerCount": 2,
+          "MaxGroupCount": 3,
+          "Enable": false,
+          "Min": 5,
+          "Max": 7
         },
         "EndOfLine": {
+          "IgnoreMaxBotCaps": true,
+          "GroupChance": 20,
+          "MaxFollowerCount": 2,
+          "MaxGroupCount": 3,
+          "Enable": true,
           "Min": 4,
           "Max": 10
         },
         "Terminal": {
-          "Min": 0,
-          "Max": 0
+          "IgnoreMaxBotCaps": true,
+          "GroupChance": 20,
+          "MaxFollowerCount": 2,
+          "MaxGroupCount": 3,
+          "Enable": false,
+          "Min": 5,
+          "Max": 7
         },
         "Labyrinth": {
-          "Min": 0,
-          "Max": 0
+          "IgnoreMaxBotCaps": true,
+          "GroupChance": 20,
+          "MaxFollowerCount": 2,
+          "MaxGroupCount": 3,
+          "Enable": false,
+          "Min": 5,
+          "Max": 7
         }
       }
     },
@@ -190,7 +280,7 @@
     "ScavWavesByMap": {
       "bigmap": {
         "Enable": true,
-        "StartSpawns": 100,
+        "StartSpawns": 180,
         "StopSpawns": 480,
         "ActiveTimeMin": 160,
         "ActiveTimeMax": 240,
@@ -202,7 +292,7 @@
       },
       "factory4_day": {
         "Enable": true,
-        "StartSpawns": 100,
+        "StartSpawns": 180,
         "StopSpawns": 480,
         "ActiveTimeMin": 45,
         "ActiveTimeMax": 80,
@@ -214,7 +304,7 @@
       },
       "factory4_night": {
         "Enable": true,
-        "StartSpawns": 100,
+        "StartSpawns": 180,
         "StopSpawns": 480,
         "ActiveTimeMin": 45,
         "ActiveTimeMax": 80,
@@ -226,7 +316,7 @@
       },
       "factory_event": {
         "Enable": true,
-        "StartSpawns": 100,
+        "StartSpawns": 180,
         "StopSpawns": 480,
         "ActiveTimeMin": 45,
         "ActiveTimeMax": 80,
@@ -238,7 +328,7 @@
       },
       "sandbox": {
         "Enable": true,
-        "StartSpawns": 100,
+        "StartSpawns": 180,
         "StopSpawns": 480,
         "ActiveTimeMin": 180,
         "ActiveTimeMax": 240,
@@ -250,7 +340,7 @@
       },
       "sandbox_high": {
         "Enable": true,
-        "StartSpawns": 100,
+        "StartSpawns": 180,
         "StopSpawns": 480,
         "ActiveTimeMin": 180,
         "ActiveTimeMax": 240,
@@ -262,7 +352,7 @@
       },
       "interchange": {
         "Enable": true,
-        "StartSpawns": 100,
+        "StartSpawns": 180,
         "StopSpawns": 480,
         "ActiveTimeMin": 180,
         "ActiveTimeMax": 240,
@@ -274,7 +364,7 @@
       },
       "lighthouse": {
         "Enable": true,
-        "StartSpawns": 100,
+        "StartSpawns": 180,
         "StopSpawns": 480,
         "ActiveTimeMin": 160,
         "ActiveTimeMax": 240,
@@ -286,7 +376,7 @@
       },
       "rezervbase": {
         "Enable": true,
-        "StartSpawns": 100,
+        "StartSpawns": 180,
         "StopSpawns": 480,
         "ActiveTimeMin": 180,
         "ActiveTimeMax": 240,
@@ -298,7 +388,7 @@
       },
       "shoreline": {
         "Enable": true,
-        "StartSpawns": 100,
+        "StartSpawns": 180,
         "StopSpawns": 480,
         "ActiveTimeMin": 180,
         "ActiveTimeMax": 240,
@@ -310,7 +400,7 @@
       },
       "tarkovstreets": {
         "Enable": true,
-        "StartSpawns": 100,
+        "StartSpawns": 180,
         "StopSpawns": 480,
         "ActiveTimeMin": 180,
         "ActiveTimeMax": 240,
@@ -322,7 +412,7 @@
       },
       "woods": {
         "Enable": true,
-        "StartSpawns": 100,
+        "StartSpawns": 180,
         "StopSpawns": 480,
         "ActiveTimeMin": 180,
         "ActiveTimeMax": 240,
@@ -333,33 +423,124 @@
         "NonWaveSpawnBotsLimitPerPlayer": 30
       }
     },
-    "StartingScavs": {
-      "Enable": true,
-      "MaxBotSpawns": {
-        "Customs": 5,
-        "Factory4Day": 3,
-        "Factory4Night": 3,
-        "Interchange": 5,
-        "Laboratory": 0,
-        "Lighthouse": 5,
-        "Reserve": 5,
-        "GroundZero": 5,
-        "GroundZeroHigh": 5,
-        "Shoreline": 5,
-        "TarkovStreets": 5,
-        "Woods": 5,
-        "FactoryEvent": 3,
-        "LaboratoryDark": 0,
-        "LaboratoryEvent": 0,
-        "Icebreaker": 0,
-        "EndOfLine": 0,
-        "Terminal": 0,
-        "Labyrinth": 0
+    "StartingScavsByMap": {
+      "bigmap": {
+        "Enable": true,
+        "MaxBotSpawns": 4,
+        "StartingMarksman": true,
+        "MaxStartingMarksmen": 2
       },
-      "StartingMarksman": true
+      "factory4_day": {
+        "Enable": true,
+        "MaxBotSpawns": 3,
+        "StartingMarksman": false,
+        "MaxStartingMarksmen": 2
+      },
+      "factory4_night": {
+        "Enable": true,
+        "MaxBotSpawns": 3,
+        "StartingMarksman": false,
+        "MaxStartingMarksmen": 2
+      },
+      "interchange": {
+        "Enable": true,
+        "MaxBotSpawns": 4,
+        "StartingMarksman": false,
+        "MaxStartingMarksmen": 2
+      },
+      "laboratory": {
+        "Enable": false,
+        "MaxBotSpawns": 0,
+        "StartingMarksman": false,
+        "MaxStartingMarksmen": 2
+      },
+      "lighthouse": {
+        "Enable": true,
+        "MaxBotSpawns": 4,
+        "StartingMarksman": true,
+        "MaxStartingMarksmen": 2
+      },
+      "rezervbase": {
+        "Enable": true,
+        "MaxBotSpawns": 4,
+        "StartingMarksman": false,
+        "MaxStartingMarksmen": 2
+      },
+      "sandbox": {
+        "Enable": true,
+        "MaxBotSpawns": 4,
+        "StartingMarksman": true,
+        "MaxStartingMarksmen": 2
+      },
+      "sandbox_high": {
+        "Enable": true,
+        "MaxBotSpawns": 4,
+        "StartingMarksman": true,
+        "MaxStartingMarksmen": 2
+      },
+      "shoreline": {
+        "Enable": true,
+        "MaxBotSpawns": 4,
+        "StartingMarksman": true,
+        "MaxStartingMarksmen": 2
+      },
+      "tarkovstreets": {
+        "Enable": true,
+        "MaxBotSpawns": 4,
+        "StartingMarksman": true,
+        "MaxStartingMarksmen": 2
+      },
+      "woods": {
+        "Enable": true,
+        "MaxBotSpawns": 4,
+        "StartingMarksman": true,
+        "MaxStartingMarksmen": 2
+      },
+      "factory_event": {
+        "Enable": true,
+        "MaxBotSpawns": 3,
+        "StartingMarksman": false,
+        "MaxStartingMarksmen": 2
+      },
+      "laboratory_dark": {
+        "Enable": false,
+        "MaxBotSpawns": 0,
+        "StartingMarksman": false,
+        "MaxStartingMarksmen": 2
+      },
+      "laboratory_event": {
+        "Enable": false,
+        "MaxBotSpawns": 0,
+        "StartingMarksman": false,
+        "MaxStartingMarksmen": 2
+      },
+      "icebreaker": {
+        "Enable": false,
+        "MaxBotSpawns": 0,
+        "StartingMarksman": false,
+        "MaxStartingMarksmen": 2
+      },
+      "end_of_line": {
+        "Enable": false,
+        "MaxBotSpawns": 0,
+        "StartingMarksman": false,
+        "MaxStartingMarksmen": 2
+      },
+      "terminal": {
+        "Enable": false,
+        "MaxBotSpawns": 0,
+        "StartingMarksman": false,
+        "MaxStartingMarksmen": 2
+      },
+      "labyrinth": {
+        "Enable": false,
+        "MaxBotSpawns": 0,
+        "StartingMarksman": false,
+        "MaxStartingMarksmen": 2
+      }
     },
     "Waves": {
-      "StartSpawns": 100,
+      "StartSpawns": 180,
       "StopSpawns": 180,
       "ActiveTimeMin": 180,
       "ActiveTimeMax": 240,

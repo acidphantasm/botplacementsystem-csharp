@@ -18,6 +18,7 @@ internal class NonWavesSpawnSystemPatch : ModulePatch
     private static NonWavesSpawnScenario _currentScenario;
     private static float? _nextWindowTime;
     private static float _nextSpawnLogTime;
+    private static bool _waitingForHuman;
 
     protected override MethodBase GetTargetMethod()
     {
@@ -46,12 +47,13 @@ internal class NonWavesSpawnSystemPatch : ModulePatch
         {
             _currentScenario = __instance;
             _nextWindowTime = null;
+            _waitingForHuman = false;
         }
 
         if (AbpsConfig.DebugLogging.Value && Time.realtimeSinceStartup >= _nextSpawnLogTime)
         {
             _nextSpawnLogTime = Time.realtimeSinceStartup + 30f;
-            Plugin.LogSource.LogInfo($"Scav wave update | Started={__instance._started} | Elapsed={__instance._game?.PastTime} | Window={__instance._location?.BotStart}-{__instance._location?.BotStop}s | Active={__instance._isSpawnTime} | Next switch={_nextWindowTime?.ToString("F1") ?? "pending"} | Spawned per player={Utility.BotsSpawnedPerPlayer}");
+            Plugin.DebugLog?.LogInfo($"Scav wave update | Started={__instance._started} | Elapsed={__instance._game?.PastTime} | Window={__instance._location?.BotStart}-{__instance._location?.BotStop}s | Active={__instance._isSpawnTime} | Next switch={_nextWindowTime?.ToString("F1") ?? "pending"} | Spawned per player={Utility.BotsSpawnedPerPlayer}");
         }
         if (!__instance._started)
         {
@@ -63,7 +65,7 @@ internal class NonWavesSpawnSystemPatch : ModulePatch
             return false;
         }
 
-        if (__instance._game.PastTime < __instance._location.BotStart || __instance._game.PastTime > __instance._location.BotStop)
+        if (__instance._game!.PastTime < __instance._location!.BotStart || __instance._game.PastTime > __instance._location.BotStop)
         {
             return false;
         }
@@ -77,10 +79,7 @@ internal class NonWavesSpawnSystemPatch : ModulePatch
                 : MyExtensions.Random(__instance._location.BotSpawnTimeOffMin, __instance._location.BotSpawnTimeOffMax);
             _nextWindowTime = elapsed + duration;
 
-            if (AbpsConfig.DebugLogging.Value)
-            {
-                Plugin.LogSource.LogInfo($"Scav wave window | Active={__instance._isSpawnTime} | Elapsed={elapsed:F1}s | Duration={duration:F1}s | Next switch={_nextWindowTime.Value:F1}s");
-            }
+            Plugin.DebugLog?.LogInfo($"Scav wave window | Active={__instance._isSpawnTime} | Elapsed={elapsed:F1}s | Duration={duration:F1}s | Next switch={_nextWindowTime.Value:F1}s");
         }
 
         if (!__instance._isSpawnTime)
@@ -119,14 +118,16 @@ internal class NonWavesSpawnSystemPatch : ModulePatch
 
         if (!Utility.RefreshConnectedPlayers())
         {
-            if (AbpsConfig.DebugLogging.Value)
+            if (!_waitingForHuman)
             {
+                _waitingForHuman = true;
                 Plugin.LogSource.LogInfo("Scav spawn waiting for a living human player");
             }
 
             return false;
         }
 
+        _waitingForHuman = false;
         var mapName = Utility.CurrentLocation;
         if (Utility.CurrentMapZones.Count == 0)
         {
@@ -151,6 +152,7 @@ internal class NonWavesSpawnSystemPatch : ModulePatch
             WithCheckMinMax = false,
             ChanceGroup = 0,
         };
+        
         if (BossSpawnScenarioInitPatch.ScavWaveArea?.Enabled == true)
         {
             CentralScavWaves.Dispatch(__instance._botsController, wave, selectedHotzone).HandleExceptions();
@@ -213,7 +215,7 @@ internal class NonWavesSpawnSystemPatch : ModulePatch
             if (AbpsConfig.DebugLogging.Value)
             {
                 var roll = hotzones.Length == 0 ? "skipped" : preferHotzone ? "passed" : "failed";
-                Plugin.LogSource.LogInfo($"Scav hotzone roll | Map={location} | Chance={Plugin.RaidSettings.HotzoneScavChance}% | Roll={roll} | RequestedZone={zone} | IsHotzone={isHotzone} | Selection={selection}");
+                Plugin.DebugLog?.LogInfo($"Scav hotzone roll | Map={location} | Chance={Plugin.RaidSettings.HotzoneScavChance}% | Roll={roll} | RequestedZone={zone} | IsHotzone={isHotzone} | Selection={selection}");
             }
         }
     }

@@ -35,6 +35,7 @@ internal class LocalRaidStartedPatch : ModulePatch
     private static async System.Threading.Tasks.Task<LocalSettings> PrepareRaid(LocalRaidSettings settings, Il2CppSystem.Threading.Tasks.Task<LocalSettings> request)
     {
         BotHostilityTracePatch.Reset();
+        OpeningMarksmanWavePatch.Reset();
         var debugRaid = DebugMapLauncher.RequestedLocation != null;
         BotsDisabled = debugRaid || TarkovApplication.Exist(out var current) && current.CurrentRaidSettings?.BotSettings.BotAmount == EFT.Bots.EBotAmount.NoBots;
         if (BotsDisabled)
@@ -66,6 +67,18 @@ internal class LocalRaidStartedPatch : ModulePatch
                 await BossSpawnTracking.LoadFromServer();
             }
 
+            if (!BotsDisabled && !UseVanillaSpawns && source.waves != null)
+            {
+                foreach (var wave in source.waves)
+                {
+                    if (wave.WildSpawnType == WildSpawnType.marksman)
+                    {
+                        OpeningMarksmanWavePatch.Remember(wave);
+                        Plugin.DebugLog?.LogInfo($"Marksman wave received | Map={source.Id} | Zone={wave.SpawnPoints} | Count={wave.slots_min}-{wave.slots_max} | Start={wave.time_min}-{wave.time_max}s");
+                    }
+                }
+            }
+            
             ApplySpawnSettings(source, settings.selectedLocation);
             if (TarkovApplication.Exist(out var application))
             {

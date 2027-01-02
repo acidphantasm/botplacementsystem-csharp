@@ -30,6 +30,7 @@
   <ItemGroup>
     <Compile Include="..\Server\Models\RaidClientSettings.cs" Link="RaidClientSettings.cs" />
     <Compile Include="..\Server\Models\ScavWaveArea.cs" Link="ScavWaveArea.cs" />
+    <Compile Include="..\Server\Models\StartingScavSchedule.cs" Link="StartingScavSchedule.cs" />
     <Compile Include="..\Server\Helpers\PmcPositionPlanner.cs" Link="PmcPositionPlanner.cs" />
     <ProjectReference Include="..\Server\acidphantasm-botplacementsystem.csproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" Private="false" />
   </ItemGroup>

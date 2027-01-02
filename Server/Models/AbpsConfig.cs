@@ -37,31 +37,26 @@ public record AbpsConfig
     {
         StartingPmcs = new PmcStartingConfig
         {
-            Enable = true,
-            IgnoreMaxBotCaps = true,
-            GroupChance = 20,
-            MaxFollowerCount = 2,
-            MaxGroupCount = 3,
             MapLimits = new ValidLocationsMinMax
             {
-                Customs = new PmcCountRange { Min = 8, Max = 10 },
-                Factory4Day = new PmcCountRange { Min = 5, Max = 7 },
-                Factory4Night = new PmcCountRange { Min = 5, Max = 7 },
-                Interchange = new PmcCountRange { Min = 9, Max = 13 },
-                Laboratory = new PmcCountRange { Min = 7, Max = 9 },
-                Lighthouse = new PmcCountRange { Min = 7, Max = 10 },
-                Reserve = new PmcCountRange { Min = 8, Max = 10 },
-                GroundZero = new PmcCountRange { Min = 8, Max = 11 },
-                GroundZeroHigh = new PmcCountRange { Min = 8, Max = 11 },
-                Shoreline = new PmcCountRange { Min = 9, Max = 13 },
-                TarkovStreets = new PmcCountRange { Min = 7, Max = 10 },
-                Woods = new PmcCountRange { Min = 9, Max = 13 },
-                FactoryEvent = new PmcCountRange { Min = 5, Max = 7 },
-                LaboratoryDark = new PmcCountRange { Min = 7, Max = 9 },
-                LaboratoryEvent = new PmcCountRange { Min = 7, Max = 9 },
-                Icebreaker = new PmcCountRange { Min = 0, Max = 0 },
-                Terminal = new PmcCountRange { Min = 0, Max = 0 },
-                Labyrinth = new PmcCountRange { Min = 0, Max = 0 }
+                Customs = new PmcMapStartingSettings { Min = 8, Max = 10 },
+                Factory4Day = new PmcMapStartingSettings { Min = 5, Max = 7 },
+                Factory4Night = new PmcMapStartingSettings { Min = 5, Max = 7 },
+                Interchange = new PmcMapStartingSettings { Min = 9, Max = 13 },
+                Laboratory = new PmcMapStartingSettings { Min = 7, Max = 9 },
+                Lighthouse = new PmcMapStartingSettings { Min = 7, Max = 10 },
+                Reserve = new PmcMapStartingSettings { Min = 8, Max = 10 },
+                GroundZero = new PmcMapStartingSettings { Min = 8, Max = 11 },
+                GroundZeroHigh = new PmcMapStartingSettings { Min = 8, Max = 11 },
+                Shoreline = new PmcMapStartingSettings { Min = 9, Max = 13 },
+                TarkovStreets = new PmcMapStartingSettings { Min = 7, Max = 10 },
+                Woods = new PmcMapStartingSettings { Min = 9, Max = 13 },
+                FactoryEvent = new PmcMapStartingSettings { Min = 5, Max = 7 },
+                LaboratoryDark = new PmcMapStartingSettings { Min = 7, Max = 9 },
+                LaboratoryEvent = new PmcMapStartingSettings { Min = 7, Max = 9 },
+                Icebreaker = new PmcMapStartingSettings { Enable = false, Min = 5, Max = 7 },
+                Terminal = new PmcMapStartingSettings { Enable = false, Min = 5, Max = 7 },
+                Labyrinth = new PmcMapStartingSettings { Enable = false, Min = 5, Max = 7 }
             }
         },
         Waves = new PmcWaveDefaults
@@ -82,35 +77,9 @@ public record AbpsConfig
         get; set;
     } = new()
     {
-        StartingScavs = new ScavStartingConfig
-        {
-            Enable = true,
-            MaxBotSpawns = new ValidLocationInt
-            {
-                Customs = 5,
-                Factory4Day = 3,
-                Factory4Night = 3,
-                Interchange = 5,
-                Laboratory = 0,
-                Lighthouse = 5,
-                Reserve = 5,
-                GroundZero = 5,
-                GroundZeroHigh = 5,
-                Shoreline = 5,
-                TarkovStreets = 5,
-                Woods = 5,
-                FactoryEvent = 3,
-                LaboratoryDark = 0,
-                LaboratoryEvent = 0,
-                Icebreaker = 0,
-                Terminal = 0,
-                Labyrinth = 0
-            },
-            StartingMarksman = true
-        },
         Waves = new ScavWaveDefaults
         {
-            StartSpawns = 100,
+            StartSpawns = ScavConfig.DefaultWaveStartSeconds,
             StopSpawns = 180,
             ActiveTimeMin = 180,
             ActiveTimeMax = 240,
@@ -170,8 +139,14 @@ public record ConfigAppSettings
     }
 }
 
-public record PmcCountRange
+public record PmcMapStartingSettings
 {
+    public bool IgnoreMaxBotCaps { get; set; } = true;
+    public int GroupChance { get; set; } = 20;
+    public int MaxFollowerCount { get; set; } = 2;
+    public int MaxGroupCount { get; set; } = 3;
+
+    public bool Enable { get; set; } = true;
     public int Min
     {
         get; set;
@@ -184,99 +159,99 @@ public record PmcCountRange
 
 public class ValidLocationsMinMax
 {
-    public required PmcCountRange Customs
+    public required PmcMapStartingSettings Customs
     {
         get; set;
     }
 
-    public required PmcCountRange Factory4Day
+    public required PmcMapStartingSettings Factory4Day
     {
         get; set;
     }
 
-    public required PmcCountRange Factory4Night
+    public required PmcMapStartingSettings Factory4Night
     {
         get; set;
     }
 
-    public required PmcCountRange Interchange
+    public required PmcMapStartingSettings Interchange
     {
         get; set;
     }
 
-    public required PmcCountRange Laboratory
+    public required PmcMapStartingSettings Laboratory
     {
         get; set;
     }
 
-    public required PmcCountRange Lighthouse
+    public required PmcMapStartingSettings Lighthouse
     {
         get; set;
     }
 
-    public required PmcCountRange Reserve
+    public required PmcMapStartingSettings Reserve
     {
         get; set;
     }
 
-    public required PmcCountRange GroundZero
+    public required PmcMapStartingSettings GroundZero
     {
         get; set;
     }
 
-    public required PmcCountRange GroundZeroHigh
+    public required PmcMapStartingSettings GroundZeroHigh
     {
         get; set;
     }
 
-    public required PmcCountRange Shoreline
+    public required PmcMapStartingSettings Shoreline
     {
         get; set;
     }
 
-    public required PmcCountRange TarkovStreets
+    public required PmcMapStartingSettings TarkovStreets
     {
         get; set;
     }
 
-    public required PmcCountRange Woods
+    public required PmcMapStartingSettings Woods
     {
         get; set;
     }
 
-    public required PmcCountRange FactoryEvent
+    public required PmcMapStartingSettings FactoryEvent
     {
         get; set;
     }
 
-    public required PmcCountRange LaboratoryDark
+    public required PmcMapStartingSettings LaboratoryDark
     {
         get; set;
     }
 
-    public required PmcCountRange LaboratoryEvent
+    public required PmcMapStartingSettings LaboratoryEvent
     {
         get; set;
     }
 
-    public required PmcCountRange Icebreaker
+    public required PmcMapStartingSettings Icebreaker
     {
         get; set;
     }
 
-    public PmcCountRange EndOfLine { get; set; } = new() { Min = 4, Max = 10 };
+    public PmcMapStartingSettings EndOfLine { get; set; } = new() { Min = 4, Max = 10 };
 
-    public required PmcCountRange Terminal
+    public required PmcMapStartingSettings Terminal
     {
         get; set;
     }
 
-    public required PmcCountRange Labyrinth
+    public required PmcMapStartingSettings Labyrinth
     {
         get; set;
     }
 
-    public PmcCountRange this[string key]
+    public PmcMapStartingSettings this[string key]
     {
         get => key.ToLowerInvariant() switch
         {
@@ -368,209 +343,6 @@ public class ValidLocationsMinMax
         }
     }
 }
-
-public class ValidLocationInt
-{
-    public int Customs
-    {
-        get; set;
-    }
-
-    public int Factory4Day
-    {
-        get; set;
-    }
-
-    public int Factory4Night
-    {
-        get; set;
-    }
-
-    public int Interchange
-    {
-        get; set;
-    }
-
-    public int Laboratory
-    {
-        get; set;
-    }
-
-    public int Lighthouse
-    {
-        get; set;
-    }
-
-    public int Reserve
-    {
-        get; set;
-    }
-
-    public int GroundZero
-    {
-        get; set;
-    }
-
-    public int GroundZeroHigh
-    {
-        get; set;
-    }
-
-    public int Shoreline
-    {
-        get; set;
-    }
-
-    public int TarkovStreets
-    {
-        get; set;
-    }
-
-    public int Woods
-    {
-        get; set;
-    }
-
-    public int FactoryEvent
-    {
-        get; set;
-    }
-
-    public int LaboratoryDark
-    {
-        get; set;
-    }
-
-    public int LaboratoryEvent
-    {
-        get; set;
-    }
-
-    public int Icebreaker
-    {
-        get; set;
-    }
-
-    public int EndOfLine { get; set; }
-
-    public int Terminal
-    {
-        get; set;
-    }
-
-    public int Labyrinth
-    {
-        get; set;
-    }
-
-    [JsonIgnore]
-    public int this[string key]
-    {
-        get => key.ToLowerInvariant() switch
-        {
-            "bigmap" => Customs,
-            "factory4_day" => Factory4Day,
-            "factory4_night" => Factory4Night,
-            "interchange" => Interchange,
-            "laboratory" => Laboratory,
-            "lighthouse" => Lighthouse,
-            "rezervbase" => Reserve,
-            "sandbox" => GroundZero,
-            "sandbox_high" => GroundZeroHigh,
-            "shoreline" => Shoreline,
-            "tarkovstreets" => TarkovStreets,
-            "woods" => Woods,
-            "factory_event" => FactoryEvent,
-            "laboratory_dark" => LaboratoryDark,
-            "laboratory_event" => LaboratoryEvent,
-            "icebreaker" => Icebreaker,
-            "end_of_line" => EndOfLine,
-            "terminal" => Terminal,
-            "labyrinth" => Labyrinth,
-            _ => throw new KeyNotFoundException($"Map key '{key}' not found.")
-        };
-        set
-        {
-            switch (key.ToLowerInvariant())
-            {
-                case "bigmap":
-                    Customs = value;
-                    break;
-                case "factory4_day":
-                    Factory4Day = value;
-                    break;
-                case "factory4_night":
-                    Factory4Night = value;
-                    break;
-                case "interchange":
-                    Interchange = value;
-                    break;
-                case "laboratory":
-                    Laboratory = value;
-                    break;
-                case "lighthouse":
-                    Lighthouse = value;
-                    break;
-                case "rezervbase":
-                    Reserve = value;
-                    break;
-                case "sandbox":
-                    GroundZero = value;
-                    break;
-                case "sandbox_high":
-                    GroundZeroHigh = value;
-                    break;
-                case "shoreline":
-                    Shoreline = value;
-                    break;
-                case "tarkovstreets":
-                    TarkovStreets = value;
-                    break;
-                case "woods":
-                    Woods = value;
-                    break;
-                case "factory_event":
-                    FactoryEvent = value;
-                    break;
-                case "laboratory_dark":
-                    LaboratoryDark = value;
-                    break;
-                case "laboratory_event":
-                    LaboratoryEvent = value;
-                    break;
-                case "icebreaker":
-                    Icebreaker = value;
-                    break;
-                case "end_of_line":
-                    EndOfLine = value;
-                    break;
-                case "terminal":
-                    Terminal = value;
-                    break;
-                case "labyrinth":
-                    Labyrinth = value;
-                    break;
-                default:
-                    throw new KeyNotFoundException($"Map key '{key}' not found.");
-            }
-        }
-    }
-
-    public bool TryGetValue(string key, out int value)
-    {
-        try
-        {
-            value = this[key];
-            return true;
-        }
-        catch
-        {
-            value = default;
-            return false;
-        }
-    }
-}
-
 
 public record WaveConfig : PmcWaveDefaults
 {
@@ -643,31 +415,6 @@ public record PmcTimedWave(int Time, int MinPmcs, int MaxPmcs, int MinGroups, in
 
 public record PmcStartingConfig
 {
-    public bool Enable
-    {
-        get; set;
-    }
-
-    public bool IgnoreMaxBotCaps
-    {
-        get; set;
-    }
-
-    public int GroupChance
-    {
-        get; set;
-    }
-
-    public int MaxFollowerCount
-    {
-        get; set;
-    }
-
-    public int MaxGroupCount
-    {
-        get; set;
-    }
-
     public required ValidLocationsMinMax MapLimits
     {
         get; set;
@@ -740,24 +487,16 @@ public record ScavWaveDefaults
 
 public record ScavStartingConfig
 {
-    public bool Enable
-    {
-        get; set;
-    }
-
-    public required ValidLocationInt MaxBotSpawns
-    {
-        get; set;
-    }
-
-    public bool StartingMarksman
-    {
-        get; set;
-    }
+    public bool Enable { get; set; }
+    public int MaxBotSpawns { get; set; }
+    public bool StartingMarksman { get; set; }
+    public int MaxStartingMarksmen { get; set; } = 2;
 }
 
 public record ScavConfig
 {
+    internal const int DefaultWaveStartSeconds = 180;
+
     private static readonly Dictionary<string, ScavWaveConfig> MapPresets = new()
     {
         ["bigmap"] = WavePreset(activeMin: 160, quietMin: 160),
@@ -788,7 +527,7 @@ public record ScavConfig
         return new ScavWaveConfig
         {
             Enable = true,
-            StartSpawns = 100,
+            StartSpawns = DefaultWaveStartSeconds,
             StopSpawns = 480,
             ActiveTimeMin = activeMin,
             ActiveTimeMax = activeMax,
@@ -835,9 +574,32 @@ public record ScavConfig
         return new ScavWaveConfig(Waves) { Enable = enabled };
     }
 
-    public required ScavStartingConfig StartingScavs
+    public Dictionary<string, ScavStartingConfig> StartingScavsByMap { get; set; } = new()
     {
-        get; set;
+        ["bigmap"] = new() { Enable = true, MaxBotSpawns = 4, StartingMarksman = true },
+        ["factory4_day"] = new() { Enable = true, MaxBotSpawns = 3, StartingMarksman = false },
+        ["factory4_night"] = new() { Enable = true, MaxBotSpawns = 3, StartingMarksman = false },
+        ["interchange"] = new() { Enable = true, MaxBotSpawns = 4, StartingMarksman = false },
+        ["laboratory"] = new() { Enable = false, MaxBotSpawns = 0, StartingMarksman = false },
+        ["lighthouse"] = new() { Enable = true, MaxBotSpawns = 4, StartingMarksman = true },
+        ["rezervbase"] = new() { Enable = true, MaxBotSpawns = 4, StartingMarksman = false },
+        ["sandbox"] = new() { Enable = true, MaxBotSpawns = 4, StartingMarksman = true },
+        ["sandbox_high"] = new() { Enable = true, MaxBotSpawns = 4, StartingMarksman = true },
+        ["shoreline"] = new() { Enable = true, MaxBotSpawns = 4, StartingMarksman = true },
+        ["tarkovstreets"] = new() { Enable = true, MaxBotSpawns = 4, StartingMarksman = true },
+        ["woods"] = new() { Enable = true, MaxBotSpawns = 4, StartingMarksman = true },
+        ["factory_event"] = new() { Enable = true, MaxBotSpawns = 3, StartingMarksman = false },
+        ["laboratory_dark"] = new() { Enable = false, MaxBotSpawns = 0, StartingMarksman = false },
+        ["laboratory_event"] = new() { Enable = false, MaxBotSpawns = 0, StartingMarksman = false },
+        ["icebreaker"] = new() { Enable = false, MaxBotSpawns = 0, StartingMarksman = false },
+        ["end_of_line"] = new() { Enable = false, MaxBotSpawns = 0, StartingMarksman = false },
+        ["terminal"] = new() { Enable = false, MaxBotSpawns = 0, StartingMarksman = false },
+        ["labyrinth"] = new() { Enable = false, MaxBotSpawns = 0, StartingMarksman = false }
+    };
+
+    public ScavStartingConfig GetMapStart(string map)
+    {
+        return StartingScavsByMap.GetValueOrDefault(map) ?? new ScavStartingConfig();
     }
 
     public required ScavWaveDefaults Waves

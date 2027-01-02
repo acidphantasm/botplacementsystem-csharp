@@ -6,25 +6,22 @@
 
 <SectionContent SectionName="abps-page-heading">Scav Spawn Settings</SectionContent>
 <div class="abps-boss-layout">
-    @if (_activeTab is 0 or 2)
-    {
-        <nav class="abps-boss-list" aria-label="Scav wave map">
-            <div class="abps-boss-list-scroll">
-                @foreach (var map in BotPlacementSystemServer.Controllers.BossSpawns.Maps)
-                {
-                    <button type="button" class="@(_map == map.Key ? "active" : null)" aria-pressed="@(_map == map.Key ? "true" : "false")" @onclick="() => _map = map.Key">@map.Value</button>
-                }
-            </div>
-        </nav>
-    }
+    <nav class="abps-boss-list" aria-label="Scav spawn map">
+        <div class="abps-boss-list-scroll">
+            @foreach (var map in BotPlacementSystemServer.Controllers.BossSpawns.Maps)
+            {
+                <button type="button" class="@(_map == map.Key ? "active" : null)" aria-pressed="@(_map == map.Key ? "true" : "false")" @onclick="() => _map = map.Key">@map.Value</button>
+            }
+        </div>
+    </nav>
     <section class="abps-boss-editor">
 <MudMainContent>
     <MudContainer>
-        <MudTabs @bind-ActivePanelIndex="_activeTab" Class="abps-tabs abps-section-tabs" TabHeaderClass="abps-section-tab-header" MinimumTabWidth="auto" KeepPanelsAlive="true" LazyLoadPanels="true">
+        <MudTabs Class="abps-tabs abps-section-tabs" TabHeaderClass="abps-section-tab-header" MinimumTabWidth="auto" KeepPanelsAlive="true" LazyLoadPanels="true">
 
             <MudTabPanel Text="Hotzones &amp; wave area" PanelClass="abps-section-panel">
                 <MudPaper Class="abps-panel abps-ground-panel" Elevation="0">
-                    <select class="abps-boss-select abps-pmc-select" aria-label="Scav wave map" @bind="_map">
+                    <select class="abps-boss-select abps-pmc-select" aria-label="Scav spawn map" @bind="_map">
                         @foreach (var map in BossSpawns.Maps)
                         {
                             <option value="@map.Key">@map.Value</option>
@@ -185,13 +182,19 @@
             </MudTabPanel>
             <MudTabPanel Text="Starting Setup" PanelClass="abps-section-panel">
                 <MudPaper Class="abps-panel" Elevation="0">
+                    <select class="abps-boss-select abps-pmc-select" aria-label="Scav spawn map" @bind="_map">
+                        @foreach (var map in BossSpawns.Maps)
+                        {
+                            <option value="@map.Key">@map.Value</option>
+                        }
+                    </select>
+                    <MudText Typo="Typo.h6">@BossSpawns.Maps[_map] starting scavs</MudText>
                 <MudGrid>
 
                     <div class="abps-setting">
                         <div class="abps-setting-copy">
                             <div class="abps-setting-label">Enable Starting Scavs</div>
-                            <div class="abps-setting-description">If Scavs should spawn at the start of the raid, if disabled - waves will still spawn if they enabled.</div>
-                            <details class="abps-more"><summary>Details</summary><MudText Typo="Typo.caption">Setting these values too high may cause issues and/or chaos.</MudText></details>
+                            <div class="abps-setting-description">Spawn regular scavs at raid start on this map.</div>
                         </div>
                         <div class="abps-setting-control">
                             <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
@@ -199,11 +202,11 @@
                             </MudPaper>
                         </div>
                         <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavStartingEnabled)))
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(WaveChange(nameof(ScavStartingEnabled))))
                             {
                                 <MudButton @onclick="UndoScavStartingEnabled" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingEnabled != ModConfig.Defaults.ScavConfig.StartingScavs.Enable)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingEnabled != DefaultStart.Enable)
                             {
                                 <MudButton @onclick="DefaultScavStartingEnabled" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
@@ -212,471 +215,79 @@
 
                     <div class="abps-setting">
                         <div class="abps-setting-copy">
-                            <div class="abps-setting-label">Customs Map Limit</div>
-                            <div class="abps-setting-description">The limit to the total starting scavs spawned.</div>
+                            <div class="abps-setting-label">Starting Scav Limit</div>
+                            <div class="abps-setting-description">Maximum regular scavs at raid start on this map.</div>
                         </div>
                         <div class="abps-setting-control">
-                            <span class="abps-slider-value">@ScavStartingMapLimitsCustoms</span>
+                            <span class="abps-slider-value">@ScavStartingLimit</span>
 
 
-                            <MudSlider @bind-Value="ScavStartingMapLimitsCustoms" ValueLabel="true" Min="0" Max="10" Color="Color.Info" Size="Size.Medium" Disabled="!ScavStartingEnabled" />
+                            <MudSlider @bind-Value="ScavStartingLimit" ValueLabel="true" Min="0" Max="10" Color="Color.Info" Size="Size.Medium" Disabled="!ScavStartingEnabled" />
                         </div>
                         <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavStartingMapLimitsCustoms)))
+                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(WaveChange(nameof(ScavStartingLimit))))
                             {
-                                <MudButton @onclick="UndoScavStartingMapLimitsCustoms" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                <MudButton @onclick="UndoScavStartingLimit" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                             }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsCustoms != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Customs)
+                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingLimit != DefaultStart.MaxBotSpawns)
                             {
-                                <MudButton @onclick="DefaultScavStartingMapLimitsCustoms" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                <MudButton @onclick="DefaultScavStartingLimit" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                             }
                         </div>
                     </div>
 
-                    <div class="abps-setting">
-                        <div class="abps-setting-copy">
-                            <div class="abps-setting-label">FactoryDay Map Limit</div>
-                            <div class="abps-setting-description">The limit to the total starting scavs spawned.</div>
-                        </div>
-                        <div class="abps-setting-control">
-                            <span class="abps-slider-value">@ScavStartingMapLimitsFactoryDay</span>
-
-
-                            <MudSlider @bind-Value="ScavStartingMapLimitsFactoryDay" ValueLabel="true" Min="0" Max="10" Color="Color.Info" Size="Size.Medium" Disabled="!ScavStartingEnabled" />
-                        </div>
-                        <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavStartingMapLimitsFactoryDay)))
-                            {
-                                <MudButton @onclick="UndoScavStartingMapLimitsFactoryDay" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsFactoryDay != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Factory4Day)
-                            {
-                                <MudButton @onclick="DefaultScavStartingMapLimitsFactoryDay" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
-                            }
-                        </div>
-                    </div>
-
-                    <div class="abps-setting">
-                        <div class="abps-setting-copy">
-                            <div class="abps-setting-label">FactoryNight Map Limit</div>
-                            <div class="abps-setting-description">The limit to the total starting scavs spawned.</div>
-                        </div>
-                        <div class="abps-setting-control">
-                            <span class="abps-slider-value">@ScavStartingMapLimitsFactoryNight</span>
-
-
-                            <MudSlider @bind-Value="ScavStartingMapLimitsFactoryNight" ValueLabel="true" Min="0" Max="10" Color="Color.Info" Size="Size.Medium" Disabled="!ScavStartingEnabled" />
-                        </div>
-                        <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavStartingMapLimitsFactoryNight)))
-                            {
-                                <MudButton @onclick="UndoScavStartingMapLimitsFactoryNight" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsFactoryNight != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Factory4Night)
-                            {
-                                <MudButton @onclick="DefaultScavStartingMapLimitsFactoryNight" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
-                            }
-                        </div>
-                    </div>
-
-                    <div class="abps-setting">
-                        <div class="abps-setting-copy">
-                            <div class="abps-setting-label">Interchange Map Limit</div>
-                            <div class="abps-setting-description">The limit to the total starting scavs spawned.</div>
-                        </div>
-                        <div class="abps-setting-control">
-                            <span class="abps-slider-value">@ScavStartingMapLimitsInterchange</span>
-
-
-                            <MudSlider @bind-Value="ScavStartingMapLimitsInterchange" ValueLabel="true" Min="0" Max="10" Color="Color.Info" Size="Size.Medium" Disabled="!ScavStartingEnabled" />
-                        </div>
-                        <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavStartingMapLimitsInterchange)))
-                            {
-                                <MudButton @onclick="UndoScavStartingMapLimitsInterchange" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsInterchange != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Interchange)
-                            {
-                                <MudButton @onclick="DefaultScavStartingMapLimitsInterchange" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
-                            }
-                        </div>
-                    </div>
-
-                    <div class="abps-setting">
-                        <div class="abps-setting-copy">
-                            <div class="abps-setting-label">Labs Map Limit</div>
-                            <div class="abps-setting-description">The limit to the total starting scavs spawned.</div>
-                        </div>
-                        <div class="abps-setting-control">
-                            <span class="abps-slider-value">@ScavStartingMapLimitsLabs</span>
-
-
-                            <MudSlider @bind-Value="ScavStartingMapLimitsLabs" ValueLabel="true" Min="0" Max="10" Color="Color.Info" Size="Size.Medium" Disabled="!ScavStartingEnabled" />
-                        </div>
-                        <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavStartingMapLimitsLabs)))
-                            {
-                                <MudButton @onclick="UndoScavStartingMapLimitsLabs" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsLabs != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Laboratory)
-                            {
-                                <MudButton @onclick="DefaultScavStartingMapLimitsLabs" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
-                            }
-                        </div>
-                    </div>
-
-                    <div class="abps-setting">
-                        <div class="abps-setting-copy">
-                            <div class="abps-setting-label">Lighthouse Map Limit</div>
-                            <div class="abps-setting-description">The limit to the total starting scavs spawned.</div>
-                        </div>
-                        <div class="abps-setting-control">
-                            <span class="abps-slider-value">@ScavStartingMapLimitsLighthouse</span>
-
-
-                            <MudSlider @bind-Value="ScavStartingMapLimitsLighthouse" ValueLabel="true" Min="0" Max="10" Color="Color.Info" Size="Size.Medium" Disabled="!ScavStartingEnabled" />
-                        </div>
-                        <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavStartingMapLimitsLighthouse)))
-                            {
-                                <MudButton @onclick="UndoScavStartingMapLimitsLighthouse" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsLighthouse != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Lighthouse)
-                            {
-                                <MudButton @onclick="DefaultScavStartingMapLimitsLighthouse" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
-                            }
-                        </div>
-                    </div>
-
-                    <div class="abps-setting">
-                        <div class="abps-setting-copy">
-                            <div class="abps-setting-label">Reserve Map Limit</div>
-                            <div class="abps-setting-description">The limit to the total starting scavs spawned.</div>
-                        </div>
-                        <div class="abps-setting-control">
-                            <span class="abps-slider-value">@ScavStartingMapLimitsReserve</span>
-
-
-                            <MudSlider @bind-Value="ScavStartingMapLimitsReserve" ValueLabel="true" Min="0" Max="10" Color="Color.Info" Size="Size.Medium" Disabled="!ScavStartingEnabled" />
-                        </div>
-                        <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavStartingMapLimitsReserve)))
-                            {
-                                <MudButton @onclick="UndoScavStartingMapLimitsReserve" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsReserve != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Reserve)
-                            {
-                                <MudButton @onclick="DefaultScavStartingMapLimitsReserve" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
-                            }
-                        </div>
-                    </div>
-
-                    <div class="abps-setting">
-                        <div class="abps-setting-copy">
-                            <div class="abps-setting-label">GroundZero Map Limit</div>
-                            <div class="abps-setting-description">The limit to the total starting scavs spawned.</div>
-                        </div>
-                        <div class="abps-setting-control">
-                            <span class="abps-slider-value">@ScavStartingMapLimitsGroundZero</span>
-
-
-                            <MudSlider @bind-Value="ScavStartingMapLimitsGroundZero" ValueLabel="true" Min="0" Max="10" Color="Color.Info" Size="Size.Medium" Disabled="!ScavStartingEnabled" />
-                        </div>
-                        <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavStartingMapLimitsGroundZero)))
-                            {
-                                <MudButton @onclick="UndoScavStartingMapLimitsGroundZero" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsGroundZero != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.GroundZero)
-                            {
-                                <MudButton @onclick="DefaultScavStartingMapLimitsGroundZero" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
-                            }
-                        </div>
-                    </div>
-
-                    <div class="abps-setting">
-                        <div class="abps-setting-copy">
-                            <div class="abps-setting-label">GroundZeroHigh Map Limit</div>
-                            <div class="abps-setting-description">The limit to the total starting scavs spawned.</div>
-                        </div>
-                        <div class="abps-setting-control">
-                            <span class="abps-slider-value">@ScavStartingMapLimitsGroundZeroHigh</span>
-
-
-                            <MudSlider @bind-Value="ScavStartingMapLimitsGroundZeroHigh" ValueLabel="true" Min="0" Max="10" Color="Color.Info" Size="Size.Medium" Disabled="!ScavStartingEnabled" />
-                        </div>
-                        <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavStartingMapLimitsGroundZeroHigh)))
-                            {
-                                <MudButton @onclick="UndoScavStartingMapLimitsGroundZeroHigh" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsGroundZeroHigh != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.GroundZeroHigh)
-                            {
-                                <MudButton @onclick="DefaultScavStartingMapLimitsGroundZeroHigh" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
-                            }
-                        </div>
-                    </div>
-
-                    <div class="abps-setting">
-                        <div class="abps-setting-copy">
-                            <div class="abps-setting-label">Shoreline Map Limit</div>
-                            <div class="abps-setting-description">The limit to the total starting scavs spawned.</div>
-                        </div>
-                        <div class="abps-setting-control">
-                            <span class="abps-slider-value">@ScavStartingMapLimitsShoreline</span>
-
-
-                            <MudSlider @bind-Value="ScavStartingMapLimitsShoreline" ValueLabel="true" Min="0" Max="10" Color="Color.Info" Size="Size.Medium" Disabled="!ScavStartingEnabled" />
-                        </div>
-                        <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavStartingMapLimitsShoreline)))
-                            {
-                                <MudButton @onclick="UndoScavStartingMapLimitsShoreline" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsShoreline != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Shoreline)
-                            {
-                                <MudButton @onclick="DefaultScavStartingMapLimitsShoreline" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
-                            }
-                        </div>
-                    </div>
-
-                    <div class="abps-setting">
-                        <div class="abps-setting-copy">
-                            <div class="abps-setting-label">Streets Map Limit</div>
-                            <div class="abps-setting-description">The limit to the total starting scavs spawned.</div>
-                        </div>
-                        <div class="abps-setting-control">
-                            <span class="abps-slider-value">@ScavStartingMapLimitsStreets</span>
-
-
-                            <MudSlider @bind-Value="ScavStartingMapLimitsStreets" ValueLabel="true" Min="0" Max="10" Color="Color.Info" Size="Size.Medium" Disabled="!ScavStartingEnabled" />
-                        </div>
-                        <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavStartingMapLimitsStreets)))
-                            {
-                                <MudButton @onclick="UndoScavStartingMapLimitsStreets" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsStreets != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.TarkovStreets)
-                            {
-                                <MudButton @onclick="DefaultScavStartingMapLimitsStreets" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
-                            }
-                        </div>
-                    </div>
-
-                    <div class="abps-setting">
-                        <div class="abps-setting-copy">
-                            <div class="abps-setting-label">Woods Map Limit</div>
-                            <div class="abps-setting-description">The limit to the total starting scavs spawned.</div>
-                        </div>
-                        <div class="abps-setting-control">
-                            <span class="abps-slider-value">@ScavStartingMapLimitsWoods</span>
-
-
-                            <MudSlider @bind-Value="ScavStartingMapLimitsWoods" ValueLabel="true" Min="0" Max="10" Color="Color.Info" Size="Size.Medium" Disabled="!ScavStartingEnabled" />
-                        </div>
-                        <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavStartingMapLimitsWoods)))
-                            {
-                                <MudButton @onclick="UndoScavStartingMapLimitsWoods" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsWoods != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Woods)
-                            {
-                                <MudButton @onclick="DefaultScavStartingMapLimitsWoods" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
-                            }
-                        </div>
-                    </div>
-
-                    <div class="abps-setting">
-                        <div class="abps-setting-copy">
-                            <div class="abps-setting-label">Labyrinth Map Limit</div>
-                            <div class="abps-setting-description">The limit to the total starting scavs spawned.</div>
-                        </div>
-                        <div class="abps-setting-control">
-                            <span class="abps-slider-value">@ScavStartingMapLimitsLabyrinth</span>
-
-
-                            <MudSlider @bind-Value="ScavStartingMapLimitsLabyrinth" ValueLabel="true" Min="0" Max="10" Color="Color.Info" Size="Size.Medium" Disabled="!ScavStartingEnabled" />
-                        </div>
-                        <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavStartingMapLimitsLabyrinth)))
-                            {
-                                <MudButton @onclick="UndoScavStartingMapLimitsLabyrinth" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsLabyrinth != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Labyrinth)
-                            {
-                                <MudButton @onclick="DefaultScavStartingMapLimitsLabyrinth" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
-                            }
-                        </div>
-                    </div>
-
-                    <div class="abps-setting">
-                        <div class="abps-setting-copy">
-                            <div class="abps-setting-label">Factory Event Map Limit</div>
-                            <div class="abps-setting-description">The limit to the total starting scavs spawned.</div>
-                        </div>
-                        <div class="abps-setting-control">
-                            <span class="abps-slider-value">@ScavStartingMapLimitsFactoryEvent</span>
-
-
-                            <MudSlider @bind-Value="ScavStartingMapLimitsFactoryEvent" ValueLabel="true" Min="0" Max="10" Color="Color.Info" Size="Size.Medium" Disabled="!ScavStartingEnabled" />
-                        </div>
-                        <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavStartingMapLimitsFactoryEvent)))
-                            {
-                                <MudButton @onclick="UndoScavStartingMapLimitsFactoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsFactoryEvent != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.FactoryEvent)
-                            {
-                                <MudButton @onclick="DefaultScavStartingMapLimitsFactoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
-                            }
-                        </div>
-                    </div>
-
-                    <div class="abps-setting">
-                        <div class="abps-setting-copy">
-                            <div class="abps-setting-label">Labs Dark Map Limit</div>
-                            <div class="abps-setting-description">The limit to the total starting scavs spawned.</div>
-                        </div>
-                        <div class="abps-setting-control">
-                            <span class="abps-slider-value">@ScavStartingMapLimitsLaboratoryDark</span>
-
-
-                            <MudSlider @bind-Value="ScavStartingMapLimitsLaboratoryDark" ValueLabel="true" Min="0" Max="10" Color="Color.Info" Size="Size.Medium" Disabled="!ScavStartingEnabled" />
-                        </div>
-                        <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavStartingMapLimitsLaboratoryDark)))
-                            {
-                                <MudButton @onclick="UndoScavStartingMapLimitsLaboratoryDark" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsLaboratoryDark != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.LaboratoryDark)
-                            {
-                                <MudButton @onclick="DefaultScavStartingMapLimitsLaboratoryDark" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
-                            }
-                        </div>
-                    </div>
-
-                    <div class="abps-setting">
-                        <div class="abps-setting-copy">
-                            <div class="abps-setting-label">Labs Event Map Limit</div>
-                            <div class="abps-setting-description">The limit to the total starting scavs spawned.</div>
-                        </div>
-                        <div class="abps-setting-control">
-                            <span class="abps-slider-value">@ScavStartingMapLimitsLaboratoryEvent</span>
-
-
-                            <MudSlider @bind-Value="ScavStartingMapLimitsLaboratoryEvent" ValueLabel="true" Min="0" Max="10" Color="Color.Info" Size="Size.Medium" Disabled="!ScavStartingEnabled" />
-                        </div>
-                        <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavStartingMapLimitsLaboratoryEvent)))
-                            {
-                                <MudButton @onclick="UndoScavStartingMapLimitsLaboratoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsLaboratoryEvent != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.LaboratoryEvent)
-                            {
-                                <MudButton @onclick="DefaultScavStartingMapLimitsLaboratoryEvent" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
-                            }
-                        </div>
-                    </div>
-
-                    <div class="abps-setting">
-                        <div class="abps-setting-copy">
-                            <div class="abps-setting-label">Icebreaker Map Limit</div>
-                            <div class="abps-setting-description">The limit to the total starting scavs spawned.</div>
-                        </div>
-                        <div class="abps-setting-control">
-                            <span class="abps-slider-value">@ScavStartingMapLimitsIcebreaker</span>
-
-
-                            <MudSlider @bind-Value="ScavStartingMapLimitsIcebreaker" ValueLabel="true" Min="0" Max="10" Color="Color.Info" Size="Size.Medium" Disabled="!ScavStartingEnabled" />
-                        </div>
-                        <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavStartingMapLimitsIcebreaker)))
-                            {
-                                <MudButton @onclick="UndoScavStartingMapLimitsIcebreaker" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsIcebreaker != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Icebreaker)
-                            {
-                                <MudButton @onclick="DefaultScavStartingMapLimitsIcebreaker" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
-                            }
-                        </div>
-                    </div>
-
-                    @if (ModConfig.SeasonBackportInstalled)
+                    @{ var sniperZoneCount = ScavSpawns.GetEligibleSniperZones(_map).Count; }
+                    @if (sniperZoneCount > 0)
                     {
                         <div class="abps-setting">
                             <div class="abps-setting-copy">
-                                <div class="abps-setting-label">End of the Line Map Limit</div>
-                                <div class="abps-setting-description">The limit to the total starting scavs spawned.</div>
+                                <div class="abps-setting-label">Enable Starting Marksman</div>
+                                <div class="abps-setting-description">Spawn marksmen in eligible sniper zones at raid start. Regular starting scavs have a separate limit.</div>
                             </div>
                             <div class="abps-setting-control">
-                                <span class="abps-slider-value">@ScavStartingMapLimitsEndOfLine</span>
-
-
-                                <MudSlider @bind-Value="ScavStartingMapLimitsEndOfLine" ValueLabel="true" Min="0" Max="10" Color="Color.Info" Size="Size.Medium" Disabled="!ScavStartingEnabled" />
+                                <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
+                                    <MudSwitch T="bool" @bind-Value="ScavStartingMarksmanEnabled" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@ScavStartingMarksmanEnabled</MudSwitch>
+                                </MudPaper>
                             </div>
                             <div class="abps-setting-actions">
-                                @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavStartingMapLimitsEndOfLine)))
+                                @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(WaveChange(nameof(ScavStartingMarksmanEnabled))))
                                 {
-                                    <MudButton @onclick="UndoScavStartingMapLimitsEndOfLine" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                    <MudButton @onclick="UndoScavStartingMarksmanEnabled" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
                                 }
-                                else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsEndOfLine != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.EndOfLine)
+                                else if (MainLayout.AppDefaultButtonToggle && ScavStartingMarksmanEnabled != DefaultStart.StartingMarksman)
                                 {
-                                    <MudButton @onclick="DefaultScavStartingMapLimitsEndOfLine" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                    <MudButton @onclick="DefaultScavStartingMarksmanEnabled" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="abps-setting">
+                            <div class="abps-setting-copy">
+                                <div class="abps-setting-label">Starting Marksman Limit</div>
+                                <div class="abps-setting-description">Maximum total marksmen at raid start across all sniper zones.</div>
+                            </div>
+                            <div class="abps-setting-control">
+                                <span class="abps-slider-value">@ScavStartingMarksmanLimit</span>
+                                <MudSlider @bind-Value="ScavStartingMarksmanLimit" ValueLabel="true" Min="0" Max="@sniperZoneCount" Color="Color.Info" Size="Size.Medium" Disabled="!ScavStartingMarksmanEnabled" />
+                            </div>
+                            <div class="abps-setting-actions">
+                                @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(WaveChange(nameof(ScavStartingMarksmanLimit))))
+                                {
+                                    <MudButton @onclick="UndoScavStartingMarksmanLimit" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
+                                }
+                                else if (MainLayout.AppDefaultButtonToggle && ScavStartingMarksmanLimit != Math.Clamp(DefaultStart.MaxStartingMarksmen, 0, sniperZoneCount))
+                                {
+                                    <MudButton @onclick="DefaultScavStartingMarksmanLimit" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                                 }
                             </div>
                         </div>
                     }
-                    <div class="abps-setting">
-                        <div class="abps-setting-copy">
-                            <div class="abps-setting-label">Terminal Map Limit</div>
-                            <div class="abps-setting-description">The limit to the total starting scavs spawned.</div>
-                        </div>
-                        <div class="abps-setting-control">
-                            <span class="abps-slider-value">@ScavStartingMapLimitsTerminal</span>
-
-
-                            <MudSlider @bind-Value="ScavStartingMapLimitsTerminal" ValueLabel="true" Min="0" Max="10" Color="Color.Info" Size="Size.Medium" Disabled="!ScavStartingEnabled" />
-                        </div>
-                        <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavStartingMapLimitsTerminal)))
-                            {
-                                <MudButton @onclick="UndoScavStartingMapLimitsTerminal" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMapLimitsTerminal != ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Terminal)
-                            {
-                                <MudButton @onclick="DefaultScavStartingMapLimitsTerminal" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
-                            }
-                        </div>
-                    </div>
-
-                    <div class="abps-setting">
-                        <div class="abps-setting-copy">
-                            <div class="abps-setting-label">Enable Starting Marksman</div>
-                            <div class="abps-setting-description">If Marksman should spawn at the start of the raid, if disabled - waves will still spawn if they enabled.</div>
-                        </div>
-                        <div class="abps-setting-control">
-                            <MudPaper Class="d-flex align-center mud-width-full" Elevation="0">
-                                <MudSwitch T="bool" @bind-Value="ScavStartingMarksmanEnabled" Color="Color.Primary" UncheckedColor="Color.Default" LabelPlacement="Placement.End">@ScavStartingMarksmanEnabled</MudSwitch>
-                            </MudPaper>
-                        </div>
-                        <div class="abps-setting-actions">
-                            @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavStartingMarksmanEnabled)))
-                            {
-                                <MudButton @onclick="UndoScavStartingMarksmanEnabled" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Undo</MudButton>
-                            }
-                            else if (MainLayout.AppDefaultButtonToggle && ScavStartingMarksmanEnabled != ModConfig.Defaults.ScavConfig.StartingScavs.StartingMarksman)
-                            {
-                                <MudButton @onclick="DefaultScavStartingMarksmanEnabled" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
-                            }
-                        </div>
-                    </div>
-
                 </MudGrid>
                 </MudPaper>
             </MudTabPanel>
             <MudTabPanel Text="Wave Setup" PanelClass="abps-section-panel">
                 <MudPaper Class="abps-panel" Elevation="0">
-                    <select class="abps-boss-select abps-pmc-select" aria-label="Scav wave map" @bind="_map">
+                    <select class="abps-boss-select abps-pmc-select" aria-label="Scav spawn map" @bind="_map">
                         @foreach (var map in BossSpawns.Maps)
                         {
                             <option value="@map.Key">@map.Value</option>
@@ -956,7 +567,6 @@
         }
     }
 
-    private int _activeTab;
     private string _map = "bigmap";
     private IReadOnlyList<MapSpawnPoint>? _areaPoints;
     private ScavWaveArea _defaultWaveArea = null!;
@@ -1024,7 +634,7 @@
     }
     private IEnumerable<BossZoneEntry> HotzoneChoices
     {
-        get => BotPlacementSystemServer.Controllers.ScavSpawns.GetScavZones(_map, false).Where(zone => zone.Marker != null);
+        get => ScavSpawns.GetScavZones(_map, false).Where(zone => zone.Marker != null);
     }
     private string[] SelectedHotzones
     {
@@ -1088,16 +698,6 @@
         }
     }
 
-    private void UndoScavHotzonesEnabled()
-    {
-        ScavHotzonesEnabled = ModConfig.OriginalConfig.ClientSettings.EnableHotzones;
-    }
-
-    private void DefaultScavHotzonesEnabled()
-    {
-        ScavHotzonesEnabled = ModConfig.Defaults.ClientSettings.EnableHotzones;
-    }
-
     private int ScavHotzoneCap
     {
         get => ModConfig.EditorConfig.ClientSettings.HotzoneScavCap;
@@ -1139,411 +739,73 @@
     }
 
     #region StartingScavs
+    private ScavStartingConfig StartSettings
+    {
+        get => ModConfig.EditorConfig.ScavConfig.GetMapStart(_map);
+    }
+    private ScavStartingConfig SavedStart
+    {
+        get => ModConfig.OriginalConfig.ScavConfig.GetMapStart(_map);
+    }
+    private ScavStartingConfig DefaultStart
+    {
+        get => ModConfig.Defaults.ScavConfig.GetMapStart(_map);
+    }
+
     private bool ScavStartingEnabled
     {
-        get => ModConfig.EditorConfig.ScavConfig.StartingScavs.Enable;
+        get => StartSettings.Enable;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.StartingScavs.Enable, nameof(ScavStartingEnabled));
-            ModConfig.EditorConfig.ScavConfig.StartingScavs.Enable = value;
+            Utils.UpdateView(value, SavedStart.Enable, WaveChange(nameof(ScavStartingEnabled)));
+            ModConfig.EditorConfig.ScavConfig.StartingScavsByMap[_map] = StartSettings with { Enable = value };
         }
     }
 
-    private void UndoScavStartingEnabled()
-    {
-        ScavStartingEnabled = ModConfig.OriginalConfig.ScavConfig.StartingScavs.Enable;
-    }
+    private void UndoScavStartingEnabled() => ScavStartingEnabled = SavedStart.Enable;
+    private void DefaultScavStartingEnabled() => ScavStartingEnabled = DefaultStart.Enable;
 
-    private void DefaultScavStartingEnabled()
+    private int ScavStartingLimit
     {
-        ScavStartingEnabled = ModConfig.Defaults.ScavConfig.StartingScavs.Enable;
-    }
-    private int ScavStartingMapLimitsCustoms
-    {
-        get => ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.Customs;
+        get => StartSettings.MaxBotSpawns;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.Customs, nameof(ScavStartingMapLimitsCustoms));
-            ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.Customs = value;
+            Utils.UpdateView(value, SavedStart.MaxBotSpawns, WaveChange(nameof(ScavStartingLimit)));
+            ModConfig.EditorConfig.ScavConfig.StartingScavsByMap[_map] = StartSettings with { MaxBotSpawns = value };
         }
     }
 
-    private void UndoScavStartingMapLimitsCustoms()
-    {
-        ScavStartingMapLimitsCustoms = ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.Customs;
-    }
+    private void UndoScavStartingLimit() => ScavStartingLimit = SavedStart.MaxBotSpawns;
+    private void DefaultScavStartingLimit() => ScavStartingLimit = DefaultStart.MaxBotSpawns;
 
-    private void DefaultScavStartingMapLimitsCustoms()
-    {
-        ScavStartingMapLimitsCustoms = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Customs;
-    }
-    private int ScavStartingMapLimitsFactoryDay
-    {
-        get => ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.Factory4Day;
-        set
-        {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.Factory4Day, nameof(ScavStartingMapLimitsFactoryDay));
-            ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.Factory4Day = value;
-        }
-    }
-
-    private void UndoScavStartingMapLimitsFactoryDay()
-    {
-        ScavStartingMapLimitsFactoryDay = ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.Factory4Day;
-    }
-
-    private void DefaultScavStartingMapLimitsFactoryDay()
-    {
-        ScavStartingMapLimitsFactoryDay = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Factory4Day;
-    }
-    private int ScavStartingMapLimitsFactoryNight
-    {
-        get => ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.Factory4Night;
-        set
-        {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.Factory4Night, nameof(ScavStartingMapLimitsFactoryNight));
-            ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.Factory4Night = value;
-        }
-    }
-
-    private void UndoScavStartingMapLimitsFactoryNight()
-    {
-        ScavStartingMapLimitsFactoryNight = ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.Factory4Night;
-    }
-
-    private void DefaultScavStartingMapLimitsFactoryNight()
-    {
-        ScavStartingMapLimitsFactoryNight = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Factory4Night;
-    }
-    private int ScavStartingMapLimitsInterchange
-    {
-        get => ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.Interchange;
-        set
-        {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.Interchange, nameof(ScavStartingMapLimitsInterchange));
-            ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.Interchange = value;
-        }
-    }
-
-    private void UndoScavStartingMapLimitsInterchange()
-    {
-        ScavStartingMapLimitsInterchange = ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.Interchange;
-    }
-
-    private void DefaultScavStartingMapLimitsInterchange()
-    {
-        ScavStartingMapLimitsInterchange = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Interchange;
-    }
-    private int ScavStartingMapLimitsLabs
-    {
-        get => ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.Laboratory;
-        set
-        {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.Laboratory, nameof(ScavStartingMapLimitsLabs));
-            ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.Laboratory = value;
-        }
-    }
-
-    private void UndoScavStartingMapLimitsLabs()
-    {
-        ScavStartingMapLimitsLabs = ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.Laboratory;
-    }
-
-    private void DefaultScavStartingMapLimitsLabs()
-    {
-        ScavStartingMapLimitsLabs = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Laboratory;
-    }
-    private int ScavStartingMapLimitsLighthouse
-    {
-        get => ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.Lighthouse;
-        set
-        {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.Lighthouse, nameof(ScavStartingMapLimitsLighthouse));
-            ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.Lighthouse = value;
-        }
-    }
-
-    private void UndoScavStartingMapLimitsLighthouse()
-    {
-        ScavStartingMapLimitsLighthouse = ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.Lighthouse;
-    }
-
-    private void DefaultScavStartingMapLimitsLighthouse()
-    {
-        ScavStartingMapLimitsLighthouse = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Lighthouse;
-    }
-    private int ScavStartingMapLimitsReserve
-    {
-        get => ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.Reserve;
-        set
-        {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.Reserve, nameof(ScavStartingMapLimitsReserve));
-            ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.Reserve = value;
-        }
-    }
-
-    private void UndoScavStartingMapLimitsReserve()
-    {
-        ScavStartingMapLimitsReserve = ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.Reserve;
-    }
-
-    private void DefaultScavStartingMapLimitsReserve()
-    {
-        ScavStartingMapLimitsReserve = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Reserve;
-    }
-    private int ScavStartingMapLimitsGroundZero
-    {
-        get => ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.GroundZero;
-        set
-        {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.GroundZero, nameof(ScavStartingMapLimitsGroundZero));
-            ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.GroundZero = value;
-        }
-    }
-
-    private void UndoScavStartingMapLimitsGroundZero()
-    {
-        ScavStartingMapLimitsGroundZero = ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.GroundZero;
-    }
-
-    private void DefaultScavStartingMapLimitsGroundZero()
-    {
-        ScavStartingMapLimitsGroundZero = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.GroundZero;
-    }
-    private int ScavStartingMapLimitsGroundZeroHigh
-    {
-        get => ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.GroundZeroHigh;
-        set
-        {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.GroundZeroHigh, nameof(ScavStartingMapLimitsGroundZeroHigh));
-            ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.GroundZeroHigh = value;
-        }
-    }
-
-    private void UndoScavStartingMapLimitsGroundZeroHigh()
-    {
-        ScavStartingMapLimitsGroundZeroHigh = ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.GroundZeroHigh;
-    }
-
-    private void DefaultScavStartingMapLimitsGroundZeroHigh()
-    {
-        ScavStartingMapLimitsGroundZeroHigh = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.GroundZeroHigh;
-    }
-    private int ScavStartingMapLimitsShoreline
-    {
-        get => ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.Shoreline;
-        set
-        {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.Shoreline, nameof(ScavStartingMapLimitsShoreline));
-            ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.Shoreline = value;
-        }
-    }
-
-    private void UndoScavStartingMapLimitsShoreline()
-    {
-        ScavStartingMapLimitsShoreline = ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.Shoreline;
-    }
-
-    private void DefaultScavStartingMapLimitsShoreline()
-    {
-        ScavStartingMapLimitsShoreline = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Shoreline;
-    }
-    private int ScavStartingMapLimitsStreets
-    {
-        get => ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.TarkovStreets;
-        set
-        {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.TarkovStreets, nameof(ScavStartingMapLimitsStreets));
-            ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.TarkovStreets = value;
-        }
-    }
-
-    private void UndoScavStartingMapLimitsStreets()
-    {
-        ScavStartingMapLimitsStreets = ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.TarkovStreets;
-    }
-
-    private void DefaultScavStartingMapLimitsStreets()
-    {
-        ScavStartingMapLimitsStreets = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.TarkovStreets;
-    }
-    private int ScavStartingMapLimitsWoods
-    {
-        get => ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.Woods;
-        set
-        {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.Woods, nameof(ScavStartingMapLimitsWoods));
-            ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.Woods = value;
-        }
-    }
-
-    private void UndoScavStartingMapLimitsWoods()
-    {
-        ScavStartingMapLimitsWoods = ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.Woods;
-    }
-
-    private void DefaultScavStartingMapLimitsWoods()
-    {
-        ScavStartingMapLimitsWoods = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Woods;
-    }
-    private int ScavStartingMapLimitsLabyrinth
-    {
-        get => ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.Labyrinth;
-        set
-        {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.Labyrinth, nameof(ScavStartingMapLimitsLabyrinth));
-            ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.Labyrinth = value;
-        }
-    }
-
-    private void UndoScavStartingMapLimitsLabyrinth()
-    {
-        ScavStartingMapLimitsLabyrinth = ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.Labyrinth;
-    }
-
-    private void DefaultScavStartingMapLimitsLabyrinth()
-    {
-        ScavStartingMapLimitsLabyrinth = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Labyrinth;
-    }
-
-    private int ScavStartingMapLimitsFactoryEvent
-    {
-        get => ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.FactoryEvent;
-        set
-        {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.FactoryEvent, nameof(ScavStartingMapLimitsFactoryEvent));
-            ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.FactoryEvent = value;
-        }
-    }
-
-    private void UndoScavStartingMapLimitsFactoryEvent()
-    {
-        ScavStartingMapLimitsFactoryEvent = ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.FactoryEvent;
-    }
-
-    private void DefaultScavStartingMapLimitsFactoryEvent()
-    {
-        ScavStartingMapLimitsFactoryEvent = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.FactoryEvent;
-    }
-
-    private int ScavStartingMapLimitsLaboratoryDark
-    {
-        get => ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.LaboratoryDark;
-        set
-        {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.LaboratoryDark, nameof(ScavStartingMapLimitsLaboratoryDark));
-            ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.LaboratoryDark = value;
-        }
-    }
-
-    private void UndoScavStartingMapLimitsLaboratoryDark()
-    {
-        ScavStartingMapLimitsLaboratoryDark = ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.LaboratoryDark;
-    }
-
-    private void DefaultScavStartingMapLimitsLaboratoryDark()
-    {
-        ScavStartingMapLimitsLaboratoryDark = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.LaboratoryDark;
-    }
-
-    private int ScavStartingMapLimitsLaboratoryEvent
-    {
-        get => ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.LaboratoryEvent;
-        set
-        {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.LaboratoryEvent, nameof(ScavStartingMapLimitsLaboratoryEvent));
-            ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.LaboratoryEvent = value;
-        }
-    }
-
-    private void UndoScavStartingMapLimitsLaboratoryEvent()
-    {
-        ScavStartingMapLimitsLaboratoryEvent = ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.LaboratoryEvent;
-    }
-
-    private void DefaultScavStartingMapLimitsLaboratoryEvent()
-    {
-        ScavStartingMapLimitsLaboratoryEvent = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.LaboratoryEvent;
-    }
-
-    private int ScavStartingMapLimitsIcebreaker
-    {
-        get => ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.Icebreaker;
-        set
-        {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.Icebreaker, nameof(ScavStartingMapLimitsIcebreaker));
-            ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.Icebreaker = value;
-        }
-    }
-
-    private void UndoScavStartingMapLimitsIcebreaker()
-    {
-        ScavStartingMapLimitsIcebreaker = ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.Icebreaker;
-    }
-
-    private void DefaultScavStartingMapLimitsIcebreaker()
-    {
-        ScavStartingMapLimitsIcebreaker = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Icebreaker;
-    }
-
-    private int ScavStartingMapLimitsEndOfLine
-    {
-        get => ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.EndOfLine;
-        set
-        {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.EndOfLine, nameof(ScavStartingMapLimitsEndOfLine));
-            ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.EndOfLine = value;
-        }
-    }
-
-    private void UndoScavStartingMapLimitsEndOfLine()
-    {
-        ScavStartingMapLimitsEndOfLine = ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.EndOfLine;
-    }
-
-    private void DefaultScavStartingMapLimitsEndOfLine()
-    {
-        ScavStartingMapLimitsEndOfLine = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.EndOfLine;
-    }
-
-    private int ScavStartingMapLimitsTerminal
-    {
-        get => ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.Terminal;
-        set
-        {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.Terminal, nameof(ScavStartingMapLimitsTerminal));
-            ModConfig.EditorConfig.ScavConfig.StartingScavs.MaxBotSpawns.Terminal = value;
-        }
-    }
-
-    private void UndoScavStartingMapLimitsTerminal()
-    {
-        ScavStartingMapLimitsTerminal = ModConfig.OriginalConfig.ScavConfig.StartingScavs.MaxBotSpawns.Terminal;
-    }
-
-    private void DefaultScavStartingMapLimitsTerminal()
-    {
-        ScavStartingMapLimitsTerminal = ModConfig.Defaults.ScavConfig.StartingScavs.MaxBotSpawns.Terminal;
-    }
     private bool ScavStartingMarksmanEnabled
     {
-        get => ModConfig.EditorConfig.ScavConfig.StartingScavs.StartingMarksman;
+        get => StartSettings.StartingMarksman;
         set
         {
-            Utils.UpdateView(value, ModConfig.OriginalConfig.ScavConfig.StartingScavs.StartingMarksman, nameof(ScavStartingMarksmanEnabled));
-            ModConfig.EditorConfig.ScavConfig.StartingScavs.StartingMarksman = value;
+            Utils.UpdateView(value, SavedStart.StartingMarksman, WaveChange(nameof(ScavStartingMarksmanEnabled)));
+            ModConfig.EditorConfig.ScavConfig.StartingScavsByMap[_map] = StartSettings with { StartingMarksman = value };
         }
     }
 
-    private void UndoScavStartingMarksmanEnabled()
+    private void UndoScavStartingMarksmanEnabled() => ScavStartingMarksmanEnabled = SavedStart.StartingMarksman;
+    private void DefaultScavStartingMarksmanEnabled() => ScavStartingMarksmanEnabled = DefaultStart.StartingMarksman;
+
+    private int ScavStartingMarksmanLimit
     {
-        ScavStartingMarksmanEnabled = ModConfig.OriginalConfig.ScavConfig.StartingScavs.StartingMarksman;
+        get => Math.Clamp(StartSettings.MaxStartingMarksmen, 0, ScavSpawns.GetEligibleSniperZones(_map).Count);
+        set
+        {
+            var maximum = ScavSpawns.GetEligibleSniperZones(_map).Count;
+            value = Math.Clamp(value, 0, maximum);
+            Utils.UpdateView(value, Math.Clamp(SavedStart.MaxStartingMarksmen, 0, maximum), WaveChange(nameof(ScavStartingMarksmanLimit)));
+            ModConfig.EditorConfig.ScavConfig.StartingScavsByMap[_map] = StartSettings with { MaxStartingMarksmen = value };
+        }
     }
 
-    private void DefaultScavStartingMarksmanEnabled()
-    {
-        ScavStartingMarksmanEnabled = ModConfig.Defaults.ScavConfig.StartingScavs.StartingMarksman;
-    }
+    private void UndoScavStartingMarksmanLimit() => ScavStartingMarksmanLimit = SavedStart.MaxStartingMarksmen;
+    private void DefaultScavStartingMarksmanLimit() => ScavStartingMarksmanLimit = DefaultStart.MaxStartingMarksmen;
+
     #endregion
     #region ScavWaves
     private ScavWaveConfig DefaultWaveSettings

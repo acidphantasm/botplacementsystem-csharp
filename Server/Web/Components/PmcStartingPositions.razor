@@ -31,7 +31,7 @@
             <MudSelectItem Value="@point.Id">@PointLabel(point)</MudSelectItem>
         }
     </MudSelect>
-    @if (!Selection.Enabled && ModConfig.EditorConfig.PmcConfig.StartingPmcs.Enable)
+    @if (!Selection.Enabled && StartingEnabled)
     {
         var automatic = Points.Count(point => point.IsStartingPoint);
         var conditional = Points.Count(point => point.IsConditionalPmcStart);
@@ -42,7 +42,7 @@
             }
         </p>
     }
-    @if (Selection.Enabled && ModConfig.EditorConfig.PmcConfig.StartingPmcs.Enable)
+    @if (Selection.Enabled && StartingEnabled)
     {
         <p role="status">
             @CapacityMessage()
@@ -223,8 +223,8 @@
 
     private string CapacityMessage()
     {
-        var settings = ModConfig.EditorConfig.PmcConfig.StartingPmcs;
-        var requested = settings.MapLimits[Map].Max;
+        var settings = ModConfig.EditorConfig.PmcConfig.StartingPmcs.MapLimits[Map];
+        var requested = settings.Max;
         if (requested == 0)
         {
             return "The configured maximum is 0 starting PMCs.";
