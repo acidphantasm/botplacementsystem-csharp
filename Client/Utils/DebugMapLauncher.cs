@@ -13,6 +13,7 @@ namespace BotPlacementSystemClient.Utils;
 internal static class DebugMapLauncher
 {
     internal const int RaidMinutes = 180;
+    internal static bool BotsAllowed { get; private set; }
     private static bool _showMaps;
     private static bool _loading;
     private static LocationSettings _locationSettings;
@@ -83,7 +84,7 @@ internal static class DebugMapLauncher
         {
             GUILayout.Label(selected == null ? "Select a server location" : "This location has no raid scene");
         }
-        else if (GUILayout.Button("Load 3-hour local PMC raid without bots"))
+        else if (GUILayout.Button(AbpsConfig.AllowDebugRaidBots.Value ? "Load 3-hour local PMC raid with normal spawns" : "Load 3-hour local PMC raid without bots"))
         {
             var menu = UnityEngine.Object.FindObjectOfType<MenuScreen>();
             if (menu == null || !menu.isActiveAndEnabled || application.CurrentRaidSettings == null)
@@ -107,6 +108,7 @@ internal static class DebugMapLauncher
         var map = location.Id;
         var originalMinutes = location.EscapeTimeLimit;
         RequestedLocation = location;
+        BotsAllowed = AbpsConfig.AllowDebugRaidBots.Value;
         _loading = true;
         _showMaps = false;
         _message = null;
@@ -120,8 +122,8 @@ internal static class DebugMapLauncher
             Utility.SetHalloweenInfection(map);
             application.Matchmaker.ResetMatchingTimeUI();
             
-            Plugin.DebugLog?.LogInfo($"Starting local debug raid on {map} with bot spawns disabled for {RaidMinutes} minutes");
-            await application.InternalStartGame(map, isLocalGame: true, isBotEnabled: false).AsManaged();
+            Plugin.DebugLog?.LogInfo($"Starting local debug raid on {map} for {RaidMinutes} minutes | Allow bots={BotsAllowed}");
+            await application.InternalStartGame(map, isLocalGame: true, isBotEnabled: BotsAllowed).AsManaged();
         }
         catch (Exception ex)
         {
@@ -132,6 +134,7 @@ internal static class DebugMapLauncher
         {
             location.EscapeTimeLimit = originalMinutes;
             RequestedLocation = null;
+            BotsAllowed = false;
             _loading = false;
         }
     }

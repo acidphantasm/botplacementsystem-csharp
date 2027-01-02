@@ -16,6 +16,7 @@ internal static class AbpsConfig
     private const string SpawnPointShow = "3. Spawn Point Display GUI";
     internal static ConfigEntry<float> HostilityRefreshInterval { get; private set; }
     internal static ConfigEntry<bool> DebugLogging { get; private set; }
+    internal static ConfigEntry<bool> AllowDebugRaidBots { get; private set; }
     internal static ConfigEntry<bool> ShowSpawnPoints { get; private set; }
     internal static ConfigEntry<KeyboardShortcut> DeletePoint { get; private set; }
     internal static ConfigEntry<KeyboardShortcut> TestEligiblePoints { get; private set; }
@@ -59,11 +60,19 @@ internal static class AbpsConfig
                 null,
                 new ConfigurationManagerAttributes { IsAdvanced = true, Order = _loadOrder--, CustomDrawer = DrawDumpBossZones }));
 
+        AllowDebugRaidBots = config.Bind(
+            DebugSettings,
+            "Allow Bots in Debug Raids",
+            false,
+            new ConfigDescription("Use normal bot spawning when launching a debug map. Applies to the next debug raid.",
+                null,
+                new ConfigurationManagerAttributes { IsAdvanced = true, Order = _loadOrder-- }));
+
         config.Bind(
             DebugSettings,
             "Load Debug Map",
             "bigmap",
-            new ConfigDescription("Start a local PMC raid without bots from the main menu using a location from the SPT server. Skips the map selection and entry requirements.",
+            new ConfigDescription("Start a local PMC raid from the main menu using a location from the SPT server. Skips the map selection and entry requirements.",
                 null,
                 new ConfigurationManagerAttributes { IsAdvanced = true, Order = _loadOrder--, CustomDrawer = DebugMapLauncher.Draw }));
 

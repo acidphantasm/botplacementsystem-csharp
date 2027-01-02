@@ -19,7 +19,10 @@ internal class LocalRaidStartedPatch : ModulePatch
 
     internal static bool IsTutorial { get; private set; }
     internal static bool IsTerminal { get; private set; }
-    internal static bool UseVanillaSpawns => IsTutorial || BossSpawnScenarioInitPatch.UseVanillaSpawns;
+    internal static bool UseVanillaSpawns
+    {
+        get => IsTutorial || BossSpawnScenarioInitPatch.UseVanillaSpawns;
+    }
 
     protected override MethodBase GetTargetMethod()
     {
@@ -36,8 +39,9 @@ internal class LocalRaidStartedPatch : ModulePatch
     {
         BotHostilityTracePatch.Reset();
         OpeningMarksmanWavePatch.Reset();
+        
         var debugRaid = DebugMapLauncher.RequestedLocation != null;
-        BotsDisabled = debugRaid || TarkovApplication.Exist(out var current) && current.CurrentRaidSettings?.BotSettings.BotAmount == EFT.Bots.EBotAmount.NoBots;
+        BotsDisabled = debugRaid && !DebugMapLauncher.BotsAllowed || TarkovApplication.Exist(out var current) && current.CurrentRaidSettings?.BotSettings.BotAmount == EFT.Bots.EBotAmount.NoBots;
         if (BotsDisabled)
         {
             Plugin.DebugLog?.LogInfo("No-bots raid: disabling PMC, scav and boss spawns.");
