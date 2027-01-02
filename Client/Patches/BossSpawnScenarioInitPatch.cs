@@ -219,22 +219,23 @@ internal class BossSpawnScenarioInitPatch : ModulePatch
         ordered.Sort((first, second) => (first.Time, first.Tie).CompareTo((second.Time, second.Tie)));
         foreach (var (_, _, wave) in ordered)
         {
-            var group = groups.FindIndex(item => item.Roles.Exists(role => string.Equals(role, wave.BossName, StringComparison.OrdinalIgnoreCase)));
-            if (group < 0 && _limits.MaximumEncounters == null)
+            var bossName = wave.BossName;
+            var groupIndex = groups.FindIndex(group => group.Roles.Exists(role => string.Equals(role, bossName, StringComparison.OrdinalIgnoreCase)));
+            if (groupIndex < 0 && _limits.MaximumEncounters == null)
             {
                 continue;
             }
 
-            if (!wave.ShallSpawn || remaining <= 0 || group >= 0 && slots[group] <= 0)
+            if (!wave.ShallSpawn || remaining <= 0 || groupIndex >= 0 && slots[groupIndex] <= 0)
             {
                 rejected.Add(wave.Pointer);
                 continue;
             }
 
             remaining--;
-            if (group >= 0)
+            if (groupIndex >= 0)
             {
-                slots[group]--;
+                slots[groupIndex]--;
             }
         }
 

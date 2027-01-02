@@ -28,18 +28,17 @@
                         }
                     </select>
                     <div class="abps-boss-actions">
-                        <MudSwitch T="bool" @bind-Value="ScavHotzonesEnabled" Color="Color.Primary" Label="Enable hotzones"/>
-                        <MudSwitch T="bool" Value="WaveArea.Enabled" ValueChanged="value => SetWaveArea(WaveArea with { Enabled = value })" Color="Color.Primary" Label="Prefer central wave spawns"/>
+                        <MudSwitch T="bool" Disabled="@(!MapScavSpawnsEnabled)" Value="WaveArea.Enabled" ValueChanged="value => SetWaveArea(WaveArea with { Enabled = value })" Color="Color.Primary" Label="Prefer central wave spawns"/>
                         <div class="abps-pmc-map-tools">
                             <MudSwitch T="bool" @bind-Value="ShowScavSpawnPoints" Label="Debug" Color="Color.Primary"/>
                         </div>
                     </div>
-                    <SpawnZoneMap @key="_map" Map="@_map" ShowSpawnPoints="ShowScavSpawnPoints" Zones="HotzoneChoices" Selected="SelectedHotzones" ZoneClicked="ToggleHotzone" Disabled="@(!ScavHotzonesEnabled)" WaveArea="WaveArea" WaveAreaChanged="SetWaveArea"/>
+                    <SpawnZoneMap @key="_map" Map="@_map" ShowSpawnPoints="ShowScavSpawnPoints" Zones="HotzoneChoices" Selected="SelectedHotzones" ZoneClicked="ToggleHotzone" Disabled="@(!MapScavSpawnsEnabled || !ScavHotzonesEnabled)" WaveArea="@(MapScavSpawnsEnabled ? WaveArea : null)" WaveAreaChanged="SetWaveArea"/>
                     @if (!HotzoneChoices.Any())
                     {
                         <small class="abps-hotzone-hint">No regular scav zones on this map.</small>
                     }
-                    else if (ScavHotzonesEnabled)
+                    else if (MapScavSpawnsEnabled && ScavHotzonesEnabled)
                     {
                         @if (GroundMapLayer.ForMap(_map) == null)
                         {
@@ -63,7 +62,7 @@
                             <MudButton OnClick="DefaultHotzones" Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small">Default</MudButton>
                         }
                     }
-                    @if (WaveArea.Enabled)
+                    @if (MapScavSpawnsEnabled && WaveArea.Enabled)
                     {
                         <section class="abps-wave-area-controls" aria-label="Scav wave area">
                             <h3>Wave area</h3>
@@ -89,21 +88,23 @@
                         </section>
                     }
                     <div class="abps-wave-area-actions">
-                        @if (WaveArea.Enabled)
+                        @if (MapScavSpawnsEnabled && WaveArea.Enabled)
                         {
                             <MudButton OnClick="ResetWaveEllipse" Variant="Variant.Filled" Color="Color.Inherit">Reset ellipse</MudButton>
                         }
-                        @if (MainLayout.AppUndoButtonToggle && WaveArea != SavedWaveArea)
+                        @if (MainLayout.AppUndoButtonToggle && MapScavSpawnsEnabled && WaveArea != SavedWaveArea)
                         {
                             <MudButton OnClick="() => SetWaveArea(SavedWaveArea)" Variant="Variant.Filled" Color="Color.Inherit">Undo wave area</MudButton>
                         }
-                        else if (MainLayout.AppDefaultButtonToggle && WaveArea != DefaultWaveArea)
+                        else if (MainLayout.AppDefaultButtonToggle && MapScavSpawnsEnabled && WaveArea != DefaultWaveArea)
                         {
                             <MudButton OnClick="() => SetWaveArea(DefaultWaveArea)" Variant="Variant.Filled" Color="Color.Inherit">Default wave area</MudButton>
                         }
                     </div>
                 </MudPaper>
                 <MudPaper Class="abps-panel" Elevation="0">
+                    <h2 class="abps-section-title">Scav zone settings</h2>
+                    <MudSwitch T="bool" @bind-Value="ScavHotzonesEnabled" Disabled="@(!MapScavSpawnsEnabled)" Color="Color.Primary" Label="Enable hotzones (all maps)"/>
                     <div class="abps-setting">
                         <div class="abps-setting-copy">
                             <div class="abps-setting-label">Regular zone cap</div>
@@ -132,7 +133,7 @@
                         </div>
                         <div class="abps-setting-control">
                             <span class="abps-slider-value">@ScavHotzoneCap</span>
-                            <MudSlider Disabled="@(!ScavHotzonesEnabled)" T="int" @bind-Value="ScavHotzoneCap" ValueLabel="true" Min="0" Max="15" Step="1" Color="Color.Info" Size="Size.Medium" aria-label="Hotzone Cap" />
+                            <MudSlider Disabled="@(!MapScavSpawnsEnabled || !ScavHotzonesEnabled)" T="int" @bind-Value="ScavHotzoneCap" ValueLabel="true" Min="0" Max="15" Step="1" Color="Color.Info" Size="Size.Medium" aria-label="Hotzone Cap" />
                         </div>
                         <div class="abps-setting-actions">
                             @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavHotzoneCap)))
@@ -153,7 +154,7 @@
                         </div>
                         <div class="abps-setting-control">
                             <span class="abps-slider-value">@ScavHotzoneChance</span>
-                            <MudSlider Disabled="@(!ScavHotzonesEnabled)" T="int" @bind-Value="ScavHotzoneChance" ValueLabel="true" Min="0" Max="100" Step="1" Color="Color.Info" Size="Size.Medium" aria-label="Hotzone Chance" />
+                            <MudSlider Disabled="@(!MapScavSpawnsEnabled || !ScavHotzonesEnabled)" T="int" @bind-Value="ScavHotzoneChance" ValueLabel="true" Min="0" Max="100" Step="1" Color="Color.Info" Size="Size.Medium" aria-label="Hotzone Chance" />
                         </div>
                         <div class="abps-setting-actions">
                             @if (MainLayout.AppUndoButtonToggle && MainLayout.PendingChanges.Contains(nameof(ScavHotzoneChance)))
@@ -166,7 +167,7 @@
                             }
                         </div>
                     </div>
-                    @if (WaveArea.Enabled && !ScavWaveArea.IsSingleZoneMap(_map))
+                    @if (MapScavSpawnsEnabled && WaveArea.Enabled && !ScavWaveArea.IsSingleZoneMap(_map))
                     {
                         <div class="abps-setting">
                             <div class="abps-setting-copy">
@@ -686,6 +687,11 @@
         }
 
         Utils.UpdateView(selected, ModConfig.OriginalConfig.ClientSettings.GetHotzones(_map).Order(StringComparer.Ordinal).ToList(), HotzonesChange);
+    }
+
+    private bool MapScavSpawnsEnabled
+    {
+        get => StartSettings.Enable || WaveSettings.Enable;
     }
 
     private bool ScavHotzonesEnabled

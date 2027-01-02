@@ -657,7 +657,22 @@
     gap: 1rem;
 }
 
-.abps-boss-actions, .abps-selection-group {
+.abps-map-bosses + .abps-map-bosses {
+    margin-top: 1rem;
+}
+
+.abps-selection-group {
+    display: grid;
+    gap: .5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--abps-border);
+}
+
+.abps-selection-group .abps-group-maximum {
+    flex: 0 1 10rem;
+}
+
+.abps-boss-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;

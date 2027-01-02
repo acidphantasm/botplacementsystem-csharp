@@ -19,7 +19,7 @@ else
         <MudContainer>
             @if (Layer != null)
             {
-                <MudPaper Class="abps-panel abps-map-bosses abps-ground-panel" Elevation="0">
+                <MudPaper Class="abps-panel abps-map-bosses" Elevation="0">
                     <div class="abps-boss-actions">
                         @if (ModConfig.BossZones[MapKey].Zones.Any(zone => SnipeZones.Contains(zone.Name)))
                         {
@@ -78,27 +78,44 @@ else
                     <MudButton Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small" OnClick="AddEncounter">Add encounter</MudButton>
                     <MudButton Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small" OnClick="AddMissingRoles">Add all missing bots</MudButton>
                 </div>
+            </MudPaper>
+            <MudPaper Class="abps-panel abps-map-bosses" Elevation="0">
                 <h2 class="abps-section-title">Encounter limits</h2>
-                <p>Leave the maximum blank for independent rolls. A group shares one limit across its selected bot types. Triggered spawns and followers do not use a slot.</p>
+                <p>Leave the map maximum blank for unlimited regular encounters. Each boss type can belong to one group and shares its limit with the other members. Triggered spawns and followers use no slots.</p>
                 <MudNumericField T="int?" Value="@Settings.MaximumEncounters" ValueChanged="SetMaximum" Label="Maximum regular encounters per raid"
                                  Min="0" Placeholder="Unlimited" Margin="Margin.Dense" Variant="Variant.Filled" HideSpinButtons="true"/>
-                @foreach (var group in Settings.Groups)
+                @{
+                    var eligibleRoles = BossSpawnsService.GetCustomMapData(MapKey, Settings)
+                        .Where(wave => !BossSpawns.IsTrigger(wave))
+                        .Select(wave => wave.BossName)
+                        .OfType<string>()
+                        .Distinct(StringComparer.OrdinalIgnoreCase)
+                        .OrderBy(BotNames.DisplayName, StringComparer.InvariantCultureIgnoreCase)
+                        .ToList();
+                }
+                @for (var index = 0; index < Settings.Groups.Count; index++)
                 {
+                    var group = Settings.Groups[index];
                     <div class="abps-selection-group">
-                        <MudNumericField T="int?" Value="@group.Maximum" ValueChanged="value => SetGroupMaximum(group, value)" Label="Group maximum"
-                                         Min="0" Margin="Margin.Dense" Variant="Variant.Filled" HideSpinButtons="true"/>
-                        <MudButton Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small" OnClick="@(() => Change(s => s.Groups.Remove(group)))">Remove group</MudButton>
                         <div class="abps-boss-actions">
-                            @foreach (var role in Templates.Keys.OrderBy(BotNames.DisplayName, StringComparer.InvariantCultureIgnoreCase))
+                            <strong>Group @(index + 1)</strong>
+                            <MudNumericField Class="abps-group-maximum" T="int?" Value="@group.Maximum" ValueChanged="value => SetGroupMaximum(group, value)" Label="Maximum per raid"
+                                             Min="0" Margin="Margin.Dense" Variant="Variant.Filled" HideSpinButtons="true"/>
+                            <MudButton Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small" OnClick="@(() => Change(s => s.Groups.Remove(group)))">Remove group</MudButton>
+                        </div>
+                        <div class="abps-boss-actions">
+                            @foreach (var role in eligibleRoles)
                             {
-                                <MudCheckBox T="bool" Value="@group.Roles.Contains(role)" Label="@BotNames.DisplayName(role)"
-                                             Disabled="@Settings.Groups.Any(other => other != group && other.Roles.Contains(role))"
+                                var selected = group.Roles.Contains(role, StringComparer.OrdinalIgnoreCase);
+                                <MudCheckBox T="bool" Value="@selected" Label="@BotNames.DisplayName(role)"
+                                             Disabled="@(!selected && IsRoleAssigned(role))"
+                                             Color="Color.Primary"
                                              ValueChanged="value => SetMember(group, role, value)"/>
                             }
                         </div>
                     </div>
                 }
-                <MudButton Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small" OnClick="@(() => Change(s => s.Groups.Add(new BossSelectionGroup())))">Add selection group</MudButton>
+                <MudButton Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small" Disabled="@(eligibleRoles.Count == 0)" OnClick="@(() => Change(s => s.Groups.Add(new BossSelectionGroup())))">Add selection group</MudButton>
             </MudPaper>
         </MudContainer>
     </MudMainContent>
@@ -365,8 +382,18 @@ else
         }
     }
 
+    private bool IsRoleAssigned(string role)
+    {
+        return Settings.Groups.Any(group => group.Roles.Contains(role, StringComparer.OrdinalIgnoreCase));
+    }
+
     private void SetMember(BossSelectionGroup group, string role, bool value)
     {
+        if (value && IsRoleAssigned(role))
+        {
+            return;
+        }
+
         Change(_ =>
         {
             if (value)
@@ -375,7 +402,7 @@ else
             }
             else
             {
-                group.Roles.Remove(role);
+                group.Roles.RemoveAll(member => string.Equals(member, role, StringComparison.OrdinalIgnoreCase));
             }
         });
     }
