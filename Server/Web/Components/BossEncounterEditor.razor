@@ -14,7 +14,7 @@
     <MudNumericField T="double?" Disabled="TriggerDisabled" Value="@(Edit.Chance ?? Wave.BossChance)" ValueChanged="SetChance" Label="Chance (%)" Min="0" Max="100" Margin="Margin.Dense" Variant="Variant.Filled" HideSpinButtons="true"/>
     <BossZoneChips Disabled="TriggerDisabled" Zones="Zones" HiddenZones="HiddenZones" NativeZone="@Wave.BossZone" Zone="@Edit.Zone" ZoneChanged="SetZone"/>
     <MudNumericField T="double?" Disabled="TriggerDisabled" Value="@(Edit.Time ?? Wave.Time)" ValueChanged="SetTime" Label="Spawn time (s)" Min="-1" Margin="Margin.Dense" Variant="Variant.Filled" HideSpinButtons="true"/>
-    <MudButton Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small" Disabled="TriggerDisabled" OnClick="OpenEditor">Edit</MudButton>
+    <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Small" Disabled="TriggerDisabled" OnClick="OpenEditor">Edit</MudButton>
     @if (IsTrigger)
     {
         <MudButton Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small" Disabled="@(!AllowTriggers)" OnClick="@(() => Changed.InvokeAsync(Edit with { Disabled = !Edit.Disabled }))">@(TriggerDisabled ? "Enable" : "Disable")</MudButton>
