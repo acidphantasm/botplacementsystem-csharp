@@ -1,8 +1,23 @@
 ﻿[
   {
+    "Version": "3.0.0",
+    "ReleaseDate": "January 2, 2027",
+    "IsLatest": true,
+    "NewFeatures": [
+      "Updated ABPS for SPT 5.0",
+      "There's too many things to list, honestly its a pretty complete new spawn experience.",
+      "So you don't get my usual version notes, you'll just have to see for yourself."
+    ],
+    "Changes": [],
+    "BugFixes": [],
+    "KnownIssues": [
+      "Cloners gunna clone, vibers gunna vibe."
+    ]
+  },
+  {
     "Version": "2.1.1",
     "ReleaseDate": "December 26, 2026",
-    "IsLatest": true,
+    "IsLatest": false,
     "NewFeatures": [
       "Added new max wave limit to all waves - this is to stop people from generating infinite waves with a mod that gives infinite raid time"
     ],
