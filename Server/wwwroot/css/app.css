@@ -301,7 +301,7 @@
     vector-effect: non-scaling-stroke;
 }
 
-.abps-ground-map .abps-central-point {
+.abps-ground-map .abps-central-point, .abps-legend-symbol .abps-central-point {
     background: var(--abps-accent);
     outline: 1px solid white;
 }
@@ -355,6 +355,19 @@
     border: 2px solid var(--abps-inset);
     background: #d8b0f2;
     pointer-events: none;
+}
+
+.abps-pmc-marker.conditional-start {
+    transform: translate(-50%, -50%) rotate(45deg);
+    border-radius: 0;
+}
+
+.abps-pmc-marker.conditional-start .abps-pmc-start-only {
+    transform: rotate(-45deg);
+}
+
+.abps-pmc-marker.conditional-start {
+    border-color: #ffcb74;
 }
 
 .abps-approved-link {
@@ -459,7 +472,7 @@
     text-decoration: underline;
 }
 
-.abps-pmc-map-guide {
+.abps-map-guide {
     display: grid;
     gap: .3rem;
     margin: 1rem 0;
@@ -467,7 +480,7 @@
     list-style: none;
 }
 
-.abps-pmc-map-guide li {
+.abps-map-guide li {
     display: grid;
     grid-template-columns: 2rem 1fr;
     align-items: baseline;
@@ -488,6 +501,13 @@
     transform: none;
 }
 
+.abps-legend-symbol .abps-zone-bounds {
+    display: block;
+    width: 1.5rem;
+    height: .875rem;
+}
+
+.abps-legend-symbol .abps-pmc-marker.conditional-start,
 .abps-legend-symbol .abps-human-marker {
     transform: rotate(45deg);
 }
@@ -625,6 +645,7 @@
     transform: rotate(45deg);
 }
 
+.abps-legend-symbol .abps-zone-marker.selected::before,
 .abps-zone-marker[aria-pressed="true"]::before,
 .abps-zone-marker:focus-visible::before {
     background: white;

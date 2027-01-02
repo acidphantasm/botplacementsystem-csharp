@@ -247,11 +247,15 @@ internal static partial class SpawnPointAuthor
         _ = Save();
     }
 
-    private static void RejectLayout(string reason)
+    private static void RejectLayout(string reason, bool logFailure = true)
     {
         DropPositions.Clear();
         _cursorPinned = false;
         _status = $"Layout canceled. {reason}";
+        if (logFailure)
+        {
+            Plugin.LogSource.LogWarning($"Spawn point formation | Map={Utility.CurrentLocation} | {_status}");
+        }
         
         if (!_cursorPlacement || Event.current?.type == EventType.MouseDown)
         {

@@ -1,0 +1,15 @@
+<li>
+    <span class="abps-legend-symbol" aria-hidden="true">@ChildContent</span>
+    <span><strong>@Label</strong> &mdash; @Description</span>
+</li>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Label { get; set; } = "";
+
+    [Parameter, EditorRequired]
+    public string Description { get; set; } = "";
+
+    [Parameter, EditorRequired]
+    public RenderFragment ChildContent { get; set; } = null!;
+}

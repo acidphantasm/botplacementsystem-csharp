@@ -19,10 +19,10 @@
 </div>
 @if (ModConfig.PmcSpawnPoints.ContainsKey(Map))
 {
-    var selected = Selection.Enabled ? Selection.PointIds.Intersect(Points.Select(point => point.Id)).ToHashSet() : Points.Where(point => point.IsStartingPoint).Select(point => point.Id).ToHashSet();
+    var selected = Selection.Enabled ? Selection.PointIds.Intersect(Points.Select(point => point.Id)).ToHashSet() : Points.Where(point => point.IsStartingPoint || point.IsConditionalPmcStart).Select(point => point.Id).ToHashSet();
     @if (GroundMapLayer.ForMap(Map) != null)
     {
-        <PmcPointMap @key="Points" Map="@Map" Selected="selected" Disabled="@(!CanSelect)" PointClicked="TogglePoint" ShowClusters="ShowPmcSpawnPoints"/>
+        <PmcPointMap @key="Points" Map="@Map" Points="Points" Selected="selected" Disabled="@(!CanSelect)" PointClicked="TogglePoint" ShowClusters="ShowPmcSpawnPoints"/>
     }
     <MudSelect T="string" Label="Marked starting positions" MultiSelection="true" Disabled="@(!CanSelect)" SelectedValues="selected" SelectedValuesChanged="SelectGroups"
                MultiSelectionTextFunc="@(ids => $"{ids.Count} marked")" Margin="Margin.Dense" Variant="Variant.Filled">
@@ -34,11 +34,23 @@
     @if (!Selection.Enabled && ModConfig.EditorConfig.PmcConfig.StartingPmcs.Enable)
     {
         var automatic = Points.Count(point => point.IsStartingPoint);
-        <p role="status">@(automatic == 0 ? "No automatic starting points. Starting PMCs will skip this map until you flag a point or enable marked positions." : $"Automatic starting PMCs use {automatic} flagged positions.")</p>
+        var conditional = Points.Count(point => point.IsConditionalPmcStart);
+        <p role="status">@(automatic == 0 ? "No automatic starting points. Starting PMCs will skip this map until you flag a point or enable marked positions." : $"Automatic starting PMCs use {automatic} flagged positions.")
+            @if (conditional > 0)
+            {
+                <span>@conditional more require an active Pathing Fixes map fill on the host.</span>
+            }
+        </p>
     }
     @if (Selection.Enabled && ModConfig.EditorConfig.PmcConfig.StartingPmcs.Enable)
     {
-        <p role="status">@CapacityMessage()</p>
+        <p role="status">
+            @CapacityMessage()
+            @if (Points.Any(point => point.IsConditionalPmcStart && selected.Contains(point.Id)))
+            {
+                <span>Includes positions that require an active Pathing Fixes map fill on the host.</span>
+            }
+        </p>
     }
 }
 
@@ -81,9 +93,21 @@
     {
         get => ModConfig.OriginalConfig.ClientSettings.StartingPmcPositions.GetValueOrDefault(Map) ?? new();
     }
+    private BossZoneCatalog? _catalog;
+    private List<MapSpawnPoint> _points = [];
     private List<MapSpawnPoint> Points
     {
-        get => ModConfig.PmcSpawnPoints[Map];
+        get
+        {
+            var catalog = ModConfig.BossZones[Map];
+            if (!ReferenceEquals(_catalog, catalog))
+            {
+                _points = [.. ModConfig.PmcSpawnPoints[Map], .. catalog.SpawnPoints.Where(point => point.IsConditionalPmcStart)];
+                _catalog = catalog;
+            }
+            
+            return _points;
+        }
     }
     private string EnableChange
     {
@@ -124,7 +148,7 @@
         Store(selection);
         if (value)
         {
-            SetPoints(selection.PointIds.Concat(Points.Where(point => point.IsStartingPoint).Select(point => point.Id)));
+            SetPoints(selection.PointIds.Concat(Points.Where(point => point.IsStartingPoint || point.IsConditionalPmcStart).Select(point => point.Id)));
         }
 
         Utils.UpdateView(value, Saved.Enabled, EnableChange);

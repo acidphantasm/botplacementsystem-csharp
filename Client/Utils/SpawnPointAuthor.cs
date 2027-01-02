@@ -8,6 +8,7 @@ using EFT;
 using EFT.Game.Spawning;
 using EFT.Communications;
 using SPTushonka.Common.Http;
+using BotPlacementSystemClient.Spawning;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -402,7 +403,7 @@ internal static partial class SpawnPointAuthor
                 continue;
             }
 
-            if (path == null || NavMesh.CalculatePath(position, point.Position, NavMesh.AllAreas, path) && path.status == NavMeshPathStatus.PathComplete)
+            if (path == null || PathingFixesPlacement.HasCompleteEditorPath(position, point.Position, path))
             {
                 nearest = distance;
                 anchor = point;
@@ -431,10 +432,11 @@ internal static partial class SpawnPointAuthor
             return true;
         }
 
-        if (NavMesh.SamplePosition(point.Position, out _, 0.1f, NavMesh.AllAreas))
+        if (PathingFixesPlacement.SampleEditorPosition(point.Position, 0.1f, out _))
         {
             return true;
         }
+        
         return PlacementError($"Cannot enable AI for {id.ToString()[..8]}: move it onto the NavMesh first.");
     }
 
@@ -492,17 +494,16 @@ internal static partial class SpawnPointAuthor
         NavMeshPath path = null;
         if (needsMesh)
         {
-            if (!NavMesh.SamplePosition(position, out var hit, 0.4f, NavMesh.AllAreas))
+            if (!PathingFixesPlacement.SampleEditorPosition(position, 0.4f, out var hit))
             {
                 return PlacementError("Cannot save an AI spawn here: no NavMesh at the staged point.");
             }
+            
             position = hit.position;
             if (_destination.Zoned)
             {
                 path = new NavMeshPath();
-                if (_moving && (!Points.TryGetValue(_pendingId, out var original)
-                    || WasAiEligible(original) && (!NavMesh.CalculatePath(original.Position, position, NavMesh.AllAreas, path)
-                        || path.status != NavMeshPathStatus.PathComplete)))
+                if (_moving && (!Points.TryGetValue(_pendingId, out var original) || WasAiEligible(original) && !PathingFixesPlacement.HasCompleteEditorPath(original.Position, position, path)))
                 {
                     return PlacementError("Cannot move this AI spawn: the destination is unreachable from its zone.");
                 }

@@ -63,15 +63,58 @@
         <MapCredit MapName="@(BossSpawns.Maps[Map])" Credit="@layer.Credit" License="@layer.License"/>
     </div>
     
+    <ul class="abps-map-guide" aria-label="Spawn zone markers">
+        <MapLegendItem Label="Zone" Description="@(BossPoints ? "Select a boss spawn zone." : "Select a zone to add or remove it as a scav hotzone.")">
+            <span class="abps-zone-marker"></span>
+        </MapLegendItem>
+        <MapLegendItem Label="White center" Description="@(BossPoints ? "Selected boss spawn zone." : "Selected scav hotzone.")">
+            <span class="abps-zone-marker selected"></span>
+        </MapLegendItem>
+        <MapLegendItem Label="Zone bounds" Description="Spread of assigned spawn points. Hover or select a zone to see it.">
+            <span class="abps-zone-bounds"></span>
+        </MapLegendItem>
+        @if (Zones.Any(zone => zone.IsSnipeZone == true))
+        {
+            <MapLegendItem Label="Blue diamond" Description="Sniper zone.">
+                <span class="abps-zone-marker abps-snipe-marker"></span>
+            </MapLegendItem>
+        }
+        @if (WaveArea?.Enabled == true)
+        {
+            <MapLegendItem Label="Wave area" Description="Preferred area for scav waves. Drag the center to move, an edge circle to resize, or the diamond to rotate.">
+                <svg class="abps-scav-ellipse" viewBox="0 0 32 20"><ellipse cx="16" cy="10" rx="13" ry="7"/></svg>
+            </MapLegendItem>
+            <MapLegendItem Label="Blue dot" Description="Scav spawn point inside the wave area.">
+                <span class="abps-zone-spawn-point abps-central-point"></span>
+            </MapLegendItem>
+            <MapLegendItem Label="Amber dot" Description="Scav spawn point outside the wave area.">
+                <span class="abps-zone-spawn-point"></span>
+            </MapLegendItem>
+        }
+    </ul>
     @if (ShowSpawnPoints)
     {
-        <div class="abps-spawn-map-legend">
-            <small>@(_debugPoints.Count) spawn points shown. Solid dots show @(BossPoints ? "Boss" : "Bot") category points.@(BossPoints ? " Hollow dots show possible fallback points in zones without a Boss point." : "")</small>
+        <strong>Debug markers (@_debugPoints.Count spawn points)</strong>
+        <ul class="abps-map-guide" aria-label="Spawn zone debug markers">
+            @if (WaveArea?.Enabled != true)
+            {
+                <MapLegendItem Label="Solid dot" Description="@(BossPoints ? "Spawn point with the Boss category." : "Spawn point with the Bot category.")">
+                    <span class="abps-zone-spawn-point"></span>
+                </MapLegendItem>
+            }
+            @if (BossPoints)
+            {
+                <MapLegendItem Label="Hollow dot" Description="Possible fallback point in a zone with no Boss-category spawn point.">
+                    <span class="abps-zone-spawn-point abps-zone-fallback"></span>
+                </MapLegendItem>
+            }
             @if (_pmcCenter.HasValue)
             {
-                <small>⊕ Center between the outermost PMC spawn points.</small>
+                <MapLegendItem Label="Map center" Description="Midpoint between the outermost PMC spawn points, ignoring height.">
+                    <span class="abps-pmc-center">&#8853;</span>
+                </MapLegendItem>
             }
-        </div>
+        </ul>
     }
 }
 

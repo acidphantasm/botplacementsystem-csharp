@@ -112,6 +112,7 @@ internal static class Utility
 
     // Spawn Points
     private static List<ISpawnPoint> _allSpawnPoints = [];
+    internal static readonly List<ISpawnPoint> ConditionalStartingPoints = [];
     public static List<ISpawnPoint> PlayerSpawnPoints = [];
     public static readonly Dictionary<string, List<ISpawnPoint>> PlayerPointsByCluster = new(StringComparer.OrdinalIgnoreCase);
     internal static readonly Dictionary<Vector3, float> SpawnHeadings = [];
@@ -194,6 +195,7 @@ internal static class Utility
     public static void InitializeSpawnPoints(BotZone[] allBotZones)
     {
         _allSpawnPoints.Clear();
+        ConditionalStartingPoints.Clear();
         PlayerSpawnPoints.Clear();
         BackupPlayerSpawnPoints.Clear();
         CombinedSpawnPoints.Clear();
@@ -226,6 +228,12 @@ internal static class Utility
         foreach (var point in _allSpawnPoints)
         {
             SpawnHeadings.TryAdd(point.Position, point.Rotation.eulerAngles.y);
+            if (BossSpawnScenarioInitPatch.PathingFixesCandidates?.Contains(point.Id) == true)
+            {
+                ConditionalStartingPoints.Add(point);
+                continue;
+            }
+
             if (BossSpawnScenarioInitPatch.ExcludedBotSpawns.Contains(point.Id))
             {
                 continue;

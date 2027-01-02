@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using BotPlacementSystemClient.Spawning;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -87,22 +88,12 @@ internal static partial class SpawnPointAuthor
         if (!Physics.Raycast(ray, out var ground, cursorRay.HasValue ? 150f : 3f, mask, QueryTriggerInteraction.Ignore)
             || ground.normal.y < 0.4f)
         {
-            RejectLayout("Choose walkable ground for the centre.");
+            RejectLayout("Choose walkable ground for the centre.", validatePaths);
             yield break;
         }
 
-        var centre = ground.point;
+        var firstSlot = Vector3.zero;
         var needsMesh = validatePaths && RequiresNavMesh();
-        if (needsMesh)
-        {
-            if (!NavMesh.SamplePosition(ground.point, out var anchor, 0.4f, NavMesh.AllAreas))
-            {
-                RejectLayout("Choose a reachable centre on the NavMesh.");
-                yield break;
-            }
-            centre = anchor.position;
-        }
-
         _previewYaw = player.Transform.rotation.eulerAngles.y;
         var rotation = Quaternion.Euler(0f, _previewYaw, 0f);
         var path = needsMesh ? new NavMeshPath() : null;
@@ -124,17 +115,25 @@ internal static partial class SpawnPointAuthor
             }
             if (needsMesh)
             {
-                if (!NavMesh.SamplePosition(position, out var slot, 0.4f, NavMesh.AllAreas)
-                    || !NavMesh.CalculatePath(centre, slot.position, NavMesh.AllAreas, path)
-                    || path.status != NavMeshPathStatus.PathComplete)
+                if (!PathingFixesPlacement.SampleEditorPosition(position, 0.4f, out var slot))
                 {
-                    RejectLayout($"Slot {index + 1} has no reachable ground on the NavMesh.");
+                    RejectLayout($"Slot {index + 1} has no NavMesh at {position}.");
                     yield break;
                 }
+
                 position = slot.position;
+                if (index == 0)
+                {
+                    firstSlot = position;
+                }
+                else if (!PathingFixesPlacement.HasCompleteEditorPath(firstSlot, position, path))
+                {
+                    RejectLayout($"Slot {index + 1} at {position} is unreachable from the first slot.");
+                    yield break;
+                }
+                
                 if (index < _batch.Count && _batch[index].Zoned && WasAiEligible(_batch[index])
-                    && (!NavMesh.CalculatePath(_batch[index].Position, position, NavMesh.AllAreas, path)
-                        || path.status != NavMeshPathStatus.PathComplete))
+                    && !PathingFixesPlacement.HasCompleteEditorPath(_batch[index].Position, position, path))
                 {
                     RejectLayout($"Slot {index + 1} is unreachable from its original zone.");
                     yield break;

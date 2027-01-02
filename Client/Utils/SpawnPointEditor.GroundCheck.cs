@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using BotPlacementSystemClient.Patches;
+using BotPlacementSystemClient.Spawning;
 using EFT;
 using EFT.Game.Spawning;
 using UnityEngine;
@@ -13,7 +15,8 @@ internal enum GroundTestFilter
     HumanPmcs,
     AiPmcs,
     Scavs,
-    Bosses
+    Bosses,
+    PathingFixesCandidates
 }
 
 [Flags]
@@ -34,6 +37,8 @@ public partial class SpawnPointEditor
     private readonly List<(SpawnPointAuthor.Point Point, GroundTestRoles Roles)> _run = [];
     private int _runIndex;
     private int _navMeshMisses;
+    private bool _testingPathingFixes;
+    private int _failedPaths;
     private GroundTestRoles _testedRoles;
     private Vector3? _returnPosition;
     private Vector2 _returnRotation;
@@ -108,6 +113,8 @@ public partial class SpawnPointEditor
     private void StartGroundRun(Player player)
     {
         var filter = AbpsConfig.GroundTestRoles.Value;
+        _testingPathingFixes = filter == GroundTestFilter.PathingFixesCandidates;
+        _failedPaths = 0;
         var required = filter switch
         {
             GroundTestFilter.HumanPmcs => GroundTestRoles.HumanPmc,
@@ -120,6 +127,11 @@ public partial class SpawnPointEditor
         var bossZones = BossZonesWithPoints();
         foreach (var point in SpawnPointAuthor.Points.Values)
         {
+            if (_testingPathingFixes && BossSpawnScenarioInitPatch.PathingFixesCandidates?.Contains(point.Id.ToString()) != true)
+            {
+                continue;
+            }
+
             var roles = EligibleRoles(point, bossZones);
             if (roles != GroundTestRoles.None && (required == GroundTestRoles.None || (roles & required) != 0))
             {
@@ -151,6 +163,11 @@ public partial class SpawnPointEditor
         if (_runIndex == _run.Count)
         {
             _groundStatus = $"Grounding run complete: {_runIndex} points tested. AI NavMesh misses: {_navMeshMisses}.";
+            if (_testingPathingFixes)
+            {
+                _groundStatus += $" Pathing Fixes path failures: {_failedPaths}.";
+            }
+
             Plugin.LogSource.LogInfo(_groundStatus);
             _run.Clear();
             ReturnFromTest(player);
@@ -158,6 +175,11 @@ public partial class SpawnPointEditor
         }
 
         var entry = _run[_runIndex++];
+        if (_testingPathingFixes && !PathingFixesPlacement.TestPoint(entry.Point.Id.ToString(), entry.Point.Position, "grounding run"))
+        {
+            _failedPaths++;
+        }
+
         BeginGroundCheck(player, entry.Point, entry.Roles);
         _groundStatus = $"{_runIndex}/{_run.Count} · {entry.Roles} · {_groundStatus}";
     }
@@ -264,13 +286,13 @@ public partial class SpawnPointEditor
 
     private void CheckLandingNavMesh(Player player)
     {
-        if ((_testedRoles & ~GroundTestRoles.HumanPmc) == GroundTestRoles.None)
+        if (!(_testingPathingFixes && _run.Count > 0) && (_testedRoles & ~GroundTestRoles.HumanPmc) == GroundTestRoles.None)
         {
             return;
         }
 
         var landing = player.Position;
-        if (NavMesh.SamplePosition(landing, out var hit, 0.4f, NavMesh.AllAreas))
+        if (PathingFixesPlacement.SampleEditorPosition(landing, 0.4f, out var hit))
         {
             var horizontalOffset = new Vector2(hit.position.x - landing.x, hit.position.z - landing.z);
             if (horizontalOffset.sqrMagnitude <= 0.1f * 0.1f)

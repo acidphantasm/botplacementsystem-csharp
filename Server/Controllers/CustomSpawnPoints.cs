@@ -7,7 +7,7 @@ using SPTarkov.Server.Core.Models.Utils;
 
 namespace BotPlacementSystemServer.Controllers;
 
-public record CustomSpawnPoint(string Map, Guid Id, string Kind, string Cluster, string Zone, int CorePointId, Vector3 Position, float Rotation, string? Infiltration = null, string[]? ConflictingClusterIds = null, bool OverridePosition = true, bool? IsStartingPoint = null, int? CategoryMask = null, bool? AllowHumanSpawns = null, bool? AllowBotSpawns = null, SpawnClusterOptions? Options = null, float? Facing = null, string[]? AlwaysApprovedClusterIds = null) : IRequestData;
+public record CustomSpawnPoint(string Map, Guid Id, string Kind, string Cluster, string Zone, int CorePointId, Vector3 Position, float Rotation, string? Infiltration = null, string[]? ConflictingClusterIds = null, bool OverridePosition = true, bool? IsStartingPoint = null, int? CategoryMask = null, bool? AllowHumanSpawns = null, bool? AllowBotSpawns = null, SpawnClusterOptions? Options = null, float? Facing = null, string[]? AlwaysApprovedClusterIds = null, bool PathingFixesStart = false) : IRequestData;
 
 public record MoveSpawnPoint(string Map, Guid Id, Vector3? Position, string? Cluster = null, string[]? ConflictingClusterIds = null, bool? IsStartingPoint = null, int? CategoryMask = null, bool? AllowHumanSpawns = null, bool? AllowBotSpawns = null, SpawnClusterOptions? Options = null, float? Facing = null, string[]? AlwaysApprovedClusterIds = null) : IRequestData;
 
@@ -653,6 +653,11 @@ internal static class CustomSpawnPoints
                 locations[index] = point with
                 {
                     ClusterId = string.IsNullOrEmpty(assignment.Cluster) ? null : assignment.Cluster,
+                    PathingFixesStart = BundledPoints[map].TryGetValue(assignment.Id, out var bundled)
+                        && bundled.PathingFixesStart && bundled.Cluster == assignment.Cluster
+                        && Math.Abs(point.Position.X - bundled.Position.X) < 0.001
+                        && Math.Abs(point.Position.Y - bundled.Position.Y) < 0.001
+                        && Math.Abs(point.Position.Z - bundled.Position.Z) < 0.001,
                     IsStartingPoint = assignment.IsStartingPoint == true,
                     AllowWaves = assignment.Options?.AllowWaves ?? true,
                     MinimumPlayerDistance = assignment.Options?.MinimumPlayerDistance ?? 0,

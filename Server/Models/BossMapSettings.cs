@@ -95,7 +95,7 @@ public record BossSelectionGroup
     public List<string> Roles { get; set; } = [];
 }
 
-public record BossLimits(int? MaximumEncounters = null, List<BossSelectionGroup>? Groups = null, List<string>? ManagedRoles = null, RaidClientSettings? ClientSettings = null, List<int>? OpeningPmcIndices = null, Dictionary<string, string>? SpawnPointClusters = null, List<string>? MovedSpawnPointIds = null, Dictionary<string, string[]>? ClusterConflicts = null, Dictionary<string, bool>? StartingPoints = null, Helpers.InfiltrationPoint[]? Infiltrations = null, HashSet<string>? ExcludedHumanSpawns = null, HashSet<string>? ExcludedBotSpawns = null, Dictionary<string, SpawnClusterOptions>? SpawnClusterOptions = null, Dictionary<string, string[]>? ClusterApprovals = null, bool UseVanillaSpawns = false, bool UseVanillaScavWaves = false, ScavWaveArea? ScavWaveArea = null, Dictionary<Guid, PmcWavePool>? PmcWavePoints = null);
+public record BossLimits(int? MaximumEncounters = null, List<BossSelectionGroup>? Groups = null, List<string>? ManagedRoles = null, RaidClientSettings? ClientSettings = null, List<int>? OpeningPmcIndices = null, Dictionary<string, string>? SpawnPointClusters = null, List<string>? MovedSpawnPointIds = null, Dictionary<string, string[]>? ClusterConflicts = null, Dictionary<string, bool>? StartingPoints = null, Helpers.InfiltrationPoint[]? Infiltrations = null, HashSet<string>? ExcludedHumanSpawns = null, HashSet<string>? ExcludedBotSpawns = null, Dictionary<string, SpawnClusterOptions>? SpawnClusterOptions = null, Dictionary<string, string[]>? ClusterApprovals = null, bool UseVanillaSpawns = false, bool UseVanillaScavWaves = false, ScavWaveArea? ScavWaveArea = null, Dictionary<Guid, PmcWavePool>? PmcWavePoints = null, HashSet<string>? PathingFixesCandidates = null);
 
 public record BossZoneCatalog
 {
@@ -117,7 +117,14 @@ public record MapTriggerEntry([property: JsonPropertyName("triggerName")] string
 
 public record MapSpawnPoint([property: JsonPropertyName("id")] string Id, [property: JsonPropertyName("position")] BossZoneMarker Position,
     [property: JsonPropertyName("categoryMask")] int CategoryMask, [property: JsonPropertyName("sideMask")] int SideMask,
-    [property: JsonPropertyName("infiltration")] string? Infiltration, [property: JsonPropertyName("botZoneName")] string? BotZoneName, string? ClusterId = null, string[]? ConflictingClusterIds = null, bool IsStartingPoint = false, string[]? AlwaysApprovedClusterIds = null, bool HumanOnly = false, bool AllowWaves = true, int MinimumPlayerDistance = 0);
+    [property: JsonPropertyName("infiltration")] string? Infiltration, [property: JsonPropertyName("botZoneName")] string? BotZoneName, string? ClusterId = null, string[]? ConflictingClusterIds = null, bool IsStartingPoint = false, string[]? AlwaysApprovedClusterIds = null, bool HumanOnly = false, bool AllowWaves = true, int MinimumPlayerDistance = 0, bool PathingFixesStart = false)
+{
+    [JsonIgnore]
+    public bool IsConditionalPmcStart
+    {
+        get => PathingFixesStart && HumanOnly && !AllowWaves;
+    }
+}
 
 public record BossZoneEntry
 {

@@ -11,7 +11,7 @@
     {
         if (preview != null)
         {
-            layer = layer.ForPoints(ModConfig.PmcSpawnPoints[Map].Where(point => IsInGroup(preview, point)).Select(point => point.Position));
+            layer = layer.ForPoints(Points.Where(point => IsInGroup(preview, point)).Select(point => point.Position));
         }
         <small>@layer.Deck</small>
     }
@@ -19,7 +19,7 @@
         <MapFloorImage Ground="ground" Layer="layer" Title="@(BossSpawns.Maps[Map])" />
         @if (ShowClusters)
         {
-            <PmcClusterOverlay Points="ModConfig.PmcSpawnPoints[Map]" Catalog="ModConfig.BossZones[Map]" Layer="layer"/>
+            <PmcClusterOverlay Map="@Map" Points="Points" Catalog="ModConfig.BossZones[Map]" Layer="layer"/>
         }
         @if (preview != null)
         {
@@ -34,11 +34,11 @@
                 }
             </div>
         }
-        @foreach (var point in ModConfig.PmcSpawnPoints[Map])
+        @foreach (var point in Points)
         {
             var position = layer.Project(point.Position.X, point.Position.Z);
             var marked = Selected.Contains(point.Id);
-            var startOnly = marked && !point.AllowWaves;
+            var startOnly = !point.AllowWaves && (marked || point.IsConditionalPmcStart);
             var group = preview != null && IsInGroup(preview, point);
             var conflict = marked && !group && preview != null && (ClustersConflict(preview, point) || Distance(preview, point) < distance && !ClustersApproved(preview, point));
             var count = _changeCounts.GetValueOrDefault(point.Id);
@@ -56,7 +56,7 @@
                 label += $" · {distanceLabel}";
             }
             
-            <button type="button" class="abps-pmc-marker @(group ? "group-preview" : null) @(conflict ? "spacing-conflict" : null)" @key="point.Id"
+            <button type="button" class="abps-pmc-marker @(point.IsConditionalPmcStart ? "conditional-start" : null) @(group ? "group-preview" : null) @(conflict ? "spacing-conflict" : null)" @key="point.Id"
                     disabled="@(Disabled && !ShowClusters)" aria-disabled="@(Disabled ? "true" : "false")" aria-label="@label" aria-pressed="@(marked ? "true" : "false")" style="@(FormattableString.Invariant($"left:{position.Left}%;top:{position.Top}%;--tooltip-x:{(position.Left < 15 ? 0 : position.Left > 85 ? -100 : -50)}%"))"
                     @onmouseenter="() => _preview = point" @onmouseleave="() => _preview = null" @onfocus="() => _preview = point" @onblur="() => { if (_preview == point) _preview = null; }"
                     data-tooltip="@(ShowClusters ? distanceLabel : label)" aria-description="@(startOnly ? "Starting position only. PMC waves disabled." : null)"
@@ -71,22 +71,54 @@
         }
         <MapCredit MapName="@BossSpawns.Maps[Map]" Credit="@layer.Credit" License="@layer.License"/>
     </div>
-    <ul class="abps-pmc-map-guide" aria-label="Starting position map guide">
-        <li><span class="abps-legend-symbol" aria-hidden="true"><span class="abps-pmc-marker"></span></span><span><strong>Unmarked point</strong>   Available to select for starting PMCs.</span></li>
-        <li><span class="abps-legend-symbol" aria-hidden="true"><span class="abps-pmc-marker marked"></span></span><span><strong>Amber border</strong>   Marked starting position.</span></li>
-        <li><span class="abps-legend-symbol" aria-hidden="true"><span class="abps-pmc-marker marked"><span class="abps-pmc-start-only"></span></span></span><span><strong>Center dash</strong>   Marked for starting PMCs only. Waves are disabled here.</span></li>
-        <li><span class="abps-legend-symbol" aria-hidden="true"><span class="abps-pmc-marker group-preview"></span></span><span><strong>Amber highlight</strong>   Hover or focus to preview the cluster or @PmcPositionPlanner.GroupDistance m group. Select to mark or clear it.</span></li>
-        <li><span class="abps-legend-symbol" aria-hidden="true"><span class="abps-pmc-ring"></span></span><span><strong>Dashed ring</strong>   Map spacing for starting PMCs and waves (@distance m).</span></li>
-        <li><span class="abps-legend-symbol" aria-hidden="true"><span class="abps-pmc-ring wave-distance"></span></span><span><strong>Amber dashed ring</strong>   This point overrides wave spacing from human and AI PMCs. Scavs and raid starts use map spacing.</span></li>
-        <li><span class="abps-legend-symbol" aria-hidden="true"><span class="abps-pmc-marker marked spacing-conflict"></span></span><span><strong>Pink border</strong>   Too close for a separate start, including elevation, or in a conflicting cluster. Approved pairs can start inside the ring.</span></li>
-        @if (ShowClusters)
+    <ul class="abps-map-guide" aria-label="Starting position map guide">
+        @if (Points.Any(point => point.IsConditionalPmcStart))
         {
-            <li><span class="abps-legend-symbol" aria-hidden="true"><span class="abps-cluster-id">12</span></span><span><strong>Cluster ID</strong>   Points with this ID belong to the same cluster.</span></li>
-            <li><span class="abps-legend-symbol" aria-hidden="true"><span class="abps-human-marker"></span></span><span><strong>Purple diamond</strong>   Human-only spawn point.</span></li>
-            <li><span class="abps-legend-symbol" aria-hidden="true"><svg class="abps-cluster-links" viewBox="0 0 32 20"><line class="abps-approved-link" x1="2" y1="16" x2="30" y2="4"/></svg></span><span><strong>Green line</strong>   Approved pair. These clusters can start inside the normal spacing, including human starts.</span></li>
-            <li><span class="abps-legend-symbol" aria-hidden="true"><svg class="abps-cluster-links" viewBox="0 0 32 20"><line x1="2" y1="16" x2="30" y2="4"/></svg></span><span><strong>Pink line</strong>   Conflicting pair. These clusters cannot both be used for starting PMCs.</span></li>
+            <MapLegendItem Label="Yellow diamond with dash" Description="Human spawn. Starting PMCs can use it in automatic or custom mode when the host has the Pathing Fixes map fill active. Waves are disabled.">
+                <span class="abps-pmc-marker conditional-start marked"><span class="abps-pmc-start-only"></span></span>
+            </MapLegendItem>
         }
+        <MapLegendItem Label="Unmarked point" Description="Available to select for starting PMCs.">
+            <span class="abps-pmc-marker"></span>
+        </MapLegendItem>
+        <MapLegendItem Label="Amber border" Description="Marked starting position.">
+            <span class="abps-pmc-marker marked"></span>
+        </MapLegendItem>
+        <MapLegendItem Label="Center dash" Description="Marked for starting PMCs only. Waves are disabled here.">
+            <span class="abps-pmc-marker marked"><span class="abps-pmc-start-only"></span></span>
+        </MapLegendItem>
+        <MapLegendItem Label="Amber highlight" Description="@($"Hover or focus to preview the cluster or {PmcPositionPlanner.GroupDistance} m group. Select to mark or clear it.")">
+            <span class="abps-pmc-marker group-preview"></span>
+        </MapLegendItem>
+        <MapLegendItem Label="Dashed ring" Description="@($"Map spacing for starting PMCs and waves ({distance} m).")">
+            <span class="abps-pmc-ring"></span>
+        </MapLegendItem>
+        <MapLegendItem Label="Amber dashed ring" Description="This point overrides wave spacing from human and AI PMCs. Scavs and raid starts use map spacing.">
+            <span class="abps-pmc-ring wave-distance"></span>
+        </MapLegendItem>
+        <MapLegendItem Label="Pink border" Description="Too close for a separate start, including elevation, or in a conflicting cluster. Approved pairs can start inside the ring.">
+            <span class="abps-pmc-marker marked spacing-conflict"></span>
+        </MapLegendItem>
     </ul>
+    @if (ShowClusters)
+    {
+        <strong>Debug markers</strong>
+        <ul class="abps-map-guide" aria-label="PMC debug markers">
+            <MapLegendItem Label="Cluster ID" Description="Points with this ID belong to the same cluster.">
+                <span class="abps-cluster-id">12</span>
+            </MapLegendItem>
+            <MapLegendItem Label="Filled purple diamond" Description="Human-only spawn point.">
+                <span class="abps-human-marker"></span>
+            </MapLegendItem>
+            <MapLegendItem Label="Green line" Description="Approved pair. These clusters can start inside the normal spacing, including human starts.">
+                <svg class="abps-cluster-links" viewBox="0 0 32 20"><line class="abps-approved-link" x1="2" y1="16" x2="30" y2="4"/></svg>
+            </MapLegendItem>
+            <MapLegendItem Label="Pink line" Description="Conflicting pair. These clusters cannot both be used for starting PMCs.">
+                <svg class="abps-cluster-links" viewBox="0 0 32 20"><line x1="2" y1="16" x2="30" y2="4"/></svg>
+            </MapLegendItem>
+        </ul>
+    }
+
 }
 
 @code {
@@ -108,6 +140,8 @@
     }
 
     private MapSpawnPoint? _preview;
+    [Parameter, EditorRequired]
+    public List<MapSpawnPoint> Points { get; set; } = [];
     private readonly Dictionary<string, int> _changeCounts = [];
 
     protected override void OnParametersSet()
@@ -119,7 +153,7 @@
             return;
         }
         
-        var points = ModConfig.PmcSpawnPoints[Map];
+        var points = Points;
         foreach (var point in points)
         {
             var marked = Selected.Contains(point.Id);

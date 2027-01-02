@@ -24,6 +24,8 @@
 }
 
 @code {
+    [Parameter, EditorRequired]
+    public string Map { get; set; } = "";
     [Parameter, EditorRequired] 
     public List<MapSpawnPoint> Points { get; set; } = [];
     
@@ -57,7 +59,7 @@
         _links.Clear();
         _approvals.Clear();
 
-        var humanPoints = Catalog.SpawnPoints.Where(point => point.HumanOnly).ToList();
+        var humanPoints = Catalog.SpawnPoints.Where(point => point.HumanOnly && !point.IsConditionalPmcStart).ToList();
         foreach (var point in humanPoints)
         {
             var position = Layer.Project(point.Position.X, point.Position.Z);
@@ -73,6 +75,10 @@
         {
             var centre = Layer.Project(cluster.Average(point => point.Position.X), cluster.Average(point => point.Position.Z));
             var label = cluster.Any(point => point.HumanOnly) ? $"{cluster.Key} · Human only" : cluster.Key;
+            if (cluster.Any(point => point.IsConditionalPmcStart))
+            {
+                label = $"{cluster.Key} · Pathing Fixes candidate";
+            }
             _markers.Add(cluster.Key, new ClusterMarker(cluster.Key, FormattableString.Invariant($"{centre.Left}%"), FormattableString.Invariant($"{centre.Top}%"), label));
         }
 

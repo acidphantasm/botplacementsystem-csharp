@@ -76,6 +76,7 @@ internal class PmcSpawnHookPatch : ModulePatch
                 var opening = StartingPmcPositions.IsOpening(wave);
                 if (opening)
                 {
+                    PathingFixesPlacement.PrepareStartingPoints();
                     StartingPmcPositions.ResolveHumanStarts();
                     var ids = Plugin.RaidSettings.StartingPmcPositions.TryGetValue(location, out var selection) && selection.Enabled
                         ? selection.PointIds : GetAutomaticStartingIds();
@@ -302,7 +303,7 @@ internal class PmcSpawnHookPatch : ModulePatch
 
     private static List<string> GetAutomaticStartingIds()
     {
-        List<string> ids = [];
+        List<string> ids = [.. PathingFixesPlacement.ApprovedStarts];
         foreach (var point in BossSpawnScenarioInitPatch.StartingPoints)
         {
             if (point.Value)

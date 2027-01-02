@@ -36,6 +36,7 @@ internal class BossSpawnScenarioInitPatch : ModulePatch
     {
         CentralScavWaves.Reset();
         _limits = new Limits();
+        PathingFixesPlacement.Reset();
         StartingPmcPositions.Reset();
     }
 
@@ -51,6 +52,7 @@ internal class BossSpawnScenarioInitPatch : ModulePatch
 
         Plugin.RaidSettings = raid.Limits.ClientSettings ?? throw new InvalidOperationException("ABPS did not receive settings for this raid.");
         _limits = raid.Limits;
+        PathingFixesPlacement.Reset();
         _limits.ClusterConflicts = new Dictionary<string, string[]>(_limits.ClusterConflicts ?? [], StringComparer.OrdinalIgnoreCase);
         _limits.ClusterApprovals = new Dictionary<string, string[]>(_limits.ClusterApprovals ?? [], StringComparer.OrdinalIgnoreCase);
 
@@ -76,6 +78,11 @@ internal class BossSpawnScenarioInitPatch : ModulePatch
         }
 
         return PmcWavePool.None;
+    }
+
+    internal static IReadOnlySet<string> PathingFixesCandidates
+    {
+        get => _limits.PathingFixesCandidates;
     }
 
     internal static IReadOnlySet<string> ExcludedBotSpawns
@@ -297,6 +304,7 @@ internal class BossSpawnScenarioInitPatch : ModulePatch
         }
         public Dictionary<string, SpawnClusterOptions> SpawnClusterOptions { get; set; } = [];
         public Dictionary<Guid, PmcWavePool> PmcWavePoints { get; set; }
+        public HashSet<string> PathingFixesCandidates { get; set; }
         public HashSet<string> ExcludedBotSpawns { get; set; } = [];
         public HashSet<string> ExcludedHumanSpawns { get; set; } = [];
         public HashSet<string> MovedSpawnPointIds
